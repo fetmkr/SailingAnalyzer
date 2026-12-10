@@ -1,0 +1,54 @@
+{
+  "checked_date": "2026-12-07",
+  "scope": "Public regulator adoption evidence, not library imports or fabrication designs",
+  "sources": [
+    {
+      "file": "quetzal1-eps-joss-2023.pdf",
+      "url": "https://jossonline.com/storage/2023/05/Final-Aguilar-Nadalini-Design-and-On-Orbit-Performance-of-the-Electrical-Power-System-for-the-Quetzal-1-CubeSat.pdf",
+      "bytes": 1950913,
+      "sha256": "c298ef1c708769bf2eb6b585915fec50a323ee7d5989252e52ae65f7394a8d99",
+      "note": "Quetzal-1 EPS: TPS63070 3.3V; PDF6 and23 visually/text checked; on-orbit Apr-Nov2020."
+    },
+    {
+      "file": "birds-eps-dataset.pdf",
+      "url": "https://raw.githubusercontent.com/BIRDSOpenSource/EPS_dataset/main/On-orbit%20electrical%20power%20system%20dataset%20of%201U%20CubeSat%20constellation.pdf",
+      "bytes": 1442254,
+      "sha256": "84aa4ce4ebd02684e50162bd100307370221c59c5337856917a497488bfd2ef8",
+      "note": "BIRDS EPS article: TPS63020-Q1, section2.1/PDF7; corresponding HTML https://pmc.ncbi.nlm.nih.gov/articles/PMC9679683/ ."
+    },
+    {
+      "file": "sparkfun-tps63070-schematic.pdf",
+      "url": "https://cdn.sparkfun.com/assets/4/b/1/e/9/SparkFun_Buck-Boost_Schematic.pdf",
+      "bytes": 68393,
+      "sha256": "823e9f1a166106c040a71431adbf9168df4f53c59e9bebdf89f8f6286ea62bf9",
+      "note": "SparkFun COM-15208: U1 TPS63070."
+    },
+    {
+      "file": "sierra-lobo-revB-5V-regulator.kicad_sch",
+      "url": "https://raw.githubusercontent.com/Sierra-Lobo/mainboard-hardware/main/revB-em/5V_regulator.kicad_sch",
+      "bytes": 58646,
+      "sha256": "16f6998c67fd68bb4d066e0331e4bd409e609967d3f82f16671c8cbceca55c8e",
+      "note": "Sierra Lobo PyCubed fork revB: actual U210 TPS63070 instance; development-stage only."
+    },
+    {
+      "file": "sierra-lobo-revB-README.txt",
+      "url": "https://raw.githubusercontent.com/Sierra-Lobo/mainboard-hardware/main/revB-em/README.md",
+      "bytes": 1165,
+      "sha256": "2dcf279fe3e10908bfc3a6f305686431d1dd852cba7788e73710f0a2ee598ad1",
+      "note": "README explicitly warns design in progress/do not fabricate; explains RF regulator modification."
+    },
+    {
+      "file": "upc-supercaps-2020.pdf",
+      "url": "https://upcommons.upc.edu/server/api/core/bitstreams/974e476f-96e8-44aa-99b0-e243055e2b97/content",
+      "bytes": 2491700,
+      "sha256": "bea9aea666cd256cd7eaa500256cd41dfed37a0432bd1bc355d997f692a62863",
+      "note": "UPC degree thesis: TPS63802 in section3.2.2.2/PDF18. Filename follows cover January2020; internal2021 references conflict, not a verified development date. Research only; second design unmanufactured per conclusion."
+    }
+  ],
+  "not_archived": [
+    {
+      "url": "https://pycubed.org/mainboard-v05%203.pdf",
+      "reason": "Direct connection timed out; search-index text only, not visually verified."
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "date": "2026-12-06",
+  "license": "KiCad library CC-BY-SA-4.0 with exception; see KiCad-library-LICENSE.md",
+  "imports": [
+    {
+      "kind": "symbol",
+      "source": "symbols/Transistor_FET.kicad_sym",
+      "name": "CSD16301Q2",
+      "sha256": "4fffc88e10091df229ea6ff032afa8ca8f1c2f3d72c8dabf25c6d31704ac6b50"
+    },
+    {
+      "kind": "symbol",
+      "source": "symbols/Device.kicad_sym",
+      "name": "Crystal",
+      "sha256": "b7baf3f8561add51df277d49eb6267c4d149957c9888f238dbd6335f9bdf7764"
+    },
+    {
+      "kind": "symbol",
+      "source": "symbols/Device.kicad_sym",
+      "name": "L",
+      "sha256": "b7baf3f8561add51df277d49eb6267c4d149957c9888f238dbd6335f9bdf7764"
+    },
+    {
+      "kind": "symbol",
+      "source": "symbols/Device.kicad_sym",
+      "name": "Thermistor_NTC",
+      "sha256": "b7baf3f8561add51df277d49eb6267c4d149957c9888f238dbd6335f9bdf7764"
+    },
+    {
+      "kind": "3d",
+      "source": "3dmodels/Package_SON.3dshapes/Texas_DQK.step",
+      "sha256": "29d39762fd81a65fac7e61d245a227403bbb99830d59ed9f919678e4515d4084"
+    },
+    {
+      "kind": "footprint",
+      "source": "footprints/Package_SON.pretty/Texas_DQK.kicad_mod",
+      "sha256": "105f96ea16b1e6e90e1f996ba414617768f8fe1c6bd7345a055fd427660994f2"
+    },
+    {
+      "kind": "footprint",
+      "source": "footprints/Inductor_SMD.pretty/L_Coilcraft_XxL4020.kicad_mod",
+      "sha256": "58bbe508cee2d928b1645cec09fc191db48328b3f9f47dd75cecaea5e746ffb1"
+    },
+    {
+      "kind": "3d",
+      "source": "3dmodels/Resistor_SMD.3dshapes/R_0603_1608Metric.step",
+      "sha256": "1875571c326d0d9e96f36b4efeb8094068ef7619f0a449c781caf0b49c2e5861"
+    },
+    {
+      "kind": "footprint",
+      "source": "footprints/Resistor_SMD.pretty/R_0603_1608Metric.kicad_mod",
+      "sha256": "7190ac4a00125b807e54129ef0d87d87f2a658eeb74d025a7028203419b09f23"
+    },
+    {
+      "kind": "3d",
+      "source": "3dmodels/Capacitor_SMD.3dshapes/C_0805_2012Metric.step",
+      "sha256": "9a669c1a2f1ea25b88b401acef6efeaa80a067bd7da9db6993de719a7fbe155c"
+    },
+    {
+      "kind": "footprint",
+      "source": "footprints/Capacitor_SMD.pretty/C_0805_2012Metric.kicad_mod",
+      "sha256": "62775a51fe74ba7f1b572de327bdbd3fc92582721b2abcaa47787865590d89cb"
+    }
+  ]
+}

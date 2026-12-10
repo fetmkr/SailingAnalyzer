@@ -1,0 +1,28 @@
+{
+  "date": "2026-12-08",
+  "assets": [
+    {
+      "name": "TP4054_SOT-23-5_Normal",
+      "source": "/Applications/KiCad/KiCad.app/Contents/SharedSupport/footprints/Package_TO_SOT_SMD.pretty/SOT-23-5.kicad_mod",
+      "step_available": true
+    },
+    {
+      "name": "NCE40P05Y_SOT-23_Normal",
+      "source": "/Applications/KiCad/KiCad.app/Contents/SharedSupport/footprints/Package_TO_SOT_SMD.pretty/SOT-23.kicad_mod",
+      "step_available": true
+    },
+    {
+      "name": "MBR140SF_SOD-123FL_ManufacturerLand",
+      "source": "/Applications/KiCad/KiCad.app/Contents/SharedSupport/footprints/Diode_SMD.pretty/D_SOD-123F.kicad_mod",
+      "step_available": true
+    },
+    {
+      "name": "LBZT52B_SOD-123_ManufacturerLand",
+      "source": "/Applications/KiCad/KiCad.app/Contents/SharedSupport/footprints/Diode_SMD.pretty/D_SOD-123.kicad_mod",
+      "step_available": true
+    }
+  ],
+  "license": "Official KiCad CC-BY-SA4.0 with exception; libs/KiCad-library-LICENSE.md",
+  "model_status": "Official KiCad nominal package envelopes; not manufacturer assembly CAD.",
+  "manuals": "support/sources/tp4054-rak19007-20261208"
+}

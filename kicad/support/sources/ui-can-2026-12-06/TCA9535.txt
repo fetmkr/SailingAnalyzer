@@ -1,0 +1,2842 @@
+                                                                                                                                      TCA9535
+                                                                                           SCPS201F – AUGUST 2009 – REVISED SEPTEMBER 2026
+
+           TCA9535 Low-Voltage 16-Bit I2C and SMBus Low-Power I/O Expander
+                   with Interrupt Output and Configuration Registers
+1 Features                                                                3 Description
+•   I2C to parallel port expander                                         The TCA9535 is a 24-pin device that provides 16
+•   Wide power supply voltage range of 1.65V to                           bits of general purpose parallel input and output (I/O)
+    5V                                                                    expansion for the two-line bidirectional I2C bus or
+•   Low standby-current consumption                                       (SMBus) protocol. The device can operate with a
+•   Open-drain active-low interrupt output                                power supply voltage ranging from 1.65V to 5.5V.
+•   5V tolerant I/O ports
+                                                                          The TCA9535 consists of two 8-bit configuration
+•   400kHz fast I2C bus
+                                                                          (input or output selection), Input Port, Output Port,
+•   Polarity inversion register
+                                                                          and Polarity Inversion (active-high or active-low
+•   Address by three hardware address pins for use of
+                                                                          operation) registers. At power on, the I/Os are
+    up to eight devices
+                                                                          configured as inputs. The system controller can
+•   Latched outputs with high-current drive capability
+                                                                          enable the I/Os as either inputs or outputs by writing
+    for directly driving LEDs
+                                                                          to the I/O configuration bits.
+•   Latch-up performance exceeds 100mA per
+    JESD 78, class II                                                     The TCA9535 is identical to the TCA9555, except that
+•   ESD protection exceeds JESD 22                                        the TCA9535 does not include the internal I/O pullup
+    – 2000V human-body model (A114A)                                      resistor, which requires pull ups and pull downs on
+    – 1000V charged-device model (C101)                                   unused I/O pins when configured as an input and
+                                                                          undriven.
+2 Applications
+                                                                                               Package Information
+•   Servers                                                                 PART NUMBER              PACKAGE(1)               PACKAGE SIZE(2)
+•   Routers (telecom switching equipment)                                                        PW (TSSOP, 24)              7.8mm × 6.4mm
+•   Personal computers
+                                                                                                 DB (SSOP, 24)               8.2mm × 7.8mm
+•   Personal electronics (for example, gaming                             TCA9535
+    consoles)                                                                                    RTW (WQFN, 24)              4mm × 4mm
+•   Industrial automation                                                                        RGE (VQFN, 24)              4mm × 4mm
+•   Products with GPIO-limited processors
+                                                                          (1)   For more information, see Section 10.
+                                                                          (2)   The package size (length × width) is a nominal value and
+                                                                                includes pins, where applicable.
+
+
+
+                                                                    VCC              P00                    Peripheral
+                                                      SDA                            P01                     Devices
+                                                      SCL                            P02
+                    I2C or SMBus Controller           INT                            P03                x   RESET, EN or
+                        (e.g. Processor)                                                                    Control Inputs
+                                                                                     P04                x   INT or status
+                                                                                     P05                    outputs
+                                                                                                        x   LEDs
+                                                                                     P06
+                                                                                                        x   Keypad
+                                                                                     P07
+                                                                  TCA9535
+                                                                                     P10
+                                                                                     P11
+                                                                                     P12
+                                                                                     P13
+                                                      A2                             P14
+                                                      A1                             P15
+                                                      A0                             P16
+                                                      GND                            P17
+
+
+
+
+                                                            Block Diagram
+
+
+
+     An IMPORTANT NOTICE at the end of this data sheet addresses availability, warranty, changes, use in safety-critical applications,
+     intellectual property matters and other important disclaimers. PRODUCTION DATA.
+TCA9535
+SCPS201F – AUGUST 2009 – REVISED SEPTEMBER 2026                                                                                                                  www.ti.com
+
+
+                                                                        Table of Contents
+1 Features............................................................................1     6.5 Programming............................................................ 18
+2 Applications..................................................................... 1       6.6 Register Maps...........................................................24
+3 Description.......................................................................1     7 Application and Implementation.................................. 25
+4 Pin Configuration and Functions...................................3                       7.1 Application Information............................................. 25
+5 Specifications.................................................................. 5        7.2 Typical Application.................................................... 25
+  5.1 Absolute Maximum Ratings........................................ 5                    7.3 Power Supply Recommendations.............................28
+  5.2 ESD Ratings............................................................... 5          7.4 Layout....................................................................... 30
+  5.3 Recommended Operating Conditions.........................6                          8 Device and Documentation Support............................32
+  5.4 Thermal Information....................................................6              8.1 Documentation Support............................................ 32
+  5.5 Electrical Characteristics.............................................7              8.2 Receiving Notification of Documentation Updates....32
+  5.6 I2C Interface Timing Requirements.............................8                       8.3 Support Resources................................................... 32
+  5.7 Switching Characteristics............................................9                8.4 Trademarks............................................................... 32
+  5.8 Typical Characteristics.............................................. 10              8.5 Electrostatic Discharge Caution................................32
+6 Detailed Description......................................................16              8.6 Glossary....................................................................32
+  6.1 Overview................................................................... 16      9 Revision History............................................................ 32
+  6.2 Functional Block Diagram......................................... 16                10 Mechanical, Packaging, and Orderable
+  6.3 Feature Description...................................................17              Information.................................................................... 33
+  6.4 Device Functional Modes..........................................18
+
+
+
+
+2       Submit Document Feedback                                                                                         Copyright © 2026 Texas Instruments Incorporated
+
+                                                                      Product Folder Links: TCA9535
+                                                                                                                                       TCA9535
+www.ti.com                                                                              SCPS201F – AUGUST 2009 – REVISED SEPTEMBER 2026
+
+
+4 Pin Configuration and Functions
+                                                                                                 A2
+                                                                                                 A1
+                                                                                                INT
+                        INT      1       24       VCC                                           VCC
+                                                                                                SDA
+                                                                                                SCL
+                         A1      2       23       SDA                                           24   23   22   21   20   19
+
+                         A2      3       22       SCL                                                                            A0
+                                                                                    P00     1                                 18
+                       P00       4       21       A0                                P01     2                                 17 P17
+                        P01      5       20       P17                               P02     3
+                                                                                                      Exposed                 16 P16
+                       P02       6       19       P16                                                  Center
+                                                                                    P03     4                                 15 P15
+                       P03       7       18       P15                                                   Pad
+                                                                                    P04     5                                 14 P14
+                       P04       8       17       P14                               P05     6                                 13 P13
+
+                       P05       9       16       P13                                           7    8    9    10   11   12
+                       P06       10      15       P12                                            P06
+                                                                                                 P07
+                                                                                                GND
+                       P07       11      14       P11                                            P10
+                                                                                                 P11
+                                                                                                 P12
+                       GND       12      13       P10
+                                                                           The exposed center pad, if used, must be connected as a
+           Figure 4-1. DB, PW (TSSOP) Package                              secondary ground or left electrically open.
+                     24-Pin (Top View)                                   Figure 4-2. RTW (WQFN), RGE (VQFN) Package
+                                                                                       24-Pin (Top View)
+
+
+
+
+Copyright © 2026 Texas Instruments Incorporated                                                                Submit Document Feedback      3
+                                                        Product Folder Links: TCA9535
+TCA9535
+SCPS201F – AUGUST 2009 – REVISED SEPTEMBER 2026                                                                                         www.ti.com
+
+                                                          Table 4-1. Pin Functions
+                    PIN
+                            NO.
+                                             TYPE                                           DESCRIPTION
+          NAME                    RTW,
+                    DB, PW
+                                  RGE
+    A0                 21          18        Input     Address input 0. Connect directly to VCC or ground
+    A1                  2          23        Input     Address input 1. Connect directly to VCC or ground
+    A2                  3          24        Input     Address input 2. Connect directly to VCC or ground
+    GND                12          9          —        Ground
+    INT                 1          22       Output     Interrupt output. Connect to VCC through an external pull-up resistor
+    P00(1)              4          1          I/O      P-port I/O. Push-pull design structure. At power on, P00 is configured as an input
+    P01(1)              5          2          I/O      P-port I/O. Push-pull design structure. At power on, P01 is configured as an input
+    P02(1)              6          3          I/O      P-port I/O. Push-pull design structure. At power on, P02 is configured as an input
+    P03(1)              7          4          I/O      P-port I/O. Push-pull design structure. At power on, P03 is configured as an input
+    P04(1)              8          5          I/O      P-port I/O. Push-pull design structure. At power on, P04 is configured as an input
+    P05(1)              9          6          I/O      P-port I/O. Push-pull design structure. At power on, P05 is configured as an input
+    P06(1)             10          7          I/O      P-port I/O. Push-pull design structure. At power on, P06 is configured as an input
+    P07(1)             11          8          I/O      P-port I/O. Push-pull design structure. At power on, P07 is configured as an input
+    P10(1)             13          10         I/O      P-port I/O. Push-pull design structure. At power on, P10 is configured as an input
+    P11(1)             14          11         I/O      P-port I/O. Push-pull design structure. At power on, P11 is configured as an input
+    P12(1)             15          12         I/O      P-port I/O. Push-pull design structure. At power on, P12 is configured as an input
+    P13(1)             16          13         I/O      P-port I/O. Push-pull design structure. At power on, P13 is configured as an input
+    P14(1)             17          14         I/O      P-port I/O. Push-pull design structure. At power on, P14 is configured as an input
+    P15(1)             18          15         I/O      P-port I/O. Push-pull design structure. At power on, P15 is configured as an input
+    P16(1)             19          16         I/O      P-port I/O. Push-pull design structure. At power on, P16 is configured as an input
+    P17(1)             20          17         I/O      P-port I/O. Push-pull design structure. At power on, P17 is configured as an input
+    SCL                22          19        Input     Serial clock bus. Connect to VCC through a pull-up resistor
+    SDA                23          20        Input     Serial data bus. Connect to VCC through a pull-up resistor
+    VCC                24          21         —        Supply voltage
+
+(1)       If port is unused, it must be tied to either VCC or GND through a resistor of moderate value (about 10kΩ)
+
+
+
+
+4          Submit Document Feedback                                                                    Copyright © 2026 Texas Instruments Incorporated
+
+                                                           Product Folder Links: TCA9535
+                                                                                                                                       TCA9535
+www.ti.com                                                                                 SCPS201F – AUGUST 2009 – REVISED SEPTEMBER 2026
+
+
+5 Specifications
+5.1 Absolute Maximum Ratings
+over operating free-air temperature range (unless otherwise noted)(1)
+                                                                                                                      MIN      MAX       UNIT
+ VCC      Supply voltage                                                                                             –0.5        6         V
+ VI       Input voltage(2)                                                                                           –0.5        6         V
+ VO       Output voltage(2)                                                                                          –0.5        6         V
+ IIK      Input clamp current                          VI < 0                                                                  –20        mA
+ IOK      Output clamp current                         VO < 0                                                                  –20        mA
+ IIOK     Input-output clamp current                   VO < 0 or VO > VCC                                                      ±20        mA
+ IOL      Continuous output low current                VO = 0 to VCC                                                             50       mA
+ IOH      Continuous output high current               VO = 0 to VCC                                                           –50        mA
+          Continuous current through GND                                                                                       –250       mA
+ ICC
+          Continuous current through VCC                                                                                       160        mA
+ Tj(MAX) Maximum junction temperature                                                                                          130        °C
+ Tstg     Storage temperature                                                                                         –65      150        °C
+
+(1)     Operation outside the Absolute Maximum Ratings may cause permanent device damage. Absolute maximum ratings do not imply
+        functional operation of the device at these or any other conditions beyond those listed under Recommended Operating Conditions.
+        If briefly operating outside the Recommended Operating Conditions but within the Absolute Maximum Ratings, the device may not
+        sustain damage, but it may not be fully functional. Operating the device in this manner may affect device reliability, functionality,
+        performance, and shorten the device lifetime.
+(2)     The input negative-voltage and output voltage ratings may be exceeded if the input and output current ratings are observed.
+
+
+5.2 ESD Ratings
+                                                                                                                         VALUE          UNIT
+                                       Human-body model (HBM), per ANSI/ESDA/JEDEC JS-001(1)                             ±2000
+ V(ESD)      Electrostatic discharge                                                                                                      V
+                                       Charged-device model (CDM), per JEDEC specification JESD22-C101(2)                ±1000
+
+(1)     JEDEC document JEP155 states that 500V HBM allows safe manufacturing with a standard ESD control process.
+(2)     JEDEC document JEP157 states that 250V CDM allows safe manufacturing with a standard ESD control process.
+
+
+
+
+Copyright © 2026 Texas Instruments Incorporated                                                               Submit Document Feedback          5
+                                                         Product Folder Links: TCA9535
+TCA9535
+SCPS201F – AUGUST 2009 – REVISED SEPTEMBER 2026                                                                                                 www.ti.com
+
+
+5.3 Recommended Operating Conditions
+over operating free-air temperature range (unless otherwise noted)
+                                                                                                                            MIN          MAX        UNIT
+    VCC          Supply voltage                                                                                            1.65           5.5         V
+                                                     SCL, SDA                                                         0.7 × VCC         VCC   (1)     V
+    VIH          High-level input voltage
+                                                     A2–A0, P07–P00, P17–P10                                          0.7 × VCC           5.5         V
+    VIL          Low-level input voltage             SCL, SDA, A2–A0, P07–P00, P17–P10                                     –0.5 0.3 × VCC             V
+    IOH          High-level output current           P07–P00, P17–P10                                                                     –10        mA
+                                                                                       Tj ≤ 65°C                                              25
+                                                                                       Tj ≤ 85°C                                              18
+    IOL          Low-level output current(2)         P07–P00, P17–P10                                                                                mA
+                                                                                       Tj ≤ 100°C                                             11
+                                                                                       Tj ≤ 130°C                                              5
+                                                                                       Tj ≤ 85°C                                               6
+    IOL          Low-level output current(2)         INT, SDA                          Tj ≤ 100°C                                         3.5        mA
+                                                                                       Tj ≤ 130°C                                              1
+    TA           Operating free-air temperature                                                                             –40           125         °C
+
+(1)        For voltages applied above VCC, an increase in ICC results.
+(2)        The values shown apply to specific junction temperatures, which depend on the RθJA of the package used. See the Calculating
+           Junction Temperature and Power Dissipation section on how to calculate the junction temperature.
+
+
+5.4 Thermal Information
+                                                                                                       TCA9535
+                                                                                    PW           DB               RTW           RGE
+                               THERMAL METRIC(1)                                                                                                    UNIT
+                                                                                  (TSSOP)      (SSOP)            (WQFN)        (VQFN)
+                                                                                   24 PINS     24 PINS           24 PINS       24 PINS
+    RθJA          Junction-to-ambient thermal resistance                            108.8           92.9           43.6           48.4              °C/W
+    RθJC(top)     Junction-to-case (top) thermal resistance                          54             53.5           46.2           58.1              °C/W
+    RθJB          Junction-to-board thermal resistance                              62.8            50.4           22.1           27.1              °C/W
+    ψJT           Junction-to-top characterization parameter                        11.1            21.9            1.5           3.3               °C/W
+    ψJB           Junction-to-board characterization parameter                      62.3            50.1           22.2           27.2              °C/W
+    RθJC(bot)     Junction-to-case (bottom) thermal resistance                       N/A            N/A            10.7           15.3              °C/W
+
+(1)        For more information about traditional and new thermal metrics, see the Semiconductor and IC Package Thermal Metrics application
+           note.
+
+
+
+
+6          Submit Document Feedback                                                                        Copyright © 2026 Texas Instruments Incorporated
+
+                                                              Product Folder Links: TCA9535
+                                                                                                                                  TCA9535
+www.ti.com                                                                                 SCPS201F – AUGUST 2009 – REVISED SEPTEMBER 2026
+
+
+5.5 Electrical Characteristics
+over recommended operating free-air temperature range (unless otherwise noted)
+                       PARAMETER                             TEST CONDITIONS                     VCC             MIN TYP(1)    MAX    UNIT
+ VIK        Input diode clamp voltage                    II = –18mA                          1.65V to 5.5V       –1.2                   V
+ VPORR      Power-on reset voltage, VCC rising           VI = VCC or GND, IO = 0                                         1.2    1.5     V
+ VPORF      Power-on reset voltage, VCC falling          VI = VCC or GND, IO = 0                                 0.75     1             V
+                                                                                                1.65V             1.2
+                                                                                                 2.3V             1.8
+                                                         IOH = –8mA
+                                                                                                  3V              2.6
+                                                                                                4.75V             4.1
+ VOH        P-port high-level output voltage(2)                                                                                         V
+                                                                                                1.65V              1
+                                                                                                 2.3V             1.7
+                                                         IOH = –10mA
+                                                                                                  3V              2.5
+                                                                                                4.75V              4
+                                      SDA                VOL = 0.4V                          1.65V to 5.5V         3
+
+            Low-level output                             VOL = 0.5V                          1.65V to 5.5V         8
+ IOL                                  P port(3)                                                                                         mA
+            current                                      VOL = 0.7V                          1.65V to 5.5V        10
+                                      INT                VOL = 0.4V                          1.65V to 5.5V         3
+                                      SCL, SDA Input
+                                                         VI = VCC or GND                     1.65V to 5.5V                      ±1
+                                      leakage
+ II         Input leakage current                                                                                                       μA
+                                      A2–A0 Input
+                                                         VI = VCC or GND                     1.65V to 5.5V                      ±1
+                                      leakage
+            Input high leakage
+ IIH                                  P port             VI = VCC                            1.65V to 5.5V                       1      μA
+            current
+            Input low leakage
+ IIL                                  P port             VI = GND                            1.65V to 5.5V                      –1      μA
+            current
+                                                                                                 5.5V                    22     40
+                                                         VI = VCC or GND, IO = 0,                3.6V                    11     30
+                                      Operating mode     I/O = inputs, fSCL = 400kHz,
+                                                         No load                                 2.7V                     8     19
+                                                                                                1.95V                     5     11
+                                                                                                 5.5V                    1.5    3.9
+                                                         VI = VCC, IO = 0, I/O = inputs,         3.6V                    0.9    2.2
+                                                         fSCL = 0kHz, No load, -40°C
+                                                         < TA ≤ 85°C                             2.7V                    0.6    1.8
+                                                                                                1.95V                    0.6    1.5
+                                                                                                 5.5V                           8.5
+                                                         VI = VCC, IO = 0, I/O = inputs,         3.6V                           5.0
+ ICC        Quiescent current                            fSCL = 0kHz, No load, -40°C                                                    μA
+                                                         < TA ≤ 125°C                            2.7V                           4.0
+                                                                                                1.95V                           3.5
+                                      Standby mode
+                                                                                                 5.5V                    1.5    8.7
+                                                         VI = GND, IO = 0, I/O =
+                                                         inputs,                                 3.6V                    0.9     4
+                                                         fSCL = 0kHz, No load, -40°C             2.7V                    0.6     3
+                                                         < TA ≤ 85°C
+                                                                                                1.95V                    0.4    2.2
+                                                                                                 5.5V                           26
+                                                         VI = GND, IO = 0, I/O =
+                                                         inputs,                                 3.6V                           13
+                                                         fSCL = 0kHz, No load, -40°C             2.7V                            9
+                                                         < TA ≤ 125°C
+                                                                                                1.95V                            7
+ CI         Input capacitance         SCL                VI = VCC or GND                     1.65V to 5.5V                3      8      pF
+
+
+
+Copyright © 2026 Texas Instruments Incorporated                                                              Submit Document Feedback        7
+                                                       Product Folder Links: TCA9535
+TCA9535
+SCPS201F – AUGUST 2009 – REVISED SEPTEMBER 2026                                                                                           www.ti.com
+
+5.5 Electrical Characteristics (continued)
+over recommended operating free-air temperature range (unless otherwise noted)
+                           PARAMETER                                 TEST CONDITIONS               VCC             MIN TYP(1)        MAX     UNIT
+
+                Input-output pin           SDA                   VIO = VCC or GND              1.65V to 5.5V                   3      9.5
+    Cio                                                                                                                                       pF
+                capacitance                P port                VIO = VCC or GND              1.65V to 5.5V                 3.7      9.5
+
+(1)        All typical values are at nominal supply voltage (1.8, 2.5, 3.3, or 5V VCC) and TA = 25°C.
+(2)        Each I/O must be externally limited to a maximum of 25mA, and each octal (P07–P00 and P17–P10) must be limited to a maximum
+           current of 100mA, for a device total of 200mA.
+(3)        The total current sourced by all I/Os must be limited to 160mA (80mA for P07–P00 and 80mA for P17–P10).
+
+
+5.6 I2C Interface Timing Requirements
+over recommended operating free-air temperature range (unless otherwise noted) (see Figure 6-2)
+                                                                                                                  MIN              MAX      UNIT
+    I2C BUS—STANDARD MODE
+    fscl         I2C clock frequency                                                                                 0              100      kHz
+    tsch         I2C clock high time                                                                                 4                       µs
+    tscl         I2C clock low time                                                                                4.7                       µs
+    tsp          I2C spike time                                                                                                      50      ns
+    tsds         I2C serial-data setup time                                                                        250                       ns
+    tsdh         I2C serial-data hold time                                                                           0                       ns
+    ticr         I2C input rise time                                                                                               1000      ns
+    ticf         I2C input fall time                                                                                                300      ns
+    tocf         I2C output fall time                            10pF to 400pF bus                                                  300      ns
+    tbuf         I2C bus free time between stop and start                                                          4.7                       µs
+    tsts         I2C start or repeated start condition setup                                                       4.7                       µs
+    tsth         I2C start or repeated start condition hold                                                          4                       µs
+    tsps         I2C stop condition setup                                                                            4                       µs
+    tvd(data)    Valid data time                                 SCL low to SDA output valid                                       3.45      µs
+                                                                 ACK signal from SCL low to
+    tvd(ack)     Valid data time of ACK condition                                                                                  3.45      µs
+                                                                 SDA (out) low
+    Cb           I2C bus capacitive load                                                                                            400      pF
+    I2C BUS—FAST MODE
+    fscl         I2C clock frequency                                                                                 0              400      kHz
+    tsch         I2C clock high time                                                                               0.6                       µs
+    tscl         I2C clock low time                                                                                1.3                       µs
+    tsp          I2C spike time                                                                                                      50      ns
+    tsds         I2C serial-data setup time                                                                        100                       ns
+    tsdh         I2C serial-data hold time                                                                           0                       ns
+    ticr         I2C input rise time                                                                                20              300      ns
+                                                                                                           20 × (VCC /
+    ticf         I2C input fall time                                                                                                300      ns
+                                                                                                                 5.5V)
+                                                                                                           20 × (VCC /
+    tocf         I2C output fall time                            10pF to 400pF bus                                                  300      ns
+                                                                                                                 5.5V)
+    tbuf         I2C bus free time between stop and start                                                          1.3                       µs
+    tsts         I2C start or repeated start condition setup                                                       0.6                       µs
+    tsth         I2C start or repeated start condition hold                                                        0.6                       µs
+    tsps         I2C stop condition setup                                                                          0.6                       µs
+    tvd(data)    Valid data time                                 SCL low to SDA output valid                                        0.9      µs
+
+8          Submit Document Feedback                                                                  Copyright © 2026 Texas Instruments Incorporated
+
+                                                               Product Folder Links: TCA9535
+                                                                                                                             TCA9535
+www.ti.com                                                                            SCPS201F – AUGUST 2009 – REVISED SEPTEMBER 2026
+
+5.6 I2C Interface Timing Requirements (continued)
+over recommended operating free-air temperature range (unless otherwise noted) (see Figure 6-2)
+                                                                                                          MIN         MAX     UNIT
+                                                        ACK signal from SCL low to
+ tvd(ack)    Valid data time of ACK condition                                                                          0.9     µs
+                                                        SDA (out) low
+ Cb          I2C bus capacitive load                                                                                  400      pF
+
+
+
+5.7 Switching Characteristics
+over recommended operating free-air temperature range, CL ≤ 100pF (unless otherwise noted) (see Figure 6-2 and Figure
+6-3)
+                                                               FROM                        TO
+                      PARAMETER                                                                                 MIN   MAX     UNIT
+                                                              (INPUT)                   (OUTPUT)
+ tiv        Interrupt valid time                               P port                       INT                          4      μs
+ tir        Interrupt reset delay time                          SCL                         INT                          4      μs
+ tpv        Output data valid; For VCC = 2.3V–5.5V                                                                     200      ns
+                                                                SCL                       P port
+            Output data valid; For VCC = 1.65V–2.3V                                                                    300      ns
+ tps        Input data setup time                              P port                      SCL                  150             ns
+ tph        Input data hold time                               P port                      SCL                    1             μs
+
+
+
+
+Copyright © 2026 Texas Instruments Incorporated                                                      Submit Document Feedback        9
+                                                      Product Folder Links: TCA9535
+TCA9535
+SCPS201F – AUGUST 2009 – REVISED SEPTEMBER 2026                                                                                                                                                                       www.ti.com
+
+5.8 Typical Characteristics
+TA = 25°C (unless otherwise noted)
+
+                                  40                                                                                                             2.2
+                                                      Vcc = 1.65 V         Vcc = 3.3 V        Vcc = 5.5V                                                        Vcc = 1.65 V          Vcc = 3.3 V      Vcc = 5.5V
+                                  36                  Vcc = 1.8 V          Vcc = 3.6 V                                                            2             Vcc = 1.8 V           Vcc = 3.6 V
+                                  32                  Vcc = 2.5 V          Vcc = 5 V                                                             1.8            Vcc = 2.5 V           Vcc = 5 V
+
+
+
+
+      ICC - Supply Current (µA)                                                                                     ICC - Supply Current (µA)
+                                  28                                                                                                             1.6
+                                  24                                                                                                             1.4
+                                  20                                                                                                             1.2
+                                  16                                                                                                              1
+                                  12                                                                                                             0.8
+                                   8                                                                                                             0.6
+
+                                   4                                                                                                             0.4
+
+                                   0                                                                                                             0.2
+                                   -40                -15           10         35             60           85                                      -40                -15          10         35           60            85
+                                                                TA - Temperature (°C)                                                                                          TA - Temperature (°C)                      D002
+                                                                                                           D001
+ Figure 5-1. Supply Current vs Temperature for Different Supply                                                                                 Figure 5-2. Standby Supply Current vs Temperature for
+                         Voltage (VCC)                                                                                                                       Different Supply Voltage (VCC)
+                                  30                                                                                                             30
+                                               -40qC                                                                                                           -40qC
+                                               25qC                                                                                                            25qC
+                                  25           85qC                                                                                              25            85qC
+
+
+
+
+     ICC - Supply Current (µA)                                                                                         IOL - Sink Current (mA)
+                                  20                                                                                                             20 VCC = 1.65 V
+
+
+                                  15                                                                                                             15
+
+
+                                  10                                                                                                             10
+
+
+                                   5                                                                                                              5
+
+
+                                   0                                                                                                              0
+                                    1.5         2        2.5      3      3.5      4     4.5         5     5.5                                          0        0.1         0.2     0.3     0.4      0.5        0.6      0.7
+                                                               VCC - Supply Voltage (V)                    D003                                                             VOL - Output Low Voltage (V)                 D004
+          Figure 5-3. Supply Current vs Supply Voltage for Different                                              Figure 5-4. I/O Sink Current vs Output Low Voltage for Different
+                              Temperature (TA)                                                                                    Temperature (TA) for VCC = 1.65V
+                                  35                                                                                                             60
+                                               -40qC                                                                                                           -40qC
+                                  30           25qC                                                                                                            25qC
+                                               85qC                                                                                              50            85qC
+
+
+
+
+      IOL - Sink Current (mA)                                                                                          IOL - Sink Current (mA)
+                                  25
+                                           VCC = 1.8 V                                                                                           40        VCC = 2.5 V
+                                  20
+                                                                                                                                                 30
+                                  15
+                                                                                                                                                 20
+                                  10
+
+                                   5                                                                                                             10
+
+
+                                   0                                                                                                              0
+                                       0        0.1         0.2     0.3     0.4      0.5           0.6    0.7                                          0        0.1         0.2     0.3     0.4      0.5        0.6      0.7
+                                                            VOL - Output Low Voltage (V)                   D005
+                                                                                                                                                                            VOL - Output Low Voltage (V)                 D006
+ Figure 5-5. I/O Sink Current vs Output Low Voltage for Different                                                 Figure 5-6. I/O Sink Current vs Output Low Voltage for Different
+                  Temperature (TA) for VCC = 1.8V                                                                                  Temperature (TA) for VCC = 2.5V
+
+
+
+
+10                                Submit Document Feedback                                                                                                                     Copyright © 2026 Texas Instruments Incorporated
+
+                                                                                                   Product Folder Links: TCA9535
+                                                                                                                                                                                                               TCA9535
+www.ti.com                                                                                                                                                  SCPS201F – AUGUST 2009 – REVISED SEPTEMBER 2026
+
+
+5.8 Typical Characteristics (continued)
+TA = 25°C (unless otherwise noted)
+
+                                 70                                                                                                          80
+                                              -40qC                                                                                                       -40qC
+                                 60           25qC                                                                                           70           25qC
+                                              85qC                                                                                                        85qC
+                                                                                                                                             60
+
+
+
+
+     IOL - Sink Current (mA)                                                                                     IOL - Sink Current (mA)
+                                 50
+                                          VCC = 3.3 V                                                                                                 VCC = 5 V
+                                                                                                                                             50
+                                 40
+                                                                                                                                             40
+                                 30
+                                                                                                                                             30
+                                 20
+                                                                                                                                             20
+
+                                 10                                                                                                          10
+
+                                 0                                                                                                            0
+                                      0        0.1        0.2     0.3     0.4      0.5      0.6    0.7                                            0        0.1          0.2     0.3     0.4      0.5     0.6    0.7
+                                                          VOL - Output Low Voltage (V)              D007
+                                                                                                                                                                        VOL - Output Low Voltage (V)             D009
+  Figure 5-7. I/O Sink Current vs Output Low Voltage for Different                                         Figure 5-8. I/O Sink Current vs Output Low Voltage for Different
+                   Temperature (TA) for VCC = 3.3V                                                                           Temperature (TA) for VCC = 5V
+                                 90                                                                                                          300
+                                              -40qC                                                                                                         1.8 V, 1 mA           3.3 V, 10 mA
+                                 80           25qC                                                                                                          1.8 V, 10 mA          5 V, 1 mA
+                                              85qC                                                                                           250            3.3 V, 1mA            5 V, 10 mA
+
+
+
+
+                                                                                                             VOL - Output Low Voltage (V)
+                                 70
+
+
+
+
+     IOL - Sink Current (mA)
+                                 60       VCC = 5.5 V                                                                                        200
+
+                                 50
+                                                                                                                                             150
+                                 40
+
+                                 30                                                                                                          100
+
+                                 20
+                                                                                                                                              50
+                                 10
+
+                                  0                                                                                                            0
+                                      0        0.1        0.2     0.3     0.4      0.5      0.6    0.7                                         -40                -15           10         35           60       85
+                                                          VOL - Output Low Voltage (V)                                                                                      TA - Temperature (°C)                D011
+                                                                                                    D010
+  Figure 5-9. I/O Sink Current vs Output Low Voltage for Different                                          Figure 5-10. I/O Low Voltage vs Temperature for Different VCC
+                   Temperature (TA) for VCC = 5.5V                                                                                     and IOL
+                                 20                                                                                                          25
+                                              -40qC                                                                                                       -40qC
+                                              25qC                                                                                                        25qC
+                                              85qC                                                                                           20           85qC
+
+
+
+
+     IOH - Source Current (mA)                                                                                   IOH - Source Current (mA)
+                                 15
+                                          VCC = 1.65 V                                                                                                VCC = 1.8 V
+                                                                                                                                             15
+                                 10
+                                                                                                                                             10
+
+                                  5
+                                                                                                                                              5
+
+
+                                  0                                                                                                           0
+                                      0        0.1        0.2     0.3      0.4     0.5      0.6    0.7                                            0        0.1        0.2     0.3      0.4     0.5       0.6    0.7
+                                                        VCC-VOH - Output High Voltage (V)           D012
+                                                                                                                                                                    VCC-VOH - Output High Voltage (V)            D013
+      Figure 5-11. I/O Source Current vs Output High Voltage for                                                 Figure 5-12. I/O Source Current vs Output High Voltage for
+              Different Temperature (TA) for VCC = 1.65V                                                                  Different Temperature (TA) for VCC = 1.8V
+
+
+
+
+Copyright © 2026 Texas Instruments Incorporated                                                                                                                                     Submit Document Feedback            11
+                                                                                            Product Folder Links: TCA9535
+TCA9535
+SCPS201F – AUGUST 2009 – REVISED SEPTEMBER 2026                                                                                                                                                                      www.ti.com
+
+5.8 Typical Characteristics (continued)
+TA = 25°C (unless otherwise noted)
+
+                                       40                                                                                                          60
+                                                    -40qC                                                                                                       -40qC
+                                       35           25qC                                                                                                        25qC
+                                                    85qC                                                                                           50           85qC
+
+
+
+
+         IOH - Source Current (mA)                                                                                     IOH - Source Current (mA)
+                                       30
+                                                VCC = 2.5 V                                                                                        40       VCC = 3.3 V
+                                       25
+
+                                       20                                                                                                          30
+
+                                       15
+                                                                                                                                                   20
+                                       10
+                                                                                                                                                   10
+                                        5
+
+                                        0                                                                                                           0
+                                            0        0.1        0.2     0.3      0.4     0.5           0.6   0.7                                        0        0.1        0.2     0.3      0.4     0.5       0.6      0.7
+                                                              VCC-VOH - Output High Voltage (V)              D014
+                                                                                                                                                                          VCC-VOH - Output High Voltage (V)             D015
+          Figure 5-13. I/O Source Current vs Output High Voltage for                                                   Figure 5-14. I/O Source Current vs Output High Voltage for
+                   Different Temperature (TA) for VCC = 2.5V                                                                    Different Temperature (TA) for VCC = 3.3V
+                                       70                                                                                                          80
+                                                    -40qC                                                                                                       -40qC
+                                       60           25qC                                                                                           70           25qC
+                                                    85qC                                                                                                        85qC
+
+
+
+
+         IOH - Source Current (mA)                                                                                    IOH - Source Current (mA)
+                                                                                                                                                   60
+                                       50
+                                                VCC = 5 V                                                                                                   VCC = 5.5 V
+                                                                                                                                                   50
+                                       40
+                                                                                                                                                   40
+                                       30
+                                                                                                                                                   30
+                                       20
+                                                                                                                                                   20
+
+                                       10                                                                                                          10
+
+                                        0                                                                                                           0
+                                            0        0.1        0.2     0.3      0.4     0.5           0.6   0.7                                        0        0.1        0.2     0.3      0.4     0.5       0.6      0.7
+                                                              VCC-VOH - Output High Voltage (V)              D016
+                                                                                                                                                                          VCC-VOH - Output High Voltage (V)             D017
+          Figure 5-15. I/O Source Current vs Output High Voltage for                                                   Figure 5-16. I/O Source Current vs Output High Voltage for
+                    Different Temperature (TA) for VCC = 5V                                                                     Different Temperature (TA) for VCC = 5.5V
+                                       400                                                                                                         18
+                                                      1.65 V, 10 mA         5 V, 10 mA                                                                           1.65 V         3.3 V
+                                       350            2.5 V, 10 mA          5.5 V, 10 mA                                                                         1.8 V          5V
+
+
+
+
+     VCC-VOH - I/O High Voltage (mV)
+                                                      3.6 V, 10 mA                                                                                 15            2.5 V          5.5 V
+                                       300
+                                                                                                                                                   12
+
+
+
+                                                                                                                      Delta ICC (µA)
+                                       250
+                                                                                                                                                    9
+                                       200
+                                                                                                                                                    6
+                                       150
+
+                                       100                                                                                                          3
+
+
+                                        50                                                                                                          0
+                                         -40                -15         10         35             60         85                                     -40                -15         10         35          60            85
+                                                                    TA - Temperature (°C)                     D018                                                             TA - Temperature (°C)                     D019
+ Figure 5-17. VCC – VOH Voltage vs Temperature for Different VCC                                                     Figure 5-18. Δ ICC vs Temperature for Different VCC (VI = VCC –
+                                                                                                                                                 0.6V)
+
+
+
+
+12                                     Submit Document Feedback                                                                                                                 Copyright © 2026 Texas Instruments Incorporated
+
+                                                                                                   Product Folder Links: TCA9535
+                                                                                                                                TCA9535
+www.ti.com                                                                               SCPS201F – AUGUST 2009 – REVISED SEPTEMBER 2026
+
+
+Parameter Measurement Information
+
+
+
+
+A.    CL includes probe and jig capacitance.
+B.    All inputs are supplied by generators having the following characteristics: PRR ≤ 10MHz, ZO = 50Ω, tr/tf ≤ 30ns.
+C.    All parameters and waveforms are not applicable to all devices.
+
+
+                                Figure 6-1. I2C Interface Load Circuit and Voltage Waveforms
+
+
+
+
+Copyright © 2026 Texas Instruments Incorporated                                                             Submit Document Feedback   13
+                                                        Product Folder Links: TCA9535
+TCA9535
+SCPS201F – AUGUST 2009 – REVISED SEPTEMBER 2026                                                                                          www.ti.com
+
+                                                                              VCC
+
+
+                                                                                    RL = 4.7 kΩ
+
+                                                                          INT
+                                                                DUT
+
+                                                                                    CL = 100 pF
+                                                                                    (see Note A)
+
+
+
+                                                               Interrupt Load Configuration
+
+
+
+
+         SCL             1   2     3    4    5   6   7     8
+                                 Target Address                           Data From Port                    Data From Port
+
+
+         SDA         S   1   1     1     0   1 A1 A0 1         A                Data 1             A             Data 4             NA P
+
+                      Start                          R/W           ACK From                        ACK From               NACK From     Stop
+                      Condition                                    Target                          Controller                Controller Condition
+Read From
+      Port
+
+     Data Into
+                                                                     Data 2         Data 3               Data 4                       Data 5
+         Port
+                                                         tph                                 tps
+
+
+
+          INT
+
+              tiv                                        tir
+
+
+
+
+                                                 0.7 × VCC                                                                            0.7 × VCC
+        INT                                                                   SCL
+                                                                                             R/W          A
+                                                 0.3 × VCC                                                                            0.3 × VCC
+
+                             tiv                                                                                tir
+
+                                                 0.7 × VCC                                                                            0.7 × VCC
+Data Into                                                                     INT
+Port (Pn)                                        0.3 × VCC                                                                            0.3 × VCC
+
+A.     CL includes probe and jig capacitance.
+B.     All inputs are supplied by generators having the following characteristics: PRR ≤ 10MHz, ZO = 50Ω, tr/tf ≤ 30ns.
+C.     All parameters and waveforms are not applicable to all devices.
+
+
+                                       Figure 6-2. Interrupt Load Circuit and Voltage Waveforms
+
+
+
+
+14       Submit Document Feedback                                                                       Copyright © 2026 Texas Instruments Incorporated
+
+                                                               Product Folder Links: TCA9535
+                                                                                                                                TCA9535
+www.ti.com                                                                               SCPS201F – AUGUST 2009 – REVISED SEPTEMBER 2026
+
+
+
+
+A.    CL includes probe and jig capacitance.
+B.    tpv is measured from 0.7 × VCC on SCL to 50% I/O (Pn) output.
+C.    All inputs are supplied by generators having the following characteristics: PRR ≤ 10MHz, ZO = 50Ω, tr/tf ≤ 30ns.
+D.    The outputs are measured one at a time, with one transition per measurement.
+E.    All parameters and waveforms are not applicable to all devices.
+
+
+                                     Figure 6-3. P-Port Load Circuit and Voltage Waveforms
+
+
+
+
+Copyright © 2026 Texas Instruments Incorporated                                                             Submit Document Feedback   15
+                                                        Product Folder Links: TCA9535
+TCA9535
+SCPS201F – AUGUST 2009 – REVISED SEPTEMBER 2026                                                                               www.ti.com
+
+6 Detailed Description
+6.1 Overview
+The TCA9535 device is a 16-bit I/O expander for the I2C bus and is designed for 1.65V to 5.5V VCC operation. It
+provides general-purpose remote I/O expansion for most microcontroller families via the I2C interface.
+The TCA9535 consists of two 8-bit Configuration (input or output selection), Input Port, Output Port, and Polarity
+Inversion (active-high or active-low operation) registers. At power-on, the I/Os are configured as inputs. The
+system controller can enable the I/Os as either inputs or outputs by writing to the I/O configuration register
+bits. The data for each input or output is kept in the corresponding Input or output register. The polarity of the
+Input Port register can be inverted with the Polarity Inversion register. All registers can be read by the system
+controller.
+The TCA9535 open-drain interrupt ( INT) output is activated when any input state differs from its corresponding
+Input Port register state and is used to indicate to the system controller that an input state has changed.
+INT can be connected to the interrupt input of a microcontroller. By sending an interrupt signal on this line, the
+remote I/O can inform the microcontroller if there is incoming data on its ports without having to communicate via
+the I2C bus. Thus, the TCA9535 can remain a simple target device.
+The device outputs (latched) have high-current drive capability for directly driving LEDs. The device has low
+current consumption.
+The TCA9535 device is similar to the PCA9555, except for the removal of the internal I/O pull-up resistor, which
+greatly reduces power consumption when the I/Os are held low. The TCA9535 is equivalent to the PCA9535 with
+lower voltage support (down to VCC = 1.65V), and also improved power-on-reset circuitry for different application
+scenarios.
+Three hardware pins (A0, A1 and A2) are used to program and vary the fixed I2C address and allow up to 8
+devices to share the same I2C bus or SMBus.
+6.2 Functional Block Diagram
+                         TCA9535
+                         1                                                       Interrupt
+                   INT                           LP Filter                         Logic
+
+
+                         21
+                    A0
+                         2
+                    A1
+                                                                                                              P07-P00
+                         3
+                    A2
+                         22
+                   SCL             Input            I2C Bus
+                                                                     Shift                    I/O
+                         23        Filter           Control                        16 Bits
+                  SDA                                               Register                 Port
+                                                                                                              P17-P10
+
+
+
+
+                                                                        Write Pulse
+
+                         24                                             Read Pulse
+                   VCC                Power-On
+                         12             Reset
+                  GND
+
+
+
+     Pin numbers shown are for the PW package.
+     All I/Os are set to inputs at reset.
+
+
+                                        Figure 6-1. Logic Diagram (Positive Logic)
+
+
+
+
+16    Submit Document Feedback                                                               Copyright © 2026 Texas Instruments Incorporated
+
+                                                   Product Folder Links: TCA9535
+                                                                                                                                        TCA9535
+www.ti.com                                                                                         SCPS201F – AUGUST 2009 – REVISED SEPTEMBER 2026
+
+                              Data From                                                                               Output Port
+                           Shift Register                                                                             Register Data
+                                             Configuration
+                                               Register                                                               VCC
+                                                                                                      Q1
+                              Data From
+                                               D        Q
+                           Shift Register
+                                                   FF
+                                                                 D        Q
+                      Write Configuration
+                                               CLK Q                 FF
+                                   Pulse
+
+                              Write Pulse                        CLK Q                                                I/O Pin
+
+                                                                Output Port
+                                                                 Register
+                                                                                                                 Q2
+
+
+                                                                                  Input Port                          GND
+                                                                                   Register
+
+                                                                                   D        Q                         Input Port
+                                                                                       FF                             Register Data
+
+
+                              Read Pulse                                           CLK Q
+
+                                                                                                                      To INT
+
+
+
+
+                              Data From                                                                               Polarity
+                           Shift Register                                          D        Q                         Register Data
+                                                                                       FF
+                            Write Polarity
+                                                                                   CLK Q
+                                    Pulse
+                                                                              Polarity Inversion
+                                                                                  Register
+
+      At power-on reset, all registers return to default values.
+
+
+                                             Figure 6-2. Simplified Schematic of P-Port I/Os
+
+6.3 Feature Description
+6.3.1 5V Tolerant I/O Ports
+The TCA9535 features I/O ports, which are tolerant up to 5V. This allows the TCA9535 to be connected to a
+large array of devices. To minimize ICC, any input signals must be designed so the input voltage stays within VIH
+and VIL of the device as described in the Electrical Characteristics section.
+6.3.2 Hardware Address Pins
+The TCA9535 features 3 hardware address pins (A0, A1, and A2). The user selects the device I2C address
+by pulling each pin to either VCC or GND to signify the bit value in the address. This allows up to 8 TCA9535
+devices to be on the same bus without address conflicts. See the Functional Block Diagram for the 3 address
+pins. The voltage on the pins must not change while the device is powered up to prevent possible I2C glitches as
+a result of the device address changing during a transmission. All of the pins must be tied either to VCC or GND
+and cannot be left floating.
+6.3.3 Interrupt ( INT) Output
+An interrupt is generated by any rising or falling edge of the port inputs in the input mode. After time tiv, the signal
+INT is valid. Resetting the interrupt circuit is achieved when data on the port is changed to the original setting or
+data is read from the port that generated the interrupt. Resetting occurs in the read mode at the acknowledge
+(ACK) bit after the rising edge of the SCL signal. Note that the INT is reset at the ACK just before the byte of
+changed data is sent. Interrupts that occur during the ACK clock pulse can be lost (or be very short) because
+of the resetting of the interrupt during this pulse. Each change of the I/Os after resetting is detected and is
+transmitted as INT.
+Reading from or writing to another device does not affect the interrupt circuit, and a pin configured as an output
+cannot cause an interrupt. Changing an I/O from an output to an input can cause a false interrupt to occur
+if the state of the pin does not match the contents of the Input Port register. Because each 8-bit port is read
+
+Copyright © 2026 Texas Instruments Incorporated                                                                   Submit Document Feedback     17
+                                                             Product Folder Links: TCA9535
+TCA9535
+SCPS201F – AUGUST 2009 – REVISED SEPTEMBER 2026                                                                    www.ti.com
+
+
+independently, the interrupt caused by port 0 is not cleared by a read of port 1, or the interrupt caused by port 1
+is not cleared by a read of port 0.
+INT has an open-drain structure. INT requires a pull-up resistor to VCC of moderate value (typically about 10kΩ).
+6.4 Device Functional Modes
+6.4.1 Power-On Reset (POR)
+When power (from 0V) is applied to VCC, an internal power-on reset circuit holds the TCA9535 in a reset
+condition until VCC has reached VPORR. At that time, the reset condition is released. The TCA9535 registers and
+I2C-SMBus state machine initialize to the default states. Then, VCC must be lowered to below VPORF and back up
+to the operating voltage for a power-reset cycle.
+6.4.2 Powered-Up
+When power has been applied to VCC above VPORR, and the POR has taken place, the device is in a functioning
+mode. In this state, the device is ready to accept any incoming I2C requests and is monitoring for changes on the
+input ports.
+6.5 Programming
+6.5.1 I2C Interface
+The TCA9535 has a standard bidirectional I2C interface that is controlled by a controller device to be configured
+or read the status of this device. Each target on the I2C bus has a specific device address to differentiate
+between other target devices that are on the same I2C bus. Many target devices require configuration upon
+startup to set the behavior of the device. This is typically done when the controller accesses internal register
+maps of the target, which have unique register addresses. A device can have one or multiple registers where
+data is stored, written, or read. For more information, see application note Understanding the I2C Bus.
+The physical I2C interface consists of the serial clock (SCL) and serial data (SDA) lines. Both SDA and SCL lines
+must be connected to VCC through a pull-up resistor. The size of the pull-up resistor is determined by the amount
+of capacitance on the I2C lines. For further details, see application note I2C Pull-up Resistor Calculation. Data
+transfer can be initiated only when the bus is idle. A bus is considered idle if both SDA and SCL lines are high
+after a STOP condition. See Table 6-1.
+Figure 6-3 and Figure 6-4 show the general procedure for a controller to access a target device:
+1. If a controller wants to send data to a target:
+   • Controller-transmitter sends a START condition and addresses the target-receiver.
+   • Controller-transmitter sends data to target-receiver.
+   • Controller-transmitter terminates the transfer with a STOP condition.
+2. If a controller wants to receive or read data from a target:
+   • Controller-receiver sends a START condition and addresses the target-transmitter.
+   • Controller-receiver sends the requested register to read to target-transmitter.
+   • Controller-receiver receives data from the target-transmitter.
+
+
+
+
+18    Submit Document Feedback                                                    Copyright © 2026 Texas Instruments Incorporated
+
+                                                  Product Folder Links: TCA9535
+                                                                                                                                            TCA9535
+www.ti.com                                                                                    SCPS201F – AUGUST 2009 – REVISED SEPTEMBER 2026
+
+      •    Controller-receiver terminates the transfer with a STOP condition.
+
+
+
+                                      SCL
+
+
+                                      SDA
+
+
+
+
+                                               START                    Data Transfer                      STOP
+                                              Condition                                                  Condition
+                                          Figure 6-3. Definition of Start and Stop Conditions
+
+                                                             SDA line stable while SCL line is high
+
+
+
+
+          SCL
+
+                           1              0          1            0             1             0              1             0          ACK
+          SDA
+
+
+
+
+                        MSB           Bit           Bit           Bit          Bit            Bit            Bit          LSB         ACK
+
+
+
+                                                            Byte: 1010 1010 ( 0xAAh )
+                                                            Figure 6-4. Bit Transfer
+
+Table 6-1 shows the interface definition.
+                                                         Table 6-1. Interface Definition
+                                                                                        BIT
+                BYTE
+                                  7 (MSB)           6              5                4               3               2            1       0 (LSB)
+      I2C target address              L             H              L                L               A2             A1           A0          R/ W
+      P0x I/O data bus              P07            P06            P05           P04               P03              P02          P01         P00
+      P1x I/O data bus              P17            P16            P15           P14               P13              P12          P11         P10
+
+
+6.5.1.1 Bus Transactions
+Data is exchanged between the controller and the TCA9535 through write and read commands, and this is
+accomplished by reading from or writing to registers in the target device.
+
+
+
+
+Copyright © 2026 Texas Instruments Incorporated                                                                      Submit Document Feedback      19
+                                                            Product Folder Links: TCA9535
+TCA9535
+SCPS201F – AUGUST 2009 – REVISED SEPTEMBER 2026                                                                                           www.ti.com
+
+
+Registers are locations in the memory of the target which contain information, whether it be the configuration
+information or some sampled data to send back to the controller. The controller must write information to these
+registers to instruct the target device to perform a task.
+6.5.1.1.1 Writes
+To write on the I2C bus, the controller sends a START condition on the bus with the address of the target, as
+well as the last bit (the R/ W bit) set to 0, which signifies a write. After the target sends the acknowledge bit, the
+controller then sends the register address of the register to which it wishes to write. The target acknowledges
+again, letting the controller know it is ready. After this, the controller starts sending the register data to the target
+until the controller has sent all the data necessary (which is sometimes only a single byte), and the controller
+terminates the transmission with a STOP condition.
+See the Control Register and Command Byte section to see list of the TCA9535 internal registers and a
+description of each one.
+Figure 6-5 shows an example of writing a single byte to a target register.
+
+           Controller controls SDA line
+           Target controls SDA line
+ Write to one register in a device
+         Device (Target) Address (7 bits)                 Register Address N (8 bits)                Data Byte to Register N (8 bits)
+
+
+     S     0    1   0   0   A2 A1 A0        0   A   B7 B6 B5 B4 B3 B2 B1 B0                  A      D7 D6 D5 D4 D3 D2 D1 D0                A     P
+
+
+     START                         R/W=0        ACK                                         ACK                                          ACK STOP
+                                                          Figure 6-5. Write to Register
+
+Figure 6-6 shows the Write to the Polarity Inversion Register.
+
+               Controller controls SDA line
+               Target controls SDA line
+         Device (Target) Address (7 bits)             Register Address 0x02 (8 bits)              Data Byte to Register 0x02 (8 bits)
+
+
+     S     0    1   0   0   A2 A1 A0        0   A     0     0   0   0   0   1    0      0    A     D7 D6 D5 D4 D3 D2 D1 D0                 A    P
+
+
+  START                            R/W=0        ACK                                         ACK                                         ACK     STOP
+                                      Figure 6-6. Write to the Polarity Inversion Register
+
+Figure 6-7 shows the Write to Output Port Registers.
+
+
+
+
+20         Submit Document Feedback                                                                      Copyright © 2026 Texas Instruments Incorporated
+
+                                                            Product Folder Links: TCA9535
+                                                                                                                                                                                          TCA9535
+www.ti.com                                                                                                                     SCPS201F – AUGUST 2009 – REVISED SEPTEMBER 2026
+
+SCL          1    2       3    4   5    6   7   8     9
+
+                          Target Address                           Command Byte                                       Data to Port 0                            Data to Port 1
+
+
+SDA      S    0    1      0    0   A2 A1 A0     0     A   0    0   0    0   0   0   1       0    A      0.7              Data 0            0.0       A 1.7         Data 1             1.0   A       P
+
+
+        Start Condition                         R/W Acknowledge                                      Acknowledge                                     Acknowledge
+                                                    From Target                                      From Target                                     From Target
+
+ Write to Port
+
+
+
+
+ Data Out from Port 0
+
+                                                                                                                                           tpv
+
+ Data Out from Port 1                                                                                                                                                        Data Valid
+
+                                                                                                                                                                                      tpv
+
+
+                                                              Figure 6-7. Write to Output Port Registers
+
+6.5.1.1.2 Reads
+Reading from a target is very similar to writing, but requires some additional steps. In order to read from a target,
+the controller must first instruct the target which register it wishes to read from. This is done by the controller
+starting off the transmission in a similar fashion as the write, by sending the address with the R/ W bit equal to
+0 (signifying a write), followed by the register address it wishes to read from. When the target acknowledges this
+register address, the controller sends a START condition again, followed by the target address with the R/ W
+bit set to 1 (signifying a read). This time, the target acknowledges the read request, and the controller releases
+the SDA bus but continues supplying the clock to the target. During this part of the transaction, the controller
+becomes the controller-receiver, and the target becomes the target-transmitter.
+The controller continues to send out the clock pulses, but releases the SDA line so that the target can transmit
+data. At the end of every byte of data, the controller sends an ACK to the target, letting the target know that it
+is ready for more data. When the controller has received the number of bytes it is expecting, it sends a NACK,
+signaling to the target to halt communications and release the bus. The controller follows this up with a STOP
+condition.
+See the Control Register and Command Byte section to see list of the TCA9535's internal registers and a
+description of each one.
+Figure 6-8 shows an example of reading a single byte from a target register.
+        Controller controls SDA line
+        Target controls SDA line
+ Read from one register in a device
+      Device (Target) Address (7 bits)                Register Address N (8 bits)                    Device (Target) Address (7 bits)                Data Byte from Register N (8 bits)
+
+
+  S     0    1    0       0   A2 A1 A0      0   A   B7 B6 B5 B4 B3 B2 B1 B0             A       Sr     0      1   0      0   A2 A1 A0      1     A    D7 D6 D5 D4 D3 D2 D1 D0 NA                P
+
+
+  START                                R/W=0    ACK                                 ACK         Repeated START                         R/W=1     ACK                                 NACK       STOP
+
+                                                                       Figure 6-8. Read from Register
+
+After a restart, the value of the register defined by the command byte matches the register being accessed when
+the restart occurred. For example, if the command byte references Input Port 1 before the restart, and the restart
+occurs when Input Port 0 is being read, the stored command byte changes to reference Input Port 0. The original
+command byte is forgotten. If a subsequent restart occurs, Input Port 0 is read first. Data is clocked into the
+register on the rising edge of the ACK clock pulse. After the first byte is read, additional bytes may be read, but
+
+
+
+Copyright © 2026 Texas Instruments Incorporated                                                                                                          Submit Document Feedback                       21
+                                                                            Product Folder Links: TCA9535
+TCA9535
+SCPS201F – AUGUST 2009 – REVISED SEPTEMBER 2026                                                                                                                                                                                                                      www.ti.com
+
+
+the data now reflect the information in the other register in the pair. For example, if Input Port 1 is read, the next
+byte read is Input Port 0.
+Data is clocked into the register on the rising edge of the ACK clock pulse. There is no limitation on the number
+of data bytes received in one read transmission, but when the final byte is received, the bus controller must not
+acknowledge the data. Figure 6-9 and Figure 6-10 show two different scenarios of Read Input Port Register.
+SCL              1       2       3         4    5   6    7     8          9
+
+                                                                                                     I0.x                                             I1.x                                         I0.x                                            I1.x
+
+
+SDA     S    0       1       0         0       A2 A1 A0       1       A       7    6         5   4      3    2    1   0   A     7   6         5   4      3   2   1   0   A     7      6   5    4      3    2   1   0     A     7   6    5      4      3          2   1   0   1   P
+
+
+                                                                          Acknowledge                                         Acknowledge                                Acknowledge                                     Acknowledge
+                                                             R/W                                                                                                                                                                                                     No Acknowledge
+                                                                          From Target                                         From Controller                            From Controller                                 From Controller
+                                                                                                                                                                                                                                                                     From Controller
+
+
+ Read From Port 0
+
+
+ Data Into Port 0
+
+
+ Read From Port 1
+
+
+ Data Into Port 1
+
+
+ INT
+
+                                 tiv                                                     tir
+
+
+        Transfer of data can be stopped at any time by a Stop condition. When this occurs, data present at the latest acknowledge phase is
+        valid (output mode). It is assumed that the command byte previously has been set to 00 (read Input Port register).
+        This figure eliminates the command byte transfer, a restart, and target address call between the initial target address call and actual
+        data transfer from the P port.
+
+
+                                                                                       Figure 6-9. Read Input Port Register, Scenario 1
+
+                 1       2       3         4    5   6    7        8       9
+SCL
+                                                                                                     10.x                                             11.x                                         10.x                                            11.x
+
+
+SDA     S    0       1       0         0       A2 A1 A0       1 0A                                      00                A                             10               A                            03                 A                            11                     1   P
+
+                                                                          Acknowledge                                         Acknowledge                                    Acknowledge                                     Acknowledge
+                                                             R/W          From Target                                         From Controller                                From Controller                                 From Controller
+
+                                                                                                                                                                                tps                                                                                  No Acknowledge
+                                                                                       tph                                                                                                                                              t ph                         From Controller
+
+Read From Port 0
+
+
+Data Into Port 0                                        Data 00                                         Data 01                                   Data 02                                 Data 03
+
+                                                                                                 t iv                                   tph
+Read From Port 1
+
+
+Data Into Port 1                                                                  Data 10                                                         Data 11                                                                                   Data 12
+                                                                                                                                                                                                                   tir
+
+INT
+                                                                                                                                                                                                                                                          t iv
+                                 tiv                                                     t ir
+
+        Transfer of data can be stopped at any time by a Stop condition. When this occurs, data present at the latest acknowledge phase is
+        valid (output mode). It is assumed that the command byte previously has been set to 00 (read Input Port register).
+        This figure eliminates the command byte transfer, a restart, and target address call between the initial target address call and actual
+        data transfer from the P port.
+
+
+                                                                                    Figure 6-10. Read Input Port Register, Scenario 2
+
+6.5.2 Device Address
+Figure 6-11 shows the address byte of the TCA9535.
+
+
+
+22          Submit Document Feedback                                                                                                                                                                  Copyright © 2026 Texas Instruments Incorporated
+
+                                                                                                                      Product Folder Links: TCA9535
+                                                                                                                                              TCA9535
+www.ti.com                                                                                               SCPS201F – AUGUST 2009 – REVISED SEPTEMBER 2026
+
+                                                                                                   R/W
+                                                                     Target Address
+
+
+                                                            0       1       0   0 A2 A1 A0
+
+
+                                                                    Fixed           Programmable
+
+                                                         Figure 6-11. TCA9535 Address
+
+Table 6-2 shows the address reference of the TCA9535.
+                                                         Table 6-2. Address Reference
+                                                  INPUTS
+                                                                                    I2C BUS TARGET ADDRESS
+                                            A2     A1        A0
+                                            L       L           L               32 (decimal), 0×20 (hexadecimal)
+                                            L       L           H               33 (decimal), 0x21 (hexadecimal)
+                                            L       H           L               34 (decimal), 0x22 (hexadecimal)
+                                            L       H           H               35 (decimal), 0x23 (hexadecimal)
+                                            H       L           L               36 (decimal), 0x24 (hexadecimal)
+                                            H       L           H               37 (decimal), 0x25 (hexadecimal)
+                                            H       H           L               38 (decimal), 0x26 (hexadecimal)
+                                            H       H           H               39 (decimal), 0x27 (hexadecimal)
+
+
+The last bit of the target address defines the operation (read or write) to be performed. A high (1) selects a read
+operation, while a low (0) selects a write operation.
+6.5.3 Control Register and Command Byte
+Following the successful acknowledgment of the address byte, the bus controller sends a command byte shown
+in Table 6-3 that is stored in the control register in the TCA9535. Three bits of this data byte state the operation
+(read or write) and the internal register (input, output, polarity inversion, or configuration) that is affected. This
+register can be written or read through the I2C bus. The command byte is sent only during a write transmission.
+When a command byte has been sent, the register that was addressed continues to be accessed by reads until
+a new command byte has been sent. Figure 6-12 shows the control register bits.
+
+                                                     0      0           0       0       0     B2    B1      B0
+
+                                                    Figure 6-12. Control Register Bits
+
+                                                           Table 6-3. Command Byte
+        CONTROL REGISTER BITS                           COMMAND                                                                          POWER-UP
+                                                                                            REGISTER                  PROTOCOL
+      B2               B1              B0               BYTE (HEX)                                                                        DEFAULT
+
+       0               0                0                  0x00                             Input Port 0               Read byte          xxxx xxxx
+       0               0                1                  0x01                             Input Port 1               Read byte          xxxx xxxx
+       0               1                0                  0x02                             Output Port 0           Read-write byte       1111 1111
+       0               1                1                  0x03                             Output Port 1           Read-write byte       1111 1111
+       1               0                0                  0x04                      Polarity Inversion Port 0      Read-write byte       0000 0000
+       1               0                1                  0x05                      Polarity Inversion Port 1      Read-write byte       0000 0000
+       1               1                0                  0x06                        Configuration Port 0         Read-write byte       1111 1111
+       1               1                1                  0x07                        Configuration Port 1         Read-write byte       1111 1111
+
+
+
+
+Copyright © 2026 Texas Instruments Incorporated                                                                         Submit Document Feedback      23
+                                                            Product Folder Links: TCA9535
+TCA9535
+SCPS201F – AUGUST 2009 – REVISED SEPTEMBER 2026                                                                           www.ti.com
+
+6.6 Register Maps
+6.6.1 Register Descriptions
+The Input Port registers (registers 0 and 1) shown in Table 6-4 reflect the incoming logic levels of the pins,
+regardless of whether the pin is defined as an input or an output by the Configuration Register. It only acts on
+read operation. Writes to these registers have no effect. The default value, X, is determined by the externally
+applied logic level.
+Before a read operation, a write transmission is sent with the command byte to let the I2C device know that the
+Input Port registers are accessed next.
+                                 Table 6-4. Registers 0 and 1 (Input Port Registers)
+                Bit               I0.7     I0.6        I0.5      I0.4      I0.3   I0.2          I0.1        I0.0
+                Default            X        X           X         X         X      X             X           X
+                Bit               I1.7     I1.6        I1.5      I1.4      I1.3   I1.2          I1.1        I1.0
+                Default            X        X           X         X         X      X             X           X
+
+
+The Output Port registers (registers 2 and 3) shown in Table 6-5 show the outgoing logic levels of the pins
+defined as outputs by the Configuration register. Bit values in this register have no effect on pins defined as
+inputs. In turn, reads from this register reflect the value that is in the flip-flop controlling the output selection, not
+the actual pin value.
+                                 Table 6-5. Registers 2 and 3 (Output Port Registers)
+                Bit               O0.7     O0.6       O0.5      O0.4       O0.3   O0.2         O0.1        O0.0
+                Default            1        1           1         1         1      1             1           1
+                Bit               O1.7     O1.6       O1.5      O1.4       O1.3   O1.2         O1.1        O1.0
+                Default            1        1           1         1         1      1             1           1
+
+
+The Polarity Inversion registers (registers 4 and 5) shown in Table 6-6 allow polarity inversion of pins defined as
+inputs by the Configuration register. If a bit in this register is set (written with 1), the corresponding pin's polarity
+is inverted. If a bit in this register is cleared (written with a 0), the corresponding pin's original polarity is retained.
+                            Table 6-6. Registers 4 and 5 (Polarity Inversion Registers)
+                Bit               N0.7     N0.6       N0.5      N0.4       N0.3   N0.2         N0.1        N0.0
+                Default            0        0           0         0         0      0             0           0
+                Bit               N1.7     N1.6       N1.5      N1.4       N1.3   N1.2         N1.1        N1.0
+                Default            0        0           0         0         0      0             0           0
+
+
+The Configuration registers (registers 6 and 7) shown in Table 6-7 configure the directions of the I/O pins. If a bit
+in this register is set to 1, the corresponding port pin is enabled as an input with a high-impedance output driver.
+If a bit in this register is cleared to 0, the corresponding port pin is enabled as an output.
+                              Table 6-7. Registers 6 and 7 (Configuration Registers)
+                Bit               C0.7     C0.6       C0.5      C0.4       C0.3   C0.2         C0.1        C0.0
+                Default            1        1           1         1         1      1             1           1
+                Bit               C1.7     C1.6       C1.5      C1.4       C1.3   C1.2         C1.1        C1.0
+                Default            1        1           1         1         1      1             1           1
+
+
+
+
+24    Submit Document Feedback                                                           Copyright © 2026 Texas Instruments Incorporated
+
+                                                  Product Folder Links: TCA9535
+                                                                                                                                         TCA9535
+www.ti.com                                                                                      SCPS201F – AUGUST 2009 – REVISED SEPTEMBER 2026
+
+
+7 Application and Implementation
+                                                                              Note
+          Information in the following applications sections is not part of the TI component specification, and
+          TI does not warrant its accuracy or completeness. TI’s customers are responsible for determining
+          suitability of components for their purposes. Customers should validate and test their design
+          implementation to confirm system functionality.
+
+7.1 Application Information
+Applications of the TCA9535 has the device connected as a target to an I2C controller (processor), and the I2C
+bus may contain any number of other target devices. The TCA9535 is typically in a remote location from the
+controller, placed close to the GPIOs to which the controller needs to monitor or control.
+IO Expanders such as the TCA9535 are typically used for controlling LEDs (for feedback or status lights),
+controlling enable or reset signals of other devices, and even reading the outputs of other devices or buttons.
+7.2 Typical Application
+Figure 7-1 shows an application in which the TCA9535 can be used.
+                                                                                                                                 Subsystem 1
+                                                                                                                              (e.g., Temper ature
+                                                                                                                                     Sensor)
+                                                                                                                             INT
+ V CC
+ (5 V)                                                                                                                             Subsystem 2
+                         10 k                                 24      2k
+                                                                                     100 k 
+             VCC                                                                                                                  (e.g., Counter)
+                          ( X 4)                             V DD
+                                                  22                      4           (X 3)                                       RESET
+                   SCL                                 SCL          P00
+                                                                          5
+    Controller                                    23                P01                                                              A
+                   SDA                                 SDA                6
+                                                                    P02
+                   INT                            1                       7
+                                                       INT          P03
+           GND                                                            8                                               ENABLE
+                                                                    P04
+                                                                          9
+                                                                                      10 k 
+                                                                    P05                                                              B
+                                                                                       ( X 5)
+                                                             TCA9535
+                                                                                                                                            GND
+                                                             P06            10                                         Controlled Switch
+                                                             P07            11                                         (e.g., CBT Device)
+                                                   3                        13
+                                                     A2      P10
+                                                             P11            14
+                                                   2                        15                                                 ALARM
+                                                     A1      P12
+                                                                            16                             Keypad
+                                                             P13                                                                Subsystem 3
+                                                  21
+                                                     A0      P14            17                                                  (e.g., Alarm)
+                                                             P15            18
+                                                             P16            19
+                                                                            20
+                                                         GND P17
+                                                        12
+
+
+         Device address is configured as 0100100 for this example.
+         P00, P02, and P03 are configured as outputs.
+         P01, P04–P07, and P10–P17 are configured as inputs.
+         Pin numbers shown are for the PW package.
+
+
+                                                       Figure 7-1. Application Schematic
+
+
+
+
+Copyright © 2026 Texas Instruments Incorporated                                                                Submit Document Feedback             25
+                                                                Product Folder Links: TCA9535
+TCA9535
+SCPS201F – AUGUST 2009 – REVISED SEPTEMBER 2026                                                                              www.ti.com
+
+7.2.1 Design Requirements
+The designer must take into consideration the system, to be sure not to violate any of the parameters. Table 7-1
+shows some key parameters which must not be violated.
+                                                  Table 7-1. Design Parameters
+                                        DESIGN PARAMETER                    EXAMPLE VALUE
+                                    I2C and Subsystem Voltage (VCC)                   5V
+                                      Output current rating, P-port
+                                                                                  25mA
+                                              sinking (IOL)
+                                       I2C bus clock (SCL) speed                 400kHz
+
+
+7.2.1.1 Calculating Junction Temperature and Power Dissipation
+When designing with this device, it is important that the Recommended Operating Conditions not be violated.
+Many of the parameters of this device are rated based on junction temperature. So junction temperature must be
+calculated to verify that safe operation of the device is met. The basic equation for junction temperature is shown
+in Equation 1.
+
+     Tj = TA + (qJA ´ Pd )                                                                                                      (1)
+
+θJA is the standard junction to ambient thermal resistance measurement of the package, as seen in Thermal
+Information table. Pd is the total power dissipation of the device, and the approximation is shown in Equation 2.
+
+          (
+     Pd » ICC _ STATIC ´ VCC   ) + å Pd _ PORT _ L + å Pd _ PORT _ H                                                            (2)
+
+Equation 2 is the approximation of power dissipation in the device. The equation is the static power plus the
+summation of power dissipated by each port (with a different equation based on if the port is outputting high,
+or outputting low. If the port is set as an input, then power dissipation is the input leakage of the pin multiplied
+by the voltage on the pin). Note that this ignores power dissipation in the INT and SDA pins, assuming these
+transients to be small. They can easily be included in the power dissipation calculation by using Equation 3
+to calculate the power dissipation in INT or SDA while they are pulling low, and this gives maximum power
+dissipation.
+
+     Pd _ PORT _ L = (IOL ´ VOL )                                                                                               (3)
+
+Equation 3 shows the power dissipation for a single port which is set to output low. The power dissipated by the
+port is the VOL of the port multiplied by the current it is sinking.
+
+                    (
+     Pd _ PORT _H = IOH ´ (VCC - VOH )      )                                                                                   (4)
+
+Equation 4 shows the power dissipation for a single port which is set to output high. The power dissipated by the
+port is the current sourced by the port multiplied by the voltage drop across the device (difference between VCC
+and the output voltage).
+7.2.1.2 Minimizing ICC When I/O is Used to Control LED
+When an I/O is used to control an LED, normally it is connected to VCC through a resistor as shown in Figure
+7-1. Because the LED acts as a diode, when the LED is off, the I/O VIN is about 1.2V less than VCC. The ΔICC
+parameter in the Electrical Characteristics table shows how ICC increases as VIN becomes lower than VCC. For
+battery-powered applications, it is essential that the voltage of I/O pins is greater than or equal to VCC when the
+LED is off to minimize current consumption.
+
+
+
+
+26    Submit Document Feedback                                                              Copyright © 2026 Texas Instruments Incorporated
+
+                                                      Product Folder Links: TCA9535
+                                                                                                                             TCA9535
+www.ti.com                                                                              SCPS201F – AUGUST 2009 – REVISED SEPTEMBER 2026
+
+
+Figure 7-2 shows a high-value resistor in parallel with the LED. Figure 7-3 shows VCC less than the LED supply
+voltage by at least 1.2V. Both of these methods maintain the I/O VIN at or above VCC and prevent additional
+supply current consumption when the LED is off.
+                                                                                     VCC
+
+
+
+
+                                                                    LED
+                                                                               100 kΩ
+                                                      VCC
+
+                                                        Pn
+
+
+
+
+                                       Figure 7-2. High-Value Resistor in Parallel With LED
+                                                            3.3 V         5V
+
+
+
+
+                                                            VCC                LED
+
+                                                               Pn
+
+
+
+
+                                           Figure 7-3. Device Supplied by Lower Voltage
+
+7.2.2 Detailed Design Procedure
+The pull-up resistors, RP, for the SCL and SDA lines need to be selected appropriately and take into
+consideration the total capacitance of all targets on the I2C bus. The minimum pull-up resistance is a function of
+VCC, VOL,(max), and IOL as shown in Equation 5.
+
+                  VCC - VOL(max)
+      Rp(min) =
+                          IOL                                                                                                 (5)
+
+The maximum pull-up resistance is a function of the maximum rise time, tr (300ns for fast-mode operation, fSCL =
+400kHz) and bus capacitance, Cb as shown in Equation 6.
+
+                       tr
+      Rp(max) =
+                   0.8473 ´ Cb                                                                                                (6)
+
+The maximum bus capacitance for an I2C bus must not exceed 400pF for standard-mode or fast-mode
+operation. The bus capacitance can be approximated by adding the capacitance of the TCA9535, Ci for SCL or
+CIO for SDA, the capacitance of wires/connections/traces, and the capacitance of additional targets on the bus.
+For further details, refer to application note I2C Pull-up Resistor Calculation.
+
+
+
+
+Copyright © 2026 Texas Instruments Incorporated                                                        Submit Document Feedback     27
+                                                     Product Folder Links: TCA9535
+TCA9535
+SCPS201F – AUGUST 2009 – REVISED SEPTEMBER 2026                                                                                                                                                          www.ti.com
+
+7.2.3 Application Curves
+
+                                        25                                                                                                    1.8
+                                                                                    Standard-Mode                                                         VDPUX > 2 V
+                                                                                    Fast-Mode                                                 1.6         VDUPX </= 2
+
+
+
+
+      Maximum Pull-Up Resistance (k:)                                                                       Minimum Pull-Up Resistance (k:)
+                                        20                                                                                                    1.4
+
+                                                                                                                                              1.2
+                                        15
+                                                                                                                                               1
+
+                                                                                                                                              0.8
+                                        10
+                                                                                                                                              0.6
+
+                                                                                                                                              0.4
+                                         5
+                                                                                                                                              0.2
+
+                                         0                                                                                                     0
+                                             0   50   100   150 200 250 300         350    400    450                                               0   0.5   1    1.5 2 2.5 3 3.5 4               4.5   5   5.5
+                                                             Bus Capacitance (pF)                                                                                  Pull-Up Reference Voltage (V)               D009
+                                                                                                    D008
+
+                                        Standard-mode: fSCL = 100kHz, tr = 1µs                                                                VOL = 0.2 × VCC, IOL = 2mA when VCC ≤ 2V
+                                        Fast-mode: fSCL = 400kHz, tr = 300ns                                                                  VOL = 0.4V, IOL = 3mA when VCC > 2V
+
+
+     Figure 7-4. Maximum Pull-Up Resistance (Rp(max))                                                      Figure 7-5. Minimum Pull-Up Resistance (Rp(min))
+                  vs Bus Capacitance (Cb)                                                                         vs Pull-Up Reference Voltage (VCC)
+
+
+7.3 Power Supply Recommendations
+In the event of a glitch or data corruption, TCA9535 can be reset to its default conditions by using the power-on
+reset feature. Power-on reset requires that the device go through a power cycle to be completely reset. This
+reset also happens when the device is powered on for the first time in an application.
+The two types of power-on reset are shown in Figure 7-6 and Figure 7-7.
+VCC
+
+
+                                          Ramp-Up                                         Ramp-Down                                                                         Re-Ramp-Up
+
+
+                                                                                                                                              VCC_TRR_GND
+
+
+
+                                                                                                                                                                                                                   Time
+                                                                                                                                          Time to Re-Ramp
+                                          VCC_RT                                           VCC_FT                                                                             VCC_RT
+
+
+                                                      Figure 7-6. VCC Is Lowered Below 0.2V Or 0V And Then Ramped Up To VCC
+
+VCC
+
+                                                                       Ramp-Down                                                                                  Ramp-Up
+
+                                                                                                 VCC_TRR_VPOR50
+
+                          VIN drops below POR levels
+
+
+                                                                                                                                                                                                                   Time
+                                                                                                 Time to Re-Ramp
+                                                                         VCC_FT                                                                                   VCC_RT
+
+                                                 Figure 7-7. VCC Is Lowered Below The Por Threshold, Then Ramped Back Up To VCC
+
+Table 7-2 specifies the performance of the power-on reset feature for TCA9535 for both types of power-on reset.
+
+
+
+
+28                                      Submit Document Feedback                                                                                                        Copyright © 2026 Texas Instruments Incorporated
+
+                                                                                          Product Folder Links: TCA9535
+                                                                                                                                 TCA9535
+www.ti.com                                                                               SCPS201F – AUGUST 2009 – REVISED SEPTEMBER 2026
+
+                                 Table 7-2. Recommended Supply Sequencing And Ramp Rates
+                                                  PARAMETER(1)                                              MIN    TYP    MAX     UNIT
+ VCC_FT              Fall rate                                                        See Figure 7-6         0.1                   ms
+ VCC_RT              Rise rate                                                        See Figure 7-6        0.01                   ms
+                     Time to re-ramp (when VCC drops to VVOR_MIN – 50 mV or
+ VCC_TRR                                                                              See Figure 7-6           1                   µs
+                     when VCC drops to GND)
+                     The level (referenced to VCC) that VCC can glitch down to, but
+ VCC_GH                                                                               See Figure 7-8                       1.2     V
+                     not cause a functional disruption when VCC_GW
+                     The minimum voltage that VCC can glitch down to without
+ VCC_MV                                                                               See Figure 7-8         1.5                   V
+                     causing a reset (VCC_GH must not be violated)
+ VCC_GW              Glitch width that does not cause a functional disruption         See Figure 7-8                        10     μs
+ VPORF               Voltage trip point of POR on falling VCC                                               0.75     1       1     V
+ VPORR               Voltage trip point of POR on rising VCC                                                        1.2    1.5     V
+
+(1)    TA = –40°C to 85°C (unless otherwise noted)
+
+Glitches in the power supply can also affect the power-on reset performance of this device. The glitch width
+(VCC_GW) and height (VCC_GH) are dependent on each other. The bypass capacitance, source impedance, and
+device impedance are factors that affect power-on reset performance. Figure 7-8 and Table 7-2 provide more
+information on how to measure these specifications.
+VCC
+
+
+
+
+              VCC_GH
+
+
+
+                                                                                                                                    Time
+
+                                            VCC_GW
+
+                                              Figure 7-8. Glitch Width And Glitch Height
+
+VPORR is critical to the power-on reset. VPORR is the voltage level at which the reset condition is released and
+all the registers and the I2C/SMBus state machine are initialized to the default states. The value of VPOR differs
+based on the VCC being lowered to or from 0. Figure 7-9 and Table 7-2 provide more details on this specification.
+
+
+
+
+Copyright © 2026 Texas Instruments Incorporated                                                         Submit Document Feedback         29
+                                                         Product Folder Links: TCA9535
+TCA9535
+SCPS201F – AUGUST 2009 – REVISED SEPTEMBER 2026                                                                    www.ti.com
+
+               VCC
+
+
+
+
+        VPOR
+
+       VPORF
+
+                                                                                                                 Time
+
+               POR
+
+
+
+
+                                                                                                                 Time
+
+
+
+                                                      Figure 7-9. VPOR
+
+7.4 Layout
+7.4.1 Layout Guidelines
+For printed circuit board (PCB) layout of the TCA9535, common PCB layout practice must be followed, but
+additional concerns related to high-speed data transfer such as matched impedances and differential pairs are
+not a concern for I2C signal speeds.
+In all PCB layouts, it is a best practice to avoid right angles in signal traces, to fan out signal traces away from
+each other upon leaving the vicinity of an integrated circuit (IC), and to use thicker trace widths to carry higher
+amounts of current that commonly pass through power and ground traces. By-pass and de-coupling capacitors
+are commonly used to control the voltage on the VCC pin, using a larger capacitor to provide additional power
+in the event of a short power supply glitch and a smaller capacitor to filter out high-frequency ripple. These
+capacitors must be placed as close to the TCA9535 as possible. These best practices are shown in the Layout
+Example.
+For the layout example provided in the Layout Example, it must be possible to fabricate a PCB with only 2
+layers by using the top layer for signal routing and the bottom layer as a split plane for power (VCC) and ground
+(GND). However, a 4 layer board is preferable for boards with higher density signal routing. On a 4 layer PCB,
+it is common to route signals on the top and bottom layer, dedicate one internal layer to a ground plane, and
+dedicate the other internal layer to a power plane. In a board layout using planes or split planes for power and
+ground, vias are placed directly next to the surface mount component pad which needs to attach to VCC, or GND
+and the via is connected electrically to the internal layer or the other side of the board. Vias are also used when
+a signal trace needs to be routed to the opposite side of the board, but this technique is not demonstrated in the
+Layout Example.
+
+
+
+
+30    Submit Document Feedback                                                    Copyright © 2026 Texas Instruments Incorporated
+
+                                                  Product Folder Links: TCA9535
+                                                                                                                                             TCA9535
+www.ti.com                                                                                              SCPS201F – AUGUST 2009 – REVISED SEPTEMBER 2026
+
+
+7.4.2 Layout Example
+
+                                                              INT
+
+                                                                        0603
+                                                                     10k Pull-up
+
+
+                                                                                            0603 Cap
+
+
+
+
+                                                                    A2 A1       INT   VCC   SDA   SCL
+
+
+
+                                                    P00   1                                             A0
+
+                                                    P01                                                 P17
+
+                                                    P02                                                 P16
+
+                                                    P03                                                 P15
+
+                                                    P04                                                 P14
+
+                                                    P05                                                 P13
+
+
+
+                                                                    P06   P07   GND   P10   P11   P12
+
+
+
+
+                                             = Via to GND Plane
+                                                  Figure 7-10. TCA9535 Layout Example
+
+
+
+
+Copyright © 2026 Texas Instruments Incorporated                                                                        Submit Document Feedback     31
+                                                          Product Folder Links: TCA9535
+TCA9535
+SCPS201F – AUGUST 2009 – REVISED SEPTEMBER 2026                                                                                            www.ti.com
+
+8 Device and Documentation Support
+8.1 Documentation Support
+8.1.1 Related Documentation
+For related documentation, see the following:
+•    Texas Instruments, I2C Bus Pull-Up Resistor Calculation application note
+•    Texas Instruments, Maximum Clock Frequency of I2C Bus Using Repeaters application note
+•    Texas Instruments, Understanding the I2C Bus application note
+•    Texas Instruments, IO Expander EVM User's Guide
+8.2 Receiving Notification of Documentation Updates
+To receive notification of documentation updates, navigate to the device product folder on ti.com. Click on
+Notifications to register and receive a weekly digest of any product information that has changed. For change
+details, review the revision history included in any revised document.
+8.3 Support Resources
+TI E2E™ support forums are an engineer's go-to source for fast, verified answers and design help — straight
+from the experts. Search existing answers or ask your own question to get the quick design help you need.
+Linked content is provided "AS IS" by the respective contributors. They do not constitute TI specifications and do
+not necessarily reflect TI's views; see TI's Terms of Use.
+8.4 Trademarks
+TI E2E™ is a trademark of Texas Instruments.
+All trademarks are the property of their respective owners.
+8.5 Electrostatic Discharge Caution
+                   This integrated circuit can be damaged by ESD. Texas Instruments recommends that all integrated circuits be handled
+                   with appropriate precautions. Failure to observe proper handling and installation procedures can cause damage.
+                   ESD damage can range from subtle performance degradation to complete device failure. Precision integrated circuits may
+                   be more susceptible to damage because very small parametric changes could cause the device not to meet its published
+                   specifications.
+
+
+8.6 Glossary
+ TI Glossary            This glossary lists and explains terms, acronyms, and definitions.
+
+9 Revision History
+NOTE: Page numbers for previous revisions may differ from page numbers in the current version.
+Changes from Revision E (May 2022) to Revision F (September 2026)                                                                               Page
+• Updated TJ(MAX) as 130°C from 100°C...............................................................................................................5
+• Updated maximum TA as 125°C from 85°C....................................................................................................... 6
+• Updated maximum I OL for TJ 130°C................................................................................................................... 6
+• Added ICC standby for 125°C ambient temperature........................................................................................... 7
+
+
+
+Changes from Revision D (June 2016) to Revision E (May 2022)                                                                    Page
+• Globally changed instances of legacy terminology to controller and target where I2C is mentioned................. 1
+• Changed VCC to GND on the Controlled Switch in Figure 7-1......................................................................... 25
+
+
+
+
+32    Submit Document Feedback                                                                           Copyright © 2026 Texas Instruments Incorporated
+
+                                                          Product Folder Links: TCA9535
+                                                                                                                       TCA9535
+www.ti.com                                                                        SCPS201F – AUGUST 2009 – REVISED SEPTEMBER 2026
+
+
+10 Mechanical, Packaging, and Orderable Information
+The following pages include mechanical, packaging, and orderable information. This information is the most
+current data available for the designated devices. This data is subject to change without notice and revision of
+this document. For browser-based versions of this data sheet, refer to the left-hand navigation.
+
+
+
+
+Copyright © 2026 Texas Instruments Incorporated                                                  Submit Document Feedback     33
+                                                  Product Folder Links: TCA9535
+                                                                                                                                                   PACKAGE OPTION ADDENDUM
+
+       www.ti.com                                                                                                                                                                 23-Oct-2026
+
+
+
+
+PACKAGING INFORMATION
+
+       Orderable part number          Status     Material type      Package | Pins   Package qty | Carrier   RoHS       Lead finish/         MSL rating/        Op temp (°C)   Part marking
+                                        (1)            (2)                                                    (3)       Ball material        Peak reflow                            (6)
+                                                                                                                             (4)                  (5)
+
+            TCA9535DBR                Active      Production        SSOP (DB) | 24    2000 | LARGE T&R        Yes         NIPDAU          Level-1-260C-UNLIM      -40 to 85      TD9535
+           TCA9535DBR.A               Active      Production        SSOP (DB) | 24    2000 | LARGE T&R        Yes         NIPDAU          Level-1-260C-UNLIM      -40 to 85      TD9535
+           TCA9535DBR.B               Active      Production        SSOP (DB) | 24    2000 | LARGE T&R        Yes         NIPDAU          Level-1-260C-UNLIM      -40 to 85      TD9535
+            TCA9535DBT                Active      Production        SSOP (DB) | 24     250 | SMALL T&R        Yes         NIPDAU          Level-1-260C-UNLIM      -40 to 85      TD9535
+           TCA9535DBT.A               Active      Production        SSOP (DB) | 24     250 | SMALL T&R        Yes         NIPDAU          Level-1-260C-UNLIM      -40 to 85      TD9535
+           TCA9535DBT.B               Active      Production        SSOP (DB) | 24     250 | SMALL T&R        Yes         NIPDAU          Level-1-260C-UNLIM      -40 to 85      TD9535
+          TCA9535MRGER                Active      Production       VQFN (RGE) | 24    3000 | LARGE T&R        Yes         NIPDAU          Level-1-260C-UNLIM      -40 to 85      TD9535
+         TCA9535MRGER.A               Active      Production       VQFN (RGE) | 24    3000 | LARGE T&R        Yes         NIPDAU          Level-1-260C-UNLIM      -40 to 85      TD9535
+         TCA9535MRGER.B               Active      Production       VQFN (RGE) | 24    3000 | LARGE T&R        Yes         NIPDAU          Level-1-260C-UNLIM      -40 to 85      TD9535
+            TCA9535PWR                Active      Production       TSSOP (PW) | 24    2000 | LARGE T&R        Yes         NIPDAU          Level-1-260C-UNLIM      -40 to 85      PW535
+          TCA9535PWR.A                Active      Production       TSSOP (PW) | 24    2000 | LARGE T&R        Yes         NIPDAU          Level-1-260C-UNLIM      -40 to 85      PW535
+          TCA9535PWR.B                Active      Production       TSSOP (PW) | 24    2000 | LARGE T&R        Yes         NIPDAU          Level-1-260C-UNLIM      -40 to 85      PW535
+          TCA9535PWRG4                Active      Production       TSSOP (PW) | 24    2000 | LARGE T&R        Yes         NIPDAU          Level-1-260C-UNLIM      -40 to 85      PW535
+         TCA9535PWRG4.A               Active      Production       TSSOP (PW) | 24    2000 | LARGE T&R        Yes         NIPDAU          Level-1-260C-UNLIM      -40 to 85      PW535
+         TCA9535PWRG4.B               Active      Production       TSSOP (PW) | 24    2000 | LARGE T&R        Yes         NIPDAU          Level-1-260C-UNLIM      -40 to 85      PW535
+           TCA9535RGER                Active      Production       VQFN (RGE) | 24    3000 | LARGE T&R        Yes      Call TI | Nipdau   Level-1-260C-UNLIM      -40 to 85      TD9535
+          TCA9535RGER.A               Active      Production       VQFN (RGE) | 24    3000 | LARGE T&R        Yes         NIPDAU          Level-1-260C-UNLIM      -40 to 85      TD9535
+          TCA9535RGER.B               Active      Production       VQFN (RGE) | 24    3000 | LARGE T&R        Yes         NIPDAU          Level-1-260C-UNLIM      -40 to 85      TD9535
+         TCA9535RGERG4                Active      Production       VQFN (RGE) | 24    3000 | LARGE T&R        Yes         NIPDAU          Level-1-260C-UNLIM      -40 to 85      TD9535
+        TCA9535RGERG4.A               Active      Production       VQFN (RGE) | 24    3000 | LARGE T&R        Yes         NIPDAU          Level-1-260C-UNLIM      -40 to 85      TD9535
+        TCA9535RGERG4.B               Active      Production       VQFN (RGE) | 24    3000 | LARGE T&R        Yes         NIPDAU          Level-1-260C-UNLIM      -40 to 85      TD9535
+           TCA9535RTWR                Active      Production       WQFN (RTW) | 24    3000 | LARGE T&R        Yes         NIPDAU          Level-2-260C-1 YEAR     -40 to 85      PW535
+          TCA9535RTWR.A               Active      Production       WQFN (RTW) | 24    3000 | LARGE T&R        Yes         NIPDAU          Level-2-260C-1 YEAR     -40 to 85      PW535
+          TCA9535RTWR.B               Active      Production       WQFN (RTW) | 24    3000 | LARGE T&R        Yes         NIPDAU          Level-2-260C-1 YEAR     -40 to 85      PW535
+         TCA9535RTWRG4                Active      Production       WQFN (RTW) | 24    3000 | LARGE T&R        Yes         NIPDAU          Level-2-260C-1 YEAR     -40 to 85      PW535
+        TCA9535RTWRG4.A               Active      Production       WQFN (RTW) | 24    3000 | LARGE T&R        Yes         NIPDAU          Level-2-260C-1 YEAR     -40 to 85      PW535
+        TCA9535RTWRG4.B               Active      Production       WQFN (RTW) | 24    3000 | LARGE T&R        Yes         NIPDAU          Level-2-260C-1 YEAR     -40 to 85      PW535
+
+(1)
+      Status: For more details on status, see our product life cycle.
+
+
+
+                                                                                                     Addendum-Page 1
+                                                                                                                                                                      PACKAGE OPTION ADDENDUM
+
+       www.ti.com                                                                                                                                                                                                    23-Oct-2026
+
+
+
+
+(2)
+   Material type: When designated, preproduction parts are prototypes/experimental devices, and are not yet approved or released for full production. Testing and final process, including without limitation quality assurance,
+reliability performance testing, and/or process qualification, may not yet be complete, and this item is subject to further changes or possible discontinuation. If available for ordering, purchases will be subject to an additional
+waiver at checkout, and are intended for early internal evaluation purposes only. These items are sold without warranties of any kind.
+
+(3)
+      RoHS values: Yes, No, RoHS Exempt. See the TI RoHS Statement for additional information and value definition.
+
+(4)
+   Lead finish/Ball material: Parts may have multiple material finish options. Finish options are separated by a vertical ruled line. Lead finish/Ball material values may wrap to two lines if the finish value exceeds the maximum
+column width.
+
+(5)
+  MSL rating/Peak reflow: The moisture sensitivity level ratings and peak solder (reflow) temperatures. In the event that a part has multiple moisture sensitivity ratings, only the lowest level per JEDEC standards is shown.
+Refer to the shipping label for the actual reflow temperature that will be used to mount the part to the printed circuit board.
+
+(6)
+      Part marking: There may be an additional marking, which relates to the logo, the lot trace code information, or the environmental category of the part.
+
+Multiple part markings will be inside parentheses. Only one part marking contained in parentheses and separated by a "~" will appear on a part. If a line is indented then it is a continuation of the previous line and the two
+combined represent the entire part marking for that device.
+
+Important Information and Disclaimer:The information provided on this page represents TI's knowledge and belief as of the date that it is provided. TI bases its knowledge and belief on information provided by third parties, and
+makes no representation or warranty as to the accuracy of such information. Efforts are underway to better integrate information from third parties. TI has taken and continues to take reasonable steps to provide representative
+and accurate information but may not have conducted destructive testing or chemical analysis on incoming materials and chemicals. TI and TI suppliers consider certain information to be proprietary, and thus CAS numbers
+and other limited information may not be available for release.
+
+In no event shall TI's liability arising out of such information exceed the total purchase price of the TI part(s) at issue in this document sold by TI to Customer on an annual basis.
+
+
+
+
+                                                                                                          Addendum-Page 2
+                                                                               PACKAGE MATERIALS INFORMATION
+
+www.ti.com                                                                                                                                        9-Oct-2025
+
+
+
+TAPE AND REEL INFORMATION
+
+       REEL DIMENSIONS                                                                      TAPE DIMENSIONS
+                                                                                       K0       P1
+
+
+
+                                                                                                                       B0 W
+                                        Reel
+                                      Diameter
+                                                                                    Cavity           A0
+                                                                A0   Dimension designed to accommodate the component width
+                                                                B0   Dimension designed to accommodate the component length
+                                                                K0   Dimension designed to accommodate the component thickness
+                                                                W    Overall width of the carrier tape
+                                                                P1   Pitch between successive cavity centers
+
+
+                                       Reel Width (W1)
+                              QUADRANT ASSIGNMENTS FOR PIN 1 ORIENTATION IN TAPE
+
+                                                                                                      Sprocket Holes
+
+
+                                                 Q1        Q2          Q1    Q2
+
+                                                 Q3        Q4          Q3    Q4                  User Direction of Feed
+
+
+
+                                                            Pocket Quadrants
+
+
+*All dimensions are nominal
+             Device           Package Package Pins              SPQ        Reel   Reel   A0                  B0         K0     P1     W     Pin1
+                               Type Drawing                              Diameter Width (mm)                (mm)       (mm)   (mm)   (mm) Quadrant
+                                                                           (mm) W1 (mm)
+      TCA9535DBR               SSOP      DB           24        2000        330.0        16.4        8.2     8.8       2.5    12.0   16.0    Q1
+      TCA9535DBT               SSOP      DB           24         250        330.0        16.4        8.2     8.8       2.5    12.0   16.0    Q1
+    TCA9535MRGER               VQFN     RGE           24        3000        330.0        12.4        4.25   4.25       1.15   8.0    12.0    Q2
+      TCA9535PWR              TSSOP      PW           24        2000        330.0        16.4        6.95    8.3       1.6    8.0    16.0    Q1
+    TCA9535PWRG4              TSSOP      PW           24        2000        330.0        16.4        6.95    8.3       1.6    8.0    16.0    Q1
+     TCA9535RGER               VQFN     RGE           24        3000        330.0        12.4        4.25   4.25       1.15   8.0    12.0    Q2
+    TCA9535RGERG4              VQFN     RGE           24        3000        330.0        12.4        4.25   4.25       1.15   8.0    12.0    Q2
+     TCA9535RTWR              WQFN      RTW           24        3000        330.0        12.4        4.25   4.25       1.15   8.0    12.0    Q2
+    TCA9535RTWRG4             WQFN      RTW           24        3000        330.0        12.4        4.25   4.25       1.15   8.0    12.0    Q2
+
+
+
+
+                                                                       Pack Materials-Page 1
+                                                                PACKAGE MATERIALS INFORMATION
+
+www.ti.com                                                                                                              9-Oct-2025
+
+
+
+ TAPE AND REEL BOX DIMENSIONS
+
+
+
+
+                                                               Width (mm)
+                                                                              H
+
+
+
+
+                      W                                   L
+
+
+
+
+*All dimensions are nominal
+             Device           Package Type   Package Drawing   Pins         SPQ    Length (mm)   Width (mm)   Height (mm)
+       TCA9535DBR                SSOP              DB           24          2000      353.0        353.0         32.0
+       TCA9535DBT                SSOP              DB           24          250       353.0        353.0         32.0
+     TCA9535MRGER                VQFN             RGE           24          3000      346.0        346.0         33.0
+      TCA9535PWR                TSSOP              PW           24          2000      353.0        353.0         32.0
+     TCA9535PWRG4               TSSOP              PW           24          2000      353.0        353.0         32.0
+      TCA9535RGER                VQFN             RGE           24          3000      346.0        346.0         33.0
+    TCA9535RGERG4                VQFN             RGE           24          3000      346.0        346.0         33.0
+      TCA9535RTWR                WQFN             RTW           24          3000      353.0        353.0         32.0
+    TCA9535RTWRG4                WQFN             RTW           24          3000      353.0        353.0         32.0
+
+
+
+
+                                                        Pack Materials-Page 2
+                                                                    GENERIC PACKAGE VIEW
+RGE 24                                                             VQFN - 1 mm max height
+                                                                           PLASTIC QUAD FLATPACK - NO LEAD
+
+
+
+
+  Images above are just a representation of the package family, actual package may vary.
+  Refer to the product data sheet for package details.
+
+                                                                                                 4204104/H
+                                                                                                                   PACKAGE OUTLINE
+ RGE0024B                                                              SCALE 3.000
+                                                                                                                  VQFN - 1 mm max height
+                                                                                                                   PLASTIC QUAD FLATPACK - NO LEAD
+
+
+
+
+                                                          4.1                                      B
+                                  A
+                                                          3.9
+
+
+
+                                                                                                                                       0.5
+                                                                                                                                       0.3
+
+              PIN 1 INDEX AREA
+                                                                                                  4.1
+                                                                                                  3.9
+                                                                                                                      0.3
+                                                                                                                      0.2
+
+                                                                                                                             DETAIL
+                                                                                                                        OPTIONAL TERMINAL
+                                                                                                                             TYPICAL
+
+
+
+
+                                                                                                        C
+                       1 MAX
+
+                                                                                                             SEATING PLANE
+                        0.05
+                        0.00                                                                                 0.08 C
+
+
+                                                     2X 2.5
+                                                      2.45 0.1                                                                        (0.2) TYP
+                                           7                                          12
+                                                                                                  EXPOSED
+            SEE TERMINAL
+                                                                                                  THERMAL PAD
+                  DETAIL
+                                      6                                                     13
+
+
+
+                            2X                       25                                            SYMM
+                            2.5
+
+
+
+
+                                      1                                                     18
+                                                                                                               0.3
+                      20X 0.5                                                                           24X
+                                                                                                               0.2
+                                            24                                       19                     0.1    C A B
+                                                      SYMM
+                         PIN 1 ID
+                      (OPTIONAL)                                                                            0.05
+                                                                      0.5
+                                                                24X
+                                                                      0.3
+
+
+                                                                                                                                   4219013/A 05/2017
+
+NOTES:
+
+1. All linear dimensions are in millimeters. Any dimensions in parenthesis are for reference only. Dimensioning and tolerancing
+   per ASME Y14.5M.
+2. This drawing is subject to change without notice.
+3. The package thermal pad must be soldered to the printed circuit board for thermal and mechanical performance.
+
+
+
+
+                                                                                     www.ti.com
+                                                                                            EXAMPLE BOARD LAYOUT
+ RGE0024B                                                                                               VQFN - 1 mm max height
+                                                                                                        PLASTIC QUAD FLATPACK - NO LEAD
+
+
+
+
+                                                                   ( 2.45)
+                                                                    SYMM
+
+                                                    24                                  19
+                              24X (0.6)
+
+                                           1
+                                                                                                   18
+
+                         24X (0.25)
+
+                            (R0.05)
+                               TYP                                25                                    SYMM
+
+                                                                                                               (3.8)
+
+
+
+                              20X (0.5)
+                                                                                                   13
+                                           6
+
+                             ( 0.2) TYP
+                                     VIA
+                                                       7                               12
+                                                         (0.975) TYP
+
+                                                                       (3.8)
+
+
+                                                    LAND PATTERN EXAMPLE
+                                                         EXPOSED METAL SHOWN
+                                                              SCALE:15X
+
+
+
+
+                             0.07 MAX                                                    0.07 MIN
+                         ALL AROUND                                                  ALL AROUND
+
+                                                                                                                 SOLDER MASK
+                                                      METAL                                                      OPENING
+
+
+                    EXPOSED                                                      EXPOSED
+                      METAL                            SOLDER MASK                                                 METAL UNDER
+                                                       OPENING                     METAL                           SOLDER MASK
+
+                                NON SOLDER MASK
+                                                                                               SOLDER MASK
+                                    DEFINED
+                                                                                                 DEFINED
+                                  (PREFERRED)
+
+                                                            SOLDER MASK DETAILS
+                                                                                                                             4219013/A 05/2017
+NOTES: (continued)
+
+4. This package is designed to be soldered to a thermal pad on the board. For more information, see Texas Instruments literature
+   number SLUA271 (www.ti.com/lit/slua271).
+5. Vias are optional depending on application, refer to device data sheet. If any vias are implemented, refer to their locations shown
+   on this view. It is recommended that vias under paste be filled, plugged or tented.
+
+
+
+
+                                                                          www.ti.com
+                                                                                 EXAMPLE STENCIL DESIGN
+ RGE0024B                                                                                     VQFN - 1 mm max height
+                                                                                               PLASTIC QUAD FLATPACK - NO LEAD
+
+
+
+
+                                                       4X ( 1.08)
+                                                                                 (0.64) TYP
+                                                24                                     19
+
+
+                       24X (0.6)
+
+                                   1
+                                                              25
+                                                                                                       18
+
+                   24X (0.25)
+
+
+                (R0.05) TYP                                                                                 (0.64)
+                                                                                                             TYP
+                         SYMM
+
+                                                                                                                     (3.8)
+
+
+
+
+                       20X (0.5)
+                                                                                                       13
+                                   6
+
+
+                            METAL
+                            TYP
+
+                                                 7                                     12
+                                                                    SYMM
+
+
+                                                                    (3.8)
+
+
+                                                      SOLDER PASTE EXAMPLE
+                                                     BASED ON 0.125 mm THICK STENCIL
+
+                                                         EXPOSED PAD 25
+                                       78% PRINTED SOLDER COVERAGE BY AREA UNDER PACKAGE
+                                                            SCALE:20X
+
+
+
+
+                                                                                                                       4219013/A 05/2017
+
+NOTES: (continued)
+
+6. Laser cutting apertures with trapezoidal walls and rounded corners may offer better paste release. IPC-7525 may have alternate
+  design recommendations.
+
+
+
+
+                                                                    www.ti.com
+                                                                                                        PACKAGE OUTLINE
+PW0024A                                                        SCALE 2.000
+                                                                                                 TSSOP - 1.2 mm max height
+                                                                                                               SMALL OUTLINE PACKAGE
+
+
+
+
+                                                                                                                                    SEATING
+                                                                                                                                    PLANE
+                                      6.6                                                                       C
+                                          TYP
+         A                            6.2
+                                                                                                                                    0.1 C
+                                         PIN 1 INDEX AREA
+                                                                                     22X 0.65
+                                                                             24
+               1
+
+
+
+
+                                                                                      2X
+       7.9                                                                           7.15
+       7.7
+      NOTE 3
+
+
+
+
+             12
+                                                                             13
+                                                                                           0.30
+                                                                                     24X
+                                       4.5                                                 0.19                1.2 MAX
+                   B
+                                       4.3                                                0.1   C A B
+                                      NOTE 4
+
+
+
+
+                                                                                         0.25
+                                                                                  GAGE PLANE
+                                                                                                                                        0.15
+                                                                                                                                        0.05
+
+
+                                                         (0.15) TYP
+                                    SEE DETAIL A                                                        0.75
+                                                                                     0 -8               0.50
+                                                                                                                 DETAIL A
+                                                                                                                      A 20
+
+
+
+
+                                                                                                                    TYPICAL
+
+                                                                                                                             4220208/A 02/2017
+
+NOTES:
+
+1. All linear dimensions are in millimeters. Any dimensions in parenthesis are for reference only. Dimensioning and tolerancing
+   per ASME Y14.5M.
+2. This drawing is subject to change without notice.
+3. This dimension does not include mold flash, protrusions, or gate burrs. Mold flash, protrusions, or gate burrs shall not
+   exceed 0.15 mm per side.
+4. This dimension does not include interlead flash. Interlead flash shall not exceed 0.25 mm per side.
+5. Reference JEDEC registration MO-153.
+
+
+
+
+                                                                             www.ti.com
+                                                                                    EXAMPLE BOARD LAYOUT
+PW0024A                                                                                  TSSOP - 1.2 mm max height
+                                                                                                         SMALL OUTLINE PACKAGE
+
+
+
+
+                                            24X (1.5)                  SYMM
+
+                                       1                                                              (R0.05) TYP
+
+                           24X (0.45)                                                           24
+
+
+
+
+                          22X (0.65)
+                                                                                                     SYMM
+
+
+
+
+                                       12                                                       13
+
+
+                                                                       (5.8)
+
+
+                                                        LAND PATTERN EXAMPLE
+                                                          EXPOSED METAL SHOWN
+                                                               SCALE: 10X
+
+
+
+
+                SOLDER MASK                                                    METAL UNDER               SOLDER MASK
+                                                    METAL
+                    OPENING                                                    SOLDER MASK               OPENING
+
+
+        EXPOSED METAL                                                                                           EXPOSED METAL
+
+                                       0.05 MAX                                                0.05 MIN
+                                       ALL AROUND                                              ALL AROUND
+
+                            NON-SOLDER MASK                                                  SOLDER MASK
+                                DEFINED                                                        DEFINED
+                              (PREFERRED)
+                                                         SOLDER MASK DETAILS
+                                                              15.000
+
+
+
+
+                                                                                                                    4220208/A 02/2017
+NOTES: (continued)
+
+6. Publication IPC-7351 may have alternate designs.
+7. Solder mask tolerances between and around signal pads can vary based on board fabrication site.
+
+
+
+
+                                                                       www.ti.com
+                                                                               EXAMPLE STENCIL DESIGN
+PW0024A                                                                                 TSSOP - 1.2 mm max height
+                                                                                                         SMALL OUTLINE PACKAGE
+
+
+
+
+                                            24X (1.5)           SYMM
+                                                                                                     (R0.05) TYP
+                                       1
+                           24X (0.45)                                                           24
+
+
+
+
+                          22X (0.65)
+                                                                                                  SYMM
+
+
+
+
+                                       12                                                       13
+
+
+
+                                                                 (5.8)
+
+
+
+                                                        SOLDER PASTE EXAMPLE
+                                                    BASED ON 0.125 mm THICK STENCIL
+                                                              SCALE: 10X
+
+
+
+
+                                                                                                                   4220208/A 02/2017
+NOTES: (continued)
+
+8. Laser cutting apertures with trapezoidal walls and rounded corners may offer better paste release. IPC-7525 may have alternate
+   design recommendations.
+9. Board assembly site may have different recommendations for stencil design.
+
+
+
+
+                                                                 www.ti.com
+                                                                  GENERIC PACKAGE VIEW
+RTW 24                                                                  WQFN - 0.8 mm max height
+4 x 4, 0.5 mm pitch                                                         PLASTIC QUAD FLATPACK - NO LEAD
+
+
+
+
+               This image is a representation of the package family, actual package may vary.
+                             Refer to the product data sheet for package details.
+
+
+
+
+                                                                                                   4224801/A
+
+
+
+
+                                                    www.ti.com
+                                                                                                       PACKAGE OUTLINE
+RTW0024B                                                                                        WQFN - 0.8 mm max height
+                                                                                            PLASTIC QUAD FLATPACK-NO LEAD
+
+
+
+                                      B                  4.15                         A
+                                                         3.85
+
+
+
+
+                                                                                     4.15
+                                                                                     3.85
+
+
+
+             PIN 1 INDEX AREA
+
+
+
+
+                                                                                            C
+                        0.8 MAX
+                                                                                                   SEATING PLANE
+                               0.05
+                               0.00                                                             0.08 C
+
+
+                                                        2X 2.5                                                            (0.2) TYP
+                                                                                     EXPOSED
+                                              7                            12        THERMAL PAD
+                         20X 0.5
+                                          6                                     13
+
+
+
+
+                         2X       SYMM                       25
+                                                                                     2.45±0.1
+                         2.5
+
+
+
+
+                                          1                                     18
+                                                                                       24X 0.3
+                                                                                           0.18
+                                                  24                   19
+                            PIN 1 ID                                                            0.1    C A B
+                         (OPTIONAL)                     SYMM
+                                                                                                0.05    C
+                                                                 24X 0.5
+                                                                     0.3
+
+
+
+
+                                                                                                                   4219135/B 11/2016
+NOTES:
+
+ 1.   All linear dimensions are in millimeters. Any dimensions in parenthesis are for reference only. Dimensioning and tolerancing
+      per ASME Y14.5M.
+ 2.   This drawing is subject to change without notice.
+
+
+
+
+                                                                www.ti.com
+                                                                                    EXAMPLE BOARD LAYOUT
+RTW0024B                                                                                         WQFN - 0.8 mm max height
+                                                                                            PLASTIC QUAD FLATPACK-NO LEAD
+
+
+                                                              (    2.45)
+
+                                                                  SYMM
+                                                24                                          19
+
+
+
+
+                       24X (0.6)
+
+                                   1                                                                   18
+                24X (0.24)
+
+
+
+                                                                                                            (0.97)
+
+                SYMM                                                      25
+                                                                                                                      (3.8)
+
+                20X (0.5)
+
+
+
+
+                  (R0.05)
+                               6                                                                       13
+                    TYP
+
+
+             (Ø0.2) TYP
+                VIA
+                                                 7                                      12
+                                                                           (0.97)
+
+                                                                  (3.8)
+
+
+                                                     LAND PATTERN EXAMPLE
+                                                              SCALE: 20X
+
+
+                                     0.07 MAX
+                                                                                 0.07 MIN                   SOLDER MASK
+                                   ALL AROUND
+                                                                               ALL AROUND                   OPENING
+                                                         METAL
+
+                                                           SOLDER MASK
+                                                           OPENING
+                                                                                                        METAL UNDER
+                                                                                                        SOLDER MASK
+                                       NON SOLDER MASK
+                                           DEFINED                                          SOLDER MASK
+                                         (PREFERRED)                                          DEFINED
+
+                                                     SOLDER MASK DETAILS
+                                                                                                                     4219135/B 11/2016
+
+NOTES: (continued)
+
+ 3.   For more information, see Texas Instruments literature number SLUA271 (www.ti.com/lit/slua271).
+
+
+
+
+                                                            www.ti.com
+                                                                               EXAMPLE STENCIL DESIGN
+RTW0024B                                                                                   WQFN - 0.8 mm max height
+                                                                                         PLASTIC QUAD FLATPACK-NO LEAD
+
+                                     4X(   1.08)
+                                                                                (0.64) TYP
+                         (R0.05) TYP           24                                     19
+
+
+                     24X (0.6)
+
+
+                                                                25
+                                 1                                                                   18
+                                                                                                             (0.64)
+               24X (0.24)
+                                                                                                              TYP
+
+
+
+
+                                                                                                             SYMM
+                     20X (0.5)
+                                                                                                                      (3.8)
+
+
+
+
+                                 6                                                                   13
+
+
+
+
+                                                   7                                 12
+                     METAL
+                       TYP                                           SYMM
+
+
+
+                                                                     (3.8)
+
+                                                        SOLDER PASTE EXAMPLE
+                                                       BASED ON 0.125 mm THICK STENCIL
+
+                                                         EXPOSED PAD 25:
+                                           78% PRINTED COVERAGE BY AREA UNDER PACKAGE
+                                                            SCALE: 20X
+
+
+
+
+                                                                                                                 4219135/B 11/2016
+
+NOTES: (continued)
+
+ 4.   Laser cutting apertures with trapezoidal walls and rounded corners may offer better paste release. IPC-7525 may have alternate
+      design recommendations.
+
+
+
+
+                                                                 www.ti.com
+                                                                                                                         MECHANICAL DATA
+
+                                                                                                MSSO002E – JANUARY 1995 – REVISED DECEMBER 2001
+
+DB (R-PDSO-G**)                                                                                                      PLASTIC SMALL-OUTLINE
+28 PINS SHOWN
+
+                                               0,38
+            0,65                                                0,15 M
+                                               0,22
+            28                                        15
+
+
+
+
+                                                                                                             0,25
+                                                                                                             0,09
+                                                                  5,60     8,20
+                                                                  5,00     7,40
+
+
+
+
+                                                                                                                Gage Plane
+
+
+            1                                         14                                                                        0,25
+
+                                 A                                                                       0°–ā8°                 0,95
+                                                                                                                                0,55
+
+
+
+
+                                                                         Seating Plane
+
+      2,00 MAX                                   0,05 MIN                              0,10
+
+
+
+
+                                     PINS **
+                                                14         16        20           24           28      30           38
+                           DIM
+
+                               A MAX           6,50        6,50     7,50       8,50           10,50   10,50    12,90
+
+
+                               A MIN           5,90        5,90     6,90       7,90           9,90    9,90     12,30
+
+
+                                                                                                                              4040065 /E 12/01
+
+NOTES: A.    All linear dimensions are in millimeters.
+       B.    This drawing is subject to change without notice.
+       C.    Body dimensions do not include mold flash or protrusion not to exceed 0,15.
+       D.    Falls within JEDEC MO-150
+
+
+
+
+                                                POST OFFICE BOX 655303     • DALLAS, TEXAS 75265
+                                         IMPORTANT NOTICE AND DISCLAIMER
+TI PROVIDES TECHNICAL AND RELIABILITY DATA (INCLUDING DATASHEETS), DESIGN RESOURCES (INCLUDING REFERENCE
+DESIGNS), APPLICATION OR OTHER DESIGN ADVICE, WEB TOOLS, SAFETY INFORMATION, AND OTHER RESOURCES “AS IS”
+AND WITH ALL FAULTS, AND DISCLAIMS ALL WARRANTIES, EXPRESS AND IMPLIED, INCLUDING WITHOUT LIMITATION ANY
+IMPLIED WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE OR NON-INFRINGEMENT OF THIRD
+PARTY INTELLECTUAL PROPERTY RIGHTS.
+These resources are intended for skilled developers designing with TI products. You are solely responsible for (1) selecting the appropriate
+TI products for your application, (2) designing, validating and testing your application, and (3) ensuring your application meets applicable
+standards, and any other safety, security, regulatory or other requirements.
+These resources are subject to change without notice. TI grants you permission to use these resources only for development of an
+application that uses the TI products described in the resource. Other reproduction and display of these resources is prohibited. No license
+is granted to any other TI intellectual property right or to any third party intellectual property right. TI disclaims responsibility for, and you fully
+indemnify TI and its representatives against any claims, damages, costs, losses, and liabilities arising out of your use of these resources.
+TI’s products are provided subject to TI’s Terms of Sale, TI’s General Quality Guidelines, or other applicable terms available either on
+ti.com or provided in conjunction with such TI products. TI’s provision of these resources does not expand or otherwise alter TI’s applicable
+warranties or warranty disclaimers for TI products. Unless TI explicitly designates a product as custom or customer-specified, TI products
+are standard, catalog, general purpose devices.
+TI objects to and rejects any additional or different terms you may propose.
+IMPORTANT NOTICE
+
+                                                Copyright © 2026, Texas Instruments Incorporated
+                                                                Last updated 10/2025
+

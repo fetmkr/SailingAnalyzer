@@ -1,0 +1,51 @@
+[
+  {
+    "file": "RAK3112-datasheet.html",
+    "url": "https://docs.rakwireless.com/product-categories/wisduo/rak3112-module/datasheet/",
+    "returncode": 0,
+    "error": "",
+    "bytes": 56741
+  },
+  {
+    "file": "RAK3112-pinout.png",
+    "url": "https://images.docs.rakwireless.com/wisduo/rak3112-module/datasheet/rak3112-pinout.png",
+    "returncode": 0,
+    "error": "",
+    "bytes": 485676
+  },
+  {
+    "file": "SparkFun-BNO086-tree.json",
+    "url": "https://api.github.com/repos/sparkfun/SparkFun_VR_IMU_Breakout_BNO086_QWIIC/git/trees/main?recursive=1",
+    "returncode": 0,
+    "error": "",
+    "bytes": 43206
+  },
+  {
+    "file": "SparkFun-BNO086-dimensions.png",
+    "url": "https://docs.sparkfun.com/SparkFun_VR_IMU_Breakout_BNO086_QWIIC/assets/img/SparkFun_VR_IMU_Breakout_BNO086_Qwiic_Board_Dimension_v10.png",
+    "returncode": 0,
+    "error": "",
+    "bytes": 51357
+  },
+  {
+    "file": "SparkFun-BNO086-schematic-v10.pdf",
+    "url": "https://docs.sparkfun.com/SparkFun_VR_IMU_Breakout_BNO086_QWIIC/assets/board_files/SparkFun_VR_IMU_Breakout_BNO086_QWIIC_Schematic_v10.pdf",
+    "returncode": 0,
+    "error": "",
+    "bytes": 198384
+  },
+  {
+    "file": "PAM8904E.pdf",
+    "url": "https://www.diodes.com/_files/datasheets/PAM8904E.pdf",
+    "returncode": 0,
+    "error": "",
+    "bytes": 879517
+  },
+  {
+    "file": "PT-2040PQ-revF.pdf",
+    "url": "https://mspindy.com/spec-sheets/PT-2040PQ.pdf",
+    "returncode": 0,
+    "error": "",
+    "bytes": 123302
+  }
+]

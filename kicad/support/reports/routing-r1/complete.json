@@ -1,0 +1,8 @@
+{
+  "status": "Initial placement/routing review saved; incomplete PCB",
+  "board_sha256": "5da3576b0ec52a93c2448e48138a1b6903a161def16d13e17a2079213f5ad6c3",
+  "DRC_other": 0,
+  "unconnected": 113,
+  "report": "support/docs/routing-r1.md",
+  "preview": "support/preview/routing-r1/layers-overview.png"
+}

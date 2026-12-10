@@ -1,0 +1,30 @@
+# Local workspace instructions and machine state
+AGENTS.md
+**/AGENTS.md
+.DS_Store
+.env
+.env.*
+!.env.example
+**/node_modules/
+**/__pycache__/
+*.py[cod]
+
+# KiCad local state and automatic backups
+*.kicad_prl
+*.lck
+*.bak
+*-backups/
+
+# Historical generated reports contain local snapshots; publish the current review only.
+/kicad/support/reports/*
+!/kicad/support/reports/routing-r1/
+/kicad/support/reports/routing-r1/*
+!/kicad/support/reports/routing-r1/drc-final.json
+!/kicad/support/reports/routing-r1/verification.json
+!/kicad/support/reports/routing-r1/complete.json
+!/kicad/support/reports/klc/
+/kicad/support/reports/klc/*
+!/kicad/support/reports/klc/README.md
+
+# Archived test-project backups
+/kicad/support/tests/archive/

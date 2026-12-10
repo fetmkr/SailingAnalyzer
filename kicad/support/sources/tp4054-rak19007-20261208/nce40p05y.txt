@@ -1,0 +1,265 @@
+                            http://www.ncepower.com                                                     NCE40P05Y
+NCE P-Channel Enhancement Mode Power MOSFET
+Description
+The NCE40P05Y uses advanced trench technology and
+                                                                                                D
+design to provide excellent RDS(ON) with low gate charge. It
+can be used in a wide variety of applications.
+                                                                                         G
+
+General Features
+                                                                                                    S
+● VDS =-40V,ID =-5.3A
+   RDS(ON) <85mΩ @ VGS=-10V                                                           Schematic diagram
+
+
+● High density cell design for ultra low Rdson
+● Fully characterized avalanche voltage and current
+● Excellent package for good heat dissipation
+
+
+Application                                                                       Marking and pin assignment
+● Power switching application
+● Hard switched and high frequency circuits
+● DC-DC converter
+
+
+
+
+                                                                                      SOT-23-3L top view
+
+
+
+
+Package Marking and Ordering Information
+
+  Device Marking                  Device      Device Package    Reel Size             Tape width             Quantity
+      40P05Y               NCE40P05Y             SOT23-3L       Ø180mm                   8 mm                3000 units
+Absolute Maximum Ratings (TA=25℃unless otherwise noted)
+
+                                  Parameter                           Symbol                        Limit           Unit
+Drain-Source Voltage                                                        VDS                      -40             V
+Gate-Source Voltage                                                         VGS                      ±20             V
+Drain Current-Continuous                                                     ID                     -5.3             A
+Drain Current-Continuous(TC=100℃)                                     ID (100℃)                     -3.7             A
+Pulsed Drain Current   (Note 1)
+                                                                            IDM                      -18             A
+Maximum Power Dissipation                                                   PD                          2            W
+Operating Junction and Storage Temperature Range                       TJ,TSTG                  -55 To 150           ℃
+
+
+Thermal Characteristic
+
+Thermal Resistance ,Junction-to-Ambient(Note 2)                             RθJA                    62.5            ℃/W
+
+
+
+
+Wuxi NCE Power Co., Ltd                                Page 1                                                             V5.1
+                            http://www.ncepower.com                                                     NCE40P05Y
+Electrical Characteristics (TA=25℃unless otherwise noted)
+
+                   Parameter                             Symbol                 Condition        Min    Typ    Max    Unit
+Off Characteristics
+Drain-Source Breakdown Voltage                              BVDSS            VGS=0V ID=-250μA    -40     -      -      V
+Zero Gate Voltage Drain Current                              IDSS            VDS=-40V,VGS=0V      -      -      1     μA
+Gate-Body Leakage Current                                    IGSS            VGS=±20V,VDS=0V      -      -     ±100   nA
+On Characteristics (Note 3)
+Gate Threshold Voltage                                      VGS(th)          VDS=VGS,ID=-250μA   -1.0   -1.9   -3.0    V
+Drain-Source On-State Resistance                           RDS(ON)           VGS=-10V, ID=-5A     -     73      85    mΩ
+Forward     Transconductance                                 gFS              VDS=-5V,ID=-3A      -      5      -      S
+Dynamic Characteristics         (Note4)
+
+
+Input Capacitance                                            Clss                                 -     600     -     PF
+                                                                             VDS=-20V,VGS=0V,
+Output Capacitance                                           Coss                                 -     90      -     PF
+                                                                                F=1.0MHz
+Reverse Transfer Capacitance                                 Crss                                 -     70      -     PF
+Switching Characteristics         (Note 4)
+
+
+Turn-on Delay Time                                           td(on)                               -      9      -     nS
+Turn-on Rise Time                                              tr            VDD=-20V, ,RL=2Ω     -      8      -     nS
+Turn-Off Delay Time                                          td(off)         VGS=-10V,RGEN=3Ω     -     28      -     nS
+Turn-Off Fall Time                                             tf                                 -     10      -     nS
+Total Gate Charge                                             Qg                                  -     14      -     nC
+                                                                             VDS=-20V,ID=-3A,
+Gate-Source Charge                                           Qgs                                  -     2.9     -     nC
+                                                                                 VGS=-10V
+Gate-Drain Charge                                            Qgd                                  -     3.8     -     nC
+Drain-Source Diode Characteristics
+Diode Forward Voltage (Note 3)                               VSD              VGS=0V,IS=-3.3A     -      -     1.2     V
+Diode Forward Current      (Note 2)
+                                                               IS                                 -      -     -3.3    A
+
+
+
+
+Notes:
+1. Repetitive Rating: Pulse width limited by maximum junction temperature.
+2. Surface Mounted on FR4 Board, t ≤ 10 sec.
+3. Pulse Test: Pulse Width ≤ 300μs, Duty Cycle ≤ 2%.
+4. Guaranteed by design, not subject to production
+
+
+
+
+Wuxi NCE Power Co., Ltd                                          Page 2                                                V5.1
+                                             http://www.ncepower.com                                                       NCE40P05Y
+                        Typical Electrical and Thermal Characteristics
+
+
+
+
+                           Figure 1:Switching Test Circuit                                              Figure 2:Switching Waveforms
+
+
+
+
+                                                                           ID- Drain Current (A）
+PD Power(W)
+
+
+
+
+                                 TJ-Junction Temperature(℃)                                               TJ-Junction Temperature(℃)
+                               Figure 3 Power Dissipation                                                  Figure 4 Drain Current
+
+
+
+
+                                                                           Rdson On-Resistance(mΩ)
+ID- Drain Current (A)
+
+
+
+
+                                   Vds Drain-Source Voltage (V)                                               ID- Drain Current (A)
+                           Figure 5 Output Characteristics                                           Figure 6 Drain-Source On-Resistance
+
+
+
+
+                        Wuxi NCE Power Co., Ltd                   Page 3                                                               V5.1
+                                                    http://www.ncepower.com                                                              NCE40P05Y
+
+
+
+
+                                                                                   Normalized On-Resistance
+                 ID- Drain Current (A)
+
+
+
+
+                                            Vgs Gate-Source Voltage (V)                                                  TJ-Junction Temperature(℃)
+                                         Figure 7 Transfer Characteristics                                          Figure 8 Drain-Source On-Resistance
+
+
+
+
+Rdson On-Resistance(Ω)
+
+                                                                                   C Capacitance (pF)
+
+
+
+
+                                         Vgs Gate-Source Voltage (V)                                                    Vds Drain-Source Voltage (V)
+                                           Figure 9 Rdson vs Vgs                                                       Figure 10 Capacitance vs Vds
+
+
+
+
+                                                                                   Is- Reverse Drain Current (A)
+Vgs Gate-Source Voltage (V)
+
+
+
+
+                                               Qg Gate Charge (nC)                                                      Vsd Source-Drain Voltage (V)
+                                          Figure 11 Gate Charge                                                    Figure 12 Source- Drain Diode Forward
+
+
+
+
+                               Wuxi NCE Power Co., Ltd                    Page 4                                                                       V5.1
+                                     http://www.ncepower.com                                      NCE40P05Y
+
+
+
+
+                                      ID- Drain Current (A)
+
+
+
+
+                                                                Vds Drain-Source Voltage (V)
+                                                              Figure 13 Safe Operation Area
+
+
+
+
+      r(t),Normalized Effective
+
+
+
+
+   Transient Thermal Impedance
+
+                                                                Square Wave Pluse Duration(sec)
+                                  Figure 14 Normalized Maximum Transient Thermal Impedance
+
+
+
+
+Wuxi NCE Power Co., Ltd                                               Page 5                            V5.1
+                     http://www.ncepower.com      NCE40P05Y
+SOT-23-3L Package Information
+
+
+
+
+Wuxi NCE Power Co., Ltd                  Page 6         V5.1
+                        http://www.ncepower.com                                                        NCE40P05Y
+Attention:
+
+■   Any and all NCE power products described or contained herein do not have specifications that can handle applications that
+    require extremely high levels of reliability, such as life-support systems, aircraft's control systems, or other applications
+    whose failure can be reasonably expected to result in serious physical and/or material damage. Consult
+    with your NCE power representative nearest you before using any NCE power products described or contained herein in
+    such applications.
+■   NCE power assumes no responsibility for equipment failures that result from using products at values
+    that exceed, even momentarily, rated values (such as maximum ratings, operating condition ranges, or other parameters)
+    listed in products specifications of any and all NCE power products described or contained herein.
+■   Specifications of any and all NCE power products described or contained herein stipulate the performance, characteristics,
+    and functions of the described products in the independent state, and are not guarantees of the performance, characteristics,
+    and functions of the described products as mounted in the customer’s products or equipment. To verify symptoms and states
+    that cannot be evaluated in an independent device, the customer should always evaluate and test
+    devices mounted in the customer’s products or equipment.
+■   NCE power CO.,LTD. strives to supply high-quality high-reliability products. However, any and all semiconductor products fail
+    with some probability. It is possible that these probabilistic failures could give rise to accidents or
+    events that could endanger human lives, that could give rise to smoke or fire, or that could cause damage to other
+    property. When designing equipment, adopt safety measures so that these kinds of accidents or events cannot occur. Such
+    measures include but are not limited to protective circuits and error prevention circuits for safe design, redundant design, and
+    structural design.
+■    In the event that any or all NCE power products(including technical data, services) described or contained herein are
+    controlled under any of applicable local export control laws and regulations, such products must not be exported without
+    obtaining the export license from the authorities concerned in accordance with the above law.
+■   No part of this publication may be reproduced or transmitted in any form or by any means, electronic or mechanical, including
+    photocopying and recording, or any information storage or retrieval system, or otherwise, without the prior written permission
+    of NCE power CO.,LTD.
+■   Information (including circuit diagrams and circuit parameters) herein is for example only ; it is not guaranteed for volume
+    production. NCE power believes information herein is accurate and reliable, but no guarantees are made or implied
+    regarding its use or any infringements of intellectual property rights or other rights of third parties.
+■   Any and all information described or contained herein are subject to change without notice due to
+    product/technology improvement, etc. When designing equipment, refer to the "Delivery Specification" for the NCE power
+    product that you intend to use.
+■   This catalog provides information as of Sep.2010. Specifications and information herein are subject to change without notice.
+
+
+
+
+Wuxi NCE Power Co., Ltd                                Page 7                                                                V5.1
+

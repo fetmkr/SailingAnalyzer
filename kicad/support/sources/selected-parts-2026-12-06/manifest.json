@@ -1,0 +1,235 @@
+{
+  "retrieved": "2026-12-06",
+  "purpose": "Selected-part KiCad library references",
+  "rights": "Manufacturer/source rights retained; see libs/Sailing_Device-provenance.md",
+  "sources": [
+    {
+      "file": "BMF055-rev04.pdf",
+      "sha256": "9447d15a9ee4237d60935e83cf206816e3ab82d5aa65047c574e45b595c79448",
+      "bytes": 2943244,
+      "url": "https://www.bosch-sensortec.com/media/boschsensortec/downloads/datasheets/bst-bmf055-ds000.pdf",
+      "revision": "Bosch BST-BMF055-DS000-04, Nov 2020",
+      "use": "Physical package cross-check p18 only; not BNO086 pin functions"
+    },
+    {
+      "file": "BNO08X-v1.17.pdf",
+      "sha256": "34ac0ca1dda8fb0ecf347b35042bb32d22c953b127a0e414852213edc2c502ca",
+      "bytes": 1508684,
+      "url": "https://www.ceva-ip.com/wp-content/uploads/BNO080_085-Datasheet.pdf",
+      "revision": "CEVA 1000-3927 v1.17, 2023-07-24",
+      "use": "BNO086 pin table p10, package p53, recommended lands p54"
+    },
+    {
+      "file": "LICENSE.md",
+      "sha256": "60350b68666a0d4903a7197114c723fc6d398d72218b785cc074013e39db374d",
+      "bytes": 2883,
+      "use": "Historical breakout-board investigation only; not used for current bare-chip library. URLs in download logs; SparkFun commit fc8ed693a5193c8faec3098f29d206dea171958e"
+    },
+    {
+      "file": "PAM8904E-EVB-guide.pdf",
+      "sha256": "4cda8b37742daa03fceab41bbb8d64381e7125a8f8bfa4566b47056ea16ddb35",
+      "bytes": 200524,
+      "url": "https://www.diodes.com/assets/Evaluation-Boards/PAM8904E_EVB-User-Guide.pdf",
+      "revision": "Rev1 March2025",
+      "use": "Checked for EP wiring; no conclusive connection found"
+    },
+    {
+      "file": "PAM8904E.pdf",
+      "sha256": "1317d1ff68b3e6729e519a5afb4d7698818ee6fc8759fd6a16ec65a80236e050",
+      "bytes": 879517,
+      "url": "https://www.diodes.com/_files/datasheets/PAM8904E.pdf",
+      "revision": "DS41667 Rev4-2, July 2023",
+      "use": "Type US pins/outline/lands; EP net not stated"
+    },
+    {
+      "file": "PT-2040PQ-revF.pdf",
+      "sha256": "498610f48118ec5b6f9f7d33eb9175586768b89b379c9135fc7c3f26228d5aca",
+      "bytes": 123302,
+      "url": "https://mspindy.com/spec-sheets/PT-2040PQ.pdf",
+      "revision": "Mallory RevF",
+      "use": "Body/pins/standoff; no numbered or polarity-marked pin table"
+    },
+    {
+      "file": "RAK3112-datasheet.html",
+      "sha256": "55b2733f8ae4d940a1397cf1d879523e6217d8326b29b847a9d25e9b343783a2",
+      "bytes": 56741,
+      "url": "https://docs.rakwireless.com/product-categories/wisduo/rak3112-module/datasheet/",
+      "revision": "Snapshot 2026-12-06",
+      "use": "44 pins, memory/RF variants; manufacturer linked shared mechanics images"
+    },
+    {
+      "file": "RAK3112-index.html",
+      "sha256": "61b8677ecb7209918d89a0f04433e3ad4c96e6356eca1656cfc7c92c46fe79ba",
+      "bytes": 15187,
+      "use": "Acquisition record or manufacturer web reference"
+    },
+    {
+      "file": "RAK3112-mechanical.png",
+      "sha256": "ca7a8c98c2e79ceb4d7e9fe51df060d053252d751b842082345aa928d8d42b09",
+      "bytes": 106045,
+      "url": "https://images.docs.rakwireless.com/wisduo/rak4630-module/datasheet/mechanical_drawing.png",
+      "revision": "Linked by RAK3112 official datasheet",
+      "use": "23x15x3mm module dimensions"
+    },
+    {
+      "file": "RAK3112-pinout.png",
+      "sha256": "ff424456e8fc5aebae40d97c089f5358f2c88232b27fe46331fed5c5013c8926",
+      "bytes": 485676,
+      "url": "https://images.docs.rakwireless.com/wisduo/rak3112-module/datasheet/rak3112-pinout.png",
+      "revision": "Snapshot 2026-12-06",
+      "use": "Top-view pin numbering"
+    },
+    {
+      "file": "SparkFun-BNO086-dimensions.png",
+      "sha256": "a1676b998722eb93e4077c674f5756c7015fc689cf819da8391dd985dd582a19",
+      "bytes": 51357,
+      "use": "Historical breakout-board investigation only; not used for current bare-chip library. URLs in download logs; SparkFun commit fc8ed693a5193c8faec3098f29d206dea171958e"
+    },
+    {
+      "file": "SparkFun-BNO086-schematic-v10.pdf",
+      "sha256": "0f31c105f6536573473e6d99f2fe4fee1f83ea459e54695843f57e1114cecbb1",
+      "bytes": 198384,
+      "use": "Historical breakout-board investigation only; not used for current bare-chip library. URLs in download logs; SparkFun commit fc8ed693a5193c8faec3098f29d206dea171958e"
+    },
+    {
+      "file": "SparkFun-BNO086-tree.json",
+      "sha256": "3b5315301750f35edbf4c9bb5afffa73a4e76edaad6f1bf11fe879edab009a8c",
+      "bytes": 43206,
+      "use": "Historical breakout-board investigation only; not used for current bare-chip library. URLs in download logs; SparkFun commit fc8ed693a5193c8faec3098f29d206dea171958e"
+    },
+    {
+      "file": "SparkFun_VR_IMU_Breakout_BNO086_QWIIC.brd",
+      "sha256": "cb5e165424218a7223aaf036eec194ec1d27f2969a2d06520b417f170d81a13e",
+      "bytes": 424298,
+      "use": "Historical breakout-board investigation only; not used for current bare-chip library. URLs in download logs; SparkFun commit fc8ed693a5193c8faec3098f29d206dea171958e"
+    },
+    {
+      "file": "SparkFun_VR_IMU_Breakout_BNO086_QWIIC.sch",
+      "sha256": "58a8b4f77dd4a1bae4a6c7a1797188a07cd05d1fa7d53091966c0a4484a0d95f",
+      "bytes": 1210360,
+      "use": "Historical breakout-board investigation only; not used for current bare-chip library. URLs in download logs; SparkFun commit fc8ed693a5193c8faec3098f29d206dea171958e"
+    },
+    {
+      "file": "cad-download-log.json",
+      "sha256": "30769dfe935252445b7d542d176cd6c1a4f9dd0d9033001e185e1aacdcfcfeb0",
+      "bytes": 981,
+      "use": "Acquisition record or manufacturer web reference"
+    },
+    {
+      "file": "download-log.json",
+      "sha256": "001d488f4ac90ddfb3b904ecbeec79f9a1f8f0f5e0b401515de67191b12dae7e",
+      "bytes": 1484,
+      "use": "Acquisition record or manufacturer web reference"
+    },
+    {
+      "file": "pcb_footprint.png",
+      "sha256": "9a98c720ed04d2cb329b1c314de0cd973611e6115cd38b98868393dcf595dad8",
+      "bytes": 65197,
+      "url": "https://images.docs.rakwireless.com/wisduo/rak4630-module/datasheet/pcb_footprint.png",
+      "revision": "Linked by RAK3112 official datasheet",
+      "use": "Pad dimensions; raster interpretation documented"
+    },
+    {
+      "file": "rendered/BMF055-p18.png",
+      "sha256": "112575ab0d279afcc9873cd81cbfcc10161dc720a6d605c6d57d0dc1fb0046bc",
+      "bytes": 257917,
+      "use": "Local render for visual engineering review; derived from corresponding PDF"
+    },
+    {
+      "file": "rendered/BMF055-p19.png",
+      "sha256": "6620d595b2b2b7da781dbaf76a14748a03fcf7829fb5eefef2e9f15eda459e7c",
+      "bytes": 191180,
+      "use": "Local render for visual engineering review; derived from corresponding PDF"
+    },
+    {
+      "file": "rendered/BMF055-p5.png",
+      "sha256": "ec0f6c7e567a7fd4eee15aadfd628f6f5263d121bbeb4da0ef39ede5d5cbd0a7",
+      "bytes": 128293,
+      "use": "Local render for visual engineering review; derived from corresponding PDF"
+    },
+    {
+      "file": "rendered/BMF055-p8.png",
+      "sha256": "08ba058b6ab3141b0b00713e3844838bbc62d514e0c5d45df6d1e72e0fc74e0c",
+      "bytes": 155849,
+      "use": "Local render for visual engineering review; derived from corresponding PDF"
+    },
+    {
+      "file": "rendered/BNO-pinmap-p10.png",
+      "sha256": "834a56400e5589bf58375fa6febf8091e5a4f46474282796f34689f17facdd25",
+      "bytes": 180604,
+      "use": "Local render for visual engineering review; derived from corresponding PDF"
+    },
+    {
+      "file": "rendered/BNO-pinmap-p16.png",
+      "sha256": "378f9b8fbfc1a5c8cc7edeb42255627f70f92bbef669f0210cb488037d2f5d46",
+      "bytes": 291652,
+      "use": "Local render for visual engineering review; derived from corresponding PDF"
+    },
+    {
+      "file": "rendered/BNO-pinmap-p18.png",
+      "sha256": "797ac31b3fbb476c3d6a1e6cbaacbf939aacfb0a5d76db097d2684625c73844c",
+      "bytes": 322343,
+      "use": "Local render for visual engineering review; derived from corresponding PDF"
+    },
+    {
+      "file": "rendered/BNO08X-v1.17-p53.png",
+      "sha256": "246010003ee8598f50fe3cddb2e6193b7d564ddca96ab0a5ae52ea8a18eb93c6",
+      "bytes": 180874,
+      "use": "Local render for visual engineering review; derived from corresponding PDF"
+    },
+    {
+      "file": "rendered/BNO08X-v1.17-p54.png",
+      "sha256": "473fbf7c1549d04442cbacba8532ac02973825b94e9975fd6a05bbc08f13a78f",
+      "bytes": 80769,
+      "use": "Local render for visual engineering review; derived from corresponding PDF"
+    },
+    {
+      "file": "rendered/BNO08X-v1.17-p6.png",
+      "sha256": "38faa6f205da705c4b35232e5bc4a5135b605b0a1983749b32529708d1db18d2",
+      "bytes": 72161,
+      "use": "Local render for visual engineering review; derived from corresponding PDF"
+    },
+    {
+      "file": "rendered/BNO08X-v1.17-p7.png",
+      "sha256": "1ee2393dc62fc9a2306c8eda6be86d9c17f3d077bde53eecd3c5738e216cc256",
+      "bytes": 157175,
+      "use": "Local render for visual engineering review; derived from corresponding PDF"
+    },
+    {
+      "file": "rendered/BNO08X-v1.17-p8.png",
+      "sha256": "7897cbde004a8f0aa6bc9fce7ae7d1a831fddc044e8d25f56d5767e19b7ae000",
+      "bytes": 113068,
+      "use": "Local render for visual engineering review; derived from corresponding PDF"
+    },
+    {
+      "file": "rendered/PAM8904E-p1.png",
+      "sha256": "7c1f09d50fa67ed834bf816e574920daa77aa4d077330e52f8c656008ceaec69",
+      "bytes": 210975,
+      "use": "Local render for visual engineering review; derived from corresponding PDF"
+    },
+    {
+      "file": "rendered/PAM8904E-p2.png",
+      "sha256": "aceaee03548c889632c7a871e8d85a2db50609fd287db185347706514dff76f9",
+      "bytes": 105801,
+      "use": "Local render for visual engineering review; derived from corresponding PDF"
+    },
+    {
+      "file": "rendered/PAM8904E-p8.png",
+      "sha256": "93ba50c58360c1476d8f8da6c2b8cd71de5384cb89d7a34f4cff360fc102b3d1",
+      "bytes": 125457,
+      "use": "Local render for visual engineering review; derived from corresponding PDF"
+    },
+    {
+      "file": "rendered/PAM8904E-p9.png",
+      "sha256": "13fcc8bc1fc16603245191a82f1b367a7dc6222b1ca712f9152324e5c154f5a2",
+      "bytes": 101276,
+      "use": "Local render for visual engineering review; derived from corresponding PDF"
+    },
+    {
+      "file": "rendered/PT-2040PQ-revF-p1.png",
+      "sha256": "6a18dae72aebbb9ed32636ee2f17043127a850b0e00645bba5f6d883ebdb8fd1",
+      "bytes": 173712,
+      "use": "Local render for visual engineering review; derived from corresponding PDF"
+    }
+  ]
+}

@@ -1,0 +1,346 @@
+                                                                                                               DATA SHEET
+                                                                                                           www.onsemi.com
+
+
+Surface Mount                                                                       SCHOTTKY BARRIER
+Schottky Power Rectifier                                                                RECTIFIER
+                                                                                       1.0 AMPERES
+Plastic SOD−123 Package
+                                                                                         40 VOLTS
+MBR140SF, NRVB140SF,
+SNRVB140SF
+   This device uses the Schottky Barrier principle with a large area                            SOD−123FL
+metal−to−silicon power diode. Ideally suited for low voltage, high                               CASE 498
+frequency rectification or as free wheeling and polarity protection
+diodes in surface mount applications where compact size and weight
+are critical to the system. This package also provides an easy to work                     MARKING DIAGRAM
+with alternative to leadless 34 package style. Because of its small size,
+it is ideal for use in portable and battery powered products such as                                L4FMG
+cellular and cordless phones, chargers, notebook computers, printers,                                 G
+PDAs and PCMCIA cards. Typical applications are AC−DC and
+DC−DC converters, reverse battery protection, and “Oring” of
+                                                                                     L4F      = Specific Device Code
+multiple supply voltages and any other application where performance                 M        = Date Code
+and size are critical.                                                               G        = Pb−Free Package)
+                                                                                 (Note: Microdot may be in either location)
+Features
+• Guardring for Stress Protection
+• Low Forward Voltage                                                                ORDERING INFORMATION
+
+• 125°C Operating Junction Temperature                                           Device           Package         Shipping†
+• Epoxy Meets UL 94 V−0 @ 0.125 in                                          MBR140SFT1G         SOD−123FL          3,000 /
+• Package Designed for Optimal Automated Board Assembly                                          (Pb−Free)      Tape & Reel **
+
+• ESD Rating:                                                               NRVB140SFT1G        SOD−123FL          3,000 /
+   ♦ Human Body Model = 3B                                                                       (Pb−Free)      Tape & Reel **
+   ♦ Machine Model = C                                                      MBR140SFT3G         SOD−123FL          10,000 /
+• NRVB Prefix for Automotive and Other Applications Requiring                                    (Pb−Free)      Tape & Reel ***
+  Unique Site and Control Change Requirements; AEC−Q101                     NRVB140SFT3G        SOD−123FL          10,000 /
+  Qualified and PPAP Capable                                                                     (Pb−Free)      Tape & Reel ***
+• These Devices are Pb−Free, Halogen Free/BFR Free and are RoHS             SNRVB140SFT1G SOD−123FL                3,000 /
+  Compliant                                                                                (Pb−Free)            Tape & Reel **
+
+                                                                            SNRVB140SFT3G SOD−123FL                10,000 /
+Mechanical Characteristics                                                                 (Pb−Free)            Tape & Reel ***
+• Device Marking: L4F
+                                                                            ** 8 mm Tape, 7” Reel
+• Polarity Designator: Cathode Band                                         *** 8 mm Tape, 13” Reel
+• Weight: 11.7 mg (approximately)                                           †For information on tape and reel specifications,
+                                                                              including part orientation and tape sizes, please
+• Case: Epoxy, Molded                                                         refer to our Tape and Reel Packaging Specifications
+• Finish: All External Surfaces Corrosion Resistant and Terminal              Brochure, BRD8011/D.
+  Leads are Readily Solderable
+• Lead and Mounting Surface Temperature for Soldering Purposes:
+  260°C Max. for 10 Seconds
+
+
+
+
+© Semiconductor Components Industries, LLC, 2014                1                                    Publication Order Number:
+April, 2023 − Rev. 7                                                                                           MBR140SFT1/D
+                                        MBR140SF, NRVB140SF, SNRVB140SF
+
+MAXIMUM RATINGS
+                                         Rating                                               Symbol               Value          Unit
+ Peak Repetitive Reverse Voltage                                                               VRRM                 40             V
+ Working Peak Reverse Voltage                                                                  VRWM
+ DC Blocking Voltage                                                                            VR
+ Average Rectified Forward Current (At Rated VR, TL = 112°C)                                     IO                 1.0            A
+ Peak Repetitive Forward Current                                                               IFRM                                A
+   (At Rated VR, Square Wave, 100 kHz, TL = 95°C)                                                                   2.0
+
+ Non−Repetitive Peak Surge Current                                                             IFSM                                A
+   (Non−Repetitive peak surge current, halfwave, single phase, 60 Hz)                                               30
+
+ Storage Temperature                                                                            Tstg             −55 to 150        °C
+ Operating Junction Temperature                                                                  TJ              −55 to 125        °C
+ Voltage Rate of Change (Rated VR, TJ = 25°C)                                                  dv/dt              10,000          V/ms
+Stresses exceeding those listed in the Maximum Ratings table may damage the device. If any of these limits are exceeded, device functionality
+should not be assumed, damage may occur and reliability may be affected.
+
+
+THERMAL CHARACTERISTICS
+                                     Characteristic                                           Symbol               Value          Unit
+ Thermal Resistance, Junction−to−Lead (Note 1)                                                  Rtjl                26           °C/W
+ Thermal Resistance, Junction−to−Lead (Note 2)                                                  Rtjl                21
+ Thermal Resistance, Junction−to−Ambient (Note 1)                                               Rtja                325
+ Thermal Resistance, Junction−to−Ambient (Note 2)                                               Rtja                82
+1. Mounted with minimum recommended pad size, PC Board FR4.
+2. Mounted with 1 in. copper pad (Cu area 700 mm2).
+
+
+ELECTRICAL CHARACTERISTICS
+                            Characteristic                                  Symbol                       Value                    Unit
+ Maximum Instantaneous Forward Voltage (Note 3), See Figure 2                  VF            TJ = 25°C           TJ = 85°C         V
+   (IF = 0.1 A)                                                                                0.36                0.30
+   (IF = 1.0 A)                                                                                0.55                0.515
+   (IF = 3.0 A)                                                                                0.85                0.88
+ Maximum Instantaneous Reverse Current (Note 3), See Figure 4                   IR           TJ = 25°C           TJ = 85°C        mA
+   (VR = 40 V)                                                                                 0.5                  25
+   (VR = 20 V)                                                                                 0.15                 18
+Product parametric performance is indicated in the Electrical Characteristics for the listed test conditions, unless otherwise noted. Product
+performance may not be indicated by the Electrical Characteristics if operated under different conditions.
+3. Pulse Test: Pulse Width ≤ 250 ms, Duty Cycle ≤ 2%.
+
+
+
+
+                                                           www.onsemi.com
+                                                                     2
+                                                                                           MBR140SF, NRVB140SF, SNRVB140SF
+
+
+
+
+iF, INSTANTANEOUS FORWARD CURRENT (AMPS)                                                                                                     IF, INSTANTANEOUS FORWARD CURRENT (AMPS)
+                                                                                                                                    100
+                                           10                                                                                                                                              10
+
+
+
+
+                                           1.0         TJ = 125°C                                                                                                                          1.0
+                                                                                                                                                                                                            TJ = 125°C
+                                                  TJ = 85°C
+                                                                                     TJ = 25°C
+                                                                                                                                                                                                   TJ = 85°C                       TJ = 25°C
+                                                                          TJ = −40°C
+
+
+                                           0.1                                                                                                                                             0.1
+                                                 0.1          0.3              0.5              0.7             0.9                                                                              0.1            0.3                0.5             0.7          0.9
+                                                  vF, INSTANTANEOUS FORWARD VOLTAGE (VOLTS)                                                                                                       VF, MAXIMUM INSTANTANEOUS FORWARD VOLTAGE
+                                                                                                                                                                                                                     (VOLTS)
+                                                          Figure 1. Typical Forward Voltage                                                                                                               Figure 2. Maximum Forward Voltage
+
+
+
+
+                                                                                                                            IR, MAXIMUM REVERSE CURRENT (AMPS)
+                             100E−3                                                                                                                              1.0E+0
+
+
+
+
+IR, REVERSE CURRENT (AMPS)
+                                                                                    TJ = 125°C
+                                           10E−3                                                                                                         100E−3
+
+                                                                                                                                                                                                                                 TJ = 85°C
+                                                                                    TJ = 85°C
+                                     1.0E−3                                                                                                                              10E−3
+
+
+                             100E−6                                                                                                                              1.0E−3
+                                                                                    TJ = 25°C                                                                                                                                    TJ = 25°C
+                                           10E−6                                                                                                         100E−6
+
+
+                                     1.0E−6                                                                                                                              10E−6
+                                                   0                10                 20                  30              40                                                                     0                  10              20             30           40
+                                                                VR, REVERSE VOLTAGE (VOLTS)                                                                                                                     VR, REVERSE VOLTAGE (VOLTS)
+
+                                                              Figure 3. Typical Reverse Current                                                                                                            Figure 4. Maximum Reverse Current
+
+
+                                           1.8                                                                                                                                              1.0
+
+
+
+
+     IO, AVERAGE FORWARD CURRENT (AMPS)                                                                                                           PFO, AVERAGE POWER DISSIPATION (WATTS)
+                                                                          dc                               freq = 20 kHz
+                                           1.6                                                                                                                                              0.9
+                                                                                                                                                                                                                                          Ipk/Io = p SQUARE
+                                           1.4                                                                                                                                              0.8                                                                 dc
+                                                                                                                                                                                                                                 Ipk/Io = 5           WAVE
+                                                                     SQUARE                                                                                                                                      Ipk/Io = 10
+                                           1.2                                                                                                                                              0.7
+                                                                      WAVE
+                                                                                                                                                                                            0.6        Ipk/Io = 20
+                                             1
+                                                                     Ipk/Io = p                                                                                                             0.5
+                                           0.8
+                                                                     Ipk/Io = 5                                                                                                             0.4
+                                           0.6
+                                                                                                                                                                                            0.3
+                                                                     Ipk/Io = 10
+                                           0.4                                                                                                                                              0.2
+                                                                     Ipk/Io = 20
+                                           0.2                                                                                                                                              0.1
+                                             0                                                                                                                                               0
+                                                  25 35       45     55        65     75    85        95    105 115 125                                                                           0       0.2        0.4   0.6      0.8      1.0    1.2   1.4    1.6
+                                                                   TL, LEAD TEMPERATURE (°C)                                                                                                              IO, AVERAGE FORWARD CURRENT (AMPS)
+
+                                                                   Figure 5. Current Derating                                                                                                             Figure 6. Forward Power Dissipation
+
+
+
+
+                                                                                                                  www.onsemi.com
+                                                                                                                            3
+                                                                              MBR140SF, NRVB140SF, SNRVB140SF
+
+                                     1000                                                                                             125
+                                                                                                                                                                              RqJA = 25.6°C/W
+                                                                                                                                      115
+
+
+
+                                                                                                              TJ, DERATED OPERATING
+                                                                                                                                                                   130°C/W
+
+
+
+
+      C, CAPACITANCE (pF)
+                                                                                      TJ = 25°C                                       105
+                                                                                                                                                  324.9°C/W
+                                                                                                                                      95
+                                     100
+
+
+
+                                                                                                                 TEMPERATURE (°C)
+                                                                                                                                      85
+                                                                                                                                                               235°C/W
+                                                                                                                                      75
+
+                                                                                                                                      65
+
+                                      10                                                                                              55
+                                             0    5    10          15    20      25      30       35     40                                 0       5     10      15     20       25     30        35    40
+                                                      VR, REVERSE VOLTAGE (VOLTS)                                                                       VR, DC REVERSE VOLTAGE (VOLTS)
+
+                                                            Figure 7. Capacitance                                                                 Figure 8. Typical Operating Temperature
+                                                                                                                                                                  Derating*
+
+
+                                        * Reverse power dissipation and the possibility of thermal runaway must be considered when operating this device under any re-
+                                        verse voltage conditions. Calculations of TJ therefore must include forward and reverse power effects. The allowable operating
+                                        TJ may be calculated from the equation:        TJ = TJmax − r(t)(Pf + Pr) where
+                                                                                       r(t) = thermal impedance under given conditions,
+                                                                                       Pf = forward power dissipation, and
+                                                                                       Pr = reverse power dissipation
+                                        This graph displays the derated allowable TJ due to reverse bias under DC conditions only and is calculated as TJ = TJmax − r(t)Pr,
+                                        where r(t) = Rthja. For other power applications further calculations must be performed.
+
+
+
+                                     1000
+
+
+
+
+r(t), TRANSIENT THERMAL RESISTANCE
+                                                            D = 0.5
+                                      100                    0.2
+                                                             0.1
+                                                            0.05
+                                       10                                                                                                                                      P(pk)
+                                                            0.01
+                                                                                                                                                                                         t1
+                                                                                                                                                                                              t2
+                                        1                                                                                                                                       DUTY CYCLE, D = t1/t2
+                                                                   SINGLE PULSE
+                                                                                              Test Type > Min Pad < Die Size 38x38 @ 75% mils                                     qJA = 321.8 °C/W
+                                       0.1
+                                             0.000001 0.00001           0.0001         0.001            0.01                                0.1               1          10              100            1000
+                                                                                                       t1, TIME (sec)
+                                                                                          Figure 9. Thermal Response
+
+
+
+
+                                                                                                  www.onsemi.com
+                                                                                                                  4
+                                                                                                                   MECHANICAL CASE OUTLINE
+                                                                                                                                                   PACKAGE DIMENSIONS
+
+
+
+                                                                        SOD−123−2 1.65x2.70x0.90
+                                                                              CASE 498
+                                                                               ISSUE E
+                                                                                                                                                                DATE 22 AUG 2023
+
+
+
+
+                             GENERIC
+                         MARKING DIAGRAM*
+
+                                        XXXMG
+                                          G
+
+
+                        XXX = Specific Device Code
+                        M = Date Code
+                        G      = Pb−Free Package
+              (Note: Microdot may be in either location)
+            *This information is generic. Please refer to
+             device data sheet for actual part marking.
+             Pb−Free indicator, “G” or microdot “G”, may
+             or may not be present. Some products may
+             not follow the Generic Marking.
+
+
+                                                                                         Electronic versions are uncontrolled except when accessed directly from the Document Repository.
+ DOCUMENT NUMBER:                          98AON11184D                                   Printed versions are uncontrolled except when stamped “CONTROLLED COPY” in red.
+
+             DESCRIPTION:                  SOD−123−2 1.65x2.70x0.90                                                                                                    PAGE 1 OF 1
+
+ onsemi and               are trademarks of Semiconductor Components Industries, LLC dba onsemi or its subsidiaries in the United States and/or other countries. onsemi reserves
+ the right to make changes without further notice to any products herein. onsemi makes no warranty, representation or guarantee regarding the suitability of its products for any particular
+ purpose, nor does onsemi assume any liability arising out of the application or use of any product or circuit, and specifically disclaims any and all liability, including without limitation
+ special, consequential or incidental damages. onsemi does not convey any license under its patent rights nor the rights of others.
+
+
+
+© Semiconductor Components Industries, LLC, 2019                                                                                                                       www.onsemi.com
+ onsemi,                , and other names, marks, and brands are registered and/or common law trademarks of Semiconductor Components Industries, LLC dba “onsemi” or its affiliates
+ and/or subsidiaries in the United States and/or other countries. onsemi owns the rights to a number of patents, trademarks, copyrights, trade secrets, and other intellectual property.
+ A listing of onsemi’s product/patent coverage may be accessed at www.onsemi.com/site/pdf/Patent−Marking.pdf. onsemi reserves the right to make changes at any time to any
+ products or information herein, without notice. The information herein is provided “as−is” and onsemi makes no warranty, representation or guarantee regarding the accuracy of the
+ information, product features, availability, functionality, or suitability of its products for any particular purpose, nor does onsemi assume any liability arising out of the application or use
+ of any product or circuit, and specifically disclaims any and all liability, including without limitation special, consequential or incidental damages. Buyer is responsible for its products
+ and applications using onsemi products, including compliance with all laws, regulations and safety requirements or standards, regardless of any support or applications information
+ provided by onsemi. “Typical” parameters which may be provided in onsemi data sheets and/or specifications can and do vary in different applications and actual performance may
+ vary over time. All operating parameters, including “Typicals” must be validated for each customer application by customer’s technical experts. onsemi does not convey any license
+ under any of its intellectual property rights nor the rights of others. onsemi products are not designed, intended, or authorized for use as a critical component in life support systems
+ or any FDA Class 3 medical devices or medical devices with a same or similar classification in a foreign jurisdiction or any devices intended for implantation in the human body. Should
+ Buyer purchase or use onsemi products for any such unintended or unauthorized application, Buyer shall indemnify and hold onsemi and its officers, employees, subsidiaries, affiliates,
+ and distributors harmless against all claims, costs, damages, and expenses, and reasonable attorney fees arising out of, directly or indirectly, any claim of personal injury or death
+ associated with such unintended or unauthorized use, even if such claim alleges that onsemi was negligent regarding the design or manufacture of the part. onsemi is an Equal
+ Opportunity/Affirmative Action Employer. This literature is subject to all applicable copyright laws and is not for resale in any manner.
+
+
+ADDITIONAL INFORMATION
+    TECHNICAL PUBLICATIONS:                                                                               ONLINE SUPPORT: www.onsemi.com/support
+    Technical Library: www.onsemi.com/design/resources/technical−documentation                            For additional information, please contact your local Sales Representative at
+    onsemi Website: www.onsemi.com                                                                        www.onsemi.com/support/sales
+
+
+
+
+

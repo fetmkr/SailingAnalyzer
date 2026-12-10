@@ -1,0 +1,10 @@
+{
+  "origin": "Installed official KiCad 10.0.8 3D library; unmodified STEP sources retained here",
+  "license": "KiCad library CC-BY-SA 4.0 with exception; see libs/KiCad-library-LICENSE.md",
+  "models": {
+    "SOIC-8_3.9x4.9mm_P1.27mm.step": "Microchip_SOIC-8_SN_ManufacturerLand",
+    "SOT-23.step": "Nexperia_SOT23_ADC_Reflow"
+  },
+  "orientation": "same top-view pin1 as footprint; scale1 offset0 rotation0",
+  "scope": "Nominal package envelope, not manufacturer-certified STEP"
+}

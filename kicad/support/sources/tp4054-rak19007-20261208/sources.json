@@ -1,0 +1,32 @@
+{
+  "date": "2026-12-08",
+  "rak_primary": "https://docs.rakwireless.com/product-categories/wisblock/rak19007/datasheet/#schematic-diagram",
+  "rak_schematic_image": "https://images.docs.rakwireless.com/wisblock/rak19007/datasheet/power-schematic.png",
+  "sources": [
+    {
+      "file": "tp4054.pdf",
+      "url": "https://www.toppwr.com/uploadfile/file/20240913/66e3d01d4c944.pdf",
+      "sha256": "331539a57bd9da0f5cee8686e6d393026c05c844c2c147c6a9eee7b28dd4fc4e"
+    },
+    {
+      "file": "nce40p05y.pdf",
+      "url": "https://datasheet.lcsc.com/datasheet/pdf/ff5ed0486e5f3a30c4a33ebf7b671177.pdf",
+      "sha256": "6cc604ba074d51b82da30d86e849fea655a0b143f29b91639a2fc671ad2e068e"
+    },
+    {
+      "file": "mbr140sf.pdf",
+      "url": "https://www.onsemi.com/pdf/datasheet/mbr140sft1-d.pdf",
+      "sha256": "72ff7a6826038adbd8d34b703c3b9868a6bb98aed045d647f841390db72c197b"
+    },
+    {
+      "file": "lbzt52b5v6.pdf",
+      "url": "https://datasheet.lcsc.com/datasheet/pdf/ac30f188bb4295e1484496c67cb1b54d.pdf",
+      "sha256": "72a9086845694b648928fe5670878a695e811fa9ac577bf701ebaede204cf36f"
+    },
+    {
+      "file": "RAK19007-reference.pdf",
+      "url": "https://anxq.hu/custom/anxq/image/data/srattached/a680ee4d15f2ba7c2ada0bb406e2d85d_RAK19007_DataSH.pdf",
+      "sha256": "ff2d44c62c9d561fbf771992cbcb4f77cba825ca78a816aec23b87f4bed4b4c4"
+    }
+  ]
+}

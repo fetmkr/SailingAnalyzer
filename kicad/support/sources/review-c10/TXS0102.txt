@@ -1,0 +1,2347 @@
+                                                                                                                                  TXS0102
+                                                                                         SCES640L – JANUARY 2007 – REVISED JANUARY 2026
+
+    TXS0102 2-Bit Bidirectional Voltage-Level Translator for Open-Drain and Push-Pull
+                                       Applications
+1 Features                                                              3 Description
+•   No direction-control signal needed                                  This two-bit non-inverting translator is a bidirectional
+•   Maximum data rates:                                                 voltage-level translator and can be used to establish
+    – 24Mbps (push pull)                                                digital switching compatibility between mixed-voltage
+    – 2Mbps (open drain)                                                systems. It uses two separate configurable power-
+•   Available in the Texas Instruments NanoStar™                        supply rails, with the A ports supporting operating
+    integrated circuit package                                          voltages from 1.65V to 3.6V while it tracks the VCCA
+•   1.65V to 3.6V on A port and 2.3V to 5.5V on B port                  supply, and the B ports supporting operating voltages
+    (VCCA ≤ VCCB)                                                       from 2.3V to 5.5V while it tracks the VCCB supply.
+•   VCC isolation feature: if either VCC input is at GND,               This allows the support of both lower and higher logic
+    both ports are in the High-Impedance state                          signal levels while providing bidirectional translation
+•   No power-supply sequencing required: either VCCA                    capabilities between any of the 1.8V, 2.5V, 3.3V, and
+    or VCCB can be ramped first                                         5V voltage nodes.
+•   Ioff supports partial-power-down mode operation                     When the output-enable (OE) input is low, all I/Os
+•   Latch-up performance exceeds 100mA per JESD                         are placed in the high-impedance state, which
+    78, Class II                                                        significantly reduces the power-supply quiescent
+•   ESD protection exceeds JESD 22:                                     current consumption.
+    – A port:
+         • 2500V Human-Body Model (A114-B)                              To put the device in the high-impedance state during
+         • 250V Machine Model (A115-A)                                  power up or power down, tie OE to GND through
+         • 1500V Charged-Device Model (C101)                            a pulldown resistor; the current-sourcing capability
+    – B port:                                                           of the driver determines the minimum value of the
+                                                                        resistor.
+         • 8kV Human-Body Model (A114-B)
+         • 250V Machine Model (A115-A)                                                         Package Information
+         • 1500V Charged-Device Model (C101)                                  PART NUMBER         PACKAGE(1)         PACKAGE SIZE(2)
+                                                                                                 DCT (SSOP, 8)    2.95mm × 4mm
+2 Applications
+                                                                                                 DCU (VSSOP, 8) 2mm × 3.1mm
+•   I2C / SMBus                                                                                  DQE (X2SON, 8) 1.4mm × 1mm
+•   UART                                                                TXS0102
+                                                                                                 DQM (SON, 8)     1.8mm × 1.2mm
+•   GPIO
+                                                                                                 YZP (DSBGA, 8) 1.9mm x 0.9mm
+                                                                                                 DTT (DSBGA, 8) 1.95mm × 1mm
+
+                                                                        (1)    For more information, see Section 11
+                                                                        (2)    The package size (length × width) is a nominal value and
+                                                                               includes pins, where applicable.
+
+                                               VCCA                                     VCCB
+
+
+
+
+                                  Processor                                                       Peripheral
+
+
+
+
+                                      Typical Application Block Diagram for TXS0102
+
+
+
+
+      An IMPORTANT NOTICE at the end of this data sheet addresses availability, warranty, changes, use in safety-critical applications,
+      intellectual property matters and other important disclaimers. PRODUCTION DATA.
+TXS0102
+SCES640L – JANUARY 2007 – REVISED JANUARY 2026                                                                                                                   www.ti.com
+
+
+                                                                        Table of Contents
+1 Features............................................................................1     7.1 Overview................................................................... 15
+2 Applications..................................................................... 1       7.2 Functional Block Diagram......................................... 15
+3 Description.......................................................................1       7.3 Feature Description...................................................16
+4 Pin Configuration and Functions...................................3                       7.4 Device Functional Modes..........................................17
+5 Specifications.................................................................. 4      8 Application and Implementation.................................. 18
+  5.1 Absolute Maximum Ratings........................................ 4                    8.1 Application Information............................................. 18
+  5.2 ESD Ratings............................................................... 4          8.2 Typical Application.................................................... 18
+  5.3 Recommended Operating Conditions.........................5                            8.3 Power Supply Recommendations.............................19
+  5.4 Thermal Information....................................................5              8.4 Layout....................................................................... 20
+  5.5 Electrical Characteristics.............................................6            9 Device and Documentation Support............................21
+  5.6 Switching Characteristics, VCCA = 1.8 ± 0.15V........... 7                            9.1 Documentation Support............................................ 21
+  5.7 Switching Characteristics, VCCA = 2.5 ± 0.2V............. 8                           9.2 Receiving Notification of Documentation Updates....21
+  5.8 Switching Characteristics, VCCA = 3.3 ± 0.3V............. 9                           9.3 Support Resources................................................... 21
+  5.9 Switching Characteristics: Tsk, TMAX ........................10                       9.4 Trademarks............................................................... 21
+  5.10 Operating Characteristics: VCCA = 1.5V to 3.3V,                                      9.5 Electrostatic Discharge Caution................................21
+    VCCB = 1.5V to 3.3V..................................................... 11             9.6 Glossary....................................................................21
+  5.11 Typical Characteristics............................................ 12             10 Revision History.......................................................... 22
+6 Parameter Measurement Information.......................... 13                          11 Mechanical, Packaging, and Orderable
+7 Detailed Description......................................................15              Information.................................................................... 22
+
+
+
+
+2       Submit Document Feedback                                                                                         Copyright © 2026 Texas Instruments Incorporated
+
+                                                                      Product Folder Links: TXS0102
+                                                                                                                                        TXS0102
+www.ti.com                                                                                   SCES640L – JANUARY 2007 – REVISED JANUARY 2026
+
+
+4 Pin Configuration and Functions
+
+                            A2     D1 4 5 D2   A1
+                                                                                             B2      1                   8    B1
+                          VCCA     C1 3 6 C2   OE
+                          GND      B1 2 7 B2   VCCB                                       GND        2                   7    VCCB
+                            B2     A1 1 8 A2   B1                                         VCCA       3                   6    OE
+      Figure 4-1. YZP Package, 8-Pin DSBGA (Bottom                                           A2      4                   5    A1
+                          View)
+                                                                                       Figure 4-2. DCT or DCU Package,
+                                                                                      8-Pin SSOP and VSSOP (Top View)
+                            VCCA       1   8 VCCB                                                        B2   1    8   B1
+                             A1        2   7 B1                                                     GND       2    7   VCCB
+                             A2        3   6 B2
+
+                           GND         4   5 OE
+                                                                                                     VCCA     3    6   OE
+                                                                                                         A2   4    5   A1
+              Figure 4-3. DQE or DQM Package,
+                   8-Pin X2SON (Top View)                                    Figure 4-4. DTT Package, 8-Pin SOP (Top View)
+
+                                                         Table 4-1. Pin Functions
+                           PIN
+                                 NO.
+                                                         TYPE(1)                                  DESCRIPTION
+ NAME        DCT, DCU,
+                            DQE, DQM              YZP
+               DTT
+ A1               5                2                D2      I/O    Input/output A. Referenced to VCCA.
+ A2               4                3                D1      I/O    Input/output A. Referenced to VCCA.
+ B1               8                7                A2      I/O    Input/output B. Referenced to VCCB.
+ B2               1                6                A1      I/O    Input/output B. Referenced to VCCB.
+ GND              2                4                B1      —      Ground
+                                                                   Output enable (active High). Pull OE low to place all outputs in 3-state
+ OE               6                5                C2       I
+                                                                   mode. Referenced to VCCA.
+ VCCA             3                1                C1      P      A-port supply voltage. 1.65V ≤ VCCA ≤ 3.6V and VCCA ≤ VCCB
+ VCCB             7                8                B2      P      B-port supply voltage. 2.3V ≤ VCCB ≤ 5.5V
+
+(1)     I = input, O = output, I/O = input and output, P = power
+
+
+
+
+Copyright © 2026 Texas Instruments Incorporated                                                                   Submit Document Feedback    3
+                                                          Product Folder Links: TXS0102
+TXS0102
+SCES640L – JANUARY 2007 – REVISED JANUARY 2026                                                                                         www.ti.com
+
+5 Specifications
+5.1 Absolute Maximum Ratings
+over operating free-air temperature range (unless otherwise noted)(1)
+                                                                                                                         MIN         MAX UNIT
+    VCCA         Supply voltage A                                                                                        –0.5          4.6       V
+    VCCB         Supply voltage B                                                                                        –0.5          6.5       V
+                                                                                         A Port                          –0.5          4.6
+    VI           Input Voltage(2)                                                                                                                V
+                                                                                         B Port                          –0.5          6.5
+
+                 Voltage applied to any output in the high-impedance or power-off        A Port                          –0.5          4.6
+    VO                                                                                                                                           V
+                 state(2)                                                                B Port                          –0.5          6.5
+                                                                                         A Port                          –0.5 VCCA + 0.5
+    VO           Voltage applied to any output in the high or low state(2) (3)                                                                   V
+                                                                                         B Port                          –0.5 VCCB + 0.5
+    IIK          Input clamp current                                                     VI < 0                                       –50     mA
+    IOK          Output clamp current                                                    VO < 0                                       –50     mA
+    IO           Continuous output current                                                                                            ±50     mA
+                 Continuous current through VCC or GND                                                                               ±100     mA
+    Tj           Junction Temperature                                                                                                 150        °C
+    Tstg         Storage temperature                                                                                     –65          150        °C
+
+(1)        Stresses beyond those listed under Section 5.1 may cause permanent damage to the device. These are stress ratings only, which
+           do not imply functional operation of the device at these or any other conditions beyond those indicated under Section 5.3 Exposure
+           beyond the limits listed in Section 5.3 may affect device reliability.
+(2)        The input voltage and output negative-voltage ratings may be exceeded if the input and output current ratings are observed.
+(3)        The output positive-voltage rating may be exceeded up to 6.5V maximum if the output current rating is observed.
+
+
+5.2 ESD Ratings
+                                                                                                                            VALUE         UNIT
+                                                                                                       A Port               ±2500
+                                       Human body model (HBM), per ANSI/ESDA/JEDEC JS-001
+              Electrostatic                                                                            B Port               ±8000
+    V(ESD)                                                                                                                                   V
+              discharge                                                                                A Port               ±1500
+                                       Charged device model (CDM), per ANSI/ESDA/JEDEC JS-002
+                                                                                                       B Port               ±1500
+
+
+
+
+4          Submit Document Feedback                                                                   Copyright © 2026 Texas Instruments Incorporated
+
+                                                             Product Folder Links: TXS0102
+                                                                                                                                                  TXS0102
+www.ti.com                                                                                      SCES640L – JANUARY 2007 – REVISED JANUARY 2026
+
+
+5.3 Recommended Operating Conditions
+over operating free-air temperature range (unless otherwise noted) (1) (2) (3) (4) (5)
+                                                                                    VCCA               VCCB                  MIN        MAX        UNIT
+ VCCA          Supply voltage A                                                                                             1.65            3.6     V
+ VCCB          Supply voltage B                                                                                               2.3           5.5     V
+                                                                                1.65V to
+                                                                                                                     VCCI - 0.2            VCCI
+                                                         A-port I/O's           1.95V
+                                                                                2.3V to 3.6V                         VCCI - 0.4            VCCI
+ VIH           High-level input voltage                                                            2.3V to 5.5V                                     V
+                                                         B-port I/O's           1.65V to 3.6V                        VCCI - 0.4            VCCI
+                                                                                                                           VCCA x
+                                                         OE Input               1.65V to 3.6V                                               5.5
+                                                                                                                             0.65
+                                                         A-port I/O's                                                          0           0.15
+                                                         B-port I/O's                                                          0           0.15
+ VIL           Low-level input voltage                                          1.65V to 3.6V 2.3V to 5.5V                                          V
+                                                                                                                                      VCCA x
+                                                         OE Input                                                              0
+                                                                                                                                        0.35
+                                                         A-port I/O's                                                                        10    ns/V
+ Δt/Δv         Input transition rise and fall time       B-port I/O's           1.65V to 3.6V 2.3V to 5.5V                                   10    ns/V
+                                                         OE Input                                                                            10    ns/V
+ TA            Operating free-air temperature                                                                                –40             85     °C
+
+(1)     VCCI is the VCC associated with the input port.
+(2)     VCCO is the VCC associated with the output port.
+(3)     The maximum VIL value is provided to ensure that a valid VOL is maintaned. The VOL value is VIL plus the voltage drop across the
+        pass-gate transistor.
+(4)     VCCA must be less than or equal to VCCB , and VCCA must not exceed 3.6V.
+(5)     All unused inputs of the device must be held at VCC or GND to ensure proper device operation. Refer to the TI application note,
+        Implications of Slow or Floating CMOS Inputs.
+
+
+5.4 Thermal Information
+                                                                                    TXS0102
+          THERMAL METRIC(1)                      DCU         DQE         DCT                DTT                    YZP              DQM            UNIT
+                                                8 PINS      8 PINS      8 PINS             8 PINS                 8 PINS            8 PINS
+              Junction-to-ambient
+ RθJA                                           239.8       229.6       168.5              219.8                  105.8             212.8          °C/W
+              thermal resistance
+              Junction-to-case (top)
+ RθJC(top)                                        88.5       89.1        84.6              139.0                   1.6               84.2          °C/W
+              thermal resistance
+              Junction-to-board thermal
+ RθJB                                           151.6       128.0        96.1              122.3                   10.8             118.1          °C/W
+              resistance
+              Junction-to-top
+ YJT                                              30.9        2.8        15.1               17.5                   3.1               2.8           °C/W
+              characterization parameter
+              Junction-to-board
+ YJB                                            150.5       127.7        94.7              122.2                   10.8             117.8          °C/W
+              characterization parameter
+ Rθ           Junction-to-case (bottom)
+                                                  N/A        N/A         N/A                N/A                    N/A               N/A           °C/W
+ JC(bottom)   thermal resistance
+
+(1)     For more information about traditional and new thermal metrics, see the Semiconductor and IC Package Thermal Metrics application
+        note.
+
+
+
+
+Copyright © 2026 Texas Instruments Incorporated                                                                    Submit Document Feedback               5
+                                                           Product Folder Links: TXS0102
+TXS0102
+SCES640L – JANUARY 2007 – REVISED JANUARY 2026                                                                                       www.ti.com
+
+5.5 Electrical Characteristics
+over operating free-air temperature range (unless otherwise noted)(1) (2)             (3)
+
+                                                                                             Operating free-air temperature (TA)
+             PARAMETER              TEST CONDITIONS             VCCA           VCCB               25°C               –40°C to 85°C         UNIT
+                                                                                            MIN    TYP    MAX      MIN     TYP     MAX
+               Port A output      IOH = –20uA                                                                     VCCA
+    VOHA                                                 1.65V to 3.6V 2.3V to 5.5V
+               high voltage        VIB ≥ VCCB - 0.4V                                                              x 0.67
+               Port A output      IOL = 1mA
+    VOLA                                                 1.65V to 3.6V 2.3V to 5.5V                                                  0.4
+               low voltage        VIB ≤ 0.15V
+                                                                                                                                             V
+               Port B output      IOH = –20uA                                                                     VCCB
+    VOHB                                                 1.65V to 3.6V 2.3V to 5.5V
+               high voltage        VIB ≥ VCCB - 0.4V                                                              x 0.67
+               Port B output      IOL = 1mA
+    VOLB                                                 1.65V to 3.6V 2.3V to 5.5V                                                  0.4
+               low voltage        VIB ≤ 0.15V
+               Input leakage      OE
+    II                                                   1.65V to 3.6V 2.3V to 5.5V                         ±1                        ±2
+               current            VI = VCC or GND
+               Partial power
+                                  A port                 0V             0V to 5.5V                          ±1                        ±2    µA
+               down current
+    Ioff
+               Partial power
+                                  B port                 0V to 3.6V     0V                                  ±1                        ±2
+               down current
+                                  A or B Port:
+               Tri-state output   VI = VCCI or GND
+    IOZ                                                  1.65V to 3.6V 2.3V to 5.5V          –1               1      –2                2    µA
+               current            VO = VCCO or GND
+                                  OE = GND
+               VCCA supply        VI = VCCI or GND
+    ICCA                                                 1.65V to VCCB 2.3V to 5.5V                                                  2.4    µA
+               current            IO = 0
+               VCCA supply        VI = VCCI or GND
+    ICCA                                                 3.6V           0V                                                           2.2    µA
+               current            IO = 0
+               VCCA supply        VI = VCCI or GND
+    ICCA                                                 0V             5.5V                                         –2                     µA
+               current            IO = 0
+               VCCB supply        VI = VCCI or GND
+    ICCB                                                 1.65V to VCCB 2.3V to 5.5V                                                   12    µA
+               current            IO = 0
+               VCCB supply        VI = VCCI or GND
+    ICCB                                                 3.6V           0V                                           –1                     µA
+               current            IO = 0
+               VCCB supply        VI = VCCI or GND
+    ICCB                                                 0V             5.5V                                                           3    µA
+               current            IO = 0
+    ICCA +     Combined           VI = VCCI or GND
+                                                         1.65V to VCCB 2.3V to 5.5V                                                 14.4    µA
+    ICCB       supply current     IO = 0
+               Input
+    Ci                            OE                     3.3V           3.3V                        2.5                              3.5    pF
+               Capacitance
+               Input-to-output
+    Cio        internal           A or B port            3.3V           3.3V                        10                                      pF
+               capacitance
+               Input-to-output
+    Cio        internal           A port                 3.3V           3.3V                         5                         6            pF
+               capacitance
+               Input-to-output
+    Cio        internal           B port                 3.3V           3.3V                         6                       7.5            pF
+               capacitance
+
+(1)        VCCI is the VCC associated with the input port
+(2)        VCCA must be less than or equal to VCCB, and VCCA must not exceed 3.6V.
+(3)        VCCO is the VCC associated with the output port
+
+
+
+
+6          Submit Document Feedback                                                                 Copyright © 2026 Texas Instruments Incorporated
+
+                                                         Product Folder Links: TXS0102
+                                                                                                                                        TXS0102
+www.ti.com                                                                                   SCES640L – JANUARY 2007 – REVISED JANUARY 2026
+
+
+5.6 Switching Characteristics, VCCA = 1.8 ± 0.15V
+                                                                                           B-Port Supply Voltage (VCCB)
+        PARAMETER           FROM         TO       TEST CONDITIONS               2.5 ± 0.2V           3.3 ± 0.3V           5.0 ± 0.5V         UNIT
+                                                                             MIN TYP       MAX MIN TYP        MAX MIN TYP          MAX
+        Propagation
+ tPHL   Delay (Hight-to-   A         B        Push-Pull      -40°C to 85°C                   5.3                  5.4                  6.8    ns
+        Low)
+      Propagation
+ tPHL Delay (Hight-to-     A         B        Open-Drain     -40°C to 85°C    2.3            8.8   2.4            9.6   2.6             10    ns
+      Low)
+      Propagation
+ tPLH Delay (Low-to-       A         B        Push-Pull      -40°C to 85°C                   6.8                  7.1                  7.5    ns
+      High)
+      Propagation
+ tPLH Delay (Low-to-       A         B        Open-Drain     -40°C to 85°C     45            260   36             208   27             198    ns
+      High)
+      Propagation
+ tPHL Delay (Hight-to-     B         A        Push-Pull      -40°C to 85°C                   4.4                  4.5                  4.7    ns
+      Low)
+      Propagation
+ tPHL Delay (Hight-to-     B         A        Open-Drain     -40°C to 85°C    1.9            5.3   1.1            4.4   1.2              4    ns
+      Low)
+      Propagation
+ tPLH Delay (Low-to-       B         A        Push-Pull      -40°C to 85°C                   5.3                  4.5                  0.5    ns
+      High)
+      Propagation
+ tPLH Delay (Low-to-       B         A        Open-Drain     -40°C to 85°C     45            175   36             140   27             102    ns
+      High)
+ ten    Enable Time        OE        A or B                  -40°C to 85°C                   200                  200                  200    ns
+ tdis   Disable Time       OE        A or B                  -40°C to 85°C                   200                  200                  200    ns
+ trA    Ouput Rise Time B            A        Push-Pull      -40°C to 85°C    3.2            9.5   2.3            9.3    2             7.6    ns
+ trA    Ouput Rise Time B            A        Open-Drain     -40°C to 85°C     38            165   30             132   22              95    ns
+ trB    Ouput Rise Time A            B        Push-Pull      -40°C to 85°C      4          10.8    2.7            9.1   2.7            7.6    ns
+ trB    Ouput Rise Time A            B        Open-Drain     -40°C to 85°C     34            145   23             106   10              58    ns
+ tfA    Output Fall Time B           A        Push-Pull      -40°C to 85°C      2            5.9   1.9              6   1.7        13.3       ns
+ tfA    Output Fall Time B           A        Open-Drain     -40°C to 85°C    4.4            6.9   4.3            6.4   4.2            6.1    ns
+ tfB    Output Fall Time A           B        Push-Pull      -40°C to 85°C    2.9          13.8    2.8        16.2      2.8        16.2       ns
+ tfB    Output Fall Time A           B        Open-Drain     -40°C to 85°C    6.9          13.8    7.5        16.2       7         16.2       ns
+
+
+
+
+Copyright © 2026 Texas Instruments Incorporated                                                             Submit Document Feedback                7
+                                                           Product Folder Links: TXS0102
+TXS0102
+SCES640L – JANUARY 2007 – REVISED JANUARY 2026                                                                                         www.ti.com
+
+5.7 Switching Characteristics, VCCA = 2.5 ± 0.2V
+                                                                                           B-Port Supply Voltage (VCCB)
+           PARAMETER          FROM       TO       TEST CONDITIONS               2.5 ± 0.2V           3.3 ± 0.3V           5.0 ± 0.5V         UNIT
+                                                                             MIN TYP       MAX MIN TYP         MAX MIN TYP          MAX
+           Propagation
+    tPHL   Delay (Hight-to-   A      B        Push-Pull      -40°C to 85°C                   3.2                  3.7                  3.8    ns
+           Low)
+         Propagation
+    tPHL Delay (Hight-to-     A      B        Open-Drain     -40°C to 85°C    1.7            6.3    2               6   2.1            5.8    ns
+         Low)
+         Propagation
+    tPLH Delay (Low-to-       A      B        Push-Pull      -40°C to 85°C                   3.5                  4.1                  4.4    ns
+         High)
+         Propagation
+    tPLH Delay (Low-to-       A      B        Open-Drain     -40°C to 85°C     43            250   36             206   27             190    ns
+         High)
+         Propagation
+    tPHL Delay (Hight-to-     B      A        Push-Pull      -40°C to 85°C                     3                  3.6                  4.3    ns
+         Low)
+         Propagation
+    tPHL Delay (Hight-to-     B      A        Open-Drain     -40°C to 85°C    1.8            4.7   2.6            4.2   1.2              4    ns
+         Low)
+         Propagation
+    tPLH Delay (Low-to-       B      A        Push-Pull      -40°C to 85°C                   2.5                  1.6                    1    ns
+         High)
+         Propagation
+    tPLH Delay (Low-to-       B      A        Open-Drain     -40°C to 85°C     44            170   37             140   27             103    ns
+         High)
+    ten    Enable Time        OE     A or B                  -40°C to 85°C                   200                  200                  200    ns
+    tdis   Disable Time       OE     A or B                  -40°C to 85°C                   200                  200                  200    ns
+    trA    Ouput Rise Time B         A        Push-Pull      -40°C to 85°C    2.8            7.4   2.6            6.6   1.8            5.6    ns
+    trA    Ouput Rise Time B         A        Open-Drain     -40°C to 85°C      3            149   28             121   24              89    ns
+    trB    Ouput Rise Time A         B        Push-Pull      -40°C to 85°C    3.2            8.3   2.9            7.2   2.4            6.1    ns
+    trB    Ouput Rise Time A         B        Open-Drain     -40°C to 85°C     35            151   24             112   12              64    ns
+    tfA    Output Fall Time B        A        Push-Pull      -40°C to 85°C    1.9            5.7   1.9            5.5   1.8            5.3    ns
+    tfA    Output Fall Time B        A        Open-Drain     -40°C to 85°C    4.4            6.9   4.3            6.2   4.2            5.8    ns
+    tfB    Output Fall Time A        B        Push-Pull      -40°C to 85°C    2.2            7.8   2.4            6.7   2.6            6.6    ns
+    tfB    Output Fall Time A        B        Open-Drain     -40°C to 85°C    5.1            8.8   5.4            9.4   5.4          10.4     ns
+
+
+
+
+8          Submit Document Feedback                                                                  Copyright © 2026 Texas Instruments Incorporated
+
+                                                           Product Folder Links: TXS0102
+                                                                                                                                  TXS0102
+www.ti.com                                                                                SCES640L – JANUARY 2007 – REVISED JANUARY 2026
+
+
+5.8 Switching Characteristics, VCCA = 3.3 ± 0.3V
+                                                                                               B-Port Supply Voltage (VCCB)
+        PARAMETER                FROM          TO          TEST CONDITIONS                 3.3 ± 0.3V             5.0 ± 0.5V          UNIT
+                                                                                         MIN    TYP     MAX    MIN    TYP      MAX
+         Propagation Delay
+ tPHL                           A          B        Push-Pull      -40°C to 85°C                         2.4                    3.1    ns
+         (Hight-to-Low)
+         Propagation Delay
+ tPHL                           A          B        Open-Drain     -40°C to 85°C         1.3             4.2    1.4             4.6    ns
+         (Hight-to-Low)
+         Propagation Delay
+ tPLH                           A          B        Push-Pull      -40°C to 85°C                         4.2                    4.4    ns
+         (Low-to-High)
+         Propagation Delay
+ tPLH                           A          B        Open-Drain     -40°C to 85°C          36             204    28             165     ns
+         (Low-to-High)
+         Propagation Delay
+ tPHL                           B          A        Push-Pull      -40°C to 85°C                         2.5                    3.3    ns
+         (Hight-to-Low)
+         Propagation Delay
+ tPHL                           B          A        Open-Drain     -40°C to 85°C           1             124     1              97     ns
+         (Hight-to-Low)
+         Propagation Delay
+ tPLH                           B          A        Push-Pull      -40°C to 85°C                         2.5                    2.6    ns
+         (Low-to-High)
+         Propagation Delay
+ tPLH                           B          A        Open-Drain     -40°C to 85°C           3             139     3             105     ns
+         (Low-to-High)
+ ten     Enable Time            OE         A or B                  -40°C to 85°C                         200                   200     ns
+ tdis    Disable Time           OE         A or B                  -40°C to 85°C                         200                   200     ns
+ trA     Ouput Rise Time        B          A        Push-Pull      -40°C to 85°C         2.3             5.6    1.9             4.8    ns
+ trA     Ouput Rise Time        B          A        Open-Drain     -40°C to 85°C          25             116    19              85     ns
+ trB     Ouput Rise Time        A          B        Push-Pull      -40°C to 85°C         2.5             6.4    2.1             7.4    ns
+ trB     Ouput Rise Time        A          B        Open-Drain     -40°C to 85°C          26             116    14              72     ns
+ tfA     Output Fall Time       B          A        Push-Pull      -40°C to 85°C           2             5.4    1.9              5     ns
+ tfA     Output Fall Time       B          A        Open-Drain     -40°C to 85°C         4.3             6.1    4.2             5.7    ns
+ tfB     Output Fall Time       A          B        Push-Pull      -40°C to 85°C         2.3             7.4    2.4             7.6    ns
+ tfB     Output Fall Time       A          B        Open-Drain     -40°C to 85°C           5             7.6    4.8             8.3    ns
+
+
+
+
+Copyright © 2026 Texas Instruments Incorporated                                                           Submit Document Feedback           9
+                                                         Product Folder Links: TXS0102
+TXS0102
+SCES640L – JANUARY 2007 – REVISED JANUARY 2026                                                                                 www.ti.com
+
+5.9 Switching Characteristics: Tsk, TMAX
+over operating free-air temperature range (unless otherwise noted)
+                                                                                                           Operating free-air
+                                                                                                           temperature (TA)
+      PARAMETER               TEST CONDITIONS                         VCCA               VCCB                                       UNIT
+                                                                                                             -40°C to 125°C
+                                                                                                            MIN     TYP     MAX
+                                                              1.8 ± 0.15V         2.5V ± 0.2V                                 21
+                                                              1.8 ± 0.15V         3.3V ± 0.3V                                 22
+                                                              1.8 ± 0.15V         5V ± 0.5V                                   24
+                                                              2.5V ± 0.2V         2.5V ± 0.2V                                 20
+                                          Push-Pull Driving
+                                                              2.5V ± 0.2V         3.3V ± 0.3V                                 22
+                                                              2.5V ± 0.2V         5V ± 0.5V                                   24
+                                                              3.3V ± 0.3V         3.3V ± 0.3V                                 23
+                     50% Duty Cycle                           3.3V ± 0.3V         5V ± 0.5V                                   24
+ TMAX - Maximum      Input
+                                                              1.8 ± 0.15V         1.8 ± 0.15V                                   2   Mbps
+ Data Rate           One channel
+                     switching                                1.8 ± 0.15V         2.5V ± 0.2V                                   2
+                                                              1.8 ± 0.15V         3.3V ± 0.3V                                   2
+                                                              1.8 ± 0.15V         5V ± 0.5V                                     2
+                                          Open-Drain
+                                                              2.5V ± 0.2V         2.5V ± 0.2V                                   2
+                                          Driving
+                                                              2.5V ± 0.2V         3.3V ± 0.3V                                   2
+                                                              2.5V ± 0.2V         5V ± 0.5V                                     2
+                                                              3.3V ± 0.3V         3.3V ± 0.3V                                   2
+                                                              3.3V ± 0.3V         5V ± 0.5V                                     2
+                                                            1.65V                 2.3V
+                                          Push-Pull Driving to                    to                          20
+                     Pulse Duration, Data                   3.6V                  5.5V
+ tw                                                                                                                                  ns
+                     Inputs                                 1.65V                 2.3V
+                                          Open-Drain
+                                                            to                    to                         500
+                                          Driving
+                                                            3.6V                  5.5V
+                     Skew between any two outputs of the      1.65V               2.3V
+ tsk - Output skew   same package switching in the same       to                  to                                          0.7    ns
+                     direction                                3.6V                5.5V
+
+
+
+
+10     Submit Document Feedback                                                               Copyright © 2026 Texas Instruments Incorporated
+
+                                                  Product Folder Links: TXS0102
+                                                                                                                                  TXS0102
+www.ti.com                                                                              SCES640L – JANUARY 2007 – REVISED JANUARY 2026
+
+
+5.10 Operating Characteristics: VCCA = 1.5V to 3.3V, VCCB = 1.5V to 3.3V
+ TA = 25℃ (1)
+                                                                             Supply Voltage (VCCA = VCCB ,unless otherwise
+                                                                                                noted)
+                   PARAMETER                          TEST CONDITIONS                                                              UNIT
+                                                                                1.8 ± 0.15V         2.5 ± 0.2V     3.3 ± 0.3V
+                                                                                         TYP                TYP            TYP
+                A-port input, B-port output to B:
+                                                                                              4.1            4.2            4.7
+                outputs enabled
+ CpdA (2)
+                B-port input, A-port output to B:   A Port                                    9.0            7.3            7.8
+                outputs enabled                     CL = 0, RL = Open
+                                                                                                                                   pF
+                A-port input, B-port output to B:   f = 10MHz
+                                                    trise = tfall = 1ns                   11.0               9.9            9.2
+                outputs enabled
+ CpdB (3)
+                B-port input, A-port output to B:
+                                                                                              5.6            7.1            7.4
+                outputs enabled
+                A-port input, B-port output to B:
+                                                                                              0.1            0.1            0.1
+                outputs disabled
+ CpdA (2)
+                B-port input, A-port output to B:   B Port                                    0.1            0.1            0.1
+                outputs disabled                    CL = 0, RL = Open
+                                                                                                                                   pF
+                A-port input, B-port output to B:   f = 10MHz
+                                                    trise = tfall = 1ns                       0.2            0.2            0.2
+                outputs disabled
+ CpdB (3)
+                B-port input, A-port output to B:
+                                                                                              0.2            0.2           0.18
+                outputs disabled
+
+(1)    For additional information about how power dissipation capacitance affects power consumption, see the CMOS Power Consumption
+       and Cpd Calculation application note.
+(2)    A-Port power dissipation capacitance per transceiver
+(3)    B-Port power dissipation capacitance per transceiver
+
+
+
+
+Copyright © 2026 Texas Instruments Incorporated                                                           Submit Document Feedback        11
+                                                        Product Folder Links: TXS0102
+TXS0102
+SCES640L – JANUARY 2007 – REVISED JANUARY 2026                                                                                www.ti.com
+
+5.11 Typical Characteristics
+
+
+
+
+     Figure 5-1. Low-Level Output Voltage (VOL(Bx)) vs Low-Level      Figure 5-2. Low-Level Output Voltage (VOL(Bx)) vs Low-Level
+                           Current (IOL(Bx))                                                Current (IOL(Bx))
+
+
+
+
+                             Figure 5-3. Low-Level Output Voltage (VOL(Bx)) vs Low-Level Current (IOL(Bx))
+
+
+
+
+12     Submit Document Feedback                                                              Copyright © 2026 Texas Instruments Incorporated
+
+                                                    Product Folder Links: TXS0102
+                                                                                                                                                         TXS0102
+www.ti.com                                                                                                     SCES640L – JANUARY 2007 – REVISED JANUARY 2026
+
+
+6 Parameter Measurement Information
+Unless otherwise noted, all input pulses are supplied by generators having the following characteristics:
+•     PRR 10MHz
+•     ZO = 50Ω
+•     dv/dt ≥ 1V/ns
+
+                                                      Note
+       All parameters and waveforms are not applicable to all devices.
+
+                                                   VCCI                                           VCCO
+
+
+
+                                                                        DUT
+
+                                                              IN              OUT
+
+
+                                                                                                         15 pF               1M
+
+
+
+
+                          Figure 6-1. Data Rate, Pulse Duration, Propagation Delay, Output Rise
+                                  And Fall Time Measurement Using A Push-Pull Driver
+                                                      VCCI                                          VCCO
+
+
+
+                                                                          DUT
+
+                                                                   IN                OUT
+
+                                                                                                              15 pF               1M
+
+
+
+
+                          Figure 6-2. Data Rate, Pulse Duration, Propagation Delay, Output Rise
+                                And Fall Time Measurement Using An Open-Drain Driver
+                                                                                                                      2 x VCCO
+                                                                                                         S1
+                                                                                           50 k                       Open
+                                            From Output
+                                             Under Test
+
+
+                                                               15 pF          50 k
+
+
+
+
+                              Figure 6-3. Load Circuit For Enable / Disable Time Measurement
+
+                                  Table 6-1. Switch Configuration For Enable / Disable Timing
+                                TEST                                                                                         S1
+                           tPZL (2), tPLZ (1)                                                                            2 × VCCO
+                           tPHZ (1), tPZH (2)                                                                                Open
+
+(1)    tPLZ and tPHZ are the same as tdis.
+(2)    tPZL and tPZH are the same as ten.
+
+
+
+
+Copyright © 2026 Texas Instruments Incorporated                                                                                     Submit Document Feedback   13
+                                                             Product Folder Links: TXS0102
+TXS0102
+SCES640L – JANUARY 2007 – REVISED JANUARY 2026                                                                                                           www.ti.com
+
+                                                                            tw
+
+
+                                                                                                                         VCCI
+
+                                     Input                      VCCI / 2                           VCCI / 2
+
+                                                                                                                            0V
+
+     (1) All input pulses are measured one at a time, with one transition per measurement.
+
+
+                                          Figure 6-4. Voltage Waveforms Pulse Duration
+                                                                                                                                 VCCI
+
+                                                        VCCI / 2                                 VCCI / 2
+                                  Input
+                                                                                                                                 0V
+
+
+                                             TPLH                                                                TPHL
+
+
+                                                                                                                                 VOH
+                                                                                  0.9          VCCO              VCCO / 2
+                                                         VCCO / 2
+                                  Output                                         0.1           VCCO                              VOL
+                                                         tr                                                               tf
+
+     (1) All input pulses are measured one at a time, with one transition per measurement.
+
+
+                                 Figure 6-5. Voltage Waveforms Propagation Delay Times
+                                              Output
+                                                                                                                            VCCA
+                                              Control
+                                           (low-level                VCCA / 2                  VCCA / 2
+                                           enabling)                                                                           0V
+
+                                                                                                          tPLZ
+                                           Output        tPZL
+                                    Waveform 1(1)                                                                              VCCO
+                                     S1 at x VCCO                                                     VCCO / 2
+                                                                                0.1     VCCO
+                                                                                                                               VOL
+
+
+                                                        tPZH                                              tPHZ
+                                          Output
+                                                                                                                               VOH
+                                    Waveform 2(2)                                       VCCO
+                                                                                0.9
+                                      S1 at GND                                                       VCCO / 2
+                                                                                                                               0V
+
+     (1) Waveform 1 is for an output with internal conditions such that the output is low, except when disabled by the output control.
+     (2) Waveform 2 is for an output with internal conditions such that the ouput is high, except when disabled by the output control.
+
+
+                                Figure 6-6. Voltage Waveforms Enable And Disable Times
+
+
+
+
+14    Submit Document Feedback                                                                                          Copyright © 2026 Texas Instruments Incorporated
+
+                                                          Product Folder Links: TXS0102
+                                                                                                                             TXS0102
+www.ti.com                                                                             SCES640L – JANUARY 2007 – REVISED JANUARY 2026
+
+
+7 Detailed Description
+7.1 Overview
+The TXS0102 device is a directionless voltage-level translator specifically designed for translating logic voltage
+levels. The A port is able to accept I/O voltages ranging from 1.65V to 3.6V, while the B port can accept I/O
+voltages from 2.3V to 5.5V. The device is a pass-gate architecture with edge-rate accelerators (one-shots) to
+improve the overall data rate. 10kΩ pullup resistors, commonly used in open-drain applications, have been
+conveniently integrated so that an external resistor is not needed. While this device is designed for open-drain
+applications, the device can also translate push-pull CMOS logic outputs.
+7.2 Functional Block Diagram
+                                            VCCA                                                 VCCB
+
+
+
+                           OE
+
+
+
+                                                      One Shot                  One Shot
+                                                     Accelerator               Accelerator
+                                                                   Gate Bias
+                                                   10 NŸ                                     10 NŸ
+
+                              A1                                                                              B1
+
+
+
+
+                                                      One Shot                  One Shot
+                                                     Accelerator               Accelerator
+                                                                   Gate Bias
+                                                   10 NŸ                                     10 NŸ
+
+
+                             A2                                                                              B2
+
+
+
+
+Copyright © 2026 Texas Instruments Incorporated                                                         Submit Document Feedback   15
+                                                      Product Folder Links: TXS0102
+TXS0102
+SCES640L – JANUARY 2007 – REVISED JANUARY 2026                                                                                    www.ti.com
+
+7.3 Feature Description
+7.3.1 Architecture
+The TXS0102 architecture (see Figure 7-1) is an auto-direction-sensing based translator that does not require a
+direction-control signal to control the direction of data flow from A to B or from B to A.
+                                         VCCA                                             VCCB
+
+
+
+
+                                                         One-           One-
+                                                T1                                   T2
+                                                         shot
+                                                         shot           shot
+                                                                        shot
+
+                                    R1                                                           R2
+                                   10k                                                           10k
+
+
+                                                                Gate Bias
+
+
+                              A                                                                           B
+                                                                   N2
+
+                                      Figure 7-1. Architecture of a TXS0102 Cell
+
+These two bidirectional channels independently determine the direction of data flow without a direction-control
+signal. Each I/O pin can be automatically reconfigured as either an input or an output, which is how this
+auto-direction feature is realized.
+The TXS0102 device is part of TI's Switch type voltage translator family and employs two key circuits to enable
+this voltage translation:
+1. An N-channel pass-gate transistor topology that ties the A-port to the B-port
+2. Output one-shot (O.S.) edge-rate accelerator circuitry to detect and accelerate rising edges on the A or B
+   ports
+
+For bidirectional voltage translation, pull-up resistors are included on the device for dc current sourcing
+capability. The VGATE gate bias of the N-channel pass transistor is set at approximately one threshold voltage
+(VT) above the VCC level of the low-voltage side. Data can flow in either direction without guidance from a control
+signal.
+The O.S. rising-edge rate accelerator circuitry speeds up the output slew rate by monitoring the input edge
+for transitions, helping maintain the data rate through the device. During a low-to-high signal rising edge, the
+O.S. circuits turn on the PMOS transistors (T1, T2) to increase the current drive capability of the driver for
+approximately 30ns or 95% of the input edge, whichever occurs first.
+This edge-rate acceleration provides high ac drive by bypassing the internal 10kΩ pull-up resistors during the
+low-to-high transition to speed up the signal. The output resistance of the driver is decreased to approximately
+50Ω to 70Ω during this acceleration phase. To minimize dynamic ICC and the possibility of signal contention, the
+user should wait for the O.S. circuit to turn off before applying a signal in the opposite direction. The worst-case
+duration is equal to the minimum pulse-width number provided in the Table 6-1 section of this data sheet.
+
+
+
+
+16    Submit Document Feedback                                                                   Copyright © 2026 Texas Instruments Incorporated
+
+                                                     Product Folder Links: TXS0102
+                                                                                                                      TXS0102
+www.ti.com                                                                        SCES640L – JANUARY 2007 – REVISED JANUARY 2026
+
+
+7.3.2 Input Driver Requirements
+The continuous dc-current sinking capability is determined by the external system-level open-drain (or push-pull)
+drivers that are interfaced to the TXS0102 I/O pins. Since the high bandwidth of these bidirectional I/O circuits
+is used to facilitate this fast change from an input to an output and an output to an input, they have a modest
+dc-current sourcing capability of hundreds of micro-Amps, as determined by the internal 10kΩ pullup resistors.
+The fall time (tfA, tfB) of a signal depends on the edge-rate and output impedance of the external device driving
+TXS0102 data I/Os, as well as the capacitive loading on the data lines.
+Similarly, the tPHL and max data rates also depend on the output impedance of the external driver. The values for
+tfA, tfB, tPHL, and maximum data rates in the data sheet assume that the output impedance of the external driver
+is less than 50Ω.
+7.3.3 Output Load Considerations
+TI recommends careful PCB layout practices with short PCB trace lengths to avoid excessive capacitive loading
+and to ensure that proper O.S. triggering takes place. PCB signal trace-lengths must be kept short enough so
+that the round-trip delay of any reflection is less than the one-shot duration, causing any reflection to encounter
+low impedance at the source driver. The O.S. circuits are designed to stay on for approximately 30ns. The
+maximum capacitance of the lumped load that can be driven also depends directly on the one-shot duration.
+With very heavy capacitive loads, the one-shot can time-out before the signal is driven fully to the positive
+rail. The O.S. duration has been set to best optimize trade-offs between dynamic ICC, load driving capability,
+and maximum bit-rate considerations. Both PCB trace length and connectors add to the capacitance that the
+TXS0102 device output sees, so it is recommended that this lumped-load capacitance be considered to avoid
+O.S. retriggering, bus contention, output signal oscillations, or other adverse system-level affects.
+7.3.4 Enable and Disable
+The TXS0102 device has an OE input that is used to disable the device by setting OE low, which places all
+I/Os in the Hi-Z state. The disable time (tdis) indicates the delay between the time when OE goes low and when
+the outputs are disabled (Hi-Z). The enable time (ten) indicates the amount of time the user must allow for the
+one-shot circuitry to become operational after OE is taken high.
+7.3.5 Pullup or Pulldown Resistors on I/O Lines
+Each A-port I/O has an internal 10kΩ pullup resistor to VCCA, and each B-port I/O has an internal 10kΩ pullup
+resistor to VCCB. If a smaller value of pullup resistor is required, an external resistor must be added from the I/O
+to VCCA or VCCB (in parallel with the internal 10kΩ resistors). Adding lower value pull-up resistors will effect VOL
+levels, however. The internal pull-ups of the TXS0102 are disabled when the OE pin is low.
+7.4 Device Functional Modes
+The device has two functional modes, enabled and disabled. To disable the device set the OE input low, which
+places all I/Os in a high impedance state. Setting the OE input high will enable the device.
+
+
+
+
+Copyright © 2026 Texas Instruments Incorporated                                                 Submit Document Feedback     17
+                                                  Product Folder Links: TXS0102
+TXS0102
+SCES640L – JANUARY 2007 – REVISED JANUARY 2026                                                                               www.ti.com
+
+8 Application and Implementation
+                                                                 Note
+      Information in the following applications sections is not part of the TI component specification,
+      and TI does not warrant its accuracy or completeness. TI’s customers are responsible for
+      determining suitability of components for their purposes, as well as validating and testing their design
+      implementation to confirm system functionality.
+
+8.1 Application Information
+The TXS0102 device can be used to bridge the digital-switching compatibility gap between two voltage nodes
+to successfully interface logic threshold levels found in electronic systems. It should be used in a point-to-point
+topology for interfacing devices or systems operating at different interface voltages with one another. Its primary
+target application use is for interfacing with open-drain drivers on the data I/Os such as I2C or 1-wire, where
+the data is bidirectional and no control signal is available. The device can also be used in applications where
+a push-pull driver is connected to the data I/Os, but the TXB0102 might be a better option for such push-pull
+applications.
+8.2 Typical Application
+                        1.8 V                                                                             3.3 V
+                                  0.1 mF                                          0.1 mF           1 mF
+
+
+                                      1.8 V             VCCA     VCCB         3.3 V
+                                     System             OE                   System
+                                    Controller
+
+                                                        A1         B1
+                                             Data                          Data
+                                                        A2         B2
+
+
+
+
+                                             Figure 8-1. Typical Application Circuit
+
+8.2.1 Design Requirements
+For this design example, use the parameters listed in Table 8-1. And make sure the VCCA ≤ VCCB.
+                                                    Table 8-1. Design Parameters
+                     DESIGN PARAMETER                                                      EXAMPLE VALUE
+                       Input voltage range                                                   1.65 to 3.6V
+                      Output voltage range                                                    2.3 to 5.5V
+
+
+
+
+18    Submit Document Feedback                                                              Copyright © 2026 Texas Instruments Incorporated
+
+                                                      Product Folder Links: TXS0102
+                                                                                                                          TXS0102
+www.ti.com                                                                            SCES640L – JANUARY 2007 – REVISED JANUARY 2026
+
+
+8.2.2 Detailed Design Procedure
+To begin the design process, determine the following:
+•    Input voltage range:
+     – Use the supply voltage of the device that is driving the TXS0102 device to determine the input voltage
+        range. For a valid logic high the value must exceed the VIH of the input port. For a valid logic low the
+        value must be less than the VIL of the input port.
+•    Output voltage range:
+     – Use the supply voltage of the device that the TXS0102 device is driving to determine the output voltage
+        range.
+     – The TXS0102 device has 10kΩ internal pullup resistors. External pullup resistors can be added to reduce
+        the total RC of a signal trace if necessary.
+     – An external pull down resistor decreases the output VOH and VOL. Use Equation 1 to calculate the VOH
+        as a result of an external pull down resistor.
+           VOH = VCCx × RPD / RPD + 10kq                                                                                   (1)
+
+       where:
+     – VCCx is the supply voltage on either VCCA or VCCB
+     – RPD is the value of the external pull down resistor
+8.2.3 Application Curves
+
+
+
+
+                                          Figure 8-2. Level-Translation of a 2.5MHz Signal
+
+8.3 Power Supply Recommendations
+During operation, ensure that VCCA ≤ VCCB at all times. The sequencing of each power supply will not damage
+the device during the power up operation, so either power supply can be ramped up first. The output-enable
+(OE) input circuit is designed so that it is supplied by VCCA and when the (OE) input is low, all outputs are placed
+in the high-impedance state. To put the outputs in the high-impedance state during power up or power down,
+tie the OE input pin to GND through a pulldown resistor and must not be enabled until VCCA and VCCB are fully
+ramped and stable. The current-sourcing capability of the driver determines the minimum value of the pulldown
+resistor to ground.
+
+
+
+
+Copyright © 2026 Texas Instruments Incorporated                                                     Submit Document Feedback     19
+                                                      Product Folder Links: TXS0102
+TXS0102
+SCES640L – JANUARY 2007 – REVISED JANUARY 2026                                                                             www.ti.com
+
+8.4 Layout
+8.4.1 Layout Guidelines
+For device reliability, it is recommended to follow common printed-circuit board layout guidelines such as follows:
+•    Bypass capacitors should be used on power supplies and should be placed as close as possible to the VCCA,
+     VCCB pin, and GND pin.
+•    Short trace lengths should be used to avoid excessive loading.
+•    PCB signal trace-lengths must be kept short enough so that the round-trip delay of any reflection is less than
+     the one-shot duration (approximately 30ns) causing any reflection to encounter low impedance at the source
+     driver.
+8.4.2 Layout Example
+                        LEGEND
+              Polygonal
+                             VIA to Power Plane
+              Copper Pour
+              VIA to GND Plane (Inner Layer)
+
+                                                             TXS0102DCTR
+
+
+                                                        1   B2           B1    8
+          To System                                                                  0.1 …F                          To System
+                                                                                              Bypass
+                                         Bypass         2                      7
+                                                            GND         VCCB                  Capacitor
+                                         Capacitor
+                                                     0.1 µF
+                                                                                               Keep OE low until VCCA
+                                                        3 VCCA           OE    6
+                                                                                               and VCCB are powered
+                                                                                               up
+                                                        4   A2           A1    5
+         To Controller                                                                                              To Controller
+
+
+                                               Figure 8-3. TXS0102 Layout Example
+
+
+
+
+20    Submit Document Feedback                                                            Copyright © 2026 Texas Instruments Incorporated
+
+                                                     Product Folder Links: TXS0102
+                                                                                                                                  TXS0102
+www.ti.com                                                                               SCES640L – JANUARY 2007 – REVISED JANUARY 2026
+
+
+9 Device and Documentation Support
+9.1 Documentation Support
+9.1.1 Related Documentation
+For related documentation see the following:
+• Texas Instruments, A Guide to Voltage Translation With TXS-Type Translators application note
+• Texas Instruments, Factors Affecting VOL for TXS and LSF Auto-bidirectional Translation Devices application
+   note
+• Texas Instruments, Biasing Requirements for TXS, TXB, and LSF Auto-Bidirectional Translators application
+   note
+• Texas Instruments, Effects of pullup and pulldown resistors on TXS and TXB devices application note
+• Texas Instruments, Introduction to logic application note
+• Texas Instruments, TI Logic and Linear Products Guide selection and solution guides
+• Texas Instruments, Washing Machine Solutions Guide selection and solution guides
+• Texas Instruments, TI Smartphone Solutions Guide selection and solution guides
+9.2 Receiving Notification of Documentation Updates
+To receive notification of documentation updates, navigate to the device product folder on ti.com. Click on
+Notifications to register and receive a weekly digest of any product information that has changed. For change
+details, review the revision history included in any revised document.
+9.3 Support Resources
+TI E2E™ support forums are an engineer's go-to source for fast, verified answers and design help — straight
+from the experts. Search existing answers or ask your own question to get the quick design help you need.
+Linked content is provided "AS IS" by the respective contributors. They do not constitute TI specifications and do
+not necessarily reflect TI's views; see TI's Terms of Use.
+9.4 Trademarks
+NanoStar™ is a trademark of Texas Instruments Incorporated.
+TI E2E™ is a trademark of Texas Instruments.
+All trademarks are the property of their respective owners.
+9.5 Electrostatic Discharge Caution
+                    This integrated circuit can be damaged by ESD. Texas Instruments recommends that all integrated circuits be handled
+                    with appropriate precautions. Failure to observe proper handling and installation procedures can cause damage.
+                    ESD damage can range from subtle performance degradation to complete device failure. Precision integrated circuits may
+                    be more susceptible to damage because very small parametric changes could cause the device not to meet its published
+                    specifications.
+
+
+9.6 Glossary
+ TI Glossary             This glossary lists and explains terms, acronyms, and definitions.
+
+
+
+
+Copyright © 2026 Texas Instruments Incorporated                                                          Submit Document Feedback         21
+                                                       Product Folder Links: TXS0102
+TXS0102
+SCES640L – JANUARY 2007 – REVISED JANUARY 2026                                                                                                            www.ti.com
+
+
+
+10 Revision History
+NOTE: Page numbers for previous revisions may differ from page numbers in the current version.
+Changes from Revision K (August 2025) to Revision L (January 2026)                                                                          Page
+• Added YZP package thermal information...........................................................................................................5
+
+
+
+Changes from Revision J (July 2023) to Revision K (August 2025)                                                                                                  Page
+• Updated thermals for all packages, removed YZP package thermal information, and added DTT thermal
+  information.......................................................................................................................................................... 5
+• Updated degradation of ICCA/ ICCB..................................................................................................................6
+• Values updated................................................................................................................................................... 7
+• Values updated................................................................................................................................................... 8
+• Values updated................................................................................................................................................... 9
+
+
+
+Changes from Revision I (August 2018) to Revision J (July 2023)                                            Page
+• Updated the numbering format for tables, figures, and cross-references throughout the document................. 1
+
+
+11 Mechanical, Packaging, and Orderable Information
+The following pages include mechanical, packaging, and orderable information. This information is the most
+current data available for the designated devices. This data is subject to change without notice and revision of
+this document. For browser-based versions of this data sheet, refer to the left-hand navigation.
+
+
+
+
+22     Submit Document Feedback                                                                                      Copyright © 2026 Texas Instruments Incorporated
+
+                                                                 Product Folder Links: TXS0102
+                                                                                                                               PACKAGE OPTION ADDENDUM
+
+  www.ti.com                                                                                                                                                    11-Sep-2026
+
+
+
+
+PACKAGING INFORMATION
+
+ Orderable part number   Status   Material type   Package | Pins    Package qty | Carrier   RoHS      Lead finish/       MSL rating/       Op temp (°C)     Part marking
+                           (1)         (2)                                                   (3)      Ball material      Peak reflow                              (6)
+                                                                                                           (4)                (5)
+
+      TXS0102DCTR        Active    Production     SSOP (DCT) | 8     3000 | LARGE T&R        Yes      NIPDAU | SN     Level-1-260C-UNLIM     -40 to 85       (35UT, NFE)
+                                                                                                                                                                (R, Z)
+     TXS0102DCTR.A       Active    Production     SSOP (DCT) | 8     3000 | LARGE T&R        Yes          SN          Level-1-260C-UNLIM     -40 to 85       (35UT, NFE)
+                                                                                                                                                                (R, Z)
+     TXS0102DCTR.B       Active    Production     SSOP (DCT) | 8     3000 | LARGE T&R        Yes          SN          Level-1-260C-UNLIM     -40 to 85       (35UT, NFE)
+                                                                                                                                                                (R, Z)
+    TXS0102DCTRE4        Active    Production     SSOP (DCT) | 8     3000 | LARGE T&R        Yes        NIPDAU        Level-1-260C-UNLIM     -40 to 85           NFE
+                                                                                                                                                                (R, Z)
+   TXS0102DCTRE4.A       Active    Production     SSOP (DCT) | 8     3000 | LARGE T&R        Yes        NIPDAU        Level-1-260C-UNLIM     -40 to 85           NFE
+                                                                                                                                                                (R, Z)
+   TXS0102DCTRE4.B       Active    Production     SSOP (DCT) | 8     3000 | LARGE T&R        Yes        NIPDAU        Level-1-260C-UNLIM     -40 to 85           NFE
+                                                                                                                                                                (R, Z)
+      TXS0102DCTT        Active    Production     SSOP (DCT) | 8      250 | SMALL T&R        Yes      NIPDAU | SN     Level-1-260C-UNLIM     -40 to 85       (35UT, NFE)
+                                                                                                                                                                (R, Z)
+     TXS0102DCTT.B       Active    Production     SSOP (DCT) | 8      250 | SMALL T&R        Yes          SN          Level-1-260C-UNLIM     -40 to 85       (35UT, NFE)
+                                                                                                                                                                (R, Z)
+    TXS0102DCTTE4        Active    Production     SSOP (DCT) | 8      250 | SMALL T&R        Yes        NIPDAU        Level-1-260C-UNLIM     -40 to 85           NFE
+                                                                                                                                                                (R, Z)
+   TXS0102DCTTE4.B       Active    Production     SSOP (DCT) | 8      250 | SMALL T&R        Yes        NIPDAU        Level-1-260C-UNLIM     -40 to 85           NFE
+                                                                                                                                                                (R, Z)
+    TXS0102DCTTG4        Active    Production     SSOP (DCT) | 8      250 | SMALL T&R        Yes        NIPDAU        Level-1-260C-UNLIM     -40 to 85           NFE
+                                                                                                                                                                (R, Z)
+   TXS0102DCTTG4.B       Active    Production     SSOP (DCT) | 8      250 | SMALL T&R        Yes        NIPDAU        Level-1-260C-UNLIM     -40 to 85           NFE
+                                                                                                                                                                (R, Z)
+      TXS0102DCUR        Active    Production     VSSOP (DCU) | 8    3000 | LARGE T&R        Yes      NIPDAU | SN     Level-1-260C-UNLIM     -40 to 85    (35ST, FE, NFEQ, N
+                                                                                                                                                                  FER)
+                                                                                                                                                                  NZ
+    TXS0102DCUR.A        Active    Production     VSSOP (DCU) | 8    3000 | LARGE T&R        Yes          SN          Level-1-260C-UNLIM     -40 to 85    (35ST, FE, NFEQ, N
+                                                                                                                                                                  FER)
+                                                                                                                                                                  NZ
+    TXS0102DCUR.B        Active    Production     VSSOP (DCU) | 8    3000 | LARGE T&R        Yes          SN          Level-1-260C-UNLIM     -40 to 85    (35ST, FE, NFEQ, N
+                                                                                                                                                                  FER)
+                                                                                                                                                                  NZ
+    TXS0102DCURG4        Active    Production     VSSOP (DCU) | 8    3000 | LARGE T&R        Yes        NIPDAU        Level-1-260C-UNLIM     -40 to 85          NFER
+
+
+                                                                                    Addendum-Page 1
+                                                                                                                                 PACKAGE OPTION ADDENDUM
+
+www.ti.com                                                                                                                                                       11-Sep-2026
+
+
+
+
+Orderable part number   Status   Material type   Package | Pins    Package qty | Carrier   RoHS         Lead finish/       MSL rating/       Op temp (°C)     Part marking
+                          (1)         (2)                                                   (3)         Ball material      Peak reflow                             (6)
+                                                                                                             (4)                (5)
+
+ TXS0102DCURG4.A        Active    Production     VSSOP (DCU) | 8    3000 | LARGE T&R        Yes           NIPDAU        Level-1-260C-UNLIM     -40 to 85         NFER
+ TXS0102DCURG4.B        Active    Production     VSSOP (DCU) | 8    3000 | LARGE T&R        Yes           NIPDAU        Level-1-260C-UNLIM     -40 to 85         NFER
+    TXS0102DCUT         Active    Production     VSSOP (DCU) | 8     250 | SMALL T&R        Yes           NIPDAU        Level-1-260C-UNLIM     -40 to 85    (FE, NFEQ, NFER)
+                                                                                                                                                                   NZ
+   TXS0102DCUT.A        Active    Production     VSSOP (DCU) | 8     250 | SMALL T&R        Yes           NIPDAU        Level-1-260C-UNLIM     -40 to 85    (FE, NFEQ, NFER)
+                                                                                                                                                                   NZ
+   TXS0102DCUT.B        Active    Production     VSSOP (DCU) | 8     250 | SMALL T&R        Yes           NIPDAU        Level-1-260C-UNLIM     -40 to 85    (FE, NFEQ, NFER)
+                                                                                                                                                                   NZ
+  TXS0102DCUTG4         Active    Production     VSSOP (DCU) | 8     250 | SMALL T&R        Yes           NIPDAU        Level-1-260C-UNLIM     -40 to 85         NFER
+ TXS0102DCUTG4.A        Active    Production     VSSOP (DCU) | 8     250 | SMALL T&R        Yes           NIPDAU        Level-1-260C-UNLIM     -40 to 85         NFER
+ TXS0102DCUTG4.B        Active    Production     VSSOP (DCU) | 8     250 | SMALL T&R        Yes           NIPDAU        Level-1-260C-UNLIM     -40 to 85         NFER
+    TXS0102DQER         Active    Production     X2SON (DQE) | 8    5000 | LARGE T&R        Yes          NIPDAUAG       Level-1-260C-UNLIM     -40 to 85          2H
+  TXS0102DQER.A         Active    Production     X2SON (DQE) | 8    5000 | LARGE T&R        Yes          NIPDAUAG       Level-1-260C-UNLIM     -40 to 85          2H
+  TXS0102DQER.B         Active    Production     X2SON (DQE) | 8    5000 | LARGE T&R        Yes          NIPDAUAG       Level-1-260C-UNLIM     -40 to 85          2H
+   TXS0102DQMR          Active    Production     X2SON (DQM) | 8    3000 | LARGE T&R        Yes      NIPDAU | NIPDAUAG Level-1-260C-UNLIM      -40 to 85           2H
+                                                                                                                                                               (2H7, 2HR)
+                                                                                                                                                               (2HG, 2HH)
+  TXS0102DQMR.A         Active    Production     X2SON (DQM) | 8    3000 | LARGE T&R        Yes          NIPDAUAG       Level-1-260C-UNLIM     -40 to 85           2H
+                                                                                                                                                               (2H7, 2HR)
+                                                                                                                                                               (2HG, 2HH)
+  TXS0102DQMR.B         Active    Production     X2SON (DQM) | 8    3000 | LARGE T&R        Yes          NIPDAUAG       Level-1-260C-UNLIM     -40 to 85           2H
+                                                                                                                                                               (2H7, 2HR)
+                                                                                                                                                               (2HG, 2HH)
+  TXS0102DQMRG4         Active    Production     X2SON (DQM) | 8    3000 | LARGE T&R        Yes      NIPDAU | NIPDAUAG Level-1-260C-UNLIM      -40 to 85           2H
+                                                                                                                                                               (2H7, 2HR)
+                                                                                                                                                               (2HG, 2HH)
+ TXS0102DQMRG4.A        Active    Production     X2SON (DQM) | 8    3000 | LARGE T&R        Yes          NIPDAUAG       Level-1-260C-UNLIM     -40 to 85           2H
+                                                                                                                                                               (2H7, 2HR)
+                                                                                                                                                               (2HG, 2HH)
+ TXS0102DQMRG4.B        Active    Production     X2SON (DQM) | 8    3000 | LARGE T&R        Yes          NIPDAUAG       Level-1-260C-UNLIM     -40 to 85           2H
+                                                                                                                                                               (2H7, 2HR)
+                                                                                                                                                               (2HG, 2HH)
+    TXS0102DTTR         Active    Production     X1SON (DTT) | 8    5000 | LARGE T&R        Yes           NIPDAU        Level-1-260C-UNLIM     -40 to 85         3HOH
+    TXS0102YZPR         Active    Production     DSBGA (YZP) | 8    3000 | LARGE T&R        Yes          SNAGCU         Level-1-260C-UNLIM     -40 to 85          2H
+   TXS0102YZPR.B        Active    Production     DSBGA (YZP) | 8    3000 | LARGE T&R        Yes          SNAGCU         Level-1-260C-UNLIM     -40 to 85          2H
+
+
+                                                                                   Addendum-Page 2
+                                                                                                                                                                      PACKAGE OPTION ADDENDUM
+
+       www.ti.com                                                                                                                                                                                                   11-Sep-2026
+
+
+
+
+(1)
+      Status: For more details on status, see our product life cycle.
+
+(2)
+   Material type: When designated, preproduction parts are prototypes/experimental devices, and are not yet approved or released for full production. Testing and final process, including without limitation quality assurance,
+reliability performance testing, and/or process qualification, may not yet be complete, and this item is subject to further changes or possible discontinuation. If available for ordering, purchases will be subject to an additional
+waiver at checkout, and are intended for early internal evaluation purposes only. These items are sold without warranties of any kind.
+
+(3)
+      RoHS values: Yes, No, RoHS Exempt. See the TI RoHS Statement for additional information and value definition.
+
+(4)
+   Lead finish/Ball material: Parts may have multiple material finish options. Finish options are separated by a vertical ruled line. Lead finish/Ball material values may wrap to two lines if the finish value exceeds the maximum
+column width.
+
+(5)
+  MSL rating/Peak reflow: The moisture sensitivity level ratings and peak solder (reflow) temperatures. In the event that a part has multiple moisture sensitivity ratings, only the lowest level per JEDEC standards is shown.
+Refer to the shipping label for the actual reflow temperature that will be used to mount the part to the printed circuit board.
+
+(6)
+      Part marking: There may be an additional marking, which relates to the logo, the lot trace code information, or the environmental category of the part.
+
+Multiple part markings will be inside parentheses. Only one part marking contained in parentheses and separated by a "~" will appear on a part. If a line is indented then it is a continuation of the previous line and the two
+combined represent the entire part marking for that device.
+
+Important Information and Disclaimer:The information provided on this page represents TI's knowledge and belief as of the date that it is provided. TI bases its knowledge and belief on information provided by third parties, and
+makes no representation or warranty as to the accuracy of such information. Efforts are underway to better integrate information from third parties. TI has taken and continues to take reasonable steps to provide representative
+and accurate information but may not have conducted destructive testing or chemical analysis on incoming materials and chemicals. TI and TI suppliers consider certain information to be proprietary, and thus CAS numbers
+and other limited information may not be available for release.
+
+In no event shall TI's liability arising out of such information exceed the total purchase price of the TI part(s) at issue in this document sold by TI to Customer on an annual basis.
+
+OTHER QUALIFIED VERSIONS OF TXS0102 :
+
+• Automotive : TXS0102-Q1
+
+NOTE: Qualified Version Definitions:
+
+           • Automotive - Q100 devices qualified for high-reliability automotive applications targeting zero defects
+
+
+
+
+                                                                                                            Addendum-Page 3
+                                                                              PACKAGE MATERIALS INFORMATION
+
+www.ti.com                                                                                                                                         24-Apr-2026
+
+
+
+TAPE AND REEL INFORMATION
+
+       REEL DIMENSIONS                                                                     TAPE DIMENSIONS
+                                                                                      K0         P1
+
+
+
+                                                                                                                        B0 W
+                                        Reel
+                                      Diameter
+                                                                                   Cavity             A0
+                                                               A0   Dimension designed to accommodate the component width
+                                                               B0   Dimension designed to accommodate the component length
+                                                               K0   Dimension designed to accommodate the component thickness
+                                                               W    Overall width of the carrier tape
+                                                               P1   Pitch between successive cavity centers
+
+
+                                       Reel Width (W1)
+                              QUADRANT ASSIGNMENTS FOR PIN 1 ORIENTATION IN TAPE
+
+                                                                                                       Sprocket Holes
+
+
+                                                 Q1       Q2          Q1    Q2
+
+                                                 Q3       Q4          Q3    Q4                    User Direction of Feed
+
+
+
+                                                           Pocket Quadrants
+
+
+*All dimensions are nominal
+             Device           Package Package Pins             SPQ        Reel   Reel   A0                    B0         K0     P1     W     Pin1
+                               Type Drawing                             Diameter Width (mm)                  (mm)       (mm)   (mm)   (mm) Quadrant
+                                                                          (mm) W1 (mm)
+      TXS0102DCTR              SSOP     DCT           8        3000        177.8        12.4          3.45    4.4       1.45   4.0    12.0    Q3
+    TXS0102DCTRE4              SSOP     DCT           8        3000        177.8        12.4          3.45    4.4       1.45   4.0    12.0    Q3
+      TXS0102DCTT              SSOP     DCT           8         250        180.0        12.4          3.15   4.35       1.55   4.0    12.0    Q3
+    TXS0102DCTTE4              SSOP     DCT           8         250        177.8        12.4          3.45    4.4       1.45   4.0    12.0    Q3
+    TXS0102DCTTG4              SSOP     DCT           8         250        177.8        12.4          3.45    4.4       1.45   4.0    12.0    Q3
+     TXS0102DCUR              VSSOP     DCU           8        3000        180.0           8.4        2.25   3.35       1.05   4.0    8.0     Q3
+     TXS0102DCUR              VSSOP     DCU           8        3000        180.0           9.0        2.25    3.4       1.0    4.0    8.0     Q3
+    TXS0102DCURG4             VSSOP     DCU           8        3000        180.0           8.4        2.25   3.35       1.05   4.0    8.0     Q3
+    TXS0102DCUTG4             VSSOP     DCU           8         250        180.0           8.4        2.25   3.35       1.05   4.0    8.0     Q3
+     TXS0102DQER              X2SON     DQE           8        5000        180.0           8.4        1.2     1.6       0.55   4.0    8.0     Q1
+     TXS0102DQMR              X2SON     DQM           8        3000        180.0           9.5        1.4     2.0       0.5    4.0    8.0     Q1
+     TXS0102DQMR              X2SON     DQM           8        3000        180.0           8.4        1.57   2.21       0.59   4.0    8.0     Q1
+    TXS0102DQMRG4             X2SON     DQM           8        3000        180.0           9.5        1.4     2.0       0.5    4.0    8.0     Q1
+    TXS0102DQMRG4             X2SON     DQM           8        3000        180.0           8.4        1.57   2.21       0.59   4.0    8.0     Q1
+      TXS0102DTTR             X1SON      DTT          8        5000        180.0           8.4        1.15    2.1       0.48   4.0    8.0     Q1
+      TXS0102YZPR             DSBGA      YZP          8        3000        180.0           8.4        1.02   2.02       0.63   4.0    8.0     Q1
+
+
+
+
+                                                                      Pack Materials-Page 1
+                                                                PACKAGE MATERIALS INFORMATION
+
+www.ti.com                                                                                                              24-Apr-2026
+
+
+
+ TAPE AND REEL BOX DIMENSIONS
+
+
+
+
+                                                               Width (mm)
+                                                                              H
+
+
+
+
+                      W                                   L
+
+
+
+
+*All dimensions are nominal
+             Device           Package Type   Package Drawing   Pins         SPQ    Length (mm)   Width (mm)   Height (mm)
+      TXS0102DCTR                SSOP             DCT           8           3000      183.0        183.0         20.0
+     TXS0102DCTRE4               SSOP             DCT           8           3000      183.0        183.0         20.0
+      TXS0102DCTT                SSOP             DCT           8           250       190.0        190.0         30.0
+     TXS0102DCTTE4               SSOP             DCT           8           250       183.0        183.0         20.0
+     TXS0102DCTTG4               SSOP             DCT           8           250       183.0        183.0         20.0
+      TXS0102DCUR               VSSOP             DCU           8           3000      202.0        201.0         28.0
+      TXS0102DCUR               VSSOP             DCU           8           3000      182.0        182.0         20.0
+    TXS0102DCURG4               VSSOP             DCU           8           3000      202.0        201.0         28.0
+    TXS0102DCUTG4               VSSOP             DCU           8           250       202.0        201.0         28.0
+      TXS0102DQER               X2SON             DQE           8           5000      202.0        201.0         28.0
+      TXS0102DQMR               X2SON             DQM           8           3000      184.0        184.0         19.0
+      TXS0102DQMR               X2SON             DQM           8           3000      202.0        201.0         28.0
+    TXS0102DQMRG4               X2SON             DQM           8           3000      184.0        184.0         19.0
+    TXS0102DQMRG4               X2SON             DQM           8           3000      202.0        201.0         28.0
+      TXS0102DTTR               X1SON             DTT           8           5000      210.0        185.0         35.0
+      TXS0102YZPR               DSBGA             YZP           8           3000      182.0        182.0         20.0
+
+
+
+
+                                                        Pack Materials-Page 2
+                                                                                                                PACKAGE OUTLINE
+ DQE0008A                                                         SCALE 9.000
+                                                                                                           X2SON - 0.4 mm max height
+                                                                                                                    PLASTIC SMALL OUTLINE - NO LEAD
+
+
+
+                                                              1.05
+                                             B                                                A
+                                                              0.95
+
+
+
+
+                          PIN 1 INDEX AREA
+
+
+
+
+                                                                                             1.45
+                                                                                             1.35
+
+
+
+
+                                                                                        0.05 C
+
+
+
+                                    0.40                                                               C
+                                    0.34
+                                                                                                            SEATING PLANE
+                                     0.05
+                                     0.00                                                                  0.05 C
+
+
+                                                             SYMM
+                                                                                                                                     (0.13) TYP
+
+
+                                                   4
+                                                                                        5
+
+
+
+
+                                                                                        SYMM
+                              2X 1.05
+
+
+
+                                     6X 0.35
+
+                                                                                        8
+                                                   1
+                                                                                                       0.20
+                                                                                                  8X
+                                                                                                       0.15
+                                            0.45                                                         0.07       C A B
+                                            0.35
+                                                                                                         0.05
+                                                       PIN 1 ID
+                                                                                                  0.35
+                                                                                             7X
+                                                                                                  0.25
+                                                                                                                                   4225204/A 08/2019
+
+NOTES:
+
+1. All linear dimensions are in millimeters. Any dimensions in parenthesis are for reference only. Dimensioning and tolerancing
+   per ASME Y14.5M.
+2. This drawing is subject to change without notice.
+3. This package complies to JEDEC MO-287 variation X2EAF.
+
+
+
+
+                                                                                www.ti.com
+                                                                                     EXAMPLE BOARD LAYOUT
+ DQE0008A                                                                                     X2SON - 0.4 mm max height
+                                                                                                     PLASTIC SMALL OUTLINE - NO LEAD
+
+
+
+
+                                                                                              SEE SOLDER MASK
+                                                                  SYMM                        DETAIL
+                                                      (0.6)
+
+
+                             8X (0.175)      1                                               8
+
+
+
+
+                                                                                                  SYMM
+                                 6X (0.35)
+
+
+
+
+                          (R0.05) TYP
+                                             4                                               5
+
+                                7X (0.5)
+                                                                   (0.9)
+
+
+                                                    LAND PATTERN EXAMPLE
+                                                       EXPOSED METAL SHOWN
+                                                            SCALE: 40X
+
+
+
+
+                                                                                       0.05 MIN
+                         0.05 MAX                                                  ALL AROUND
+                     ALL AROUND
+                                                                                                                 METAL UNDER
+                                                       METAL EDGE                                                SOLDER MASK
+
+
+                EXPOSED METAL                           SOLDER MASK            EXPOSED                          SOLDER MASK
+                                                        OPENING                  METAL                          OPENING
+
+                                 NON SOLDER MASK
+                                     DEFINED                                           SOLDER MASK DEFINED
+                                   (PREFERRED)
+
+                                                        SOLDER MASK DETAILS
+
+
+
+                                                                                                                         4225204/A 08/2019
+NOTES: (continued)
+
+4. This package is designed to be soldered to a thermal pad on the board. For more information, see Texas Instruments literature
+   number SLUA271 (www.ti.com/lit/slua271).
+
+
+
+
+                                                                     www.ti.com
+                                                                               EXAMPLE STENCIL DESIGN
+ DQE0008A                                                                                X2SON - 0.4 mm max height
+                                                                                                PLASTIC SMALL OUTLINE - NO LEAD
+
+
+
+
+                                                    (0.6)
+
+
+                            8X (0.175)       1                                          8
+
+
+
+
+                                                                                            SYMM
+                                 6X (0.35)
+
+
+
+
+                           (R0.05) TYP
+                                             4                                          5
+
+                                                               SYMM
+                                 7X (0.5)
+
+                                                                (0.9)
+
+
+                                                  SOLDER PASTE EXAMPLE
+                                                 BASED ON 0.075 MM THICK STENCIL
+                                                           SCALE: 40X
+
+
+
+
+                                                                                                                   4225204/A 08/2019
+
+NOTES: (continued)
+
+5. Laser cutting apertures with trapezoidal walls and rounded corners may offer better paste release. IPC-7525 may have alternate
+  design recommendations.
+
+
+
+
+                                                                  www.ti.com
+                                                                                                               PACKAGE OUTLINE
+DTT0008A                                                        SCALE 8.500
+                                                                                                          X1SON - 0.5 mm max height
+                                                                                                               PLASTIC SMALL OUTLINE - NO LEAD
+
+                                                   1.05                            A
+                                      B
+                                                   0.95
+
+
+
+
+                  PIN 1 INDEX AREA
+
+                                                                                  2.0
+                                                                                  1.9
+
+
+
+
+                                                                                            C
+                           0.5 MAX
+
+                                                                                                 SEATING PLANE
+                             0.04
+                             0.00                                                               0.08
+                                                  3X 0.6
+                                                  SYMM
+                                                                                   (0.05) TYP                              (0.127) TYP
+
+
+
+                                           4
+                                                                              5
+                                     6X
+                                     0.5
+
+
+                                                                                  SYMM
+                     2X
+                     1.5
+
+                                                                                            0.25
+                              PIN 1 ID                                                 8X
+                                                                                            0.15
+                           (OPTIONAL)
+                                                                                              0.1      C A B
+                                                                              8               0.05      C
+                                           1
+
+
+                                                                                       0.35
+                                                                                  7X
+                                                                                       0.25
+                                                          0.4
+                                                          0.3
+                                                                                                                              4226960/B 08/2021
+
+NOTES:
+
+1. All linear dimensions are in millimeters. Any dimensions in parenthesis are for reference only. Dimensioning and tolerancing
+   per ASME Y14.5M.
+2. This drawing is subject to change without notice.
+
+
+
+
+                                                                              www.ti.com
+                                                                                   EXAMPLE BOARD LAYOUT
+DTT0008A                                                                                    X1SON - 0.5 mm max height
+                                                                                                     PLASTIC SMALL OUTLINE - NO LEAD
+
+
+
+                                                                   SYMM
+
+
+                                              (0.35)                                      7X (0.3)
+
+
+                                                       1                             8
+
+
+                                        8X (0.2)
+
+
+
+
+                                                                                         SYMM
+
+
+
+
+                                            6X (0.5)                                         (R0.05) TYP
+
+
+                                                                                     5
+                                                       4
+
+
+                                                                    (0.6)
+
+                                                       LAND PATTERN EXAMPLE
+                                                   1:1 RATIO WITH PKG SOLDER PADS
+                                                        EXPOSED METAL SHOWN
+                                                              SCALE:40X
+
+
+
+
+                                            0.05 MAX                                                  0.05 MIN
+                                            ALL AROUND                                                ALL AROUND
+
+                  EXPOSED
+                                                                             EXPOSED
+                    METAL
+                                                                               METAL
+
+
+                     SOLDER MASK          METAL                             METAL UNDER                    SOLDER MASK
+                     OPENING                                                SOLDER MASK                    OPENING
+                              NON SOLDER MASK
+                                  DEFINED                                                    SOLDER MASK
+                                                                                               DEFINED
+                                                                                             (PREFERRED)
+                                                   SOLDER MASK DETAILS
+
+
+                                                                                                                    4226960/B 08/2021
+NOTES: (continued)
+
+3. For more information, see QFN/SON PCB application report in literature No. SLUA271 (www.ti.com/lit/slua271).
+
+
+
+
+                                                                   www.ti.com
+                                                                               EXAMPLE STENCIL DESIGN
+DTT0008A                                                                                  X1SON - 0.5 mm max height
+                                                                                                 PLASTIC SMALL OUTLINE - NO LEAD
+
+
+
+
+                                                                     SYMM
+
+                                                (0.35)                                    5X (0.3)
+
+
+                                                           1                          8
+
+
+                                          8X (0.2)
+
+
+
+
+                                                                                          SYMM
+
+
+
+
+                                                6X (0.5)                                    (R0.05) TYP
+
+
+
+                                                                                      5
+                                                           4
+
+                                                                     (0.6)
+
+
+                                                         SOLDER PASTE EXAMPLE
+                                                     BASED ON 0.075 - 0.1 mm THICK STENCIL
+                                                                  SCALE:40X
+
+
+
+
+                                                                                                                  4226960/B 08/2021
+
+NOTES: (continued)
+
+4. Laser cutting apertures with trapezoidal walls and rounded corners may offer better paste release. IPC-7525 may have alternate
+  design recommendations.
+
+
+
+
+                                                                 www.ti.com
+                                                                                                         PACKAGE OUTLINE
+YZP0008                                                             SCALE 8.000
+                                                                                                    DSBGA - 0.5 mm max height
+                                                                                                                DIE SIZE BALL GRID ARRAY
+
+
+
+
+                                                   B            E                         A
+
+
+
+
+                                     BALL A1
+                                    CORNER
+
+
+                                                                                          D
+
+
+
+
+                                                                                           C
+                                   0.5 MAX
+
+                                                                                                SEATING PLANE
+                                            0.19
+                                            0.15                                                0.05 C
+                                                                 BALL TYP
+
+                                                                                      0.5 TYP
+
+
+
+                                                       D
+
+
+
+
+                                                       C
+                                                                                        SYMM
+                                 1.5
+                                 TYP
+                                                                                                   D: Max = 1.918 mm, Min =1.858 mm
+                                                       B
+                                                                                                   E: Max = 0.918 mm, Min =0.858 mm
+                                             0.5
+                                             TYP
+                                                       A
+
+                                             0.25
+                                       8X                  1                      2
+                                             0.21
+                               0.015        C A B
+                                                               SYMM
+
+
+                                                                                                                        4223082/A 07/2016
+NOTES:
+
+1. All linear dimensions are in millimeters. Any dimensions in parenthesis are for reference only. Dimensioning and tolerancing
+   per ASME Y14.5M.
+2. This drawing is subject to change without notice.
+
+
+
+
+                                                                                  www.ti.com
+                                                                                  EXAMPLE BOARD LAYOUT
+YZP0008                                                                                 DSBGA - 0.5 mm max height
+                                                                                                           DIE SIZE BALL GRID ARRAY
+
+
+
+
+                                                                  (0.5) TYP
+                                         8X ( 0.23)
+                                                              1               2
+
+
+                                                        A
+
+                                            (0.5) TYP
+
+
+
+                                                        B
+                                                                                    SYMM
+
+
+
+                                                        C
+
+
+
+
+                                                        D
+
+                                                                   SYMM
+
+
+
+                                                      LAND PATTERN EXAMPLE
+                                                                  SCALE:40X
+
+
+
+
+            SOLDER MASK                        0.05 MAX                0.05 MIN                      ( 0.23)
+                OPENING                                                                              SOLDER MASK
+                                                                                                     OPENING
+
+
+
+                                                 ( 0.23)
+                                                 METAL                                                METAL UNDER
+                                                                                                      SOLDER MASK
+                            NON-SOLDER MASK                                          SOLDER MASK
+                                DEFINED                                                DEFINED
+                              (PREFERRED)
+
+
+                                                        SOLDER MASK DETAILS
+                                                                  NOT TO SCALE
+
+                                                                                                                   4223082/A 07/2016
+
+NOTES: (continued)
+
+3. Final dimensions may vary due to manufacturing tolerance considerations and also routing constraints.
+   For more information, see Texas Instruments literature number SNVA009 (www.ti.com/lit/snva009).
+
+
+
+
+                                                                   www.ti.com
+                                                                                EXAMPLE STENCIL DESIGN
+YZP0008                                                                                  DSBGA - 0.5 mm max height
+                                                                                                        DIE SIZE BALL GRID ARRAY
+
+
+
+
+                                                              (0.5) TYP
+
+                                         8X ( 0.25)
+                                                                                    (R0.05) TYP
+                                                          1               2
+
+
+                                                      A
+
+                                             (0.5)
+                                             TYP
+
+
+                                                      B
+                                                                                 SYMM
+
+
+
+                                                      C
+
+
+                                        METAL
+                                          TYP
+
+
+                                                      D
+
+
+                                                                SYMM
+
+
+
+                                                     SOLDER PASTE EXAMPLE
+                                                 BASED ON 0.1 mm THICK STENCIL
+                                                          SCALE:40X
+
+
+
+
+                                                                                                                4223082/A 07/2016
+
+NOTES: (continued)
+
+4. Laser cutting apertures with trapezoidal walls and rounded corners may offer better paste release.
+
+
+
+
+                                                                  www.ti.com
+                                                                                                             PACKAGE OUTLINE
+DCT0008A                                                         SCALE 3.500
+                                                                                                          SSOP - 1.3 mm max height
+                                                                                                                        SMALL OUTLINE PACKAGE
+
+
+
+
+                                                                                                                              C
+                                          4.25
+                                               TYP
+                                          3.95                                                                SEATING PLANE
+              A                                  PIN 1 ID
+                                                 AREA                                                                    0.1 C
+
+                                                                                                6X 0.65
+                                                                                    8
+                     1
+
+
+
+            3.1                                                                                  2X
+            2.9                                                                                 1.95
+           NOTE 3
+
+
+
+                     4
+                                                                                5
+                                                                                                 0.30
+                                                                                           8X
+                                                                                                 0.15
+                                            3.1                                                   0.13    C A B               1.3
+                         B
+                                            2.9                                                                               1.0
+                                           NOTE 4
+
+
+
+
+                                          SEE DETAIL A                                     (0.15) TYP
+
+
+
+
+                                                                                               0.25
+                                                                                        GAGE PLANE
+
+
+
+
+                                                                                                                                           0.2
+                                                                                          0 -8                    0.6                      0.0
+                                                                                                                  0.2
+
+                                                                                                                        DETAIL A
+                                                                                                                         TYPICAL
+
+
+                                                                                                                                 4220784/D 10/2025
+
+NOTES:
+
+1. All linear dimensions are in millimeters. Dimensions in parenthesis are for reference only. Dimensioning and tolerancing
+   per ASME Y14.5M.
+2. This drawing is subject to change without notice.
+3. This dimension does not include mold flash, protrusions, or gate burrs. Mold flash, protrusions, or gate burrs shall not
+   exceed 0.15 mm per side.
+4. This dimension does not include interlead flash. Interlead flash shall not exceed 0.25 mm per side.
+
+
+
+
+                                                                               www.ti.com
+                                                                               EXAMPLE BOARD LAYOUT
+DCT0008A                                                                                 SSOP - 1.3 mm max height
+                                                                                                       SMALL OUTLINE PACKAGE
+
+
+
+
+                                             8X (1.1)
+                                                                 SYMM
+                                                                                                     (R0.05)
+                                         1                                                           TYP
+                                                                                                8
+
+                          8X (0.4)
+                                                                                                     SYMM
+
+
+
+                            6X (0.65)
+                                                                                                5
+                                         4
+
+                                                                  (3.8)
+
+
+                                                        LAND PATTERN EXAMPLE
+                                                          EXPOSED METAL SHOWN
+                                                               SCALE:15X
+
+
+
+
+               SOLDER MASK                                                METAL UNDER                 SOLDER MASK
+                                              METAL                                                   OPENING
+               OPENING                                                    SOLDER MASK
+
+
+                                                   EXPOSED METAL                                          EXPOSED METAL
+                                        0.07 MAX                                              0.07 MIN
+                                        ALL AROUND                                            ALL AROUND
+
+                           NON SOLDER MASK                                              SOLDER MASK
+                               DEFINED                                                    DEFINED
+
+                                                   SOLDER MASK DETAILS
+
+
+
+
+                                                                                                               4220784/D 10/2025
+
+NOTES: (continued)
+
+5. Publication IPC-7351 may have alternate designs.
+6. Solder mask tolerances between and around signal pads can vary based on board fabrication site.
+
+
+
+
+                                                                www.ti.com
+                                                                               EXAMPLE STENCIL DESIGN
+DCT0008A                                                                                   SSOP - 1.3 mm max height
+                                                                                                         SMALL OUTLINE PACKAGE
+
+
+
+
+                                            8X (1.1)              SYMM
+                                        1
+                                                                                                  8
+
+                          8X (0.4)
+                                                                                                      SYMM
+
+
+
+                            6X (0.65)
+                                                                                                  5
+                                        4
+
+                                                                   (3.8)
+
+
+                                                        SOLDER PASTE EXAMPLE
+                                                       BASED ON 0.125 mm THICK STENCIL
+                                                                  SCALE:15X
+
+
+
+
+                                                                                                                  4220784/D 10/2025
+
+NOTES: (continued)
+
+7. Laser cutting apertures with trapezoidal walls and rounded corners may offer better paste release. IPC-7525 may have alternate
+   design recommendations.
+8. Board assembly site may have different recommendations for stencil design.
+
+
+
+
+                                                                  www.ti.com
+                                                                                                             PACKAGE OUTLINE
+DCU0008A                                                      SCALE 6.000
+                                                                                                          VSSOP - 0.9 mm max height
+                                                                                                                       SMALL OUTLINE PACKAGE
+
+
+
+
+                                   3.2
+                                       TYP                                                                               C
+                                   3.0
+       A
+                                                                                                                 0.1 C
+                                   PIN 1 INDEX AREA                                                                                    SEATING
+                                                                                         6X 0.5                                        PLANE
+                                                                            8
+             1
+
+
+                                                                                          2X
+     2.1
+                                                                                          1.5
+     1.9
+    NOTE 3
+
+
+
+              4
+                                                             5
+                                                                                        0.25
+                                                                                   8X
+                                                                                        0.17
+                                    2.4
+             B                                                                          0.08     C A B
+                                    2.2
+                                   NOTE 3
+
+
+
+
+                            SEE DETAIL A
+
+
+                                                                                                      0.12                              0.9
+                                                                                               GAGE PLANE                               0.6
+
+
+
+
+                                                                                                                                       0.1
+                                                                                                   0 -6         0.35                   0.0
+                                                     (0.13) TYP
+                                                                                                                0.20
+
+                                                                                                                       DETAIL A
+                                                                                                                          A 30
+
+
+
+
+                                                                                                                        TYPICAL
+
+
+
+
+                                                                                                                                 4225266/A 09/2014
+
+NOTES:
+
+1. All linear dimensions are in millimeters. Any dimensions in parenthesis are for reference only. Dimensioning and tolerancing
+   per ASME Y14.5M.
+2. This drawing is subject to change without notice.
+3. This dimension does not include mold flash, protrusions, or gate burrs. Mold flash, protrusions, or gate burrs shall not
+   exceed 0.15 mm per side.
+4. Reference JEDEC registration MO-187 variation CA.
+
+
+
+
+                                                                                www.ti.com
+                                                                                   EXAMPLE BOARD LAYOUT
+DCU0008A                                                                                    VSSOP - 0.9 mm max height
+                                                                                                          SMALL OUTLINE PACKAGE
+
+
+
+
+                                                                                                     SEE SOLDER MASK
+                                 8X (0.85)                            SYMM                           DETAILS
+
+                                                                                                                (R0.05) TYP
+
+                8X (0.3)   1                                                                              8
+
+
+
+
+                                                                                                              SYMM
+               6X (0.5)
+
+
+
+
+                           4                                                                              5
+
+
+
+
+                                                                      (3.1)
+
+
+
+
+                                                   LAND PATTERN EXAMPLE
+                                                      EXPOSED METAL SHOWN
+                                                           SCALE: 25X
+
+
+
+
+                     SOLDER MASK                                              METAL UNDER            SOLDER MASK
+                                                  METAL
+                         OPENING                                              SOLDER MASK            OPENING
+
+
+            EXPOSED METAL                                                                                     EXPOSED METAL
+
+                                       0.05 MAX                                                    0.05 MIN
+                                       ALL AROUND                                                  ALL AROUND
+
+                               NON-SOLDER MASK                                              SOLDER MASK
+                                   DEFINED                                                    DEFINED
+                                 (PREFERRED)
+                                                     SOLDER MASK DETAILS
+                                                             15.000
+
+
+
+
+                                                                                                                     4225266/A 09/2014
+NOTES: (continued)
+
+5. Publication IPC-7351 may have alternate designs.
+6. Solder mask tolerances between and around signal pads can vary based on board fabrication site.
+
+
+
+
+                                                                      www.ti.com
+                                                                               EXAMPLE STENCIL DESIGN
+DCU0008A                                                                                VSSOP - 0.9 mm max height
+                                                                                                         SMALL OUTLINE PACKAGE
+
+
+
+
+                                 8X (0.85)
+                                                                SYMM
+                                                                                                                (R0.05) TYP
+
+                8X (0.3)    1                                                                             8
+
+
+
+
+                                                                                                              SYMM
+               6X (0.5)
+
+
+
+
+                            4                                                                             5
+
+
+
+
+                                                                 (3.1)
+
+
+
+                                                   SOLDER PASTE EXAMPLE
+                                                 BASED ON 0.125 mm THICK STENCIL
+                                                           SCALE: 25X
+
+
+
+
+                                                                                                                     4225266/A 09/2014
+NOTES: (continued)
+
+7. Laser cutting apertures with trapezoidal walls and rounded corners may offer better paste release. IPC-7525 may have alternate
+   design recommendations.
+8. Board assembly site may have different recommendations for stencil design.
+
+
+
+
+                                                                 www.ti.com
+                                         IMPORTANT NOTICE AND DISCLAIMER
+TI PROVIDES TECHNICAL AND RELIABILITY DATA (INCLUDING DATASHEETS), DESIGN RESOURCES (INCLUDING REFERENCE
+DESIGNS), APPLICATION OR OTHER DESIGN ADVICE, WEB TOOLS, SAFETY INFORMATION, AND OTHER RESOURCES “AS IS”
+AND WITH ALL FAULTS, AND DISCLAIMS ALL WARRANTIES, EXPRESS AND IMPLIED, INCLUDING WITHOUT LIMITATION ANY
+IMPLIED WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE OR NON-INFRINGEMENT OF THIRD
+PARTY INTELLECTUAL PROPERTY RIGHTS.
+These resources are intended for skilled developers designing with TI products. You are solely responsible for (1) selecting the appropriate
+TI products for your application, (2) designing, validating and testing your application, and (3) ensuring your application meets applicable
+standards, and any other safety, security, regulatory or other requirements.
+These resources are subject to change without notice. TI grants you permission to use these resources only for development of an
+application that uses the TI products described in the resource. Other reproduction and display of these resources is prohibited. No license
+is granted to any other TI intellectual property right or to any third party intellectual property right. TI disclaims responsibility for, and you fully
+indemnify TI and its representatives against any claims, damages, costs, losses, and liabilities arising out of your use of these resources.
+TI’s products are provided subject to TI’s Terms of Sale, TI’s General Quality Guidelines, or other applicable terms available either on
+ti.com or provided in conjunction with such TI products. TI’s provision of these resources does not expand or otherwise alter TI’s applicable
+warranties or warranty disclaimers for TI products. Unless TI explicitly designates a product as custom or customer-specified, TI products
+are standard, catalog, general purpose devices.
+TI objects to and rejects any additional or different terms you may propose.
+IMPORTANT NOTICE
+
+                                                Copyright © 2026, Texas Instruments Incorporated
+                                                                Last updated 10/2025
+

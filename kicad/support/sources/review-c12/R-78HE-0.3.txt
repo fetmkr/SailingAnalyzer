@@ -1,0 +1,281 @@
+Features                                • Designed for 12V - 60V battery-powered apps
+                                        • Wide input range (6.5V - 72V)		
+                                        • 100V surge withstand                                                     DC/DC Converter
+Switching                               • -40°C to +105°C operation at 48V input, full load
+                                        • Short circuit protected
+Regulator                               • Efficiency up to 83%, no need for heatsinks                              R-78HE-0.3
+Description                                                                                                        0.3 Amp
+The R-78HE-5.0-0.3 is a low cost switching regulator module in a compact SIP3 package that has been
+specially designed for battery-powered use, but will find many other high input voltage applications.              SIP3        3
+The exceptionally wide input voltage and operating temperature range, high MTBF (15 mio. hrs),
+tight regulation and low quiescent current consumption makes this converter ideal for 36V/48V                      Single Output
+lithium-ion and 12V/24V/48V lead-acid battery-powered applications. The 100V surge withstand
+capability means that external voltage clamping circuits can be eliminated and only a simple LC filter is
+needed for Class A and B EMC conformity.
+
+
+
+Selection Guide
+Part                         Input       Output       Output		Efficiency (1)		                  Max. Capacitive
+Number                  Voltage Range    Voltage      Current @ min. Vin		 @ max. Vin              Load (2)
+                             [VDC]        [VDC]        [mA]     [%]		[%]                             [µF]
+R-78HE5.0-0.3              6.5 - 72         5           300      83		         72                     470
+
+              Notes:
+                  Note1: Efficiency is tested at full load at +25°C ambient
+                  Note2: Max. Cap Load is tested at nominal input and constant resistive load
+                                                                                                                                       C O N V ER                             CO NVE R
+                                                                                                                                   M                T                     M              T
+                                                                                                                               O                                      O
+                                                                                                                           C                        E             C                      E
+                                                                                                                      RE                                R    RE                              R
+                                                                                                                                                        S                                    S
+
+                                                                                                                           RoHS 2 +                               REACH
+                                                                                                                                   compliant                                  compliant
+                                                                                                                                   10 from 10
+                                                                                                                                                             CO
+                                                                                                                                                                                             TS
+                                                                                                                      CO
+                                                                                                                                                        TS
+                                                                                                                       M                            C         M                          C
+                                                                                                                           PL                       U             P                 U
+                                                                                                                                   IA N       D                       LIA         D
+                                                                                                                                        T PRO                             N T PRO
+
+
+
+
+Model Numbering
+
+                                     R-78HE5.0-0.3
+                              Output Voltage                             Output Current
+
+
+
+
+Specifications (measured @ Ta= 25°C, nom. Vin, full load and after warm-up unless otherwise stated)
+
+BASIC CHARACTERISTICS
+Parameter                                          Condition                Min.          Typ.          Max.
+Internal Input Filter                                                                                  capacitor
+Input Voltage Range                            nom. Vin= 24VDC             6.5VDC                      72VDC
+Input Surge Voltage                               100ms max.                                          100VDC
+Quiescent Current                                                                        1.5mA          3mA
+                                                   DC-DC ON                              5.3VDC
+Under Voltage Lockout
+                                                   DC-DC OFF                             5.1VDC
+Minimum Load                                                                 0%
+Internal Operating Frequency                    nom. Vin= 24VDC                          135kHz
+Output Ripple and Noise (3)                        20MHz BW                                          150mVp-p
+
+                Notes:
+                    Note3: Measurements are made with a 10µF MLCC across output (low ESR)
+
+                                               continued on next page
+
+
+
+
+www.recom-power.com                                                       REV.: 1/2023                                                                                                            I-1
+                                                                                                                                                                R-78HE-0.3
+DC/DC Converter                                                                                                                                                                                             Series
+Specifications (measured @ Ta= 25°C, nom. Vin, full load and after warm-up unless otherwise stated)
+
+                                          Efficiency vs. Load                                                                                                         Power Dissipation vs. Load
+
+                                                                                                                                           0.35
+                      100
+                                                                                                                                           0.30
+                       90
+
+
+
+
+                                                                                                                   Power Dissipation [W]
+                       80                                                                                                                  0.25
+
+                       70                                                                                                                  0.20
+
+
+
+     Efficiency [%]
+                       60
+                                                                                                                                           0.15
+                       50
+                                                                                                                                           0.10
+                       40
+                       30                                                                                                                  0.05
+
+                       20                                                                                                                    0
+                                                                                                                                                  0        10        20     30   40   50    60     70     80    90     100
+                       10
+                                                                                                                                                                                 Output Load [%]
+                        0
+                            0   10   20   30    40            50            60   70     80     90    100
+                                               Output Load [%]
+
+
+
+
+REGULATIONS
+Parameter                                                                                                 Condition                                                                                                          Value
+Output Accuracy                                                                                            full load                                                                                ±1.0% typ. / ±2.5% max.
+                                                                                                                                                       8-72Vin                                                        ±1.0% typ.
+Line Regulation                                                                       low line to high line, full load
+                                                                                                                                                      6.5-72Vin                                                      ±1.5% max.
+Load Regulation                                                                                      0% to 100% load                                                                                                   1.0% typ.
+
+ Deviation vs. Load
+                                                                     2.5
+                                                                     2.0
+                                                                     1.5
+                                                                     1.0
+
+
+
+                                                     Deviation [%]
+                                                                     0.5
+                                                                       0
+                                                                     -0.5
+                                                                     -1.0
+                                                                     -1.5
+                                                                     -2.0
+                                                                     -2.5
+                                                                            0    10     20    30     40     50     60                       70        80        90        100
+                                                                                                    Output Load [%]
+
+
+
+
+PROTECTIONS
+Parameter                                                                                                 Condition                                                                                                       Value
+Short Circuit Protection (SCP)                                                                        below 100mW                                                                             continuous, automatic recovery
+Over Current Protection (OCP)                                                                                                                                                                           hiccup mode, 160% typ.
+
+www.recom-power.com                                                                                    REV.: 1/2023                                                                                                            I-2
+                                                                                                                          R-78HE-0.3
+DC/DC Converter                                                                                                                                           Series
+Specifications (measured @ Ta= 25°C, nom. Vin, full load and after warm-up unless otherwise stated)
+ENVIRONMENTAL
+Parameter                                                                                 Condition                                                                   Value
+                                                                                                           full load, 48Vin                                -40°C to +105°C
+Operating Temperature Range                           @ natural convection 0.1m/s
+                                                                                                       refer to derating graph                             -40°C to +115°C
+Maximum Case Temperature                                                                                                                                             120°C
+Temperature Coefficient                                                                                                                                            0.02%/K
+Thermal Impedance                                                                      0.1m/s, horizontal                                                            37K/W
+Operating Altitude                                                                                                                                                   2000m
+Operating Humidity                                                                      non-condensing                                                    5% - 95% RH max.
+Pollution Degree                                                                                                                                                        PD2
+Shock                                                                                                                                     according to MIL-STD 202G standard
+Vibration                                                                                                                                 according to MIL-STD 202G standard
+                                                                                                                       +25°C                              15000 x 103 hours
+MTBF                                                              according to MIL-HDBK-217F, G.B.
+                                                                                                                       +95°C                               1000 x 103 hours
+ Derating Graph
+ (@ Chamber and natural convection 0.1m/s)                        100
+                                                                   90
+                                                                   80
+                                                                   70
+
+
+
+
+                                                Output Load [%]
+                                                                   60
+                                                                   50
+                                                                   40
+                                                                   30
+                                                                   20                Vin ≤ 55V
+                                                                                     55V < Vin ≤ 60V
+                                                                   10
+                                                                                     60V < Vin ≤ 72V
+                                                                    0
+                                                                    -40 -30 -20 -10 0 10 20 30 40 50 60 70 80 90 100 110 120
+                                                                                     Ambient Temperature [°C]   95 105 115
+
+
+
+SAFETY AND CERTIFICATIONS
+Certificate Type (Safety)                                                                   Report / File Number                                                 Standard
+RoHS2                                                                                                                                      RoHS 2011/65/EU + AM2015/863
+
+EMC Compliance                                                                                       Condition                                        Standard / Criterion
+Electromagnetic compatibility of multimedia equipment -
+                                                                                                with external filter                                 EN55032, Class A and B
+Emission requirements
+
+ EMC Filter suggestion according to EN55032 Class A and B
+                                                                        L1
+                                                                                               R-78HE5.0-3.0
+                                        +Vin                                                  +Vin             +Vout              +Vout
+                                                                                                       GND
+                                               C1                               C2
+
+
+                                        GND                                                                                       GND
+                                               Component List
+                                               Level                          C1                C2                      L1
+                                               Class A                       2.2µF               -           12µH choke RLS-126
+                                               Class B                       2.2µF            2.2µF          68µH choke RLS-686
+
+www.recom-power.com                                                                      REV.: 1/2023                                                                    I-3
+                                                                                                                                              R-78HE-0.3
+DC/DC Converter                                                                                                                                                                                    Series
+Specifications (measured @ Ta= 25°C, nom. Vin, full load and after warm-up unless otherwise stated)
+DIMENSION AND PHYSICAL CHARACTERISTICS
+Parameter                                                                                                  Type                                                                                                      Value
+                                                                                                           case                                                        non-conductive black plastic, (UL94 V-0)
+Material                                                                                                  potting                                                                            epoxy, (UL94 V-0)
+                                                                                                           PCB                                                                                 FR4, (UL94 V-0)
+Dimension (LxWxH)                                                                                                                                                                        11.5 x 8.5 x 12.5mm
+Weight                                                                                                                                                                                                            2.6g typ.
+
+   Dimension Drawing (mm)
+
+
+
+                                                                                         embossed logo
+
+                                                                      11.5                                     8.5
+
+
+                                                                                                                                                                              Pin Connections
+                                                                                                                                                                              Pin # Function
+                                                                                                   Marking
+                                                                                        12.5                                                                                    1     +Vin
+                                                  1.0                                                                                                                           2     GND
+                                                                                                                                                                                3     +Vout
+                                                                                                                                                                              Tolerance: xx.x= ±0.50mm
+                                                                                                                                                                                        xx.xx= ±0.25mm
+
+                                                                       0.75±0.10        4.1               0.25±0.10
+
+
+                                                           5.08                         3.21                Recommended Footprint Details
+                                                                                                        2.54
+                                                                1 2 3                   1.5                              Top View
+                                                              Bottom View                                                 1 2 3
+
+                                                                                                                             2.54
+
+
+
+
+PACKAGING INFORMATION
+Parameter                                                                                                  Type                                                                                                      Value
+Packaging Dimension (LxWxH)                                                                                 tube                                                                             520.0 x 10.7 x 23.2mm
+Packaging Quantity                                                                                          tube                                                                                                     42pcs
+Storage Temperature Range                                                                                                                                                                             -55°C to +125°C
+Storage Humidity                                                                                    non-condensing                                                                                         95% RH max.
+
+
+
+
+The product information and specifications may be subject to changes even without prior written notice.The product has been designed for various applications; its suitability lies in the responsibility of each customer. The
+products are not authorized for use in safety-critical applications without RECOM’s explicit written consent. A safety-critical application is an application where a failure may reasonably be expected to endanger or cause
+loss of life, inflict bodily harm or damage property. The applicant shall indemnify and hold harmless RECOM, its affiliated companies and its representatives against any damage claims in connection with the unauthorized
+                                                                                   use of RECOM products in such safety-critical applications.
+www.recom-power.com                                                                                   REV.: 1/2023                                                                                                        I-4
+

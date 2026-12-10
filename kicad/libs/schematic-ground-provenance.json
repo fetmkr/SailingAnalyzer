@@ -1,0 +1,13 @@
+{
+  "origin": "https://gitlab.com/kicad/libraries/kicad-symbols/-/blob/master/power.kicad_sym",
+  "installed_source_at_import": "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/power.kicad_sym",
+  "installed_source_sha256": "8113f8fe90853413603d619987cc744e33dc47ff27faac19a58d7caf8c334fd0",
+  "local_original": "libs/upstream/GND.kicad_sym",
+  "local_original_sha256": "39b7537ec7c7f556d35868069647260f228ea9d3d8ca87a0ba315107f6a51393",
+  "destination": "libs/symbols/Sailing_Support.kicad_sym:GND",
+  "changes": [
+    "Description: Global ground reference",
+    "Hidden power-input pin named GND; required #PWR reference retained"
+  ],
+  "license": "libs/KiCad-library-LICENSE.md"
+}

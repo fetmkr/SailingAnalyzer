@@ -1,0 +1,10 @@
+(version 1)
+# C14: manufacturer lands, unchanged copper geometry. Default remains 0.20mm.
+# PAM8904EGPR DS41667 Rev4-2 p9: 0.4mm pitch, 0.25mm pad width.
+(rule "PAM8904E internal pads 0.15mm"
+  (condition "A.Type == 'Pad' && B.Type == 'Pad' && A.memberOfFootprint('U3') && B.memberOfFootprint('U3')")
+  (constraint clearance (min 0.15mm)))
+# TPS63070 RNM0015A manufacturer lands: adjacent power pads have 0.15mm gap.
+(rule "TPS63070 internal pads 0.15mm"
+  (condition "A.Type == 'Pad' && B.Type == 'Pad' && A.memberOfFootprint('U8') && B.memberOfFootprint('U8')")
+  (constraint clearance (min 0.15mm)))

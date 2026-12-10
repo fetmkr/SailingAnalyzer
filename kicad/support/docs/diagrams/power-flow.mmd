@@ -1,0 +1,21 @@
+flowchart LR
+  USB["J2 내부 USB 5V"] --> DU["D8 쇼트키"]
+  QI["J6 외장 Qi 수신부 정전압5V"] --> DQ["D9 쇼트키"]
+  N2K["NMEA2000 명목12V<br/>설계 입력10–18V / N2K_GND"] --> SAFE["F1 UMT250 T1.6A<br/>D6 SMBJ26CA · D5 STPS2H100A"]
+  SAFE --> ISO5["U20 TMR6-2411WI<br/>절연5V / 1.2A · 6W"]
+  ISO5 --> DN["D13 MBR140SF"] --> RAW["SYS_RAW · 시스템GND"]
+  DU --> EXT["VEXT_CHG"]
+  DQ --> EXT
+  EXT --> CHG["TP4054<br/>충전 온도 추가 보류"]
+  CHG --> PACK["PCB 밖 보호18650<br/>J5.1=PACK+, J5.2=GND"]
+  EXT --> DS["D10 쇼트키"] --> RAW
+  PACK --> Q6["Q6 배터리 전원 경로"] --> RAW
+  RAW --> BB["TPS63070 · 3.3V"]
+  BB --> MCU["RAK3112 / BNO086 / SD / UI"]
+  BB --> GNSS["TPS7A2018 · 1.8V<br/>GNSS / 레벨 변환"]
+  PACK --> ADC["Q1/Q2 차단 · 분압<br/>MCP6002 버퍼"] --> MCU
+  SAFE --> BUS5["U17 MCP1792-5002H/DB<br/>CAN측5V / 100mA LDO"]
+  BUS5 --> CANBUS["ISO1042 버스측<br/>N2K_GND"]
+  BB --> CANLOGIC["ISO1042 논리측<br/>시스템 GND"]
+  CANBUS <-.->|신호 절연| CANLOGIC
+  NOTE["C15 · 코치보트는 배터리·TP4054·Q6 미실장<br/>NMEA 절연5V는 충전부를 통과하지 않고 SYS_RAW에 직접 공급<br/>USB·Qi와 D10/D13 뒤에서 합류 · 절연 입력/출력 GND 분리<br/>TP4054 유지, 온도 회로 보류 / 열·서지·피크부하 실기 검증 후속"]

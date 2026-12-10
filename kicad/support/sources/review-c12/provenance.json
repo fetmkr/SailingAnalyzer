@@ -1,0 +1,27 @@
+{
+  "date": "2026-12-09",
+  "files": {
+    "R-78HE-0.3.pdf": {
+      "url": "https://recom-power.com/pdf/Innoline/R-78HE-0.3.pdf",
+      "sha256": "05e5d1f5a0758930b8cce260c978cea8c0dd82344b8db5030e440029669397a1"
+    },
+    "SMBJ.pdf": {
+      "url": "https://www.vishay.com/docs/88392/smbj.pdf",
+      "sha256": "1b65b57a4311128068c1dec747bbb99f6846ae932d77fcfd39904cb2d7a5cd50"
+    },
+    "STPS2H100.pdf": {
+      "url": "https://www.st.com/resource/en/datasheet/stps2h100.pdf",
+      "sha256": "d4ffac9396f3aa238514e7342276c7199f41b76cb18c1022879c017225938dda"
+    },
+    "RLS-126.pdf": {
+      "url": "https://recom-power.com/pdf/Accessories/RLS-126.pdf",
+      "sha256": "22332e2867fe3ca08c0bd9c760cc4e0992466d2daef5898457af2f2485b27df3"
+    },
+    "UMT_250.pdf": {
+      "url": "https://www.enika.eu/data/files/produkty/komponenty/jisteni/typ_UMT_250.pdf",
+      "sha256": "1cc96e34663232fd24256bb55de02493630771046d6516c05ead20ae962c641b"
+    }
+  },
+  "fuse_note": "Archived distributor-hosted manufacturer datasheet is older than current SCHURTER web data. Used for dimensions/land; do not mix I2t revisions. Current page: https://www.schurter.com/en/datasheet/typ_UMT_250.pdf",
+  "public_precedent": "See ../review-c11/ and support/docs/review-c11.md; OBP60 V2.1 26V TVS, SH-ESP32 v2.0.2 33V TVS+60V LDO. Not a copied/qualified protection design."
+}

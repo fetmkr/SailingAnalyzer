@@ -1,0 +1,674 @@
+{
+  "name": "telit_gvlb256_reference",
+  "sheet_uuid": "e6612064-58a5-5ec5-8c33-9a919868454f",
+  "parts": [
+    {
+      "ref": "U2",
+      "symbol": "TPS7A2018PDBVR",
+      "uuid": "c5a741d5-a637-5d51-825c-448d56b064bd",
+      "value": "TPS7A2018PDBVR",
+      "footprint": "TI_DBV0005A_SOT-23-5_ManufacturerLand",
+      "dnp": false,
+      "bom": true,
+      "on_board": true,
+      "nets": {
+        "1": "+3V3",
+        "2": "GND",
+        "3": "+3V3",
+        "5": "+1V8_GNSS"
+      },
+      "note": "",
+      "mpn": "TPS7A2018PDBVR",
+      "lcsc": ""
+    },
+    {
+      "ref": "C1",
+      "symbol": "C_V",
+      "uuid": "e3c33bfc-09c6-56ce-a16e-5b95073a1d32",
+      "value": "2.2uF / 10V X7R",
+      "footprint": "C_0603_1608Metric",
+      "dnp": false,
+      "bom": true,
+      "on_board": true,
+      "nets": {
+        "1": "+3V3",
+        "2": "GND"
+      },
+      "note": "",
+      "mpn": "",
+      "lcsc": ""
+    },
+    {
+      "ref": "C2",
+      "symbol": "C_V",
+      "uuid": "8034a447-d05c-5b26-bfda-7dacf613ab0d",
+      "value": "2.2uF / 10V X7R",
+      "footprint": "C_0603_1608Metric",
+      "dnp": false,
+      "bom": true,
+      "on_board": true,
+      "nets": {
+        "1": "+1V8_GNSS",
+        "2": "GND"
+      },
+      "note": "",
+      "mpn": "",
+      "lcsc": ""
+    },
+    {
+      "ref": "AE1",
+      "symbol": "GVLB256.A",
+      "uuid": "d0cc7141-2960-5a10-8289-bd0eb6ec4191",
+      "value": "GVLB256.A",
+      "footprint": "Taoglas_GVLB256.A_25x25mm_Pin1_Offset2.5mm",
+      "dnp": false,
+      "bom": true,
+      "on_board": true,
+      "nets": {
+        "1": "RF_PATCH"
+      },
+      "note": "",
+      "mpn": "GVLB256.A",
+      "lcsc": ""
+    },
+    {
+      "ref": "R101",
+      "symbol": "R_H",
+      "uuid": "c52061c6-d50c-58c3-83f8-e5d4296bdfcc",
+      "value": "0R / tune",
+      "footprint": "R_0402_1005Metric",
+      "dnp": false,
+      "bom": true,
+      "on_board": true,
+      "nets": {
+        "1": "RF_PATCH",
+        "2": "RF_MATCH"
+      },
+      "note": "Pi series element: initial 0 ohm; tune in final enclosure.",
+      "mpn": "",
+      "lcsc": ""
+    },
+    {
+      "ref": "C103",
+      "symbol": "C_H",
+      "uuid": "d804ef0c-cd45-58c3-adb9-d4ec43225edd",
+      "value": "27pF C0G",
+      "footprint": "C_0402_1005Metric",
+      "dnp": false,
+      "bom": true,
+      "on_board": true,
+      "nets": {
+        "1": "RF_MATCH",
+        "2": "RF_IN"
+      },
+      "note": "Telit r5 p24 passive reference DC block; verify RF part SRF.",
+      "mpn": "",
+      "lcsc": ""
+    },
+    {
+      "ref": "C101",
+      "symbol": "C_V",
+      "uuid": "2090128d-dd29-5c60-8236-f6479125766f",
+      "value": "DNP / tune",
+      "footprint": "C_0402_1005Metric",
+      "dnp": true,
+      "bom": true,
+      "on_board": true,
+      "nets": {
+        "1": "RF_PATCH",
+        "2": "GND"
+      },
+      "note": "",
+      "mpn": "",
+      "lcsc": ""
+    },
+    {
+      "ref": "C102",
+      "symbol": "C_V",
+      "uuid": "38bf4af8-eab7-5fc2-bc56-6dd31e16a31b",
+      "value": "DNP / tune",
+      "footprint": "C_0402_1005Metric",
+      "dnp": true,
+      "bom": true,
+      "on_board": true,
+      "nets": {
+        "1": "RF_MATCH",
+        "2": "GND"
+      },
+      "note": "",
+      "mpn": "",
+      "lcsc": ""
+    },
+    {
+      "ref": "U1",
+      "symbol": "SE868SY-D_Standard",
+      "uuid": "f9115883-b7fa-5283-812a-e5f0ce1d4bd4",
+      "value": "SE868SY-D_Standard",
+      "footprint": "Telit_SE868SY-D_LGA32_10.95x10.95mm_P1.0mm",
+      "dnp": false,
+      "bom": true,
+      "on_board": true,
+      "nets": {
+        "25": "+1V8_GNSS",
+        "27": "+1V8_GNSS",
+        "32": "+1V8_GNSS",
+        "8": "RF_IN",
+        "12": "GNSS_RESET_N",
+        "10": "GNSS_TX_1V8",
+        "11": "GNSS_RX_1V8",
+        "28": "GNSS_PPS_1V8",
+        "23": "GNSS_CTS_1V8",
+        "24": "GNSS_RTS_1V8",
+        "1": "GND",
+        "4": "GND",
+        "7": "GND",
+        "9": "GND",
+        "21": "GND",
+        "31": "GND"
+      },
+      "note": "r5 reference; latest r17 must be checked. UART flow control disabled for baseline. RFU must remain NC.",
+      "mpn": "SE868SYD160T001000",
+      "lcsc": "C52738900"
+    },
+    {
+      "ref": "U3",
+      "symbol": "SN74AXC1T45DCKR",
+      "uuid": "529fbc65-ec4f-54c4-b38d-54add1927084",
+      "value": "SN74AXC1T45DCKR",
+      "footprint": "TI_DCK0006A_SC-70-6_ManufacturerLand",
+      "dnp": false,
+      "bom": true,
+      "on_board": true,
+      "nets": {
+        "1": "+1V8_GNSS",
+        "6": "+3V3",
+        "3": "GNSS_TX_1V8",
+        "4": "HOST_RX_3V3",
+        "5": "+1V8_GNSS",
+        "2": "GND"
+      },
+      "note": "",
+      "mpn": "SN74AXC1T45DCKR",
+      "lcsc": ""
+    },
+    {
+      "ref": "U4",
+      "symbol": "SN74AXC1T45DCKR",
+      "uuid": "144ddf2c-cb6b-553c-a718-bb3991447062",
+      "value": "SN74AXC1T45DCKR",
+      "footprint": "TI_DCK0006A_SC-70-6_ManufacturerLand",
+      "dnp": false,
+      "bom": true,
+      "on_board": true,
+      "nets": {
+        "1": "+1V8_GNSS",
+        "6": "+3V3",
+        "3": "GNSS_RX_1V8",
+        "4": "HOST_TX_3V3",
+        "5": "GND",
+        "2": "GND"
+      },
+      "note": "",
+      "mpn": "SN74AXC1T45DCKR",
+      "lcsc": ""
+    },
+    {
+      "ref": "U5",
+      "symbol": "SN74AXC1T45DCKR",
+      "uuid": "44c65077-b2ab-58d7-89bf-37eb7f2f2470",
+      "value": "SN74AXC1T45DCKR",
+      "footprint": "TI_DCK0006A_SC-70-6_ManufacturerLand",
+      "dnp": false,
+      "bom": true,
+      "on_board": true,
+      "nets": {
+        "1": "+1V8_GNSS",
+        "6": "+3V3",
+        "3": "GNSS_PPS_1V8",
+        "4": "HOST_PPS_3V3",
+        "5": "+1V8_GNSS",
+        "2": "GND"
+      },
+      "note": "",
+      "mpn": "SN74AXC1T45DCKR",
+      "lcsc": ""
+    },
+    {
+      "ref": "J1",
+      "symbol": "Host_3V3_1x06",
+      "uuid": "4f7e5329-69ba-5dd4-8f5d-89f891b17ccf",
+      "value": "Host_3V3_1x06",
+      "footprint": "PinHeader_1x06_P2.54mm_Vertical",
+      "dnp": false,
+      "bom": true,
+      "on_board": true,
+      "nets": {
+        "1": "+3V3",
+        "2": "GND",
+        "3": "HOST_TX_3V3",
+        "4": "HOST_RX_3V3",
+        "5": "HOST_PPS_3V3",
+        "6": "HOST_RESET_HIGH"
+      },
+      "note": "",
+      "mpn": "",
+      "lcsc": ""
+    },
+    {
+      "ref": "Q1",
+      "symbol": "2N7002",
+      "uuid": "b7a77122-a9e9-58ef-a53c-2d0504f7df89",
+      "value": "2N7002",
+      "footprint": "Nexperia_SOT23_2N7002_Reflow",
+      "dnp": false,
+      "bom": true,
+      "on_board": true,
+      "nets": {
+        "1": "HOST_RESET_HIGH",
+        "2": "GND",
+        "3": "GNSS_RESET_N"
+      },
+      "note": "",
+      "mpn": "2N7002,215",
+      "lcsc": ""
+    },
+    {
+      "ref": "R4",
+      "symbol": "R_V",
+      "uuid": "695643fd-b85e-5f20-bd63-7b75c78ace75",
+      "value": "100k",
+      "footprint": "R_0402_1005Metric",
+      "dnp": false,
+      "bom": true,
+      "on_board": true,
+      "nets": {
+        "1": "HOST_RESET_HIGH",
+        "2": "GND"
+      },
+      "note": "",
+      "mpn": "",
+      "lcsc": ""
+    },
+    {
+      "ref": "R1",
+      "symbol": "R_V",
+      "uuid": "01555591-8512-54b6-a73d-79ded3bd398f",
+      "value": "100k",
+      "footprint": "R_0402_1005Metric",
+      "dnp": false,
+      "bom": true,
+      "on_board": true,
+      "nets": {
+        "1": "+3V3",
+        "2": "HOST_TX_3V3"
+      },
+      "note": "",
+      "mpn": "",
+      "lcsc": ""
+    },
+    {
+      "ref": "R2",
+      "symbol": "R_V",
+      "uuid": "2cf27893-d860-5923-aff4-1bcabde83450",
+      "value": "100k",
+      "footprint": "R_0402_1005Metric",
+      "dnp": false,
+      "bom": true,
+      "on_board": true,
+      "nets": {
+        "1": "+1V8_GNSS",
+        "2": "GNSS_TX_1V8"
+      },
+      "note": "",
+      "mpn": "",
+      "lcsc": ""
+    },
+    {
+      "ref": "R3",
+      "symbol": "R_V",
+      "uuid": "d845953a-02bc-5427-b3c9-470f1ce39461",
+      "value": "100k",
+      "footprint": "R_0402_1005Metric",
+      "dnp": false,
+      "bom": true,
+      "on_board": true,
+      "nets": {
+        "1": "GNSS_PPS_1V8",
+        "2": "GND"
+      },
+      "note": "",
+      "mpn": "",
+      "lcsc": ""
+    },
+    {
+      "ref": "C3",
+      "symbol": "C_V",
+      "uuid": "33ac6862-1518-5fed-b982-f14c936ca1c0",
+      "value": "10uF / 10V X7R",
+      "footprint": "C_0805_2012Metric",
+      "dnp": false,
+      "bom": true,
+      "on_board": true,
+      "nets": {
+        "1": "+1V8_GNSS",
+        "2": "GND"
+      },
+      "note": "",
+      "mpn": "",
+      "lcsc": ""
+    },
+    {
+      "ref": "C4",
+      "symbol": "C_V",
+      "uuid": "a5ebca58-d537-5cb7-a856-39494e5ca39b",
+      "value": "100nF",
+      "footprint": "C_0402_1005Metric",
+      "dnp": false,
+      "bom": true,
+      "on_board": true,
+      "nets": {
+        "1": "+1V8_GNSS",
+        "2": "GND"
+      },
+      "note": "",
+      "mpn": "",
+      "lcsc": ""
+    },
+    {
+      "ref": "C5",
+      "symbol": "C_V",
+      "uuid": "3bcd671c-61d2-57d7-99e2-29399248202e",
+      "value": "100nF",
+      "footprint": "C_0402_1005Metric",
+      "dnp": false,
+      "bom": true,
+      "on_board": true,
+      "nets": {
+        "1": "+1V8_GNSS",
+        "2": "GND"
+      },
+      "note": "",
+      "mpn": "",
+      "lcsc": ""
+    },
+    {
+      "ref": "C6",
+      "symbol": "C_V",
+      "uuid": "86bcb184-6ffa-5d77-ab2f-d39b25aac1d0",
+      "value": "100nF",
+      "footprint": "C_0402_1005Metric",
+      "dnp": false,
+      "bom": true,
+      "on_board": true,
+      "nets": {
+        "1": "+1V8_GNSS",
+        "2": "GND"
+      },
+      "note": "",
+      "mpn": "",
+      "lcsc": ""
+    },
+    {
+      "ref": "C7",
+      "symbol": "C_V",
+      "uuid": "42ff0d56-8607-5f8c-8d8f-3a62b659f5c7",
+      "value": "100nF",
+      "footprint": "C_0402_1005Metric",
+      "dnp": false,
+      "bom": true,
+      "on_board": true,
+      "nets": {
+        "1": "+1V8_GNSS",
+        "2": "GND"
+      },
+      "note": "",
+      "mpn": "",
+      "lcsc": ""
+    },
+    {
+      "ref": "C8",
+      "symbol": "C_V",
+      "uuid": "2f2a21f9-7956-53f7-a944-c334feb0eb1a",
+      "value": "100nF",
+      "footprint": "C_0402_1005Metric",
+      "dnp": false,
+      "bom": true,
+      "on_board": true,
+      "nets": {
+        "1": "+3V3",
+        "2": "GND"
+      },
+      "note": "",
+      "mpn": "",
+      "lcsc": ""
+    },
+    {
+      "ref": "C9",
+      "symbol": "C_V",
+      "uuid": "f4c778a9-faf7-55fd-bee1-aa1717d98bc2",
+      "value": "100nF",
+      "footprint": "C_0402_1005Metric",
+      "dnp": false,
+      "bom": true,
+      "on_board": true,
+      "nets": {
+        "1": "+1V8_GNSS",
+        "2": "GND"
+      },
+      "note": "",
+      "mpn": "",
+      "lcsc": ""
+    },
+    {
+      "ref": "C10",
+      "symbol": "C_V",
+      "uuid": "652b741f-9171-5478-8eb3-37c697ab2553",
+      "value": "100nF",
+      "footprint": "C_0402_1005Metric",
+      "dnp": false,
+      "bom": true,
+      "on_board": true,
+      "nets": {
+        "1": "+3V3",
+        "2": "GND"
+      },
+      "note": "",
+      "mpn": "",
+      "lcsc": ""
+    },
+    {
+      "ref": "C11",
+      "symbol": "C_V",
+      "uuid": "e806e5f8-2b31-575d-a042-013c57172768",
+      "value": "100nF",
+      "footprint": "C_0402_1005Metric",
+      "dnp": false,
+      "bom": true,
+      "on_board": true,
+      "nets": {
+        "1": "+1V8_GNSS",
+        "2": "GND"
+      },
+      "note": "",
+      "mpn": "",
+      "lcsc": ""
+    },
+    {
+      "ref": "C12",
+      "symbol": "C_V",
+      "uuid": "069b7452-1789-5976-8229-be6e4d9f692e",
+      "value": "100nF",
+      "footprint": "C_0402_1005Metric",
+      "dnp": false,
+      "bom": true,
+      "on_board": true,
+      "nets": {
+        "1": "+3V3",
+        "2": "GND"
+      },
+      "note": "",
+      "mpn": "",
+      "lcsc": ""
+    },
+    {
+      "ref": "TP1",
+      "symbol": "TestPoint",
+      "uuid": "0d286593-45de-504a-a01b-0f6e26365a78",
+      "value": "TP",
+      "footprint": "TestPoint_Pad_D1.0mm",
+      "dnp": false,
+      "bom": false,
+      "on_board": true,
+      "nets": {
+        "1": "+1V8_GNSS"
+      },
+      "note": "",
+      "mpn": "",
+      "lcsc": ""
+    },
+    {
+      "ref": "TP2",
+      "symbol": "TestPoint",
+      "uuid": "4215277e-c5d6-51d1-b46e-b10f5b6dc106",
+      "value": "TP",
+      "footprint": "TestPoint_Pad_D1.0mm",
+      "dnp": false,
+      "bom": false,
+      "on_board": true,
+      "nets": {
+        "1": "GND"
+      },
+      "note": "",
+      "mpn": "",
+      "lcsc": ""
+    },
+    {
+      "ref": "TP3",
+      "symbol": "TestPoint",
+      "uuid": "5879d707-28b0-5170-8183-8faa67b04fdf",
+      "value": "TP",
+      "footprint": "TestPoint_Pad_D1.0mm",
+      "dnp": false,
+      "bom": false,
+      "on_board": true,
+      "nets": {
+        "1": "GNSS_RESET_N"
+      },
+      "note": "",
+      "mpn": "",
+      "lcsc": ""
+    },
+    {
+      "ref": "TP4",
+      "symbol": "TestPoint",
+      "uuid": "d0cea6e9-38ad-5b5a-80cf-ce0b4be3f1fe",
+      "value": "TP",
+      "footprint": "TestPoint_Pad_D1.0mm",
+      "dnp": false,
+      "bom": false,
+      "on_board": true,
+      "nets": {
+        "1": "GNSS_TX_1V8"
+      },
+      "note": "",
+      "mpn": "",
+      "lcsc": ""
+    },
+    {
+      "ref": "TP5",
+      "symbol": "TestPoint",
+      "uuid": "43b6427d-b35e-5cc8-b2b7-af24b93f7b0b",
+      "value": "TP",
+      "footprint": "TestPoint_Pad_D1.0mm",
+      "dnp": false,
+      "bom": false,
+      "on_board": true,
+      "nets": {
+        "1": "GNSS_RX_1V8"
+      },
+      "note": "",
+      "mpn": "",
+      "lcsc": ""
+    },
+    {
+      "ref": "TP6",
+      "symbol": "TestPoint",
+      "uuid": "5f969249-a687-519a-8e41-01dae0aec796",
+      "value": "TP",
+      "footprint": "TestPoint_Pad_D1.0mm",
+      "dnp": false,
+      "bom": false,
+      "on_board": true,
+      "nets": {
+        "1": "GNSS_PPS_1V8"
+      },
+      "note": "",
+      "mpn": "",
+      "lcsc": ""
+    },
+    {
+      "ref": "TP7",
+      "symbol": "TestPoint",
+      "uuid": "14c9e6ed-4210-5d1f-b1f6-22c01a56dede",
+      "value": "TP",
+      "footprint": "TestPoint_Pad_D1.0mm",
+      "dnp": false,
+      "bom": false,
+      "on_board": true,
+      "nets": {
+        "1": "GNSS_CTS_1V8"
+      },
+      "note": "",
+      "mpn": "",
+      "lcsc": ""
+    },
+    {
+      "ref": "TP8",
+      "symbol": "TestPoint",
+      "uuid": "04db7e4e-1291-5f15-8acb-c62f5843f6e5",
+      "value": "TP",
+      "footprint": "TestPoint_Pad_D1.0mm",
+      "dnp": false,
+      "bom": false,
+      "on_board": true,
+      "nets": {
+        "1": "GNSS_RTS_1V8"
+      },
+      "note": "",
+      "mpn": "",
+      "lcsc": ""
+    },
+    {
+      "ref": "#FLG01",
+      "symbol": "PWR_FLAG",
+      "uuid": "2efd116f-7da2-5f13-a147-cbe74d56054a",
+      "value": "PWR_FLAG",
+      "footprint": "",
+      "dnp": false,
+      "bom": false,
+      "on_board": false,
+      "nets": {
+        "1": "+3V3"
+      },
+      "note": "",
+      "mpn": "",
+      "lcsc": ""
+    },
+    {
+      "ref": "#FLG02",
+      "symbol": "PWR_FLAG",
+      "uuid": "78c5abdb-3b73-5bfb-8726-59a231d8b86c",
+      "value": "PWR_FLAG",
+      "footprint": "",
+      "dnp": false,
+      "bom": false,
+      "on_board": false,
+      "nets": {
+        "1": "GND"
+      },
+      "note": "",
+      "mpn": "",
+      "lcsc": ""
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+[
+  {
+    "file": "SH-ESP32-2.0.3-schema.pdf",
+    "url": "https://docs.hatlabs.fi/sh-esp32/revisions/assets/SH-ESP32-2.0.3-schema.pdf",
+    "downloaded_on": "2026-12-07 Asia/Seoul",
+    "revision": "2.0.3",
+    "drawing_date": "2023-08-10",
+    "can_pdf_page_1_based": 2,
+    "license_notice": "CC BY-SA 4.0 (drawing title block)",
+    "sha256": "a4483d25643c6ae778d43b56c7b512f990a4a6fa8d08cdd079c961a50d20d6b9",
+    "inspection": "PDF visually rendered and CAN components read directly"
+  },
+  {
+    "file": "HALPI2-schematic_v0.4.0.pdf",
+    "url": "https://docs.hatlabs.fi/halpi2/appendices/HALPI2-schematic_v0.4.0.pdf",
+    "downloaded_on": "2026-12-07 Asia/Seoul",
+    "revision": "v0.4.0",
+    "drawing_date": "2025-06-08",
+    "can_pdf_page_1_based": 32,
+    "license_notice": "CERN-OHL-S v2 (drawing title block)",
+    "sha256": "e6bd5ea8ef149297f344be2eec44831f90b8ea251e4a27ea3e2c2ece29b053c0",
+    "inspection": "PDF visually rendered and CAN components read directly"
+  }
+]

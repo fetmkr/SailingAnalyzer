@@ -1,0 +1,7 @@
+*-backups/
+*.kicad_prl
+*.lck
+~*.lck
+*.bak
+__pycache__/
+production/

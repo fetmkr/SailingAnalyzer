@@ -1,0 +1,136 @@
+{
+  "design_date": "2026-11-30",
+  "sources": [
+    {
+      "title": "Taoglas GVLB256.A datasheet",
+      "url": "https://www.taoglas.com/datasheets/GVLB256.A.pdf",
+      "revision": "SPE-25-8-086-C / Rev.C",
+      "checked_on": "2026-11-30",
+      "status": "downloaded and inspected",
+      "notes": "Mechanical p6 and footprint p9 rendered and visually inspected; clearances p10 and integration p11.",
+      "files": [
+        {
+          "path": "sources/GVLB256.A_revC.pdf",
+          "sha256": "c59ec0e6545a3d5fd65557372bb4f2c8634ac11ab9812aaec071d7e2c4a68a91"
+        }
+      ]
+    },
+    {
+      "title": "Telit SE868SY-D HW Design Guide - manufacturer document mirror",
+      "url": "https://www.manualslib.com/manual/2561299/Telit-Wireless-Solutions-Se868sy-D.html",
+      "revision": "1VV0301705 Rev.5 / 2021-12-15",
+      "checked_on": "2026-11-30",
+      "status": "pin table read and page drawings visually inspected in browser",
+      "notes": "Local images are background layers, not full PDF pages; HTML-overlaid text may be absent. Dimensions transcribed in docs/design-notes.md. Image sources: https://static-data2.manualslib.com/storage/pdf52/257/25613/2561299/images/se868syd_{13,24,28,29}_bg.{jpg,png} as observed from rendered pages.",
+      "files": [
+        {
+          "path": "sources/Telit_r5_p13_pinmap.jpg",
+          "sha256": "cf7eaa36343da304d75cd50c1411f3d88cd64282bb2e6e1b2c09c6b07bb440d3"
+        },
+        {
+          "path": "sources/Telit_r5_p24_passive_reference.jpg",
+          "sha256": "ab99f87763fdf96937505a239df98f53f6da53860419e362aee1a2ba98a105b0"
+        },
+        {
+          "path": "sources/Telit_r5_p28_mechanical.png",
+          "sha256": "26c277f6142c2c126ed19f2ef5c3e3e0ae4b209901de3fe6d3408a272375d3dd"
+        },
+        {
+          "path": "sources/Telit_r5_p29_footprint.png",
+          "sha256": "eaadeab546b214769c320cdc8402d8a0ec9d4fdd35baa6ebcbbbca31a13f3416"
+        }
+      ]
+    },
+    {
+      "title": "Telit r5 readable manufacturer document mirror",
+      "url": "https://manualzz.com/doc/77923850/telit-wireless-solutions-se868sy-d-hw-design-manual",
+      "revision": "1VV0301705 Rev.5",
+      "checked_on": "2026-11-30",
+      "status": "read via web",
+      "notes": "Manufacturer-authored document text only; host-generated summaries not used as specifications.",
+      "files": []
+    },
+    {
+      "title": "Telit latest hardware and EVK references",
+      "url": "https://www.telit.com/se868sy-d-download-zone/",
+      "revision": "HW r17 / EVK cs1669f-B schematic+placement r1",
+      "checked_on": "2026-11-30",
+      "status": "listed; body requires login, NOT VERIFIED",
+      "notes": "Latest hardware file https://dz.telit.com/file/download/229 and EVK https://dz.telit.com/file/download/237 redirected to login.",
+      "files": []
+    },
+    {
+      "title": "TI TPS7A20 datasheet",
+      "url": "https://www.ti.com/lit/ds/symlink/tps7a20.pdf",
+      "revision": "SBVS338H / July 2024",
+      "checked_on": "2026-11-30",
+      "status": "downloaded and inspected",
+      "notes": "DBV pinout p4; capacitor requirements section7.1.2; orderable TPS7A2018PDBVR.",
+      "files": [
+        {
+          "path": "sources/TI_TPS7A20.pdf",
+          "sha256": "3b7c1495906b88f48223f21a9bba1aad2f1d90a673fc3394aa6b5b5ece52ff53"
+        }
+      ]
+    },
+    {
+      "title": "TI SN74AXC1T45 datasheet",
+      "url": "https://www.ti.com/lit/ds/symlink/sn74axc1t45.pdf",
+      "revision": "SCES882E / December 2023",
+      "checked_on": "2026-11-30",
+      "status": "downloaded and inspected",
+      "notes": "DCK pin1 VCCA,2 GND,3 A,4 B,5 DIR,6 VCCB; DIR high A-to-B, referenced to VCCA.",
+      "files": [
+        {
+          "path": "sources/TI_SN74AXC1T45.pdf",
+          "sha256": "41e03bd8f0740ae8bbdf92309e7c82bac1359a768556cbe68de41b0273e49f12"
+        }
+      ]
+    },
+    {
+      "title": "Nexperia 2N7002 datasheet",
+      "url": "https://assets.nexperia.com/documents/data-sheet/2N7002.pdf",
+      "revision": "Rev.7 / 2011-09-08",
+      "checked_on": "2026-11-30",
+      "status": "read through web PDF; local HTTP download returned403",
+      "notes": "Pin1 gate,2 source,3 drain; SOT23.",
+      "files": []
+    },
+    {
+      "title": "JLCPCB manufacturing capabilities",
+      "url": "https://jlcpcb.com/capabilities/Capab",
+      "revision": "live page",
+      "checked_on": "2026-11-30",
+      "status": "read via web",
+      "notes": "PTH annulus for multilayer1oz recommended0.20mm, absolute min0.15mm; 2-layer1oz recommended0.25mm, minimum0.18mm. Manufacturer antenna top ring0.10mm does not satisfy these published standard limits.",
+      "files": []
+    },
+    {
+      "title": "JLCPCB KiCad BOM and CPL guide",
+      "url": "https://jlcpcb.com/help/article/how-to-generate-the-bom-and-centroid-file-from-kicad",
+      "revision": "live KiCad10 guide",
+      "checked_on": "2026-11-30",
+      "status": "read via web",
+      "notes": "",
+      "files": []
+    },
+    {
+      "title": "EasyEDA Pro KiCad import",
+      "url": "https://prodocs.easyeda.com/en/import-export/import-kicad/",
+      "revision": "live page",
+      "checked_on": "2026-11-30",
+      "status": "read via web",
+      "notes": "States support for KiCad versions BELOW10.0; copper pours rebuilt on import. Installed KiCad10.0.1 compatibility not claimed.",
+      "files": []
+    },
+    {
+      "title": "KiCad official library license",
+      "url": "https://raw.githubusercontent.com/KiCad/kicad-footprints/master/LICENSE.md",
+      "revision": "CC-BY-SA4.0 plus KiCad exception",
+      "checked_on": "2026-11-30",
+      "status": "downloaded to libs/KiCad-library-LICENSE.md",
+      "notes": "",
+      "files": []
+    }
+  ]
+}

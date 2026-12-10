@@ -1,0 +1,22 @@
+{
+  "date": "2026-12-08",
+  "license": "Official KiCad libraries: CC-BY-SA4.0 with exception; see libs/KiCad-library-LICENSE.md",
+  "assets": [
+    {
+      "name": "JST_GH_SM12B-GHS-TB_1x12-1MP_P1.25mm_Horizontal",
+      "source": "/Applications/KiCad/KiCad.app/Contents/SharedSupport/footprints/Connector_JST.pretty/JST_GH_SM12B-GHS-TB_1x12-1MP_P1.25mm_Horizontal.kicad_mod",
+      "step_available": true
+    },
+    {
+      "name": "Grove_1x04_P2mm_ManufacturerDrill",
+      "source": "/Applications/KiCad/KiCad.app/Contents/SharedSupport/footprints/Connector.pretty/NS-Tech_Grove_1x04_P2mm_Vertical.kicad_mod",
+      "step_available": false
+    },
+    {
+      "name": "U.FL_Hirose_U.FL-R-SMT-1_ManufacturerPaste",
+      "source": "/Applications/KiCad/KiCad.app/Contents/SharedSupport/footprints/Connector_Coaxial.pretty/U.FL_Hirose_U.FL-R-SMT-1_Vertical.kicad_mod",
+      "step_available": true
+    }
+  ],
+  "limits": "Grove STEP is a generated nominal envelope, not manufacturer fit CAD. Other STEP sources are official KiCad nominal models. No final cable retention validation."
+}

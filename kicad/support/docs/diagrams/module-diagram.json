@@ -1,0 +1,226 @@
+{
+  "title": "경기정·코치보트 모듈 연결도",
+  "date": "2026-12-09",
+  "figjam_url": "https://www.figma.com/board/L1UA6BUivirEkTdgzNfmHh/",
+  "figjam_status": "C15 detailed/minimal/native connections and layout image updated; reload verified",
+  "project": "sailing_device_main",
+  "pcb": "100×62mm C15 temporary, 4 layers, 183 footprints, no tracks/vias/copper fills",
+  "current": {
+    "GNSS": "SE868SY-D + 1.8V LDO + translators on main PCB; chip antenna MPN TBD",
+    "IMU": "BNO086 (50,10)mm between upper BLE/Wi-Fi and GNSS; reverse side x40–60/y0–22mm clear",
+    "USB": "J2 internal fixed-polarity service connector. OCVPB21/pogo removed.",
+    "removed": [
+      "J7",
+      "J15",
+      "U9",
+      "R37",
+      "R38",
+      "C34",
+      "TP3"
+    ],
+    "off_board": "LoRa on left case wall; 18650 bottom; Qi coil/receiver in separate case space below PCB",
+    "Qi_input": "regulated 5V/GND to J6; Qi OR solar, one source at a time",
+    "GPIO": "Buttons GPIO2/21 directly, GNSS UART43/44 PPS41, BNO17/18 INT14, UI9/40, SD10–13, USB19/20. GPIO45 direct Qwiic power. Firmware port pending.",
+    "external_RF": "J14/R81 retained; active antenna bias not implemented",
+    "buzzer": "PT-2040PQ courtyard center (85,48)mm; lower right",
+    "CAN_isolation": "Left-side NMEA power/CAN placement; functional isolation boundary and final manufacturing/thermal verification remain in CAD.",
+    "connector_direction": "Seven side-entry J2/J3/J4/J5/J6/J8/J13 + microSD J9 face bottom (+Y); J14 vertical; J1 and J12 are surface pads.",
+    "Qwiic": "J13 B(74.5,58), SH4. GPIO45→TPS22919. SDA9/SCL40 shared with U15; UI pullups are switched; buttons independent, other UI not fault-isolated.",
+    "J1": "Six service pads B(51,58)mm; GNSS UART shared observation, USB for development; no purchased connector.",
+    "eink": "Deferred. J12 pads remain; no assigned SPI SCK in C15.",
+    "J12": "Eight surface test pads F(57,58)mm; pin3 PPS_MON via R75 DNP, not SPI SCK. E-ink deferred.",
+    "debug_OLED": "SparkFun LCD-23453, 1.3in 128x64, directly via J13 Qwiic, SDA9/SCL40; BNO17/18 separate.",
+    "battery": "KC-certified protected 18650 pack; J5.1=VBAT_PROT, J5.2=GND; board BQ29700 block removed",
+    "power": "NMEA protection → TMR6-2411WI isolated5V → D13 → SYS_RAW. USB D8/Qi D9 → VEXT_CHG → D10 → SYS_RAW. Coach omits battery/TP4054/Q6. MCP1792 powers CAN bus side.",
+    "charging_temperature": "User deferred modification; TP4054 circuit unchanged."
+  },
+  "verification": [
+    "Edited existing detailed/minimal diagrams and replaced old layout diagram with unified PCB layout.",
+    "Copied all canvas text to check GPIO, power, no daughter link, chip antenna TBD and pogo removal.",
+    "Reloaded live FigJam and visually verified all three diagrams persisted.",
+    "2026-12-08 C3: replaced existing layout image with100×50mm dimensioned overview; verified saved image after reload. Detailed/minimal electrical connections unchanged.",
+    "2026-12-08 C4: replaced layout image at node56-222 with bottom-facing connector layout; reloaded FigJam and visually confirmed saved image. Electrical diagrams unchanged.",
+    "2026-12-08 C5: edited status node3-325, minimal UI node8-185 and IMU node8-176. Layout image56-222 upload failed; browser debugger disconnected before final reload verification. Local C5 image ready.",
+    "2026-12-08 C6: local J1 service-pad layout updated, 1221 independent checks PASS. FigJam remote update pending.",
+    "2026-12-08 C6: existing FigJam layout selected and Replace image attempted. File chooser upload did not complete; tool continuation expired. Remote C6 replacement/save could not be verified.",
+    "2026-12-09 C8: edited and visually verified existing detailed status3-325 and minimal UI8-185; no new diagram section created.",
+    "2026-12-09 C15: existing detailed/minimal diagrams edited in place. Button→TCA connector removed and old INT connector reassigned Button→MCU GPIO2/21. Added NMEA protection→TMR6→SYS_RAW/D13 branch and corresponding minimal branch. Updated LED HIGH, PPS41, CAN LDO/protection, TP4054 hold, statuses and OLED/test pads. Replaced image node56-222 via native file picker and Resize to fit. Reloaded board; all nonempty text lines persisted, current image and all three existing sections verified visually. No new diagram section created."
+  ],
+  "layout_node": "56-222",
+  "unresolved": [
+    "Chip antenna MPN/keepout/matching",
+    "PAM8904E EP13",
+    "Active external antenna bias",
+    "Qi receiver/coil MPN, case fit, RF/heading/thermal verification",
+    "Qwiic shared bus/pullups limitation, CAN thermal/surge, GNSS/LoRa RF, SD power and PAM EP13 remain as C15 CAD limitations."
+  ],
+  "source_files": [
+    "module-connections.mmd",
+    "minimal-connections.mmd",
+    "power-flow.mmd",
+    "unified-placement.svg"
+  ],
+  "history_before_unification": {
+    "title": "경기정·코치보트 모듈 연결도",
+    "date": "2026-12-08",
+    "figjam_url": "https://www.figma.com/board/L1UA6BUivirEkTdgzNfmHh/",
+    "figjam_status": "verified_antenna_th258l15_2026-12-08",
+    "minimal_version": {
+      "date": "2026-12-08",
+      "figjam_url": "https://www.figma.com/board/L1UA6BUivirEkTdgzNfmHh/?node-id=8-172",
+      "source_file": "minimal-connections.mmd",
+      "placement": "동일 Page 1에서 기존 상세 연결도 아래에 추가",
+      "scope": "기존10개 블록 유지. TP4054/RAK19007·솔라 J6·방수 USB-C와 코치보트 전용 CAN 표기. 상세 전원 경로·ADC는 상세도에 표시.",
+      "verification": "저장 후 다시 열어 TP4054·솔라·USB-C를 확인; CAN 코치보트용 표기와 중복 제거를 화면으로 확인.",
+      "local_status": "updated_power_variants_and_mcp6002",
+      "figjam_status": "verified_two_board_GNSS_daughter_J7_J15_main_BNO"
+    },
+    "verification": [
+      "2026-12-07 기존 상세도·미니멀 도형과 연결선을 직접 수정. 새 도면이나 페이지 추가 없음.",
+      "실제 캔버스 전체 텍스트 복사로 GNSS UART TX43/RX44/PPS21, BNO SDA17/SCL18/INT14, SD MISO10/MOSI11/CS12/SCK13, LoRa SPI3, USB19/20, GPIO9 여유 확인.",
+      "상세/미니멀을 각각 확대하여 선·배치·날짜·텍스트 가독성 확인. SD 신호 및3.3V 기준 전원은 실선.",
+      "BNO SPI/WAKE9, SD SPI 예정/미배정/신규 CAD 미반영 표기는 현재 도면에서 제거.",
+      "KiCad BNO I²C 회로와 SD 논리 카드 접점/풀업을 함께 갱신. 제품 PCB 배치·배선은 별도.",
+      "사용자 기존 시험기 핀 유지 지시에 따라 상세도 UART43/44 및 BNO I2C17/18로 수정. 실제 캔버스 복사와 화면으로 검증. 미니멀10블록 UART/I2C 연결 유지 확인.",
+      "2026-12-08 웹 기존 3개 섹션 직접 편집; 전체 선택/복사로 TP4054·RAK19007·J6·NTC 없음·ADC·USB-C 확인. BQ24074/양방향4핀포고 이전 블록 제거. 저장 후 재열기 및 최소도 가독성 확인. 기존 GPIO·신호 연결선 유지.",
+      "2026-12-08 두 보드: 기존3개 섹션을 직접 편집, GNSS 도터/1.8V/LDO/레벨 변환/J15-J7, 메인 BNO와 중앙 재배치 후속 표기 확인. 배치도 바깥선을 조립체 개념으로 정정. 화면·텍스트·저장 재열기 확인."
+    ],
+    "source_files": [
+      "module-connections.mmd",
+      "minimal-connections.mmd",
+      "power-flow.mmd"
+    ],
+    "design_references": [
+      "../../../../specs/README.md",
+      "../ui-can.md",
+      "../support-circuits.md",
+      "../../reports/support-netlist.xml"
+    ],
+    "scope": "현재 KiCad 핀맵에 맞춘 기본 기능 블록 연결도. 물리 소켓 선정·제품 PCB 완료와 구분.",
+    "unresolved": [
+      "RAK3112 또는 Seeed 모듈 방향 유지. Seeed 품번 미정; 현재 GPIO는 RAK3112 작업안.",
+      "SD 소켓 Hirose DM3D-SF는 적용됨. SD 전원 차단/역급전 방지·카드 감지는 후속 설계.",
+      "표시기 패널·어댑터 상세 미정. 기존 포고에서 사용자의 방수 USB-C 패널 커넥터로 CAD 전환 필요.",
+      "PAM8904E EP13 전기 연결 미확인.",
+      "TPS63070 유지 확정. 충전·확장·CAN 상세 제안품 및 신규NMEA 본체 전원/USB선택 IC는 후속 확정·검증.",
+      "메인/GNSS 두 보드 분리 구현. 경기정/코치보트 메인 실장 변형·최종 배치는 후속."
+    ],
+    "pin_policy": "기존 동작 코드·시험기의 핀과 버스를 우선 유지; GPS UART1 TX43/RX44, SD SPI2, LoRa SPI3, USB19/20.",
+    "local_update_date": "2026-12-08",
+    "local_power_variant_update": {
+      "regulator": "TPS63070 유지 확정",
+      "athlete": "18650 1S1P·TP4054/RAK19007 전환·셀 보호 실장, NMEA부 미실장",
+      "coach": "NMEA급전/CAN 실장, 배터리·충전/보호 미실장",
+      "usb": "PC 펌웨어 업로드·SD 데이터 전송; NMEA5V와 USB5V 입력 선택·역류 차단 필요",
+      "pcb_partition": "메인 + GNSS 도터; 경기정/코치보트는 메인 실장 변형",
+      "cad_status": "경기정 TP4054/솔라/전환 회로 구현; 코치보트 본체 급전/입력 선택·변형 DNP는 미구현",
+      "remote_figjam_status": "2026-12-08 상세 전원 흐름과 배치·미니멀 갱신. 코치보트 충전부 미실장·본체 절연5V/USB선택 미구현을 상세도에 명시."
+    },
+    "source_sha256": {
+      "module-connections.mmd": "c3785fc2baba744337cdd20d02d8f8c80027494ee7fe525404250d5ec7b212bd",
+      "minimal-connections.mmd": "dd09fbb597c401efa806ca89da75b699fffb6c56ef08a53bec2cf45b0ef09244",
+      "power-flow.mmd": "bbe88fbfa2d27297248f7ac94c28f7376600f306b0b17ed15c7ab205f5e7b814"
+    },
+    "local_adc_update": {
+      "date": "2026-12-07",
+      "component": "MCP6002T-I/SN",
+      "A": "330k/100k → A →1k/100nF →GPIO1/RAK26",
+      "B": "R22-defined spare follower / TP2; GPIO9 is UI SDA",
+      "source_disconnect": "BSS84 +2N7002 controlled by3.3V",
+      "cad": "implemented; prototype firmware unchanged; hardware verification pending",
+      "remote_figjam": "2026-12-08 detailed diagram: MCP6002 → GPIO1, Vbat=4.3×Vadc"
+    },
+    "expansion_revision": {
+      "date": "2026-12-08",
+      "scope": "표시기/CAN 선택, Grove 전원·I²C 분리, GNSS 패치/외부 안테나 선택 회로와 현재 GPIO 반영",
+      "schematic": "implemented; PCB unchanged, new footprints unplaced",
+      "display_can": "GPIO41 SCK, GPIO38 MOSI/CAN_TX, GPIO42 CS/CAN_RX; mutually exclusive 0-ohm assembly options",
+      "ui_i2c": "SCL40/SDA9; GPIO9 is no longer spare",
+      "grove": "J13 3.3V; TPS22919 power switch and TCA4307 bus isolation",
+      "gnss_rf": "R43 onboard patch or R81/J14 external passive/bias-adapter input; J14 does not supply antenna DC",
+      "figjam": {
+        "url": "https://www.figma.com/board/L1UA6BUivirEkTdgzNfmHh/?node-id=27-222",
+        "verified": "03 placement concept selector, J12, J13, GNSS and footer text verified visually. Detailed diagram UI SCL40/SDA9 and removal of GPIO9-spare text also verified.",
+        "limits": "2026-12-08 후속 전원/ADC 동기화 완료. PCB layout and USB-C CAD transition remain pending."
+      }
+    },
+    "tp4054_revision": {
+      "date": "2026-12-08",
+      "selected": "TP4054 / RAK19007 diode + PMOS selection",
+      "schematic": "implemented; PCB still prior BQ24074/NTC placement",
+      "solar": "J6 5V, max5.5V including Voc",
+      "regulator": "TPS63070 retained",
+      "figjam": "verified detailed power flow, minimal block, placement concept; file title dated 2026-12-08"
+    },
+    "mounting_revision": {
+      "date": "2026-12-08",
+      "decision": "manual Prone/Upright selection + Heel/Trim/Yaw mounting offsets saved per boat profile",
+      "existing_code": "level, heel/pitch axes, hdg off with NVS storage exist",
+      "implementation": "new BNO mounting mode/profile integration pending; CAD and GPIO unchanged",
+      "figjam": "verified: detailed status note, minimal IMU block, placement IMU and footer; UI text/visual verification and saved reload",
+      "workbook": "부품 목록 G12 and B80:G87; five original tabs and existing pin values preserved"
+    },
+    "two_board_revision": {
+      "date": "2026-12-08",
+      "projects": [
+        "sailing_device_main",
+        "sailing_device_gnss"
+      ],
+      "harness": "main J15 <-> gnss J7; 1-1..6-6: +3V3 GND HOST_TX_3V3 HOST_RX_3V3 HOST_PPS_3V3 HOST_RESET_HIGH",
+      "pcb": "files partitioned and netlist-synced; original positions preserved, new parts parked; final placement/routing pending",
+      "figjam": "Updated original detailed/minimal/placement diagrams. Verified canvas text and screenshots, reloaded saved board; actual PCB placement still pending.",
+      "figjam_nodes": [
+        "3-325",
+        "3-3",
+        "3-8",
+        "3-13",
+        "3-128",
+        "8-173",
+        "8-176",
+        "8-182",
+        "8-204",
+        "27-226",
+        "27-237",
+        "27-272",
+        "27-276"
+      ]
+    },
+    "antenna_revision": {
+      "date": "2026-12-08",
+      "selected": "ANT-GNCP-TH258L15",
+      "preserved": "All existing Taoglas library entries and files",
+      "figjam": "Saved and reloaded original FigJam; clipboard canvas text contains 3 new MPN mentions, zero GVLB256; detail/minimal/placement updated; placement geometry note visually checked",
+      "nodes": [
+        "3-3",
+        "8-173",
+        "27-226",
+        "27-276"
+      ],
+      "dimensions": "25.1x25.1x8mm nominal + adhesive0.12mm;70x70mm reference ground; actual RF/fit pending"
+    }
+  },
+  "source_sha256": {
+    "module-connections.mmd": "545b87e392592731dc4e283cd2f40906f4d6d58d4a3c9c544b3c5c109b98e210",
+    "minimal-connections.mmd": "8e008bcb44c1133c3a84893ad17832a1fe30fbbc6aff736f498696432c899d74",
+    "power-flow.mmd": "f194264628b6057d68fed0847d5f90eec53f3ed22550644f483185496bff1610",
+    "unified-placement.svg": "fbfee01f41b45ee933f2c1fc678786acc611936e360544871900599c0e3d5e99"
+  },
+  "figjam_issue": "C8 image upload blocked by Chrome extension file URL access; native picker fallback interrupted by user activity. Deliverable tab marking rejected by automatic approval review; no retry or workaround.",
+  "review_c9": {
+    "led": "HIGH=ON, one resistor each",
+    "battery": "protected 18650; board BQ29700 block removed",
+    "pcb_footprints": 180,
+    "power_plan": "NMEA isolated5V / USB5V / Qi5V diode OR; CAD pending"
+  },
+  "review_c10": {
+    "gpio45": "Qwiic direct power enable",
+    "power": "U20 TMR6-2411WI + D13 three-source OR implemented",
+    "gnss_level": "AXC1T45 x3 retained; TXS deferred",
+    "footprints": 178,
+    "outline_mm": [
+      100,
+      62
+    ],
+    "placement": "user sketch: upper BLE/BNO/GNSS, lower power/CAN/SD/buzzer"
+  }
+}

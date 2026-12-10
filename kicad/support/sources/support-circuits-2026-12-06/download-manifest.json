@@ -1,0 +1,101 @@
+{
+  "retrieved": "2026-12-06",
+  "sources": [
+    {
+      "file": "CEVA-BNO086-EVB-1000-4675-rev1.pdf",
+      "url": "https://www.ceva-ip.com/wp-content/uploads/BNO080-Evaluation-Board.pdf",
+      "bytes": 325223,
+      "sha256": "ddd99f3131428becace117243ec367bd4c9b632b9b18d2d90299deae5463ffee"
+    },
+    {
+      "file": "RAK3312-schematic.svg",
+      "url": "https://images.docs.rakwireless.com/wisblock/rak3312/rak3312-schematic.svg",
+      "bytes": 155936,
+      "sha256": "0515e4e7f9ec8584c768efff43f8c33ce5dc9b0956ecdafe0e7d9c1f33fe54b5"
+    },
+    {
+      "file": "RAK3112-minimal-schematic.png",
+      "url": "https://images.docs.rakwireless.com/wisduo/rak3112-module/datasheet/rak3112-minimal-schematic.png",
+      "bytes": 52922,
+      "sha256": "cc12e30e19c11331ceeb6db1e6d081ec34f016cbe054a179cac3ec8c382491cb"
+    },
+    {
+      "file": "RAK3312-datasheet.html",
+      "url": "https://docs.rakwireless.com/product-categories/wisblock/rak3312/datasheet/",
+      "bytes": 54216,
+      "sha256": "b5dbaf78128744fb64c23f6b76672450b68f6f04d4f54deea133b2948350f2c2"
+    },
+    {
+      "file": "BQ24074.pdf",
+      "url": "https://www.ti.com/lit/ds/symlink/bq24074.pdf",
+      "bytes": 3739103,
+      "sha256": "4fe4e4f9855501f83b400c6932e3098439e51c50539e40dc45b44a8d509e8db1"
+    },
+    {
+      "file": "TPS63070.pdf",
+      "url": "https://www.ti.com/lit/ds/symlink/tps63070.pdf",
+      "bytes": 1680561,
+      "sha256": "a88ef66f3493156ff6e7da0849de0e0e1068647f2553d08c1844d4a90c5c65ef"
+    },
+    {
+      "file": "BQ2970.pdf",
+      "url": "https://www.ti.com/lit/ds/symlink/bq2970.pdf",
+      "bytes": 1502110,
+      "sha256": "011527de4b541f4ce5170c7621b383cb5fcc5e2e01fee9caeaaaaa54cc495e56"
+    },
+    {
+      "file": "CSD16301Q2.pdf",
+      "url": "https://www.ti.com/lit/ds/symlink/csd16301q2.pdf",
+      "bytes": 1538078,
+      "sha256": "e81fd6c7ebe1f521c5ab08f3c5088d4974c2881b094b470f34d79b51e2a08867"
+    },
+    {
+      "file": "BQ29700-EVM-SLUUAZ3.pdf",
+      "url": "https://www.ti.com/lit/ug/sluuaz3/sluuaz3.pdf",
+      "bytes": 164326,
+      "sha256": "e04b4c9616f7c2fad332be0e76741b8197b1096bc54b7b36a3fc619cab7d201e"
+    },
+    {
+      "file": "TPS63070-EVM-SLVUAO5A.pdf",
+      "url": "https://www.ti.com/lit/ug/slvuao5a/slvuao5a.pdf",
+      "sha256": "2b23c93aa23ec7de24e90ddf40b6e0915d8720817e3d879abf63f332ca7846d0",
+      "bytes": 325185
+    },
+    {
+      "file": "BQ24074-EVM-SLVU274E.pdf",
+      "url": "https://www.ti.com/lit/ug/slvu274e/slvu274e.pdf",
+      "sha256": "ccf056644cce75174db09f078e11566b027af586530a68374b903f0dfb21e71d",
+      "bytes": 660568
+    }
+  ],
+  "additional_sources": [
+    {
+      "file": "ABS07.pdf",
+      "url": "https://abracon.com/Resonators/ABS07.pdf",
+      "retrieved": "2026-12-06",
+      "sha256": "5b21d42d9ca704d86cfb8f1b93488f3f3671c55ca90f334aa66f931866277dd1",
+      "bytes": 503981
+    },
+    {
+      "file": "USBLC6-2.pdf",
+      "url": "https://www.st.com/resource/en/datasheet/usblc6-2.pdf",
+      "retrieved": "2026-12-06",
+      "sha256": "bc30154f310cd631043214ed52571daefe04270587ec55072d49a23bd18b9068",
+      "bytes": 575521
+    },
+    {
+      "file": "Semitec-AT.pdf",
+      "url": "https://www.semitec-global.com/uploads/2022/01/P12-13-AT-Thermistor.pdf",
+      "retrieved": "2026-12-06",
+      "sha256": "389dc527ed8d783cbbf94db460504e26d17993020d8d3627056499a9264b3262",
+      "bytes": 102736
+    },
+    {
+      "file": "Coilcraft-XFL4020.pdf",
+      "url": "https://www.coilcraft.com/pdfs/xfl4020.pdf",
+      "retrieved": "2026-12-06",
+      "sha256": "6dca915ac1daa47210f7708a7540221ffef4f34a88a8621c94bd50cdf48647e6",
+      "bytes": 232753
+    }
+  ]
+}

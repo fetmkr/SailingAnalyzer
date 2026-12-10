@@ -1,0 +1,46 @@
+{
+  "checked": "2026-12-09",
+  "purpose": "Reference evidence only; no parts automatically adopted",
+  "stable_hat_tag": "v2.0.2",
+  "stable_hat_commit": "d3e6b980b3a9817cc6bf238046814805258c9624",
+  "files": [
+    {
+      "file": "OBP60-V2.1.pdf",
+      "url": "https://obp60-v2-docu.readthedocs.io/de/latest/_static/files/Schematic_OBP60_V2.1.pdf",
+      "sha256": "f0fdb36290cfdc6e3968e87d3addf26ccf6d98667957553fe706e864b1f0ff97"
+    },
+    {
+      "file": "R-78C-1.0.pdf",
+      "url": "https://recom-power.com/pdf/Innoline/R-78C-1.0.pdf",
+      "sha256": "840d4e877f8b3ae33a84abc53c5c1ea604733e6f3e0ecab7c8f6030db47b44fb"
+    },
+    {
+      "file": "SH-ESP32-canbus.kicad_sch",
+      "url": "https://raw.githubusercontent.com/hatlabs/SH-ESP32-hardware/main/canbus.kicad_sch",
+      "sha256": "890eefe63f8c4b2693f60892a69d9107d92f73bd61b8dd23ece9e47827318c70"
+    },
+    {
+      "file": "SH-ESP32-power-input.kicad_sch",
+      "url": "https://raw.githubusercontent.com/hatlabs/SH-ESP32-hardware/main/power-input.kicad_sch",
+      "sha256": "37b850f3b33ff588aff71a64bfb0e994fefd8da10a0ff4ae341e973eb1003fb2"
+    },
+    {
+      "file": "SH-ESP32-v2.0.2-canbus.kicad_sch",
+      "url": "https://raw.githubusercontent.com/hatlabs/SH-ESP32-hardware/v2.0.2/canbus.kicad_sch",
+      "sha256": "9aa96c1c8ae4cd43a8efb55084f560e89edf1cdc3d3ce93da28319188119392d"
+    },
+    {
+      "file": "SH-ESP32-v2.0.2-power-input.kicad_sch",
+      "url": "https://raw.githubusercontent.com/hatlabs/SH-ESP32-hardware/v2.0.2/power-input.kicad_sch",
+      "sha256": "ed489fc6b58367cb9456ad02fce3f3669e958ba11624e33e49a76a1516031c6e"
+    }
+  ],
+  "web_read_only": [
+    "https://www.vishay.com/docs/88392/smbj.pdf",
+    "https://www.tracopower.com/products/tmr6wi.pdf",
+    "https://atta.szlcsc.com/upload/public/pdf/source/20200430/C525415_D682A9F137754986D0D5CF94A9F22364.pdf",
+    "https://docs.xengineering.net/hardware/nmea2k/",
+    "https://www.ti.com/lit/ds/symlink/tps54302.pdf",
+    "https://www.digikey.com/en/products/detail/littelfuse-inc/SZ1SMA26CAT3G/3062916"
+  ]
+}

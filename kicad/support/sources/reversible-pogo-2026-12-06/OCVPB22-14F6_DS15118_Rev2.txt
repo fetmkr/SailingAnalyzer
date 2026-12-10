@@ -1,0 +1,995 @@
+                                                                                                                    OCVPB22-14F6
+
+                                                                                                                                    Datasheet
+
+     ESD, overvoltage and overcurrent protection with charging orientation direction
+                                               detection for wearables applications
+
+
+                                                        Features
+                                                         •       USB interface protection between cable and charging circuit during battery
+                                                                 charging with:
+                                                                 –     Exceeds ESD IEC 61000-4-2 level 4 protection on cable side: ±15 kV
+                                                                       contact on bridge inputs, and USB data-lines inputs
+                                                                 –     Detection of the polarity of the charging cable with rerouting in case of
+                                                                       cable inversion thanks to 14 V input rectification bridge
+                                                                 –     Overvoltage protection (OVP) up to ± 14 V
+                                                                 –     Overcurrent protection (OCP) externally adjustable from 125 mA to
+                                                                       1.25 A
+                                                                 –     Controlled inrush current
+                                                                 –     Undervoltage lockout
+                                                                 –     5 V USB 2.0 data lines protection, and multiplexer for data line polarity
+                                                                       correction (RON = 6 Ω typical)
+                                                                 –       FLAG output signal (open-drain) available to inform thermal shutdown or
+                                                                         overvoltage or overcurrent or uncompleted start-up phase
+                                                             –           Proposed in 400µm pitch WLCSP package 14 bumps
+                                                             –           Operating temperature from -30°C to 60°C
+                Product status                          Benefits
+                OCVPB22-14F6                            •    Minimal PCB footprint in wearable, mobile phone, tablet and all USB devices
+                                                             applications thanks to very strong integration
+                                                        •    High voltage protection management to give flexibility to customers to use low
+                                                             voltage charging circuit for power consumption and cost optimization
+                                                        •    USB cable inversion management
+                                                        Complies with the following standards
+                                                        •    IEC 61000-4-2 level 4: ±15kV contact on bridge inputs and USB data-lines
+                                                             inputs
+                                                        •    JESD22-A114D level 2
+
+
+                                                        Applications
+                                                         •       All wearable for battery charging with USB reversible connector
+
+
+                                                        Description
+                                                        The OCVPB22-14F6 is an integrated ESD, overvoltage and overcurrent protection
+                                                        with an integrated input rectification bridge to give flexibility for wearable customers
+                                                        to manage properly any kind of USB charging conditions with or without USB cable
+                                                        inversion.
+                                                        Thanks to state of the art high voltage technology, ST can integrate in WLCSP
+                                                        package all required USB stressful high voltage and high current protection
+                                                        conditions (ESD, OVP and OCP) with control signals for wearable design
+                                                        optimization.
+
+
+
+
+DS15118 - Rev 2 - June 2026                                                                                                             www.st.com
+For further information, contact your local STMicroelectronics sales office.
+                                                                                                                                                 OCVPB22-14F6
+                                                                                                                                                 Functional description
+
+
+
+1                 Functional description
+
+                  OCVPB22-14F6 is a very integrated solution to be connected between USB cable and battery charge
+                  management chipset with very efficient protection to protect the system and the power management chipsets
+                  during battery charging.
+                  As described herebelow , all protection functions are available to meet all stringent conditions of power supplies
+                  but also USB cable inversion:
+                  •                     With 14 V input rectification bridge for polarity charging detection. Both signals (USB VCC and USB
+                                        datalines) are rerouted according to following rule (see Figure 2 and Table 3 )
+
+
+                                                                                Table 1. Rectification bridge for polarity
+
+                                                    IN_A                             IN_B                              USB_INC                       USB_IND
+
+                                                    VCC                              GND                                   D+                             D-
+
+                                                    GND                              VCC                                   D-                             D+
+
+
+                  •                     Adjustable overcurrent protection to prevent peak current to meet a wide range of wearable applications
+                  •                     Overvoltage protection to properly meet battery charging voltage conditions and protecting from 14 V DC
+                                        and to 20 V ringing at plug-in
+
+                                                                                  Figure 1. Application block diagram
+
+
+
+                                                                                                                                            Power
+                                         IN_A
+                                                            Bridge                                      Switch
+                                                                                                                 Over Current
+                                                                                                                                OUT_5V    management
+                                                                                                                  Protection
+                                                                                                                                            Chipset
+
+
+                      USB Connector
+                                                                     +14V                                                          COUT
+                                             IN_B                    ESD        Over Voltage
+                                                                                Protection / UVLO      OR
+
+                                       USB_INC             GND_BRIDGE GND_OUT
+                                                                                                                                                  RFLAG
+                                                                                Over Temperature                         FLAG
+                                       USB_IND                                     Protection                    MUX                                                VBAT
+                                                                                                                                USB_DP
+                                                            5V
+                                                            ESD
+                                               RLIM                                                                             USB_DM
+                                                                                                                                              USB
+                                      RLIM                                                                                                transceiver
+                                                       GND_DATA
+
+
+
+
+                                                                                   Table 2. Block diagram reference
+
+                                                      Reference                                     Typical values                             Comment
+
+                                                           COUT                                     1 µF to 10 µF                           Low ESR capacitor
+
+                                                           RLIM                                 From 82 Ω to 750 Ω                 1% tolerance or better recommended
+
+                                                          RFLAG                                        100 kΩ
+
+
+
+
+DS15118 - Rev 2                                                                                                                                                 page 2/21
+                                                                                                                                                                                                             OCVPB22-14F6
+                                                                                                                                                                                                             Functional description
+
+
+
+                                                                                                   Figure 2. Functional diagram
+
+
+
+                                           VQP                                                                                                                                                                                    OUT_5V
+                                                       VDD                                                                                                                                                                  IEC
+                             V_OK      Charge                      LDO                                                                                                                                VQP                   5V
+                             CLK       Pump                      Regulator                                                         V_OK                                                                                           GND_5V
+                                                                                                                                                                               Switch command
+                                                                                                                                   Polarity
+                                                                                                                                                          OCP
+                                                                                                                                                                                                                                  RLIM
+                                                                                                                                                                   OCP
+                      IN_A                                                                                                                                                                                                  HBM
+                                                                                                                                                         VDD
+                                                                                                                                                                                                                            2kV
+                                                                                                                            Low side
+                                                                                                                           Gate Drivers             Thermal        OTP
+                                                                                                                                 VDD               Shutdown
+                                                      -               Polarity
+                                                      +                                                                                                                                                                           FLAG
+                                                                                                                                              Polarity
+                                                  Polarity                                                                                                                                   Logic + Timer
+                                                 Detection                                                                                                                         V_OK                                     HBM
+                                                                                                                                                                                                                            2kV
+                      IN_B
+                                                                                                                    VDD
+                                                                                                                                                                   VDD                          VDD
+                                                                                                                -         UVLO
+                                                                                                        Vref    +                              V_OK                          CLK
+                                                                                                                                                                Oscillator                Bias and Voltage     Vref
+                                                                                                                +         OVP                                                                Reference
+                                     IEC
+                                                                                                         Vref   -
+                                     5V
+                  GND_OUT           15kV                                                                                                                                                                                          GND_BRIDGE
+
+                                                                                        Polarity
+
+                                                                                 Data MUX
+                  USB_IN_C                                                                                                                                                                                                         USB_DP
+                                                             RDWN_C                                                                                                                                                   HBM
+                                                                                                                                                                                                                      2kV
+                  USB_IN_D                                                                                                                                                                                                         USB_DM
+                                                                                                                                                                                                                      HBM
+                                                                        RDWN_D
+                                                                                                                                                                                                                      2kV
+                                                                                                                                                                                                                                  GND_DATA
+
+
+
+
+DS15118 - Rev 2                                                                                                                                                                                                                   page 3/21
+                                                                                                                    OCVPB22-14F6
+                                                                                                                    Functional description
+
+
+
+                                                       Figure 3. Pin numbering (bump side)
+
+                                            A             B          C         D        E          F
+
+                                            GND
+                                            DATA
+                                                        USB_INC      GND
+                                                                      OUT
+                                                                              IN_B               FLAG      3
+                                           USB_IND      OUT_5V                OUT_5V    GND
+                                                                                       BRIDGE
+                                                                                                  GND
+                                                                                                 BRIDGE    2
+
+                                           USB_DP       USB_DM                 IN_A               RLIM     1
+
+                                                         Figure 4. Pin numbering (top view)
+
+                                            F             E          D         C        B         A
+
+                                            FLAG                     IN_B      GND_
+                                                                                OUT
+                                                                                        USB_
+                                                                                         INC
+                                                                                                  GND
+                                                                                                  DATA     3
+                                            GND
+                                            BRIDGE
+                                                          GND
+                                                         BRIDGE
+                                                                     OUT_5V             OUT_5V
+                                                                                                  USB_
+                                                                                                   IND     2
+
+                                            RLIM                     IN_A
+                                                                                        USB_
+                                                                                         DM
+                                                                                                  USB_
+                                                                                                   DP      1
+
+                                                                  Table 3. Pin description
+
+                   Pin           Name                     Description            Pin              Name                   Description
+
+                                                                                                                      Input USB dataline
+                                USB_DP                    Output USB
+                   A1                                                            B3              USB_INC             USB pin 2 connector
+                           (OUT_USB_D+ DATA)              D+ dataline
+                                                                                                                          (D+ or D-)
+                                                                                                                         Input bridge
+                                                       Input USB dataline
+                                                                                                   IN_A                  rectification
+                   A2          USB_IND                USB pin 3 connector        D1
+                                                                                       (USB connector VCC or GND)       USB connector
+                                                           (D+ or D-)
+                                                                                                                        (VCC or GND)
+
+                                                                                                                         Input bridge
+                   A3,         GND DATA                 Ground dataline
+                                                                                                   IN_B                  rectification
+                   C3,         GND OUT                   Ground Output           D3
+                                                                                       (USB connector GND or VCC)       USB connector
+                  E2,F2       GND BRIDGE                 Ground bridge
+                                                                                                                        (GND or VCC )
+
+                               USB_DM                     Output USB                                                 External resistor used
+                   B1                                                             F1               RLIM               to set current-limit
+                           (OUT_USB_D- DATA)               D- dataline                                                     threshold
+                                                                                                                     Active-low open-drain
+                                                                                                                       output, asserted
+                                                     Output USB 5 V voltage                                           during overcurrent,
+                  B2, D2        OUT_5V                                            F3              FLAG
+                                                            charging                                                  over/under voltage
+                                                                                                                     and over temperature
+                                                                                                                           conditions
+
+
+
+
+DS15118 - Rev 2                                                                                                                    page 4/21
+                                                                                                                 OCVPB22-14F6
+                                                                                                                 Functional description
+
+
+
+1.1               Rectification bridge description
+                  Thanks to an input rectification bridge, polarity of the charging cable can be detected and be rerouted in case of
+                  USB cable inversion.
+                  During steady state, current flow through power MOS of the bridge providing a low drop-out voltage.
+
+
+1.2               OCP function description
+                  Over current protection is required to prevent any inrush current or unexpected overcurrent that could damage the
+                  system.
+                  Current limitation of the OCP is set using an external resistor RLIM (from 100 mA to 1.1 A min) to meet a wide
+                  range of wearable applications.
+                  Typical limitation current is set at 10-15 % above targeted value as described in Table 4.
+                  ILIM versus RLIM definition is described as follows:
+
+                                                           Figure 5. ILIM versus RLIM definition
+
+                                             ILIM (A)
+                                   1.4
+                                   1.3
+                                   1.2                          y = 123.33 x -1.039
+                                                                R² = 0.9999
+                                   1.1
+                                     1
+                                   0.9
+                                   0.8
+                                   0.7
+                                   0.6
+                                   0.5
+                                   0.4
+                                   0.3
+                                   0.2
+                                   0.1                                           RLIM (Ω)
+                                     0
+                                         0     50 100 150 200 250 300 350 400 450 500 550 600 650 700 750 800
+
+
+Note:             The maximum capacitance which can be attached to the output pin depends on the RLIM setting, as described in
+                  Table 4.
+                  In case of slow overloading, the current is regulated at OCP level as described in Figure 6.
+
+                                                Figure 6. Load current regulation during slow overloading
+
+                                                        VOUT
+
+
+
+
+                                                        ILOAD                               OCP
+
+
+
+
+                                                                                                    t
+
+
+                  In case of fast overloading, the power-switch is switched-off in the microsecond range as described in Figure 7.
+                  Then the power-switch is slowly turned on and the load-current regulated at the OCP level.
+
+
+
+
+DS15118 - Rev 2                                                                                                               page 5/21
+                                                                                                                 OCVPB22-14F6
+                                                                                                                 Functional description
+
+
+
+                                                                      Figure 7. Fast overloading
+
+                                                           VOUT
+
+
+
+                                                           I LOAD
+                                                                                                        OCP
+
+
+
+
+                  In case of fast short-circuit, the power-switch is switched-off in the microsecond. The typical over current
+                  protection transfer function is given in Figure 8.
+
+                                              Figure 8. Typical over current protection transfer function
+
+
+                               RLOAD = 1 k
+
+
+
+
+                      OUT
+                      (V)
+
+
+
+                                                     RLOAD = 0.5 
+
+
+
+                                              IOUT (A)
+
+
+
+                  During OCP operation, high power can be dissipated in the chip. If junction temperature reaches OTP level
+                  (135 °C), the power-switch is temporarily opened to cool the device. OCP is then re-enabled once Tj decreases
+                  by 25 °C.
+
+
+                                                                     Table 4. Typical RLIM settings
+
+                        RLIM              Maximum system output                  OCVPB22-14F6 typical          Maximum output
+                        (Ω)                     current (A)                         current limit (A)           capacitor (µF)
+
+                        750                          0.1                                 0.125                        1
+                        270                         0.31                                 0.375                       3.3
+                         82                          1.1                                  1.25                        10
+
+
+1.3               OVP function description
+                  Both undervoltage lockout and overvoltage lockout are integrated to secure correct operating voltage conditions
+                  of connected Power management chipset.
+                  In normal charging condition, VIN and VOUT can vary from 4.25 V to 5.55 V.
+                  Under 4.25 V and over 5.55 V, UVLO or OVLO are activated to disable the output (OVP switch open and FLAG
+                  set to low - to inform protection Power management chipset).
+
+
+1.4               FLAG output signal
+                  FLAG output signal (open-drain) is available to inform thermal shutdown or overvoltage or overcurrent or
+                  uncompleted start-up phase.
+                  This signal is kept to low when product exceeds temperature conditions or voltage protection is activated or
+                  overcurrent occurs or start-up phase is still incomplete.
+                  During normal conditions, this signal is at high level thanks to an external pull-up resistor.
+
+
+
+
+DS15118 - Rev 2                                                                                                                  page 6/21
+                                                                                                                OCVPB22-14F6
+                                                                                                              Electrical characteristics
+
+
+
+2                 Electrical characteristics
+
+                                                Table 5. Absolute maximum ratings (limiting values)
+
+                       Symbol                    Parameter                        Test conditions             Value           Unit
+
+                                     ESD discharge on USB cable side,
+                                     exceeds IEC 61000-4-2 level 4:      Contact or air discharge pin to
+                       VPP_USB                                                                                                kV
+                                     pins D1 and D3                      GND with COUT(1)(2)                   ±15
+                                     pins A2 and B3                                                            ±15
+                                     ESD discharge (all pins),
+                     VPP_OUTPUT                                          Contact or air discharge               ±2            kV
+                                     HBM ‑JESD22-A114D, level 2
+                                                                         IN_A to GND or IN_B to GND
+                       VIN_MAX       Max transient input voltage                                           -0.3 to +14.0       V
+                                                                         (test pulse < 5 min)
+                                                                         USB_INC, USB_INC, USB_DP and
+                      VDATA_MAX      Max data voltage                                                      -0.3 to +5.5        V
+                                                                         USB_DM
+                  VRLIM_MAX, VFLAG
+                                   Max voltage range                                                        -0.3 to +7         V
+                    and OUT_5V
+                     IOUT_MAX_DC     Max DC output current on OUT_5V before OCP                                1.1             A
+
+                      IFLAG_sink     Max sunk current through FLAG PIN                                          4             mA
+
+                         RLIM        OCP setting resistor range                                             82 to 750          Ω
+
+                         TOP         Operating temperature range                                            -30 to +60        °C
+
+                        TSTG         Storage temperature range                                             -55 to +150        °C
+
+                  1. 1 µF < COUT < 10 µF low ESR capacitor.
+                  2. Maximum length between OUT_5V bump and COUT capacitor < 2 mm.
+
+
+
+
+DS15118 - Rev 2                                                                                                                page 7/21
+                                                                                                                          OCVPB22-14F6
+                                                                                                                        Electrical characteristics
+
+
+
+                  Table 6. USB power electrical characteristic (-30 °C < Tamb< 60 °C, typ at Tamb = 25 °C and VIN = 5 V unless
+                                                               otherwise noted)
+
+                     Symbol                   Parameter                             Test conditions                Min.     Typ.   Max.      Unit
+
+                       VIN         Input voltage range               IN_A to GND or IN_B to GND                    4.25             5.55       V
+
+                      IQ_IN        Supply quiescent current          VINx-INy = 5 V, ROUT = 1 MΩ                            1.25    2.5       mA
+
+                    UVLOOFF        Under-voltage lockout deactivation                                              3.8              4.25       V
+
+                    UVLOON         Under-voltage Lockout                                                           3.45             4.05       V
+
+                     OVPON         Over-voltage protection                                                         5.5              6.35       V
+
+                     OVPOFF        Over-voltage protection deactivation                                            5.45             6.2        V
+
+                   RON High-side   High side ON resistance           IOUT = 100 mA                                 50        78     130       mΩ
+
+                   RON Low-side    Low side ON resistance            IOUT = 100 mA                                 20        55      90       mΩ
+
+                                                                     RLIM = 82 Ω, VOUT = 4.75 V                    1.19     1.25    1.39       A
+
+                       ILIM        Overcurrent threshold             RLIM = 270 Ω, VOUT = 4.75 V                   340      375     405       mA
+
+                                                                     RLIM = 750 Ω, VOUT = 4.75 V                   100      125     135       mA
+
+                       Tsd         Thermal Shutdown                                                                120      135               °C
+
+                     Tsd_hyst      Thermal Shutdown hysteresis                                                               20      40       °C
+
+                    VOL_FLAG       FLAG low state output voltage     VIN = 3.6 V, ISink = 4 mA on FLAG                              0.4        V
+
+                    IFLAG_leak     FLAG leakage current              VFLAG = 5 V                                                    200       nA
+
+                       TON         Activation time                   From VIN > UVLOOFF to FLAG = HIGH Z                    1.2      2        ms
+
+
+                  Table 7. USB data characteristic (-30 °C < Tamb< 65 °C, typ at Tamb = 25 °C and VIN = 5 V unless otherwise
+                                                                    noted)
+
+                    Symbol                    Parameter                             Test conditions                Min.     Typ.   Max.      Unit
+
+                     VDATA         Dataline input Voltage range         USB_INC, USB_IND, USB_DP, USB_DM           -0.3             3.65       V
+
+                      CON          ON capacitance                       VDATA = 0 V, F = 10 MHz                             7.2               pF
+
+                                                                        -3dB bandwidth (F = 10 MHz as reference)
+                                                                                                                            920
+                                                                        RL = 50 Ω, CL = 0 pF
+                       FC          Cut-off frequency                                                                                         MHz
+                                                                        -3dB bandwidth (F = 10 MHz as reference)
+                                                                                                                            614
+                                                                        RL = 50 Ω, CL = 5 pF
+
+                   RON_DATA        On-Resistance                        VDATA = 0 V to 0.4 V, IDATA = 8 mA                          9.2        Ω
+
+                    RON_FLAT       On-Resistance flatness               VDATA = 0 V to 0.4 V, IDATA = 8 mA                   10               mΩ
+
+                                   Pull-down resistor between
+                  RPULL_DOWN                                                                                                100               kΩ
+                                   IN_C,IN_D and GND
+
+
+
+
+DS15118 - Rev 2                                                                                                                            page 8/21
+                                                                                                   OCVPB22-14F6
+                                                                                                 Electrical characteristics
+
+
+
+                  Figure 9. USB2.0 high speed 480 Mbps eye diagram (pin A1 and B1 - with OCVPB22-14F6 and no load
+                                                             capacitor)
+
+
+
+
+                                  Figure 10. S21 measurement (pin A1 and B1 - with no load capacitor)
+
+                                  S21 (dB)
+                              0
+
+
+                             -2
+
+                             -4
+
+
+                             -6
+
+                             -8
+
+                            -10
+
+                            -12
+
+                            -14
+
+                            -16
+
+
+                            -18
+                                                                                  Frequency (Hz)
+                            -20
+                             1.0E+05         1.0E+06         1.0E+07         1.0E+08         1.0E+09
+
+
+
+
+DS15118 - Rev 2                                                                                                   page 9/21
+                                                                                                                 OCVPB22-14F6
+                                                                                                                   Package information
+
+
+
+3                 Package information
+
+                  To meet environmental requirements, ST offers these devices in different grades of ECOPACK packages,
+                  depending on their level of environmental compliance. ECOPACK specifications, grade definitions, and product
+                  status are available at: www.st.com. ECOPACK is an ST trademark.
+
+
+3.1               WLCSP 14 bumps package information
+                                                    Figure 11. WLCSP 14 bumps package outline
+
+
+
+
+Note:             The terminal A1 on the bumps side is identified by a distinguishing feature (for instance by a circular "clear area"
+                  - typically 0.1mm diameter). The terminal A1 on the backside of the product is identified by a distinguishing
+                  feature (for instance by a circular "dot" - typically 0.5mm diameter).
+
+
+
+
+DS15118 - Rev 2                                                                                                               page 10/21
+                                                                    OCVPB22-14F6
+                                                                     Package information
+
+
+
+                         Table 8. WLCSP 14 bumps mechanical data
+
+                                                     Dimensions
+
+                  Ref.                               Millimeters
+
+                              Min.                      Typ.            Max.
+
+                   A          0.540                     0.580          0.620
+                  A1          0.160                     0.180          0.200
+                  A2          0.380                     0.400          0.420
+                   b          0.205                     0.230          0.255
+                   D          2.508                     2.558          2.608
+                  D1                                    2.000
+                   E          1.294                     1.344          1.394
+                  E1                                    0.800
+                   e                                    0.400
+                  fD                                    0.274
+                  fE                                    0.267
+                  ccc                                                  0.030
+
+
+                          Figure 12. Footprint dimensions (in mm)
+
+
+
+
+DS15118 - Rev 2                                                                page 11/21
+                                                                                                             OCVPB22-14F6
+                                                                                                               Package information
+
+
+
+3.2               WLCSP 14 bumps tape and reel specification (all dimensions in mm)
+
+                         Figure 13. Marking                                    Figure 14. Package orientation in reel
+
+
+
+                                               ST
+                      MMW 0                OCV
+                      XX YY               V2
+          MMW : lot number digits
+          0 : wafer number
+          XX : X die coordinate OCV : OCVPB series
+          YY : Y die coordinate V2 : version 2
+
+
+
+                  To ensure component traceability, labels are stuck on the reels and the cardboard box. The reels and the
+                  cardboard box are identified by labels including part number, shipped quantity and traceability references.
+                  Traceability is ensured for each production lot and each shipment lot through the labeling. The trace code number
+                  printed on the labels ensures backward traceability from the lot received by the customer at each step of the
+                  process.
+                  Trace code definition
+                  Trace code is defined by 8 digits:
+                  •     WX: Assembly plant code: GK for ST Shenzhen China
+                  •     yww: Date code: y for year and ww for week
+                  •     nnn: alphanumeric sequential number
+
+                                                                Figure 15. Labeling
+
+
+
+
+DS15118 - Rev 2                                                                                                           page 12/21
+                                                                                                           OCVPB22-14F6
+                                                                                                            Package information
+
+
+
+                            Figure 16. WLCSP 14 bumps tape and reel specification (all dimensions in mm)
+
+                                                                P0                                  Ø D0
+
+
+
+                                                                                                                           E1
+
+
+                                                                                                                           F
+
+                                   W
+                  B0
+
+
+
+
+                                                          P1                P2                 A0            Ø D1
+
+
+                       K0
+
+                                                                 User direction of unreeling
+
+
+                               Note:       Pocket dimensions are not on scale
+                                           Pocket shape may vary depending on package
+
+
+                                               Table 9. Tape and reel mechanical data
+
+                                                                     Dimensions (millimeters)
+                       Ref.
+                                                   Min.                          Typ.                          Max.
+
+                        A0                         1.40                          1.45                          1.50
+                        B0                         2.61                          2.66                          2.71
+                       D0                          1.40                          1.50                          1.60
+                       D1                          0.55                          0.60                          0.65
+                        E1                         1.65                          1.75                          1.85
+                        F                          3.45                          3.50                          3.55
+                        K0                         0.63                          0.68                          0.73
+                        P0                         3.90                          4.00                          4.10
+                        P1                         3.90                          4.00                          4.10
+                        P2                         1.95                          2.00                          2.05
+                        W                          7.90                          8.00                          8.30
+
+
+
+
+DS15118 - Rev 2                                                                                                       page 13/21
+                                                                                                                    OCVPB22-14F6
+                                                                                                   Soldering assembly recommendations
+
+
+
+4                 Soldering assembly recommendations
+
+
+4.1               PCB design recommendations for multi-bump Flip Chip
+                  For optimum electrical performance and highly reliable solder joints, STMicroelectronics recommends the PCB
+                  design guidelines listed in Table 10.
+
+
+                                        Table 10. PCB design recommendations for multi-bump Flip Chips
+
+                                  Name                                                      Parameters
+
+                              PCB pad design             Non solder mask defined micro via under bump allowed
+                               PCB pad size              Ø = 200 µm (circular)
+                           Solder mask opening           Ø = 275 µm
+                             PCB pad finishing           Cu - Ni (2-6 μm) - Au (0.2 μm max) or Cu OSP (organic solderability preservative).
+
+
+Note:             A too thick gold layer finishing on the PCB pad is not recommended (low joint reliability)
+                  To optimize the natural self-centering effect of Flip Chips on PCB, PCB pad positioning and size have to be
+                  properly designed (see Figure 17).
+
+                                                         Figure 17. Flip-Chip bump footprint
+
+
+
+
+DS15118 - Rev 2                                                                                                                    page 14/21
+                                                                                                                      OCVPB22-14F6
+                                                                                                     Soldering assembly recommendations
+
+
+
+4.2               PCB assembly guidelines
+                  For WLCSP mounting on the PCB, STMicroelectronics recommends SAC alloys type 4 or 5 usage with No Clean
+                  flux type.
+                  Recommended soldering reflow profile is shown in Figure 18.
+
+                       Figure 18. ST ECOPACK recommended soldering reflow profile for Flip Chip mounting on PCB
+                                                          (definitions)
+
+
+
+
+                                             Temperature (°C)                      240-245 °C
+                                       250                                                                 -2 °C/s
+                                                                      2 - 3 °C/s
+
+                                       200                                             60 sec
+                                                                                      (90 max)            -3 °C/s
+                                       150
+                                                                                                               -6 °C/s
+                                       100
+                                                         0.9 °C/s
+                                        50
+                                                                                                     Time (s)
+
+                                             0    30       60   90   120   150      180       210   240   270       300
+
+
+
+
+                    Table 11. ST ECOPACK recommended soldering reflow profile for Flip Chip mounting on PCB (value)
+
+                                                                                                       Value
+                                        Profile
+                                                                                     Typ.                                 Max.
+
+                      Temp. gradient in preheat (T = 70 – 180 °C)                  0.9 °C/s                               3 °C/s
+                          Temp. Gradient (T = 200 – 225 °C)                         2 °C/s                                3 °C/s
+                                 Peak temp. in reflow                          240 – 245 °C                               260 °C
+                                  Time above 220 °C                                  60 s                                  90 s
+                               Temp. gradient in cooling                         -2 to -3 °C/s                            -6 °C/s
+                                Time from 50 to 220 °C                                              160 to 220 s
+
+
+4.3               Layout recommendations
+                  Low impedance trace are recommended for IN_A, IN_B, OUT_5V GND_ESD, GND_DATA, and GND_BRIDGE to
+                  ensure layout optimization for ESD.
+                  We recommend also to place COUT (see Table 2) as close as possible of OCVPB22-14F6.
+                  To maximize current limit accuracy, we recommend also to place RLIM (see Table 2) as close as possible of
+                  OCVPB22-14F6 (with Z < 500 mΩ).
+                  Traces for USB data lines should be designed with 90 Ω differential impedances (USB_INC, USB_IND, USB_DP
+                  and USB_DM tracks).
+
+
+
+
+DS15118 - Rev 2                                                                                                                     page 15/21
+                                                                                                                        OCVPB22-14F6
+                                                                                                                          Ordering information
+
+
+
+5                 Ordering information
+
+                                                         Figure 19. Ordering information scheme
+
+
+
+                                                                     OCVP B 2 2 - 14 F6
+                        ESD, overcurrent and overvoltage
+                        protection
+                        With rectification bridge
+
+                        With two USB2.0 datalines ESD protection
+
+                        Version 2 with 1.1 A max. OCP and 15kV ESD
+
+                        With 14 bumps
+
+                        Package
+                        F = Flip Chip
+                        6 : lead-free, pitch = 400 µm, bump = 220 µm
+
+
+                                                               Table 12. Ordering information
+
+                        Order code                     Marking                  Package        Weight       Base qty.        Delivery mode
+
+                      OCVPB22-14F6              MMW0 OCV XXYY V2                WLCSP          3.7 mg         5000            Tape and reel
+
+                  1. XX YY: position of the die in the wafer, XX: column coordinate, YY: Row coordinate. Date code information available in trace
+                     code on labelling (see Figure 15).
+
+Note:             More information is available in AN2348 application note :
+                  •      STMicroelectronics 400 micro-meter Flip Chip: package description and recommendation for use.
+
+
+
+
+DS15118 - Rev 2                                                                                                                        page 16/21
+                                                                                          OCVPB22-14F6
+
+
+Revision history
+                                       Table 13. Document revision history
+
+                     Date       Revision                                        Changes
+
+                  20-Jan-2026      1        Initial release.
+                  22-Jun-2026      2        Updated confidentiality level to public.
+
+
+
+
+DS15118 - Rev 2                                                                                  page 17/21
+                                                                                                                                       OCVPB22-14F6
+                                                                                                                                                        Contents
+
+
+
+Contents
+1        Functional description . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 2
+        1.1         Rectification bridge description . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 5
+        1.2         OCP function description . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 5
+        1.3         OVP function description . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 6
+        1.4         FLAG output signal . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 6
+2        Electrical characteristics. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7
+3        Package information. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .10
+        3.1         WLCSP 14 bumps package information. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 10
+        3.2         WLCSP 14 bumps tape and reel specification (all dimensions in mm). . . . . . . . . . . . . . . . . . 12
+4        Soldering assembly recommendations. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .14
+        4.1         PCB design recommendations for multi-bump Flip Chip . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 14
+        4.2         PCB assembly guidelines . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 15
+        4.3         Layout recommendations . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 15
+5        Ordering information . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .16
+Revision history . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .17
+List of tables . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .19
+List of figures. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .20
+
+
+
+
+DS15118 - Rev 2                                                                                                                                         page 18/21
+                                                                                                                                             OCVPB22-14F6
+                                                                                                                                                          List of tables
+
+
+
+List of tables
+Table 1.     Rectification bridge for polarity. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 2
+Table 2.     Block diagram reference . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 2
+Table 3.     Pin description. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4
+Table 4.     Typical RLIM settings . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 6
+Table 5.     Absolute maximum ratings (limiting values) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7
+Table 6.     USB power electrical characteristic (-30 °C < Tamb< 60 °C, typ at Tamb = 25 °C and VIN = 5 V unless otherwise
+             noted) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8
+Table 7.     USB data characteristic (-30 °C < Tamb< 65 °C, typ at Tamb = 25 °C and VIN = 5 V unless otherwise noted). . . . . . 8
+Table 8.     WLCSP 14 bumps mechanical data . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 11
+Table 9.     Tape and reel mechanical data . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 13
+Table 10.    PCB design recommendations for multi-bump Flip Chips . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 14
+Table 11.    ST ECOPACK recommended soldering reflow profile for Flip Chip mounting on PCB (value) . . . . . . . . . . . . . . . 15
+Table 12.    Ordering information. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 16
+Table 13.    Document revision history . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 17
+
+
+
+
+DS15118 - Rev 2                                                                                                                                               page 19/21
+                                                                                                                                              OCVPB22-14F6
+                                                                                                                                                          List of figures
+
+
+
+List of figures
+Figure 1.         Application block diagram . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 2
+Figure 2.         Functional diagram . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 3
+Figure 3.         Pin numbering (bump side) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4
+Figure 4.         Pin numbering (top view) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4
+Figure 5.         ILIM versus RLIM definition . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 5
+Figure 6.         Load current regulation during slow overloading . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 5
+Figure 7.         Fast overloading . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 6
+Figure 8.         Typical over current protection transfer function . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 6
+Figure 9.         USB2.0 high speed 480 Mbps eye diagram (pin A1 and B1 - with OCVPB22-14F6 and no load capacitor) . . . . . 9
+Figure 10.        S21 measurement (pin A1 and B1 - with no load capacitor). . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 9
+Figure 11.        WLCSP 14 bumps package outline . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 10
+Figure 12.        Footprint dimensions (in mm) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 11
+Figure 13.        Marking . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 12
+Figure 14.        Package orientation in reel . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 12
+Figure 15.        Labeling . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 12
+Figure 16.        WLCSP 14 bumps tape and reel specification (all dimensions in mm) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 13
+Figure 17.        Flip-Chip bump footprint. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 14
+Figure 18.        ST ECOPACK recommended soldering reflow profile for Flip Chip mounting on PCB (definitions) . . . . . . . . . . 15
+Figure 19.        Ordering information scheme . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 16
+
+
+
+
+DS15118 - Rev 2                                                                                                                                                page 20/21
+                                                                                                                                     OCVPB22-14F6
+
+
+
+
+                                                          IMPORTANT NOTICE – READ CAREFULLY
+STMicroelectronics NV and its subsidiaries (“ST”) reserve the right to make changes, corrections, enhancements, modifications, and improvements to ST
+products and/or to this document at any time without notice.
+In the event of any conflict between the provisions of this document and the provisions of any contractual arrangement in force between the purchasers and
+ST, the provisions of such contractual arrangement shall prevail.
+The purchasers should obtain the latest relevant information on ST products before placing orders. ST products are sold pursuant to ST’s terms and
+conditions of sale in place at the time of order acknowledgment.
+The purchasers are solely responsible for the choice, selection, and use of ST products and ST assumes no liability for application assistance or the design of
+the purchasers’ products.
+No license, express or implied, to any intellectual property right is granted by ST herein.
+Resale of ST products with provisions different from the information set forth herein shall void any warranty granted by ST for such product.
+If the purchasers identify an ST product that meets their functional and performance requirements but that is not designated for the purchasers' market
+segment, the purchasers shall contact ST for more information.
+ST and the ST logo are trademarks of ST. For additional information about ST trademarks, refer to www.st.com/trademarks. All other product or service names
+are the property of their respective owners.
+Information in this document supersedes and replaces information previously supplied in any prior versions of this document.
+                                                         © 2026 STMicroelectronics – All rights reserved
+
+
+
+
+DS15118 - Rev 2                                                                                                                                      page 21/21
+

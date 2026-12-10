@@ -1,0 +1,244 @@
+DC/DC Converter                                                                  TMR 6WI Series, 6 Watt
+
+
+• Highest power density in SIP package
+• Wide 4:1 input voltage range
+• Ultra-compact SIP-8 package
+• Smallest footprint 6 W converter
+• Temperature range –40° to +84°C
+• High efficiency up to 88%                                                                      UL 62368-1 IEC 62368-1
+
+• Indefinite short-circuit protection    The TMR 6WI series is a new family of isolated 6 W DC/DC converter modules
+                                         with regulated output, featuring wide 4:1 input voltage ranges. The product
+• I/O isolation 1600 VDC                 comes in a ultra-compact SIP-8 plastic package with a small footprint occupy-
+• Remote On/Off control                  ing only 2.0 cm² (0.3 square inch) of board space.
+                                         An excellent efficiency allows –40° to +84°C operation temperatures. Further
+• 3-year product warranty                features include remote On/Off control and continuous short circuit protection.
+                                         The very compact dimensions of these converters make them an ideal solution
+                                         for many space critical applications in communication equipment, instrumenta-
+                                         tion and industrial electronics.
+
+Models
+     Order Code          Input Voltage             Output 1                       Output 2               Efficiency
+                            Range           Vnom              Imax           Vnom            Imax            typ.
+    TMR 6-2410WI                          3.3 VDC          1'500 mA                                         81 %
+    TMR 6-2411WI                           5 VDC           1'200 mA                                         84 %
+    TMR 6-2419WI                           9 VDC            666 mA                                          86 %
+    TMR 6-2412WI                          12 VDC            500 mA                                          87 %
+                           9 - 36 VDC
+    TMR 6-2413WI                          15 VDC            400 mA                                          88 %
+                         (24 VDC nom.)
+    TMR 6-2415WI                          24 VDC            250 mA                                          87 %
+    TMR 6-2421WI                          +5 VDC            600 mA          –5 VDC         600 mA           84 %
+    TMR 6-2422WI                          +12 VDC           250 mA          –12 VDC        250 mA           87 %
+    TMR 6-2423WI                          +15 VDC           200 mA          –15 VDC        200 mA           87 %
+    TMR 6-4810WI                          3.3 VDC          1'500 mA                                         81 %
+    TMR 6-4811WI                           5 VDC           1'200 mA                                         84 %
+    TMR 6-4819WI                           9 VDC            666 mA                                          85 %
+    TMR 6-4812WI                          12 VDC            500 mA                                          87 %
+                          18 - 75 VDC
+    TMR 6-4813WI                          15 VDC            400 mA                                          87 %
+                         (48 VDC nom.)
+    TMR 6-4815WI                          24 VDC            250 mA                                          87 %
+    TMR 6-4821WI                          +5 VDC            600 mA          –5 VDC         600 mA           84 %
+    TMR 6-4822WI                          +12 VDC           250 mA          –12 VDC        250 mA           87 %
+    TMR 6-4823WI                          +15 VDC           200 mA          –15 VDC        200 mA           87 %
+
+
+
+
+www.tracopower.com                           February 7, 2024                                                Page 1 / 4
+                                                                                                      TMR 6WI Series, 6 Watt
+
+
+Input Specifications
+Input Current                   - At no load                               24 Vin models: 6 mA typ.
+                                                                           48 Vin models: 6 mA typ.
+Surge Voltage                                                              24 Vin models: 50 VDC max. (1 s max.)
+                                                                           48 Vin models: 100 VDC max. (1 s max.)
+Recommended Input Fuse                                                     24 Vin models: 1'600 mA (slow blow)
+                                                                           48 Vin models: 1'000 mA (slow blow)
+                                                                                          (The need of an external fuse has to be assessed
+                                                                                          in the final application.)
+Input Filter                                                                              Internal Capacitor
+
+Output Specifications
+Voltage Set Accuracy                                                                      ±1% max.
+Regulation                      - Input Variation (Vmin - Vmax)     single output models: 0.2% max.
+                                                                      dual output models: 0.2% max.
+                                - Load Variation (0 - 100%)         single output models: 0.5% max.
+                                                                      dual output models: 1% max. (Output 1)
+                                                                                          1% max. (Output 2)
+                                - Cross Regulation                    dual output models: 5% max.
+                                  (25% / 100% asym. load)
+Ripple and Noise                - single output                          3.3 Vout models: 50 mVp-p max.
+(20 MHz Bandwidth)                                                         5 Vout models: 50 mVp-p max.
+                                                                           9 Vout models: 50 mVp-p max.
+                                                                         12 Vout models: 75 mVp-p max.
+                                                                         15 Vout models: 75 mVp-p max.
+                                                                         24 Vout models: 75 mVp-p max.
+                                - dual output                        5 / -5 Vout models: 50 / 50 mVp-p max.
+                                                                   12 / -12 Vout models: 75 / 75 mVp-p max.
+                                                                   15 / -15 Vout models: 75 / 75 mVp-p max.
+Capacitive Load                 - single output                          3.3 Vout models: 2'200 µF max.
+                                                                           5 Vout models: 1'100 µF max.
+                                                                           9 Vout models: 680 µF max.
+                                                                         12 Vout models: 470 µF max.
+                                                                         15 Vout models: 470 µF max.
+                                                                         24 Vout models: 180 µF max.
+                                - dual output                        5 / -5 Vout models: 680 / 680 µF max.
+                                                                   12 / -12 Vout models: 330 / 330 µF max.
+                                                                   15 / -15 Vout models: 180 / 180 µF max.
+Minimum Load                                                                              Not required
+Temperature Coefficient                                                                   ±0.02 %/K max.
+Start-up Time                                                                             30 ms typ.
+Short Circuit Protection                                                                  Continuous, Automatic recovery
+Output Current Limitation                                                                 180% typ. of Iout max.
+Transient Response              - Response Time                                           250 µs typ. (25% Load Step)
+
+Safety Specifications
+Standards                       - IT / Multimedia Equipment                                 EN 62368-1
+                                                                                            IEC 62368-1
+                                                                                            UL 62368-1
+                                - Certification Documents                                   www.tracopower.com/overview/tmr6wi
+Pollution Degree                                                                            PD 2
+Over Voltage Category                                                                       OVC I
+
+
+
+
+All specifications valid at nominal voltage, resistive full load and +25°C after warm-up time, unless otherwise stated.
+
+www.tracopower.com                                            February 7, 2024                                                 Page 2 / 4
+                                                                                                      TMR 6WI Series, 6 Watt
+
+
+EMC Specifications
+EMI Emissions                   - Conducted Emissions                                        EN 55032 class A (with external filter)
+                                                                                             EN 55032 class B (with external filter)
+                                - Radiated Emissions                                         EN 55032 class A (with external filter)
+                                                                                             EN 55032 class B (with external filter)
+                                                                   External filter proposal: www.tracopower.com/overview/tmr6wi
+EMS Immunity                    - Electrostatic Discharge                               Air: EN 61000-4-2, ±8 kV, perf. criteria A
+                                                                                    Contact: EN 61000-4-2, ±6 kV, perf. criteria A
+                                - RF Electromagnetic Field                                   EN 61000-4-3, 20 V/m, perf. criteria A
+                                - EFT (Burst) / Surge                                        EN 61000-4-4, ±2 kV, perf. criteria A
+                                                                                             EN 61000-4-5, ±2 kV, perf. criteria A
+                                                                    Ext. input component: 24 VDC models: KY 220 µF || TVS (SMDJ70A)
+                                                                                             48 VDC models: KY 220 µF ||TVS (SMDJ120A)
+                                - Conducted RF Disturbances                                  EN 61000-4-6, 10 Vrms, perf. criteria A
+                                - PF Magnetic Field                             Continuous: EN 61000-4-8, 100 A/m, perf. criteria A
+
+General Specifications
+Relative Humidity                                                                          95% max. (non condensing)
+Temperature Ranges              - Operating Temperature                                    –40°C to +84°C
+                                - Case Temperature                                         +100°C max.
+                                - Storage Temperature                                      –55°C to +125°C
+Power Derating                  - High Temperature                                         Depending on model
+                                                                     See application note: www.tracopower.com/overview/tmr6wi
+Cooling System                                                                             Natural convection (20 LFM)
+Remote Control                  - Voltage Controlled Remote                                On: 0 to 0.5 VDC or open circuit
+                                  (passive = on)                                           Off: 3 to 12 VDC
+                                                                                           Refers to 'Remote' and '-Vin' Pin
+                                - Off Idle Input Current                                   2.5 mA typ.
+                                - Remote Pin Input Current                                 0.5 to 3.5 mA
+Altitude During Operation                                                                  5'000 m max.
+Regulator Topology                                                                         Flyback Converter
+Switching Frequency                                                                        522 - 638 kHz (PWM)
+                                                                                           580 kHz typ. (PWM)
+Insulation System                                                                          Functional Insulation
+Isolation Test Voltage          - Input to Output, 60 s                                    1'600 VDC
+Isolation Resistance            - Input to Output, 500 VDC                                 1'000 MΩ min.
+Isolation Capacitance           - Input to Output, 100 kHz, 1 V                            50 pF max.
+Reliability                     - Calculated MTBF                                          2'930'000 h (MIL-HDBK-217F, ground benign)
+Washing Process                                                                            According to Cleaning Guideline
+                                                                                           www.tracopower.com/info/cleaning.pdf
+Environment                     - Vibration                                                MIL-STD-810F
+                                - Thermal Shock                                            MIL-STD-810F
+Housing Material                                                                           Non-conductive Plastic (UL 94 V-0 rated)
+Potting Material                                                                           Silicone (UL 94 V-0 rated)
+Pin Material                                                                               Copper
+Pin Foundation Plating                                                                     Nickel (2 - 3 µm)
+Pin Surface Plating                                                                        Tin (3 - 5 µm), matte
+Housing Type                                                                               Plastic Case
+Mounting Type                                                                              PCB Mount
+Connection Type                                                                            THD (Through-Hole Device)
+Footprint Type                                                                             SIP8
+Soldering Profile                                                                          Lead-Free Wave Soldering
+                                                                                           260°C / 6 s max.
+Weight                                                                                     4.8 g
+
+
+
+
+All specifications valid at nominal voltage, resistive full load and +25°C after warm-up time, unless otherwise stated.
+
+www.tracopower.com                                            February 7, 2024                                                Page 3 / 4
+                                                                                                                                TMR 6WI Series, 6 Watt
+
+Environmental Compliance - REACH Declaration                                                                            www.tracopower.com/info/reach-declaration.pdf
+                                                                                                                        REACH SVHC list compliant
+                                                                                                                        REACH Annex XVII compliant
+                                           - RoHS Declaration                                                           www.tracopower.com/info/rohs-declaration.pdf
+                                                                                                                        Exemptions: 7a, 7c-I
+                                                                                                                        (RoHS exemptions refer to the component
+                                                                                                                        concentration only, not to the overall
+                                                                                                                        concentration in the product (O5A rule).)
+                                           - SCIP Reference Number                                                      3d52af6d-fa49-4c0e-a557-7b40c7b6f315
+
+Supporting Documents
+Overview Link (for additional Documents)                                                                                www.tracopower.com/overview/tmr6wi
+
+
+
+Outline Dimensions
+
+                                                                                                                                             Pinout
+                                                                                                                              Pin    Single Output       Dual Output
+                                                                                                                               1       –Vin (GND)        –Vin (GND)
+
+
+
+                                                                                                 11.2 (0.44)
+                                                                                                                               2       +Vin (Vcc)         +Vin (Vcc)
+                                                                                                                               3        Remote             Remote
+
+
+                                                                                  0.5 (0.02)
+                                                                                                                               5           NC                 NC
+                                                                                                                               6         +Vout              +Vout
+                                                                                                                               7         –Vout             Common
+                                                                                                                               8          NC                –Vout
+                                                                                               4.1             (0.16)               NC: Not connected
+
+
+
+ 2.0         2 x 2.54            5.08                    3 x 2.54
+(0.08)       (2 x 0.100)        (0.200)                 (3 x 0.100)
+                                21.8 (0.86)
+
+
+
+
+                                     0.25 (0.010)
+             Bottom View
+         1       2         3                        5   6        7     8                       9.1 (0.36)
+
+                                                                                 3.5
+                                                                                (0.14)
+
+
+                           0.50 (0.020)
+
+                                                        Dimensions in mm (inch)
+                                                        Tolerances: x.x ±0.5 (x.xx ±0.02)
+                                                                    x.xx ±0.25 (x.xxx ±0.01)
+                                                        Pin dimension tolerance: ±0.1 (±0.004)
+
+
+
+
+© Copyright 2024 Traco Electronic AG                                                                                        Speciﬁcations can be changed without notice.
+                                                                                                                                                 Rev. February 7, 2024
+                                                                      www.tracopower.com                                                                    Page 4 / 4
+

@@ -1,0 +1,792 @@
+{
+  "TI_RGT0016C_3x3mm_ManufacturerLand": {
+    "body": [
+      3,
+      3
+    ],
+    "height": 1,
+    "pads": [
+      [
+        1,
+        -1.4,
+        -0.75,
+        0.6,
+        0.24
+      ],
+      [
+        5,
+        -0.75,
+        1.4,
+        0.24,
+        0.6
+      ],
+      [
+        9,
+        1.4,
+        0.75,
+        0.6,
+        0.24
+      ],
+      [
+        13,
+        0.75,
+        -1.4,
+        0.24,
+        0.6
+      ],
+      [
+        2,
+        -1.4,
+        -0.25,
+        0.6,
+        0.24
+      ],
+      [
+        6,
+        -0.25,
+        1.4,
+        0.24,
+        0.6
+      ],
+      [
+        10,
+        1.4,
+        0.25,
+        0.6,
+        0.24
+      ],
+      [
+        14,
+        0.25,
+        -1.4,
+        0.24,
+        0.6
+      ],
+      [
+        3,
+        -1.4,
+        0.25,
+        0.6,
+        0.24
+      ],
+      [
+        7,
+        0.25,
+        1.4,
+        0.24,
+        0.6
+      ],
+      [
+        11,
+        1.4,
+        -0.25,
+        0.6,
+        0.24
+      ],
+      [
+        15,
+        -0.25,
+        -1.4,
+        0.24,
+        0.6
+      ],
+      [
+        4,
+        -1.4,
+        0.75,
+        0.6,
+        0.24
+      ],
+      [
+        8,
+        0.75,
+        1.4,
+        0.24,
+        0.6
+      ],
+      [
+        12,
+        1.4,
+        -0.75,
+        0.6,
+        0.24
+      ],
+      [
+        16,
+        -0.75,
+        -1.4,
+        0.24,
+        0.6
+      ],
+      [
+        17,
+        0,
+        0,
+        1.68,
+        1.68,
+        {
+          "layers": "\"F.Cu\" \"F.Mask\""
+        }
+      ],
+      [
+        "",
+        0,
+        0,
+        1.55,
+        1.55,
+        {
+          "layers": "\"F.Paste\""
+        }
+      ]
+    ],
+    "source": "BQ24074 SLUS810N appended pp53-54; RGT0016C 4222419/E; EP paste1.55, copper1.68; mask+0.05 project. https://www.ti.com/lit/ds/symlink/bq24074.pdf"
+  },
+  "TI_DSE0006A_1.5x1.5mm_ManufacturerLand": {
+    "body": [
+      1.5,
+      1.5
+    ],
+    "height": 0.8,
+    "pads": [
+      [
+        1,
+        -0.5499999999999999,
+        -0.5,
+        0.9,
+        0.35,
+        {
+          "mask": -0.05
+        }
+      ],
+      [
+        6,
+        0.6,
+        -0.5,
+        0.7,
+        0.25,
+        {
+          "mask": 0.05
+        }
+      ],
+      [
+        2,
+        -0.6,
+        0.0,
+        0.8,
+        0.35,
+        {
+          "mask": -0.05
+        }
+      ],
+      [
+        5,
+        0.6,
+        0.0,
+        0.7,
+        0.25,
+        {
+          "mask": 0.05
+        }
+      ],
+      [
+        3,
+        -0.6,
+        0.5,
+        0.8,
+        0.35,
+        {
+          "mask": -0.05
+        }
+      ],
+      [
+        4,
+        0.6,
+        0.5,
+        0.7,
+        0.25,
+        {
+          "mask": 0.05
+        }
+      ]
+    ],
+    "source": "BQ2970 SLUSBU9I p33 DSE0006A; pin1 inner extension; left SMD -0.05 / right NSMD +0.05. https://www.ti.com/lit/ds/symlink/bq2970.pdf"
+  },
+  "TI_RNM0015A_2.5x3mm_ManufacturerLand": {
+    "body": [
+      2.5,
+      3
+    ],
+    "height": 1,
+    "pads": [
+      [
+        1,
+        -1.15,
+        -0.75,
+        0.6,
+        0.25
+      ],
+      [
+        2,
+        -1.15,
+        -0.25,
+        0.6,
+        0.25
+      ],
+      [
+        3,
+        -1.15,
+        0.25,
+        0.6,
+        0.25
+      ],
+      [
+        4,
+        -1.15,
+        0.75,
+        0.6,
+        0.25
+      ],
+      [
+        15,
+        -0.725,
+        -1.4,
+        0.25,
+        0.6
+      ],
+      [
+        14,
+        -0.225,
+        -1.4,
+        0.25,
+        0.6
+      ],
+      [
+        5,
+        -0.725,
+        1.4,
+        0.25,
+        0.6
+      ],
+      [
+        6,
+        -0.225,
+        1.4,
+        0.25,
+        0.6
+      ],
+      [
+        13,
+        0.525,
+        -1.4,
+        0.85,
+        0.7,
+        {
+          "layers": "\"F.Cu\"",
+          "mask": 0
+        }
+      ],
+      [
+        12,
+        0.775,
+        -1.4,
+        0.25,
+        0.6,
+        {
+          "layers": "\"F.Cu\"",
+          "mask": 0
+        }
+      ],
+      [
+        7,
+        0.525,
+        1.4,
+        0.85,
+        0.7,
+        {
+          "layers": "\"F.Cu\"",
+          "mask": 0
+        }
+      ],
+      [
+        8,
+        0.775,
+        1.4,
+        0.25,
+        0.6,
+        {
+          "layers": "\"F.Cu\"",
+          "mask": 0
+        }
+      ],
+      [
+        11,
+        0.775,
+        -0.5,
+        1.4500000000000002,
+        0.35,
+        {
+          "layers": "\"F.Cu\"",
+          "mask": 0
+        }
+      ],
+      [
+        "",
+        0.775,
+        -0.5,
+        1.35,
+        0.25,
+        {
+          "layers": "\"F.Mask\"",
+          "mask": 0
+        }
+      ],
+      [
+        "",
+        0.3875,
+        -0.5,
+        0.575,
+        0.25,
+        {
+          "layers": "\"F.Paste\"",
+          "mask": 0
+        }
+      ],
+      [
+        "",
+        1.1625,
+        -0.5,
+        0.575,
+        0.25,
+        {
+          "layers": "\"F.Paste\"",
+          "mask": 0
+        }
+      ],
+      [
+        10,
+        0.6,
+        0,
+        1.8,
+        0.35,
+        {
+          "layers": "\"F.Cu\"",
+          "mask": 0
+        }
+      ],
+      [
+        "",
+        0.6,
+        0,
+        1.7,
+        0.25,
+        {
+          "layers": "\"F.Mask\"",
+          "mask": 0
+        }
+      ],
+      [
+        "",
+        0.14,
+        0,
+        0.72,
+        0.25,
+        {
+          "layers": "\"F.Paste\"",
+          "mask": 0
+        }
+      ],
+      [
+        "",
+        1.06,
+        0,
+        0.72,
+        0.25,
+        {
+          "layers": "\"F.Paste\"",
+          "mask": 0
+        }
+      ],
+      [
+        9,
+        0.775,
+        0.5,
+        1.4500000000000002,
+        0.35,
+        {
+          "layers": "\"F.Cu\"",
+          "mask": 0
+        }
+      ],
+      [
+        "",
+        0.775,
+        0.5,
+        1.35,
+        0.25,
+        {
+          "layers": "\"F.Mask\"",
+          "mask": 0
+        }
+      ],
+      [
+        "",
+        0.3875,
+        0.5,
+        0.575,
+        0.25,
+        {
+          "layers": "\"F.Paste\"",
+          "mask": 0
+        }
+      ],
+      [
+        "",
+        1.1625,
+        0.5,
+        0.575,
+        0.25,
+        {
+          "layers": "\"F.Paste\"",
+          "mask": 0
+        }
+      ]
+    ],
+    "source": "TPS63070 SLVSC58B pp39-41 RNM0015A 4222000/B; power-pad mask/paste separate, no generic QFN substitution. https://www.ti.com/lit/ds/symlink/tps63070.pdf"
+  },
+  "Abracon_ABS07_ManufacturerLand": {
+    "body": [
+      3.2,
+      1.5
+    ],
+    "height": 0.9,
+    "pads": [
+      [
+        1,
+        -1.25,
+        0,
+        1.1,
+        1.9
+      ],
+      [
+        2,
+        1.25,
+        0,
+        1.1,
+        1.9
+      ]
+    ],
+    "source": "Abracon ABS07 rev2022-08-10 p4 recommended land; gap1.4mm, pads1.1x1.9mm. https://abracon.com/Resonators/ABS07.pdf"
+  },
+  "ST_SOT23-6L_USBLC6_ManufacturerLand": {
+    "body": [
+      1.6,
+      2.9
+    ],
+    "height": 1.45,
+    "pads": [
+      [
+        1,
+        -1.15,
+        -0.95,
+        1.2,
+        0.6
+      ],
+      [
+        2,
+        -1.15,
+        0.0,
+        1.2,
+        0.6
+      ],
+      [
+        3,
+        -1.15,
+        0.95,
+        1.2,
+        0.6
+      ],
+      [
+        6,
+        1.15,
+        -0.95,
+        1.2,
+        0.6
+      ],
+      [
+        5,
+        1.15,
+        0.0,
+        1.2,
+        0.6
+      ],
+      [
+        4,
+        1.15,
+        0.95,
+        1.2,
+        0.6
+      ]
+    ],
+    "source": "ST DS4260 Rev7 p13; manufacturer land rotated90deg to KiCad pin1 upper-left. Body nominal1.6x2.9, maxheight1.45. https://www.st.com/resource/en/datasheet/usblc6-2.pdf"
+  },
+  "WirePads_1x02_P2.54mm": {
+    "body": [
+      2,
+      5.08
+    ],
+    "height": null,
+    "pads": [
+      [
+        1,
+        0,
+        -1.27,
+        1.6,
+        1.6,
+        {
+          "layers": "\"F.Cu\" \"F.Mask\""
+        }
+      ],
+      [
+        2,
+        0,
+        1.27,
+        1.6,
+        1.6,
+        {
+          "layers": "\"F.Cu\" \"F.Mask\""
+        }
+      ]
+    ],
+    "source": "Project-defined wire solder pads; no connector, holder, switch or pogo mechanical claim."
+  },
+  "WirePads_1x04_P2.54mm": {
+    "body": [
+      2,
+      10.16
+    ],
+    "height": null,
+    "pads": [
+      [
+        1,
+        0,
+        -3.81,
+        1.6,
+        1.6,
+        {
+          "layers": "\"F.Cu\" \"F.Mask\""
+        }
+      ],
+      [
+        2,
+        0,
+        -1.27,
+        1.6,
+        1.6,
+        {
+          "layers": "\"F.Cu\" \"F.Mask\""
+        }
+      ],
+      [
+        3,
+        0,
+        1.27,
+        1.6,
+        1.6,
+        {
+          "layers": "\"F.Cu\" \"F.Mask\""
+        }
+      ],
+      [
+        4,
+        0,
+        3.81,
+        1.6,
+        1.6,
+        {
+          "layers": "\"F.Cu\" \"F.Mask\""
+        }
+      ]
+    ],
+    "source": "Project-defined wire solder pads; no connector, holder, switch or pogo mechanical claim."
+  },
+  "WirePads_1x06_P2.54mm": {
+    "body": [
+      2,
+      15.24
+    ],
+    "height": null,
+    "pads": [
+      [
+        1,
+        0,
+        -6.35,
+        1.6,
+        1.6,
+        {
+          "layers": "\"F.Cu\" \"F.Mask\""
+        }
+      ],
+      [
+        2,
+        0,
+        -3.81,
+        1.6,
+        1.6,
+        {
+          "layers": "\"F.Cu\" \"F.Mask\""
+        }
+      ],
+      [
+        3,
+        0,
+        -1.27,
+        1.6,
+        1.6,
+        {
+          "layers": "\"F.Cu\" \"F.Mask\""
+        }
+      ],
+      [
+        4,
+        0,
+        1.27,
+        1.6,
+        1.6,
+        {
+          "layers": "\"F.Cu\" \"F.Mask\""
+        }
+      ],
+      [
+        5,
+        0,
+        3.81,
+        1.6,
+        1.6,
+        {
+          "layers": "\"F.Cu\" \"F.Mask\""
+        }
+      ],
+      [
+        6,
+        0,
+        6.35,
+        1.6,
+        1.6,
+        {
+          "layers": "\"F.Cu\" \"F.Mask\""
+        }
+      ]
+    ],
+    "source": "Project-defined wire solder pads; no connector, holder, switch or pogo mechanical claim."
+  },
+  "ST_WLCSP-13_2.1x1.322mm_P0.4mm_OCVPB21": {
+    "body": [
+      2.1,
+      1.322
+    ],
+    "height": 0.66,
+    "pads": [
+      [
+        "A1",
+        -0.8,
+        -0.4,
+        0.2,
+        0.2
+      ],
+      [
+        "A2",
+        -0.8,
+        0.0,
+        0.2,
+        0.2
+      ],
+      [
+        "A3",
+        -0.8,
+        0.4,
+        0.2,
+        0.2
+      ],
+      [
+        "B1",
+        -0.4,
+        -0.4,
+        0.2,
+        0.2
+      ],
+      [
+        "B2",
+        -0.4,
+        0.0,
+        0.2,
+        0.2
+      ],
+      [
+        "B3",
+        -0.4,
+        0.4,
+        0.2,
+        0.2
+      ],
+      [
+        "C2",
+        0.0,
+        0.0,
+        0.2,
+        0.2
+      ],
+      [
+        "C3",
+        0.0,
+        0.4,
+        0.2,
+        0.2
+      ],
+      [
+        "D1",
+        0.4,
+        -0.4,
+        0.2,
+        0.2
+      ],
+      [
+        "D3",
+        0.4,
+        0.4,
+        0.2,
+        0.2
+      ],
+      [
+        "E1",
+        0.8,
+        -0.4,
+        0.2,
+        0.2
+      ],
+      [
+        "E2",
+        0.8,
+        0.0,
+        0.2,
+        0.2
+      ],
+      [
+        "E3",
+        0.8,
+        0.4,
+        0.2,
+        0.2
+      ]
+    ],
+    "source": "ST DS13107 Rev3 pp3,11,13; top view mirrored from bump side; copper diameter0.200, mask0.275, paste0.250; stencil80um. https://www.st.com/resource/en/datasheet/ocvpb21-13f6.pdf https://www.st.com/resource/en/datasheet/ocvpb21-13f6.pdf",
+    "pad_shape": "circle",
+    "mask_diameter": 0.275,
+    "paste_diameter": 0.25,
+    "stencil_thickness": 0.08,
+    "orientation": "PCB top view; X mirror of manufacturer bump-side Figure3; A1 upper-left",
+    "missing_balls": [
+      "C1",
+      "D2"
+    ]
+  }
+}

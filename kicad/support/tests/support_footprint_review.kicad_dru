@@ -1,0 +1,3 @@
+(version 1)
+(rule "TI_DSE0006A_1.5x1.5mm_ManufacturerLand review only" (condition "A.memberOfFootprint('REF7') && B.memberOfFootprint('REF7')") (constraint clearance (min 0.10mm)))
+(rule "TI_RNM0015A_2.5x3mm_ManufacturerLand review only" (condition "A.memberOfFootprint('REF9') && B.memberOfFootprint('REF9')") (constraint clearance (min 0.10mm)))

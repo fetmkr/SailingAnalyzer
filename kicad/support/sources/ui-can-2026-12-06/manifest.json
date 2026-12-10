@@ -1,0 +1,37 @@
+[
+  {
+    "file": "TCA9535.pdf",
+    "url": "https://www.ti.com/lit/ds/symlink/tca9535.pdf",
+    "sha256": "f98f7289df3edb710c102e28510861539006fe75f3cf3d417b2b1edf809f5009"
+  },
+  {
+    "file": "ISO1042.pdf",
+    "url": "https://www.ti.com/lit/ds/symlink/iso1042.pdf",
+    "sha256": "6b8f06c3db2e7bd8f5febd6b1b60b94614f3bc1571528be9dcc6df7a7fd6623e"
+  },
+  {
+    "file": "ESP32-S3.pdf",
+    "url": "https://www.espressif.com/sites/default/files/documentation/esp32-s3_datasheet_en.pdf",
+    "sha256": "2d5a7cb7fd559d8d972bd88db32669c0196d23f22d7afaafb0f63d099b589a3f"
+  },
+  {
+    "file": "R-78E-0.5.pdf",
+    "url": "https://recom-power.com/pdf/Innoline/R-78E-0.5.pdf",
+    "sha256": "d3855b95007832c025518b4ee2073697aabee0b6be311484ea9a1aa7b3c53b96"
+  },
+  {
+    "file": "SS14.pdf",
+    "url": "https://www.vishay.com/docs/88746/ss12.pdf",
+    "sha256": "b32a2d93d2d2cf9f48d6cf678ab03713956b7501029c0424c6a554425df562da"
+  },
+  {
+    "file": "SMBJ16CA.pdf",
+    "url": "https://www.vishay.com/docs/88392/smbj.pdf",
+    "sha256": "1b65b57a4311128068c1dec747bbb99f6846ae932d77fcfd39904cb2d7a5cd50"
+  },
+  {
+    "url": "https://assets.nexperia.com/documents/data-sheet/PESD1CAN.pdf",
+    "access": "Read using web PDF tool; direct download HTTP403. Pin table p2, application Fig8 p7, package p8. No local PDF claimed.",
+    "notes": "PESD1CAN-source-notes.md"
+  }
+]

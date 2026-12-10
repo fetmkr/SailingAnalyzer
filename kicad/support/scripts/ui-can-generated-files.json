@@ -1,0 +1,19 @@
+{
+  "libs/symbols/Sailing_UI_CAN.kicad_sym": "13c5e04c7a62a172f6120ad3cb5126049efe2c9d8c246a2fd752beb6f54ae953",
+  "libs/Sailing_UI_CAN.pretty/TI_PW0024A_TSSOP24_ManufacturerLand.kicad_mod": "6aa8c3f906eb8db1dc23f5c6eaa317d25d8811ece5efb52796557c050dd6da21",
+  "libs/Sailing_UI_CAN.pretty/TI_DWV0008A_SOIC8_ManufacturerLand.kicad_mod": "a66b58c1598e6104fc9ac3d206eeeb30c01942f1bc228eb360be1976ad50f3bf",
+  "libs/Sailing_UI_CAN.pretty/Vishay_SMA_SS14_ManufacturerLand.kicad_mod": "fae3c7725756008f782a767dfd7d2029b281dc2075e8821cc8253627479a1483",
+  "libs/Sailing_UI_CAN.pretty/Vishay_SMB_SMBJ_ManufacturerLand.kicad_mod": "941cdff26cf750cdfa8dece8c2e0d28dbb4faba4ed7374872ac2e1aedbd5747e",
+  "libs/Sailing_UI_CAN.pretty/Nexperia_SOT23_PESD1CAN_Reflow.kicad_mod": "c0873102b2a309ac7fa7d582e4656b8b1ee170566b123c4f35362cea9872cd7f",
+  "libs/Sailing_UI_CAN.pretty/RECOM_R-78E-0.5_THT.kicad_mod": "5a4842ac715e750ff130d717ae029bdbabed2222cada69557f47bbaa791e87e3",
+  "libs/Sailing_UI_CAN.pretty/WirePads_1x05_P2.54mm.kicad_mod": "029aba1cfbed35b794e0f005edcbe4b52565f61bd6348f731ff7a191c128a691",
+  "scripts/ui-can-footprint-data.json": "a26f5cdab8ab3f8dc2b00ffbcbad218007aaedf85bd78e3150e4c7300c946882",
+  "libs/ui-can-import-provenance.json": "8d0836250eef58fab415328210c8716f19d1bae9001e1d855ed9513ea49e1f2d",
+  "sym-lib-table": "1004633a2970372c1ae82c86a643eed1d6502a622a76f70b06c30bef616ccc73",
+  "fp-lib-table": "f856590753cf3918bd9e8db7e1472957f5416f360778748916e62e1a58342c45",
+  "support_rak3112.kicad_sch": "b2c1a242fc6ddbe362e941b398aa819504cd035e499e0a8800881fb2f3135a7f",
+  "support_interfaces.kicad_sch": "fc02883f6ddd39ce504016a7e40a780c1ca807d47c43b172517ab1128befa533",
+  "support_ui.kicad_sch": "510583bc1ad033cea88b50545422ec6a88cb3202e202935dd31beba71ded1ceb",
+  "support_can.kicad_sch": "0a76b29af0aa9c93751daae9b1d457d628b42b88c4f07dfe0837f4c10b1dc4d9",
+  "sailing_device_reference.kicad_sch": "629a0041c6f80dff39b3054ddfbaaf4f4058d4ef3ef24650569436a55a0d57fc"
+}

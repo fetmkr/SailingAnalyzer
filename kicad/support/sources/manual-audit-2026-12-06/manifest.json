@@ -1,0 +1,182 @@
+{
+  "date": "2026-12-06",
+  "purpose": "Manufacturer pin/land/geometry audit; no procurement or production approval",
+  "sources": [
+    {
+      "title": "TI TPS7A20 / DBV0005A",
+      "url": "https://www.ti.com/lit/ds/symlink/tps7a20.pdf",
+      "revision": "SBVS338H; package4214839/K 08/2024",
+      "checked_on": "2026-12-06",
+      "pages": [
+        4,
+        56,
+        57,
+        58
+      ],
+      "status": "Pinout, package, copper/mask and stencil inspected",
+      "notes": "Saved package appendix is identified separately from datasheet body revision.",
+      "files": [
+        {
+          "path": "sources/TI_TPS7A20.pdf",
+          "sha256": "3b7c1495906b88f48223f21a9bba1aad2f1d90a673fc3394aa6b5b5ece52ff53"
+        },
+        {
+          "path": "sources/manual-audit-2026-12-06/TI_TPS7A20-p4.png",
+          "sha256": "4b381eb7a408962c999778eaca36926fe3bfaafffaab2efef3c3eaf0664e913f"
+        },
+        {
+          "path": "sources/manual-audit-2026-12-06/TI_TPS7A20-p56.png",
+          "sha256": "0b79401dd2580f3f5c5dc63a0d1ffb3f25be99cd6a11ac64aa2f7352d2af51a8"
+        },
+        {
+          "path": "sources/manual-audit-2026-12-06/TI_TPS7A20-p57.png",
+          "sha256": "8009cb8ee8737126c663602372f164aae6070ae80219961aa775e7e0f92572f7"
+        },
+        {
+          "path": "sources/manual-audit-2026-12-06/TI_TPS7A20-p58.png",
+          "sha256": "fc994b67fd0e62d534ffc9afcbfe705b74509144b8dc6ec0baeea3b9215f61e1"
+        }
+      ]
+    },
+    {
+      "title": "TI SN74AXC1T45 / DCK0006A",
+      "url": "https://www.ti.com/lit/ds/symlink/sn74axc1t45.pdf",
+      "revision": "SCES882E; package4214835/D 11/2024",
+      "checked_on": "2026-12-06",
+      "pages": [
+        3,
+        30,
+        31,
+        32
+      ],
+      "status": "Pinout, package, copper/mask and stencil inspected",
+      "notes": "",
+      "files": [
+        {
+          "path": "sources/TI_SN74AXC1T45.pdf",
+          "sha256": "41e03bd8f0740ae8bbdf92309e7c82bac1359a768556cbe68de41b0273e49f12"
+        },
+        {
+          "path": "sources/manual-audit-2026-12-06/TI_SN74AXC1T45-p3.png",
+          "sha256": "19c3dfc028f3815702c435ce0648bedd706ed08bdccc6b000b3b2623f72eeb7f"
+        },
+        {
+          "path": "sources/manual-audit-2026-12-06/TI_SN74AXC1T45-p30.png",
+          "sha256": "85e10f6a188fcac7fa7062809262897440cd6fb89dd25cbf04e4c8c59485f3ed"
+        },
+        {
+          "path": "sources/manual-audit-2026-12-06/TI_SN74AXC1T45-p31.png",
+          "sha256": "382a7a992c57901040f8d7d548454489d5e49534fdf9d615259e0174463a7bd4"
+        },
+        {
+          "path": "sources/manual-audit-2026-12-06/TI_SN74AXC1T45-p32.png",
+          "sha256": "9844ced8acd36e01faf328cee5e969fc46d2cae013392c797a1cc2ab0fa865ce"
+        }
+      ]
+    },
+    {
+      "title": "Nexperia 2N7002 manufacturer-authored distributor copy",
+      "url": "https://static.chipdip.ru/lib/885/DOC056885493.pdf",
+      "revision": "Rev7 2011-09-08; Nexperia copyright2017; Arrow watermark",
+      "checked_on": "2026-12-06",
+      "pages": [
+        1,
+        8,
+        9
+      ],
+      "status": "Downloaded and Fig14 visually inspected",
+      "notes": "Primary https://assets.nexperia.com/documents/data-sheet/2N7002.pdf read through web; direct download HTTP403. Mirror revision/pin facts/land dimensions cross-checked; not claimed byte-identical.",
+      "files": [
+        {
+          "path": "sources/manual-audit-2026-12-06/Nexperia_2N7002_mirror.pdf",
+          "sha256": "e69342e12708582e27a6266c4c5abbefaa97e3787a99a33dd706abceefd619c0"
+        },
+        {
+          "path": "sources/manual-audit-2026-12-06/Nexperia_2N7002-land.png",
+          "sha256": "7753de283dd82e8c7a8698feb13939f5af723cce78be105b1764a7b05bfe52af"
+        }
+      ]
+    },
+    {
+      "title": "Taoglas GVLB256.A",
+      "url": "https://www.taoglas.com/datasheets/GVLB256.A.pdf",
+      "revision": "SPE-25-8-086-C / RevC",
+      "checked_on": "2026-12-06",
+      "pages": [
+        6,
+        9,
+        10,
+        11
+      ],
+      "status": "Rechecked RF pin, land/drill, layer-specific ground clearance",
+      "notes": "",
+      "files": [
+        {
+          "path": "sources/GVLB256.A_revC.pdf",
+          "sha256": "c59ec0e6545a3d5fd65557372bb4f2c8634ac11ab9812aaec071d7e2c4a68a91"
+        },
+        {
+          "path": "sources/manual-audit-2026-12-06/GVLB256.A_revC-p10.png",
+          "sha256": "7bcecb73a23921596f6544f7e05658f595b74121ce6697c0b6b4e3d648e99c02"
+        },
+        {
+          "path": "sources/manual-audit-2026-12-06/GVLB256.A_revC-p6.png",
+          "sha256": "42317d590707076362f7f2d991b390e6ad7a5d3e945642b890e29ea9ae5abadf"
+        },
+        {
+          "path": "sources/manual-audit-2026-12-06/GVLB256.A_revC-p9.png",
+          "sha256": "59635d31fc426fef684cc18f1c1165036184719c962604f57437205326ac08df"
+        }
+      ]
+    },
+    {
+      "title": "Telit SE868SY-D manufacturer-authored public mirror",
+      "url": "https://manualzz.com/doc/77923850/telit-wireless-solutions-se868sy-d-hw-design-manual",
+      "revision": "1VV0301705 Rev5 2021-12-15",
+      "checked_on": "2026-12-06",
+      "pages": [
+        11,
+        12,
+        13,
+        28,
+        29,
+        30
+      ],
+      "status": "Rechecked available pin table and land dimensions",
+      "notes": "Local background images omit some HTML-overlaid text. r17 official download https://dz.telit.com/file/download/229 still login-gated; latest guide NOT VERIFIED.",
+      "files": [
+        {
+          "path": "sources/Telit_r5_p13_pinmap.jpg",
+          "sha256": "cf7eaa36343da304d75cd50c1411f3d88cd64282bb2e6e1b2c09c6b07bb440d3"
+        },
+        {
+          "path": "sources/Telit_r5_p29_footprint.png",
+          "sha256": "eaadeab546b214769c320cdc8402d8a0ec9d4fdd35baa6ebcbbbca31a13f3416"
+        },
+        {
+          "path": "sources/Telit_r5_p24_passive_reference.jpg",
+          "sha256": "ab99f87763fdf96937505a239df98f53f6da53860419e362aee1a2ba98a105b0"
+        },
+        {
+          "path": "sources/Telit_r5_p28_mechanical.png",
+          "sha256": "26c277f6142c2c126ed19f2ef5c3e3e0ae4b209901de3fe6d3408a272375d3dd"
+        }
+      ]
+    },
+    {
+      "title": "Selected device manuals",
+      "url": "../selected-parts-2026-12-06/manifest.json",
+      "revision": "CEVA v1.17; BMF055 rev0.4; Diodes DS41667 Rev4-2; Mallory RevF; RAK official HTML",
+      "checked_on": "2026-12-06",
+      "pages": [],
+      "status": "Rechecked; see existing source manifest and per-component audit",
+      "notes": "No invented lead thickness, connector positions, sound-hole dimensions, battery termination geometry.",
+      "files": [
+        {
+          "path": "sources/selected-parts-2026-12-06/manifest.json",
+          "sha256": "10bb51d89b8709d36f153e8c4de0aa17c45597ad04d7ff86dedb9db415ec56d6"
+        }
+      ]
+    }
+  ]
+}

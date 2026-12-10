@@ -1,0 +1,1929 @@
+                                                                                                          MCP1792/3
+                                      100 mA High-Voltage Automotive LDO
+
+Features                                                                                          Description
+• AEC-Q100 with Grade 0 and PPAP Capable                                                          The MCP1792/3 family devices are high-voltage, low
+• Wide Input Voltage Range: 4.5V to 55V                                                           dropout (LDO) regulators, capable of generating
+  - Up to 70V transient                                                                           100 mA output current. The input voltage range of 4.5V
+                                                                                                  to 55V makes it suitable in 12V to 48V power rails and
+  - Under Voltage Lock Out (UVLO): 2.7V typical
+                                                                                                  in high-voltage battery packs.
+• Extended Operating Temperature Range: -40°C
+  to +150°C                                                                                       A low UVLO at shutdown of 2.4V makes it adequate for
+                                                                                                  cold cranking conditions in automotive applications.
+• Standard Output Regulated Voltages (VR): 3.3V
+  and 5.0V (Note)                                                                                 The MCP1792/3 comes in two standard fixed output
+  - Tolerance  2.0% typical                                                                      voltage versions: 3.3V and 5.0V. The regulator output
+                                                                                                  is stable with 2.2 µF ceramic capacitors. The device is
+• Low Quiescent Supply Current: 25 µA typical
+                                                                                                  protected from short-circuit events by the current
+• Low Shutdown Quiescent Supply Current:                                                          foldback function and from overheating by means of
+  2 µA typical                                                                                    thermal shutdown protection.
+• Output Current Capability: 100 mA typical
+                                                                                                  The MCP1792 is the 3-lead version of the MCP1792/3
+  - Short Circuit Current Foldback Protection                                                     device family and the MCP1793 is the 5-lead version,
+  - Thermal Shutdown Protection: 175°C                                                            which offers shutdown functionality (SHDN pin). While
+• Stable with Ceramic Output Capacitor: 2.2 µF                                                    in shutdown, the quiescent current drops to 2 µA,
+• High PSRR:                                                                                      allowing for lower, overall power consumption. The
+                                                                                                  device itself has a ground current of 100 µA typical,
+  - 80 dB @ 100 Hz typical
+                                                                                                  while delivering maximum output current of 100 mA.
+  - 55 dB @ 100 kHz typical
+                                                                                                       Note:     For other voltage options, contact your
+• Available in the following packages:
+                                                                                                                 local sales office.
+  - 3-Lead SOT-223 (MCP1792)
+  - 3-Lead SOT-23A (MCP1792)
+  - 5-Lead SOT-223 (MCP1793)
+  - 5-Lead SOT-23 (MCP1793)
+
+Applications
+• Automotive Electronics
+• Microcontroller Biasing
+• High-Voltage Battery Packs for Power Tools,
+  ebikes, etc
+• Smoke Detectors and other Alarm Sensors
+
+Typical Application
+
+     9                   9 9
+
+                                          9 9
+                                                                      9%$7 9
+                                                                                                 9,1                     9287                     &RQWUROOHU
+                                                                                        &,1                                           &287
+                                                                                        )
+                                                                                                           0&3
+                                                                                                                                      )
+         9 9
+                                                                                        9     6+'1                                 9
+                                                                                  *1'                                           *1'
+         PV           PV           PV           V
+
+                  PV             PV             PV          W                                            *1'
+         Overvoltage Line Transient
+
+
+
+
+ 2019-2022 Microchip Technology Inc. and its subsidiaries                                                                                     DS20006229D-page 1
+                                                                                          MCP1792/3
+Package Types
+
+
+          3-Pin SOT-23A                     5-Pin SOT-23              3-Pin SOT-223        5-Pin SOT-223
+                   VIN                        TOP VIEW
+                                                                            GND                   GND
+                                                                             4
+                   3                                                                               6
+                                        VIN 1                5 VOUT
+                                     GND 2
+               1         2          SHDN 3                   4 NC      1     2    3
+             GND VOUT                                                                     1   2   3     4   5
+                                                                      VIN   GND VOUT
+                                                                                       SHDN VIN GND VOUT NC
+
+
+
+
+ 2019-2022 Microchip Technology Inc. and its subsidiaries                                            DS20006229D-page 2
+                                                                                                                                     MCP1792/3
+1.0          ELECTRICAL CHARACTERISTICS
+Absolute Maximum Ratings(†)
+Input Voltage ..........................................................................................................................................................+70.0V
+Maximum Voltage on VIN, SHDN ........................................................................................ (GND – 0.3V) to (VIN + 0.3V)
+Maximum Voltage on VOUT- ........................................................................................................... (GND – 0.3V) to 5.5V
+Output Short-Circuit Duration................................................................................... ............................Unlimited (Note 2)
+Storage Temperature ............................................................................................................................. -55°C to +175°C
+Maximum Junction Temperature, TJ ..................................................................................................................... +175°C
+Operating Junction Temperature, TJ ....................................................................................................... -40°C to +150°C
+ESD protection on all pins:
+HBM ....................................................................................................................................................................... ≥ 2 kV
+CDM ...................................................................................................................................................................... ≥ 750V
+MM .........................................................................................................................................................................≥ 200V
+
+ † Notice: Stresses above those listed under “Absolute Maximum Ratings” may cause permanent damage to the
+ device. This is a stress rating only and functional operation of the device at those or any other conditions above
+ those indicated in the operational listings of this specification is not intended. Exposure to maximum rating conditions
+ for extended periods may affect device reliability.
+
+AC/DC CHARACTERISTICS
+ Electrical Specifications: Unless otherwise noted, VIN = VR + 1.2V (Note 1), IOUT = 1 mA, CIN = COUT = 2.2 µF
+ ceramic (X7R), TA = +25°C, SHDN > 2.4V. Boldface type applies for ambient temperatures TA of -40°C to +150°C
+ (Note 2).
+           Parameters                            Sym.                  Min.           Typ.           Max.           Units                       Conditions
+ Input Operating Voltage                           VIN                  4.5             —              55              V         —
+                                                                    VR – 2%            VR          VR + 2%             —         TA of -40°C to +85°C
+ Output Voltage Range                            VOUT
+                                                                    VR – 3%            VR          VR + 3%             —         TA of -40°C to +150°C
+ Input Quiescent Current                            IQ                  —               25             45             µA         IOUT = 0A
+ Input Quiescent Current
+                                                 ISHDN                  —                2             12             µA         SHDN = GND, VIN = 55V
+ for SHDN Mode
+                                                                        —              100            150                        IOUT = 100 mA
+ Ground Current                                   IGND                                                                µA
+                                                                        —               25             —                         IOUT = 1 mA
+ Maximum Continuous
+                                                  IOUT                 100              —              —              mA         (Note 2)
+ Output Current
+ Foldback Current Corner                       IOUT_SC                  —              230            370             mA         VIN ≤ 55V Note 5)
+ Foldback Current                            IFOLDBACK                                                                           VOUT~0V, RLOAD ≥ 0.1
+                                                                        —               10             —              mA
+                                                                                                                                 VIN ≤ 55V,Note 5)
+ Note 1:         VR is the nominal output voltage. The minimum input voltage is VIN = VR + 1.2V or VIN = VIN_MIN,
+                 whichever is greater.
+          2:     The maximum allowable power dissipation is a function of ambient temperature, the maximum allowable
+                 junction temperature and the thermal resistance from junction to air (i.e., TA, TJ, JA). See the
+                 Temperature Specifications table and Section 5.0 “Application Information”. Exceeding the maximum
+                 allowable power dissipation will cause the device operating junction temperature to exceed the maximum
+                 150°C rating. Sustained junction temperatures above 150°C can impact the device reliability.
+          3:     Dropout voltage is defined as the input to output voltage differential at which the output voltage drops 2%
+                 below its nominal value that was measured with an input voltage of VIN = VR + 1.2V.
+          4:     PSRR measurement is carried out with CIN = 0 µF, VIN = 7V, IOUT = 10 mA, VINAC = 0.4 Vpkpk.
+          5:     Not production tested.
+
+
+
+
+ 2019-2022 Microchip Technology Inc. and its subsidiaries                                                                                             DS20006229D-page 3
+                                                                                                  MCP1792/3
+AC/DC CHARACTERISTICS (CONTINUED)
+Electrical Specifications: Unless otherwise noted, VIN = VR + 1.2V (Note 1), IOUT = 1 mA, CIN = COUT = 2.2 µF
+ceramic (X7R), TA = +25°C, SHDN > 2.4V. Boldface type applies for ambient temperatures TA of -40°C to +150°C
+(Note 2).
+         Parameters                      Sym.                Min.    Typ.     Max.    Units             Conditions
+                                       VOUT/                                                 4.5V < VIN < 55V,
+Line Regulation                                               —     ±0.0002   ±0.05    %/V
+                                     (VOUTxVIN)                                              6.2V < VIN < 55V
+                                                                                              IOUT = 1 mA to 100 mA,
+                                                              -1      0.2      +1
+                                                                                              TA of -40°C to +85°C
+Load Regulation                      VOUT/VOUT                                        %
+                                                                                              IOUT = 1 mA to 100 mA,
+                                                              -2      0.2      +2
+                                                                                              TA of -40°C to +150°C
+                                                                                              TA of -40°C to +85°C,
+                                                              —      250      400
+                                                                                              IOUT = 100 mA
+Dropout Voltage                       VDROPOUT                                         mV
+                                                                                              TA of -40°C to +150°C,
+                                                              —      250      1200
+                                                                                              IOUT = 100 mA (Note 3)
+Input Voltage to Turn On             VUVLO_High                                               VR = 3.3V, VR = 5.0V, rising
+                                                              —       2.7      —        V
+Output                                                                                        VIN, VIN = 0 to VIN_MIN
+Input Voltage to Turn Off             VUVLO_Low                                               VR = 3.3V, VR = 5.0V, failing
+                                                              —       2.4      —        V
+Output                                                                                        VIN, VIN = VIN_MIN to 0
+Shutdown Input
+Logic High Input                     VSHDN-HIGH              2.4      —        VIN      V     —
+Logic Low Input                      VSHDN-LOW                0       —        0.8      V     —
+Shutdown Input Leakage                                                                        SHDN = GND, or
+                                       SHDNILK                —       0.2      0.4     µA
+Current                                                                                       SHDN = 6.2V
+AC Performance
+                                                                                              VIN = 0 to 6.2V
+Output Voltage Delay
+                                        TDELAY                —      800      1200     µs     VOUT = GND to 10% of VR,
+Time
+                                                                                              RLOAD = 50Note 5)
+                                                                                              VIN = 0 to 6.2V
+Output Rise Time                         TRISE                —      400       —       µs     VOUT = 10% to 90% of VR,
+                                                                                              RLOAD = 50 Note 5)
+                                                                                            f = 10 Hz to 100 kHz,
+Output Noise                               eN                 —      400       —      µVrms VR = 3.3V, IOUT = 10 mA
+                                                                                            (Note 5)
+Power Supply Ripple                                           —       80       —              f = 100 Hz (Note 4, Note 5)
+                                         PSRR                                          dB
+Rejection Ratio                                               —       55       —              f = 100 kHz (Note 4, Note 5)
+Note 1:       VR is the nominal output voltage. The minimum input voltage is VIN = VR + 1.2V or VIN = VIN_MIN,
+              whichever is greater.
+        2:    The maximum allowable power dissipation is a function of ambient temperature, the maximum allowable
+              junction temperature and the thermal resistance from junction to air (i.e., TA, TJ, JA). See the
+              Temperature Specifications table and Section 5.0 “Application Information”. Exceeding the maximum
+              allowable power dissipation will cause the device operating junction temperature to exceed the maximum
+              150°C rating. Sustained junction temperatures above 150°C can impact the device reliability.
+        3:    Dropout voltage is defined as the input to output voltage differential at which the output voltage drops 2%
+              below its nominal value that was measured with an input voltage of VIN = VR + 1.2V.
+        4:    PSRR measurement is carried out with CIN = 0 µF, VIN = 7V, IOUT = 10 mA, VINAC = 0.4 Vpkpk.
+        5:    Not production tested.
+
+
+
+
+ 2019-2022 Microchip Technology Inc. and its subsidiaries                                                   DS20006229D-page 4
+                                                                                           MCP1792/3
+TEMPERATURE SPECIFICATIONS
+            Parameters                    Sym.        Min.   Typ.   Max.   Units               Conditions
+Temperature Ranges
+Thermal Shutdown                           TSD         —     175    181     °C     Rising Temperature
+Thermal Shutdown Hysteresis               TSD         —     15      —      °C     Falling Temperature
+Thermal Package Resistances
+Thermal Resistance,                        JA         —     147     —
+SOT-23A-3LD                                JC         —     115     —
+Thermal Resistance,                        JA         —     165     —
+SOT23-5LD                                  JC         —     96      —             JEDEC® standard 4-layer FR4 board
+                                                                           °C/W
+Thermal Resistance,                        JA         —     70      —             with 1 oz. copper
+SOT-223-3LD                                JC         —     60      —
+Thermal Resistance,                        JA         —     75      —
+SOT-223-5LD                                JC         —     60      —
+
+
+
+
+ 2019-2022 Microchip Technology Inc. and its subsidiaries                                               DS20006229D-page 5
+                                                                                                                                                      MCP1792/3
+2.0                           TYPICAL PERFORMANCE CURVES
+  Note:                             The graphs and tables provided following this note are a statistical summary based on a limited number of
+                                    samples and are provided for informational purposes only. The performance characteristics listed herein
+                                    are not tested or guaranteed. In some graphs or tables, the data presented may be outside the specified
+                                    operating range (e.g., outside specified power supply range) and therefore outside the warranted range.
+
+Note: Unless otherwise indicated, CIN = COUT = 2.2 µF ceramic (X7R), IOUT = 1 mA, TA = +25°C, VIN = VR + 1.2V,
+SHDN = 1 M pull-up to VIN.
+
+                                                                                                               
+                                    95 9                                                                                       95 9
+                                    ,287 P$              7$ &                                                              9,1 9
+                                                                                                               
+
+
+
+
+   2XWSXW9ROWDJH 9                                                                          2XWSXW9ROWDJH 9
+                                                            7$ &
+                                                                                                               
+                                                                                                                                                    7$ &
+
+                                                                                                               
+                                                                                                                                                    7$ &
+                                                                                                               
+                                                            7$ &
+                                                                                                               
+                                                                                                                                                    7$ &
+                                                                                                               
+                                                                                                                                                           
+                                                    ,QSXW9ROWDJH 9                                                                          2XWSXW&XUUHQW P$
+
+FIGURE 2-1:         Output Voltage vs. Input                                                FIGURE 2-4:          Output Voltage vs. Output
+Voltage (VR = 3.3V).                                                                        Current (VR = 3.3V).
+
+                                                                                                                
+                                    95 9                                                                                     95 9
+                                                                                                                    
+                                ,287 P$
+                                                                                                                    
+
+
+
+
+                                                                                              'URSRXW9ROWDJH P9
+   2XWSXW9ROWDJH 9
+                                                                                                                
+                                    7$ &
+                                                                                                                                                          7$ &
+                                                                                                                    
+                                                                                                                                                      7$ &
+                                                                                                                    
+                                                                                                                                                          7$ &
+                                                                     7$ &                                  
+                                    7$ &                                                                      
+                       
+                                                                                                                    
+                                                                                                                  
+                                                                                                                                                           
+                                                    ,QSXW9ROWDJH 9                                                                               /RDG&XUUHQW P$
+
+FIGURE 2-2:         Output Voltage vs. Input                                                FIGURE 2-5:                                            Dropout Voltage vs. Load
+Voltage (VR = 5.0V).                                                                        Current.
+
+                                                                                                                
+                                     95 9
+                                                                                                                                                                      ,287 P$WR  P$
+                                 9,1 9                                                                                                                                    95 9
+                                                                                                                    
+
+
+
+
+                                                                                              /RDG5HJXODWLRQ 
+                                                                                                                                                                              9,1 9
+
+
+
+
+   2XWSXW9ROWDJH 9
+                                      7$ &
+
+                                                                                                                
+                                                                     7$ &
+                                     7$ &
+                                                                                                                    
+                       
+                       
+                                                                                                                    
+                       
+                                                                                                                
+                                                                                                                                                           
+                                                   2XWSXW&XUUHQW P$                                                                         $PELHQW7HPSHUDWXUH &
+
+FIGURE 2-3:          Output Voltage vs. Output                                              FIGURE 2-6:        Load Regulation vs.
+Current (VR = 5.0V).                                                                        Temperature (VR = 5.0V).
+
+
+
+
+ 2019-2022 Microchip Technology Inc. and its subsidiaries                                                                                                                 DS20006229D-page 6
+                                                                                                                                                         MCP1792/3
+Note: Unless otherwise indicated, CIN = COUT = 2.2 µF ceramic (X7R), IOUT = 1 mA, TA = +25°C, VIN = VR + 1.2V,
+SHDN = 1 M pull-up to VIN.
+
+                                                                                                                    
+                                                                    ,287 P$WR  P$                                       95 9             7$ &
+                                                                                95 9                               
+                           
+
+
+
+
+   /RDG5HJXODWLRQ 
+                                                                               9,1 9
+
+
+
+
+                                                                                               4XLHVFHQW&XUUHQW $
+                                                                                                                       
+                                                                                                                                                 7$ &
+                                                                                                                       
+
+                                                                                                                                               7$ &
+
+                                                                                                                       
+                          
+                                                                                                                       
+                                                                                                                   
+                                                                                                                                               
+                                                 $PELHQW7HPSHUDWXUH &                                                                          ,QSXW9ROWDJH 9
+
+FIGURE 2-7:        Load Regulation vs.                                                       FIGURE 2-10:        Quiescent Current vs. Input
+Temperature (VR = 3.3V).                                                                     Voltage (VR = 3.3V).
+
+                                                                                                                   
+                                   95 9                                                                                       95 9
+                                                                                                                       
+                               9,1 9WR9
+                                                                                                                       
+
+
+
+
+   /LQH5HJXODWLRQ 9
+                                   ,287 P$
+
+
+
+
+                                                                                               4XLHVFHQW&XUUHQW $
+                                                                                                                   
+                                                                                                                       
+                                                                                                                                                                      7$ &
+
+                                                                                                                       
+                                                                                                                                                                        7$ &
+                                                                                                                       
+                                                                                                                                                                      7$ &
+                                                                                                                       
+                                                                                                                  
+                                                                                                                                               
+                                                 $PELHQW7HPSHUDWXUH &                                                                          ,QSXW9ROWDJH 9
+
+FIGURE 2-8:        Line Regulation vs. Ambient                                               FIGURE 2-11:        Quiescent Current vs. Input
+Temperature (VR = 5.0V).                                                                     Voltage (VR = 5.0V).
+
+                                                                                                                    
+                                       95 9                                                                                    95 9
+                                   9,1 9WR9
+                                                                                                                       
+
+
+
+
+   /LQH5HJXODWLRQ 9
+                                       ,287 P$
+
+                                                                                                                    
+
+
+                                                                                               6+'1,4 $
+                                                                                                                                                         7$ &
+                                                                                                                   
+                                                                                                                                              7$ &
+                                                                                                                   
+
+                                                                                                                                                   7$ &
+
+                                                                                                                   
+                                                                                                                                               
+                                                 $PELHQW7HPSHUDWXUH &                                                                          ,QSXW9ROWDJH 9
+
+FIGURE 2-9:        Line Regulation vs. Ambient                                               FIGURE 2-12:         Shutdown Quiescent
+Temperature (VR = 3.3V).                                                                     Current vs. Input Voltage (VR = 5.0V).
+
+
+
+
+ 2019-2022 Microchip Technology Inc. and its subsidiaries                                                                                                               DS20006229D-page 7
+                                                                                                                                                     MCP1792/3
+Note: Unless otherwise indicated, CIN = COUT = 2.2 µF ceramic (X7R), IOUT = 1 mA, TA = +25°C, VIN = VR + 1.2V,
+SHDN = 1 M pull-up to VIN.
+
+                                                                                                                      
+                                    95 9                                                                                     95 9
+                                                                                                                              7$ &
+                         
+                                                                                                                         
+
+
+
+
+                                                                                                 2XWSXW9ROWDJH 9
+   6+'1,4 $
+                                                            7$ &                                            
+                                                                                                                                             5HFRYHU\
+                                                                                                                         
+                                                                                                                    
+                                                               7$ &                                                                                       )DOO
+                                                                                                                         
+                        
+                                                               7$ &
+                                                                                                                     
+                                                                                                                        
+                                                                                                                           
+                                                      ,QSXW9ROWDJH 9                                                                            2XWSXW/RDG P$
+
+FIGURE 2-13:         Shutdown Quiescent                                                         FIGURE 2-16:                                      Current Foldback
+Current vs. Input Voltage (VR = 3.3V).                                                          (VR = 3.3V).
+
+                                                                                                                   
+                                                                                                                             95 9
+                                  95 9
+                                                                                                                             7$ &
+                                                                                                                   
+                                                        7$ &
+
+
+
+
+                                                                                                 2XWSXW9ROWDJH 9
+   *URXQG&XUUHQW $
+                                                         7$ &                                                    
+                                                       7$ &                                                                                5HFRYHU\
+
+                                                                                                                   
+                                                                                                                                                                     )DOO
+                                                                                                                   
+
+                                                                                                                   
+
+                                                                                                                   
+                                                                                                                            
+
+                                                   2XWSXW/RDG P$                                                                            2XWSXW/RDG P$
+
+FIGURE 2-14:         Ground Current vs. Output                                                  FIGURE 2-17:                                      Current Foldback
+Current (VR = 3.3V).                                                                            (VR = 5.0V).
+
+                        
+                                  95 9
+                        
+
+
+
+
+   *URXQG&XUUHQW $
+                                    7$ &
+                                       7$ &
+                                     7$ &
+
+                        
+
+                        
+
+                        
+
+                        
+                                                                       
+                                                   2XWSXW/RDG P$
+
+FIGURE 2-15:         Ground Current vs. Output
+Current (VR = 5.0V).
+
+
+
+
+ 2019-2022 Microchip Technology Inc. and its subsidiaries                                                                                                          DS20006229D-page 8
+                                                                                                                                     MCP1792/3
+Note: Unless otherwise indicated, CIN = COUT = 2.2 µF ceramic (X7R), IOUT = 1 mA, TA = +25°C, VIN = VR + 1.2V,
+SHDN = 1 M pull-up to VIN.
+
+
+                                                                                               
+
+                                                                                                    
+
+
+
+
+                                                                                     1RLVH9¥+]
+                                                                                                      
+
+                                                                                                          9,1 9
+ VIN                                                                                                           9287 9
+                                                                                                               ,/2$' P$
+  1V/div                                                                                              
+                                                                                                               &287 )
+                                                                                                               2XWSXW1RLVH+]N+] 9506
+                                                                                                      
+ VOUT                                                                                                                                          
+ 1V/div                                                                                                                          )UHTXHQF\ N+]
+                                                                      200 ms/div
+
+FIGURE 2-18:                            UVLO (VR = 3.3V).                          FIGURE 2-21:                              Noise vs. Frequency
+                                                                                   (VR = 5.0V).
+
+                                                                                                     
+                                                                                                           9 9
+                                                                                                      &5 QRWXVHG
+                                                                                                             ,1
+                                                                                                      &287 )
+                                                                                                           9,1 993.3.
+                                                                                                      ,/2$' P$
+
+
+
+                                                                                     3655 G%
+                                                                                                     
+                                                                                                     
+                                                                                                     
+ VIN                                                                                                 
+  1V/div                                                                                            
+                                                                                                    
+                                                                                                    
+ VOUT                                                                                                                                               
+ 1V/div
+                                                                      200 ms/div                                            )UHTXHQF\ N+]
+
+FIGURE 2-19:                            UVLO (VR = 5V).                            FIGURE 2-22:        Power Supply Ripple
+                                                                                   Rejection vs. Frequency (VR = 3.3V).
+
+                                                                                                
+                                                                                                            95 9
+                                                                                                         &,1 QRWXVHG
+                                                                                                   &287 )
+                                                                                                            9,1 993.3.
+                                                                                                         ,/2$' P$
+
+
+
+   1RLVH9¥+]                                                                      3655 G%
+                                                                                                
+                                                                                                     
+                      9,1 9                                                                  
+                           9287 9                                                                
+                           ,/2$' P$
+                      &287 )                                                              
+                           2XWSXW1RLVH+]N+] 9506                                  
+                                                                                               
+                                                                                                                              
+                                       )UHTXHQF\ N+]                                                                      )UHTXHQF\ N+]
+
+FIGURE 2-20:                            Noise vs. Frequency                        FIGURE 2-23:        Power Supply Ripple
+(VR = 3.3V).                                                                       Rejection vs. Frequency (VR = 5.0V).
+
+
+
+
+ 2019-2022 Microchip Technology Inc. and its subsidiaries                                                                                          DS20006229D-page 9
+                                                                                                  MCP1792/3
+Note: Unless otherwise indicated, CIN = COUT = 2.2 µF ceramic (X7R), IOUT = 1 mA, TA = +25°C, VIN = VR + 1.2V,
+SHDN = 1 M pull-up to VIN.
+
+                                                                                                                  IOUT = 10 mA
+                                                                                       Step from 6V to 14V
+
+   VOUT                                                              VIN
+                                                                                          Rise and Fall
+   100 mV/div, BW = 20 MHz                                           2V/div
+   3.3V DC Offset                                                                         Slope = 1V/µs
+                                                                     BW = 20 MHz
+                                                                     6V DC Offset
+
+                     Step from 1 mA to 50 mA                             6V
+
+   IOUT
+   20 mA/div                                                          VOUT
+                                                                      100 mV/div, BW = 20 MHz
+                                                                      5.0V DC Offset
+                                                        400 µs/div                                                   100 µs/div
+
+FIGURE 2-24:                Dynamic Load Step                        FIGURE 2-27:               Dynamic Line Step
+(VR = 3.3V).                                                         (VR = 5.0V).
+
+                                                                                                                  IOUT = 10 mA
+                                                                                                   14V
+
+   VOUT                                                                                   Rise Slope = 1V/µs
+   100 mV/div, BW = 20 MHz
+   5V DC Offset
+
+
+                     Step from 1 mA to 50 mA
+                                                                      VIN
+   IOUT                                                               2V/div
+   20 mA/div
+
+                                                                      VOUT
+                                                                      1V/Div
+                                                        400 µs/div                                                    200 µs/div
+
+FIGURE 2-25:                Dynamic Load Step                        FIGURE 2-28:        Start-up From VIN
+(VR = 5.0V).                                                         (0V to 14V, VR = 3.3V).
+
+                                                    IOUT = 10 mA                                                IOUT = 10 mA
+                     Step from 4.5V to 14V                                                         14V
+
+                                                                                          Rise Slope = 1V/µs
+                         Rise and Fall
+ VIN                     Slope = 1V/µs
+ 2V/div
+ BW = 20 MHz
+ 4.5V DC Offset
+                                                                      VIN
+                                                                      2V/div
+ VOUT
+ 100 mV/div, BW = 20 MHz
+ 3.3V DC Offset                                                       VOUT
+                                                                      1V/Div
+                                                        100 µs/div                                                    200 µs/div
+
+FIGURE 2-26:                Dynamic Line Step                        FIGURE 2-29:        Start-up From VIN
+(VR = 3.3V).                                                         (0V to 14V, VR = 5.0V).
+
+
+
+
+ 2019-2022 Microchip Technology Inc. and its subsidiaries                                                   DS20006229D-page 10
+                                                                                                MCP1792/3
+Note: Unless otherwise indicated, CIN = COUT = 2.2 µF ceramic (X7R), IOUT = 1 mA, TA = +25°C, VIN = VR + 1.2V,
+SHDN = 1 M pull-up to VIN.
+
+                                                   IOUT = 10 mA                                               IOUT = 10 mA
+                                                                                                    5V
+                                 48V
+
+
+
+                                                                      SHDN
+                 Rise Slope = 1V/µs
+ VIN                                                                  1V/div
+ 10V/div
+
+
+
+                                                                      VOUT
+ VOUT                                                                 1V/div
+ 1V/div
+                                                        200 µs/div                                                 200 µs/div
+
+FIGURE 2-30:        Start-up From VIN                                FIGURE 2-33:              Start-up From SHDN
+(0V to 48V, VR = 3.3V).                                              (VR = 5.0V).
+
+                                                  IOUT = 10 mA
+
+                                                                                                               IOUT = 10 mA
+                                 48V
+                                                                      VIN       70V
+                                                                                                    58V
+                                                                      20V/div                                       48V
+                   Rise Slope = 1V/µs                                    48V
+ VIN
+ 10V/div
+
+
+                                                                      VOUT
+                                                                      100 mV/div, AC Coupled
+ VOUT
+ 1V/div                                                 200 µs/div                                                100 ms/div
+
+FIGURE 2-31:        Start-up From VIN                                FIGURE 2-34:      Overvoltage Line Transient
+(0V to 48V, VR = 5V).                                                Response (VR = 5V).
+
+                                                   IOUT = 10 mA
+                                       5V                                                                      IOUT = 10 mA
+
+
+                                                                      VIN       70V
+                                                                                                    58V
+                                                                      20V/div                                       48V
+ SHDN
+                                                                         48V
+ 1V/div
+
+
+
+
+ VOUT                                                                 VOUT
+ 1V/div                                                               100 mV/div
+
+                                                        200 µs/div                                                100 ms/div
+
+FIGURE 2-32:                Start-up From SHDN                       FIGURE 2-35:      Overvoltage Line Transient
+(VR = 3.3V).                                                         Response (VR = 3.3V).
+
+
+
+
+ 2019-2022 Microchip Technology Inc. and its subsidiaries                                                DS20006229D-page 11
+                                                                                                    MCP1792/3
+3.0         PIN DESCRIPTION
+The descriptions of the pins are listed in Table 3-1.
+
+TABLE 3-1:            PIN FUNCTION TABLE
+  SOT 23A-3        SOT 23-5 SOT 223-3               SOT 223-5    Symbol                          Description
+        1                2               2                   3    GND          Ground
+        2                5               3                   4    VOUT         Regulated Output Voltage VR
+        3                1               1                   2    VIN          Input Voltage Supply
+       —                 4              —                    5    NC           Not connected pins (should either be left floating
+                                                                               or connected to ground)
+       —                 3              —                    1   SHDN          Shutdown Control Input. Connect to GND to turn
+                                                                               off the output. Do not leave this pin floating.
+       —                —                4                   6    Tab          Exposed Thermal Pad, connected to GND
+
+
+3.1         Ground Pin (GND)                                             3.3       Input Voltage Supply Pin (VIN)
+For optimal noise and Power Supply Rejection Ratio                       Connect the input voltage source to VIN. If the input
+(PSRR) performance, the GND pin of the LDO should                        voltage source is located several inches away from the
+be tied to an electrically “quiet” circuit ground. This will             LDO, or the input source is a battery, it is recommended
+ensure the LDO power supply rejection ratio and noise                    that an input capacitor be used. A typical input
+device performance. The GND pin of the LDO conducts                      capacitance value of 2.2 µF to 10 µF should be
+only ground current and that is why a wide trace is not                  sufficient for most applications. The type of capacitor
+required. For applications that have switching or noisy                  used is ceramic. However, the low ESR characteristics
+inputs, tie the GND pin to the return of the output                      of the ceramic capacitor will yield better noise and
+capacitor. Ground planes help lower the inductance                       PSRR performance at high frequency.
+and, as a result, reduce the effect of fast current tran-
+sients.                                                                  3.4       Shutdown Control Input (SHDN)
+
+3.2         Regulated Output Voltage Pin                                 The SHDN input is used to turn the LDO output voltage
+                                                                         off. When the SHDN input is at a logic high level, the
+            (VOUT)                                                       LDO output voltage is enabled. When the SHDN input
+The VOUT pin is the regulated output voltage VR of the                   is pulled to a logic low level, the LDO output voltage is
+LDO. A minimum output capacitance of 2.2 µF is                           disabled. When the SHDN input is pulled low, the LDO
+required for the LDO to ensure the stability in all the typ-             enters a low-quiescent current shutdown state, where
+ical applications. The MCP1792/3 is stable with                          the typical quiescent current is 2 µA.
+ceramic capacitors. See Section 4.2 “Output Capaci-
+tance Requirements” for output capacitor selection
+guidance.
+
+
+
+
+ 2019-2022 Microchip Technology Inc. and its subsidiaries                                                     DS20006229D-page 12
+                                                                                                        MCP1792/3
+4.0        DETAILED DESCRIPTION
+
+4.1        Device Overview
+The MCP1792/3 is an AEC-Q100 qualified LDO
+capable of outputting 100 mA of current over the entire
+temperature range. The part is stable with a minimum
+2.2 µF ceramic capacitor and features a high-voltage
+SHDN pin, current foldback protection and extended
+working temperature range: -40° to +150°. The device
+also features an adequate PSRR of 80 dB typical for
+low frequencies and 55 dB for high frequencies.
+
+
+
+
+    VIN                                                          P-ch PASS                                                    VOUT
+                                                                  DEVICE
+                   UVLO                                                                    Current
+                                         Logic      Enable to                              Sense
+                                         Control    All Blocks
+                  Thermal
+                  Shutdown                                                              Short Circuit
+                                                                                        Protection            Discharge
+                  Bandgap                                        ERROR
+                                                                                                              Transistor
+                                                                  AMP
+                  Reference                                                              Adaptive             RDS = 80Ω typ
+                  (1.218V)                                       -     +                 Bias
+
+
+                  Soft Start                                                              Feedback
+                                                                                          Network
+  SHDN
+
+           Internally Connected
+           for parts without SHDN
+
+                                                                     GND
+
+
+FIGURE 4-1:                 Functional Block Diagram.
+An innovative adaptive bias circuitry is used to lower                       For improved transitory behavior over the entire tem-
+the power consumption at no load and light loads,                            perature range, a 3.3 μF output capacitor is recom-
+without compromising the dynamic response.                                   mended. The ceramic capacitor type should be X7R or
+The internal discharge transistor is useful in powering                      X8R\L because their dielectrics are rated for use with
+microcontrollers and other applications that require fast                    temperatures between -40°C to +125°C or -55°C to
+supply disconnect.                                                           +150°C, respectively.
+
+
+4.2        Output Capacitance Requirements                                   4.3      Input Capacitance Requirements
+The MCP1792/3 requires a minimum output                                      Low input-source impedance is necessary for the LDO
+capacitance of 2.2 μF for output voltage stability. The                      output to operate properly. When operating on
+output capacitor should be located as close to the LDO                       batteries, or in applications with long lead length
+output as it is practical. The device is designed to work                    (> 10 inches) between the input source and the LDO,
+with low ESR ceramic capacitors. Ceramic materials                           adding input capacitance is recommended. A minimum
+X8R\L or X7R have low temperature coefficients and                           of 2.2 µF to 10 µF of capacitance is sufficient for most
+are well within the acceptable ESR range required.                           applications. Given the high input voltage capability of
+                                                                             the MCP1792/3, of up to 55V DC, it is recommended to
+A typical 2.2 μF X7R 0805 capacitor has an ESR of                            use an appropriate voltage rating capacitor, and the
+50 mΩ. It is recommended to use an appropriate                               derating of the capacitance as a function of voltage and
+voltage rating capacitor, and the derating of the                            temperature needs to be taken into account. The
+capacitance as a function of voltage and temperature                         ceramic capacitor type should be X7R or X8R\L
+needs to be taken into account.                                              because their dielectrics are rated for use with tem-
+                                                                             peratures between -40°C to +125°C or -55°C to
+                                                                             +150°C, respectively.
+
+
+ 2019-2022 Microchip Technology Inc. and its subsidiaries                                                        DS20006229D-page 13
+                                                                                                               MCP1792/3
+4.4         Circuit Protection                                                 The MCP1792/3 was tested using the AEC-Q100 test
+                                                                               set-up in Figure 4-2. The testing conditions require the
+The MCP1792/3 features current foldback protection                             use of very high parasitic inductances on the input and
+during an output short-circuit event that occurs in nor-                       output. For cases like this, it is required to prevent the
+mal operation. When the current foldback block detects                         output voltage going below ground with more than 1V.
+an increase in load current, over the typical value of                         Note that the VOUT pin can withstand a maximum of
+230 mA, the output current and output voltage will start                       -0.3 VDC (see Absolute Maximum Ratings(†)). This can
+to decrease until the output current reaches a value of                        be achieved by placing a Schottky diode with the cath-
+typically 10 mA (see Figure 2-16 and Figure 2-17).                             ode to VOUT and the anode to ground.
+If a short circuit is present during power-up, the part will                   Thermal shutdown functionality is present on the
+enter current limit protection.                                                device and adds to the protection features of the part.
+                                                                               Thermal shutdown is triggered at a typical value of
+                                                                               175°C and has a typical hysteresis of 15°C.
+
+
+
+
+       /VKRUW +                                                                                       /VKRUW +
+                                                       9,1                           9287                                               21
+                 5VKRUW Pɏ             &,1                                                      &287          5VKRUW Pɏ
+   ,GHDO                                   )
+                                                                   0&3
+                                                                                                    )
+   6XSSO\                                  9       6+'1                                          9
+                                                                                                                                     2))
+                                    *1'                                                       *1'
+    *1'
+                                                                      *1'                                                      *1'
+
+
+
+FIGURE 4-2:                 Short Circuit Test Set-Up.
+
+4.5         Dropout Operation                                                  4.6          Shutdown Input (SHDN) and Input
+For VR = 5V, MCP1792/3 can be found operating in a
+                                                                                            UVLO
+dropout condition (the minimum input voltage is 4.5V),                         The SHDN input is an active-low input signal that turns
+which can happen during cold crank event, when the                             the LDO on and off. The SHDN threshold has a
+supply voltage can drop down to 3V. It is preferred to                         logic HIGH level of minimum 2.4V and a logic LOW
+ensure that the part does not operate in dropout during                        level of maximum 0.8V.
+DC operation so that the AC performance is main-
+                                                                               The SHDN pin ignores low-going pulses that are up to
+tained.
+                                                                               30 µs. This blanking window helps to reject any system
+The device has a dropout voltage of approximately                              noise spikes on the SHDN input signal. Then, on the
+250 mV at full load and room temperature, but because                          rising edge of the SHDN input, the shutdown circuitry
+of the extended temperature range at 150°C, due to                             adds 770 µs delay before allowing the regulator output
+increased leakage at hot, it reaches up to 1200 mV. For                        to turn on. This delay helps to reject any false turn-on
+a 5V output, the minimum supply voltage required in                            signals or noise on the SHDN input signal. After the
+order to have a regulated output, within specification, is                     (30 + 770) µs delay, the regulator starts charging the
+6.2V.                                                                          load capacitor as the output rises from 0V to its
+                                                                               regulated value. The charging current amplitude will be
+                                                                               limited by the short circuit current value of the device. If
+                                                    IOUT = 10 mA
+      11V
+                                                                               the SHDN input signal is pulled low during the 800 µs
+                                                    VR = 5V
+                                                                               delay period, the timer will be reset and the delay time
+   VIN                                                                         will start over again on the next rising edge of the
+   2V/div                                                                      SHDN input. Figure 4-4 shows a timing diagram of the
+      3V
+                                                                               SHDN input.
+                                                                               The MCP1792/3 has an internal discharge transistor
+                                                                               connected to the VOUT PIN that is enabled when the
+  VOUT
+                                                                               SHDN pin goes low. The discharge occurs through a
+  2V/div                                                                       typical resistance of 80.
+                                                         200 ms/div
+FIGURE 4-3:                 Line Step from Dropout.
+
+
+ 2019-2022 Microchip Technology Inc. and its subsidiaries                                                                DS20006229D-page 14
+                                                                                              MCP1792/3
+The UVLO block helps prevent false start-ups during
+the power-up sequence, until the input voltage reaches
+a value of 2.7V. The minimum input voltage required for
+normal operation is 4.5V.
+             9                                     7'(/$<              75,6(            7\SLFDOO\V
+
+
+
+
+       6+'1
+                                                             V
+
+
+
+
+                                                                               &287 )
+         9287
+
+                                                                                                              7LPH
+
+FIGURE 4-4:                 Shutdown Input Timing Diagram.
+
+4.7        Package and Device
+           Qualifications
+The MCP1792/3 are AEC-Q100 with Grade 0 and
+PPAP Capable. The Grade 0 qualification allows the
+MCP1792/3 to be used within an extended temperature
+range from -40°C to +150°C.
+Additionally, the package has a moisture sensitivity
+level (MSL) of 1 for SOT223-5L, SOT23A-3L and
+SOT23-5L; for SOT223-3L the package has MSL 2
+rating.
+
+
+
+
+ 2019-2022 Microchip Technology Inc. and its subsidiaries                                            DS20006229D-page 15
+                                                                                                    MCP1792/3
+5.0        APPLICATION INFORMATION
+
+5.1        Typical Application
+The MCP1792/3 is used for applications that require
+high input voltage and are prone to high transient volt-
+ages on the input.
+
+
+
+
+      9%$7 9WR9
+                                                      9,1                         9287                          &RQWUROOHU
+                                      &,1                                                            &287
+                                      )
+                                                                 0&3
+                                                                                                     )
+                                      9        6+'1                                               9
+                               *1'                                                           *1'
+
+                                                                  *1'
+
+
+FIGURE 5-1:                 Typical Application Circuit using a High-Voltage Battery Pack.
+
+5.2        Power Calculations                                           The total power dissipated within the MCP1792/3 is the
+                                                                        sum of the power dissipated in the LDO pass device
+5.2.1         POWER DISSIPATION                                         and the PI(GND) term. Because of the CMOS
+                                                                        construction, the typical IGND for the MCP1792/3 is
+The internal power dissipation within the MCP1792/3 is
+                                                                        typical 100 µA at full load. Operating at a maximum VIN
+a function of input voltage, output voltage, output
+                                                                        of 55V results in a power dissipation of 5.5 mW. For
+current and quiescent current. Equation 5-1 can be
+                                                                        most applications, this is small compared to the LDO
+used to calculate the internal power dissipation for the
+                                                                        pass device power dissipation and can be neglected.
+LDO.
+                                                                        The maximum continuous operating junction
+EQUATION 5-1:                                                           temperature specified for the MCP1792/3 is +150°C. To
+                                                                        estimate the internal junction temperature of the
+      P LDO =  V IN  MAX  – V OUT  MIN    I OUT  MAX 
+                                                                        MCP1792/3, the total internal power dissipation is
+  Where:                                                                multiplied by the thermal resistance from
+                                                                        junction-to-ambient (JA) of the device. For example,
+          PLDO = Internal power dissipation of the
+                                                                        the thermal resistance from junction-to-ambient for the
+                 LDO pass device
+                                                                        5-Lead SOT223 package is estimated at 75°C/W.
+      VIN(MAX) = Maximum input voltage
+    VOUT(MIN) = LDO minimum output voltage                              EQUATION 5-3:
+    IOUT(MAX) = Maximum output current                                             T J  MAX  = P LDO   JA + T A  MAX 
+
+In addition to the LDO pass element power dissipation,                   Where:
+there is power dissipation within the MCP1792/3 as a                      TJ(MAX) = Maximum continuous junction
+result of quiescent or ground current. The power                                    temperature
+dissipation as a result of ground current can be
+                                                                             PLDO = Total power dissipation of the device
+calculated by applying Equation 5-2:
+                                                                              JA = Thermal resistance from
+                                                                                    junction-to-ambient
+EQUATION 5-2:
+                                                                          TA(MAX) = Maximum ambient temperature
+                 P I  GND  = V IN  MAX   I GND
+  Where:                                                                The maximum power dissipation capability for a pack-
+      PI(GND) = Power dissipation due to the ground                     age can be calculated given the junction-to-ambient
+                current of the LDO                                      thermal resistance and the maximum ambient tem-
+                                                                        perature for the application. Equation 5-4 can be used
+    VIN(MAX) = Maximum input voltage
+                                                                        to determine the package maximum internal power
+         IGND = Current flowing into the GND pin                        dissipation.
+
+
+
+ 2019-2022 Microchip Technology Inc. and its subsidiaries                                                       DS20006229D-page 16
+                                                                                                             MCP1792/3
+EQUATION 5-4:                                                                                 IOUT = 50 mA
+                             T J  MAX  – T A  MAX                           Maximum Ambient Temperature
+              P D  MAX  = ---------------------------------------------------
+                                                        JA                                 TA(MAX) = +60°C
+ Where:                                                                           Internal Power Dissipation
+  PD(MAX) = Maximum power dissipation of the                                           PLDO(MAX) = (VIN(MAX) – VOUT(MIN)) x IOUT(MAX)
+            device                                                                            PLDO = (14.7 – 4.9) x 50 mA
+   TJ(MAX) = Maximum continuous junction                                                      PLDO = 0.49 Watts
+             temperature
+  TA(MAX) = Maximum ambient temperature                                           5.3.1.1        Device Junction Temperature Rise
+        JA = Thermal resistance from                                             The internal junction temperature rise is a function of
+              junction-to-ambient                                                 internal power dissipation and of the thermal resistance
+                                                                                  from junction-to-ambient for the application. The
+                                                                                  thermal resistance from junction-to-ambient (JA) is
+EQUATION 5-5:
+                                                                                  derived from EIA/JEDEC standards for measuring
+                    T J  RISE  = P D  MAX    JA                             thermal resistance. The EIA/JEDEC specification is
+                                                                                  JESD51. The standard describes the test method and
+  Where:                                                                          board specifications for measuring the thermal
+                                                                                  resistance from junction-to-ambient. The actual
+  TJ(RISE) = Rise in the device junction
+                                                                                  thermal resistance for a particular application can vary
+             temperature over the ambient
+                                                                                  depending on many factors such as copper area and
+             temperature
+                                                                                  thickness. Refer to Application Note AN792, “A Method
+  PD(MAX) = Maximum power dissipation of the                                      to Determine How Much Power a SOT23 Can
+            device                                                                Dissipate in an Application” (DS00792), for more
+        JA = Thermal resistance from                                             information regarding this subject.
+              junction-to-ambient
+                                                                                  EXAMPLE 5-2:
+EQUATION 5-6:                                                                          TJ(RISE) = PTOTAL x JA
+                           T J = T J  RISE  + T A                                    TJ(RISE) = 0.49W x 75°C/W
+                                                                                       TJ(RISE) = 36.75°C
+  Where:
+         TJ = Junction temperature                                                5.3.1.2        Junction Temperature Estimate
+  TJ(RISE) = Rise in the device junction                                          To estimate the internal junction temperature, the
+             temperature over the ambient                                         calculated temperature rise is added to the ambient or
+             temperature                                                          offset temperature. For this example, the worst-case
+         TA = Ambient temperature                                                 junction temperature is estimated below:
+
+
+5.3        Typical Application Examples                                           EXAMPLE 5-3:
+                                                                                              TJ = TJ(RISE) + TA(MAX)
+Internal power dissipation, junction temperature rise,
+junction temperature and maximum power dissipation                                            TJ = 36.75°C + 60.0°C
+are calculated in the following example. The power                                            TJ = 96.75°C
+dissipation as a result of ground current is small
+enough to be neglected.                                                           5.3.1.3        Maximum Package Power
+                                                                                                 Dissipation at +60°C Ambient
+5.3.1          POWER DISSIPATION EXAMPLE                                                         Temperature
+
+EXAMPLE 5-1:                                                                      EXAMPLE 5-4:
+Package                                                                           5Lead SOT223 (JA = 75°C/W):
+ Package Type = 5-Lead SOT223                                                          PD(MAX) = (150°C – 60°C)/75°C/W
+Input Voltage                                                                          PD(MAX) = 1.2W
+               VIN = 14V ± 5%
+LDO Output Voltage and Current
+            VOUT = 5V
+
+
+
+ 2019-2022 Microchip Technology Inc. and its subsidiaries                                                              DS20006229D-page 17
+                                                             MCP1792/3
+6.0        BATTERY PACK APPLICATION
+The MCP1792/3’s features make it suitable for use in
+smart battery packs. The high SHDN and input voltage
+range of up to 55V and the transient voltage capability
+make it adequate for powering low-power microcontrol-
+lers used for monitoring battery health.
+
+
+
+
+FIGURE 6-1:                 Smart Battery Pack.
+
+
+
+
+ 2019-2022 Microchip Technology Inc. and its subsidiaries      DS20006229D-page 18
+                                                                                                   MCP1792/3
+7.0        PACKAGING INFORMATION
+
+7.1        Package Marking Information
+             3-Lead SOT-223                                                                           Example
+
+
+
+              XXXXXXX                                                                                 MCP1792
+              XXXYYWW                                                                                 3302150
+                                                                                                        256
+                       NNN
+
+
+
+             3-Lead SOT-23A                                                                           Example
+
+                                                             Part Number                Code
+                                                   MCP1792T-3302H/CB(VAO)                  33
+                                                                                                        3325
+            XXNN                                   MCP1792T-4102H/CB(VAO)
+                                                   MCP1792T-5002H/CB(VAO)
+                                                                                           41
+                                                                                           50
+                                                     Note:     The content of this table applies
+                                                               to 3-Lead SOT-23A.
+
+             5-Lead SOT-223                                                                           Example
+
+
+
+                                                                                                      MCP1793
+                                                                                                      5002149
+                                                                                                        256
+
+
+
+
+              5-Lead SOT-23                                                                           Example
+
+                                                             Part Number                Code
+                                                   MCP1793T-3302H/OT(VAO)                  33
+                                                                                                        5025
+            XXNN                                   MCP1793T-4102H/OT(VAO)
+                                                   MCP1793T-5002H/OT(VAO)
+                                                                                           41
+                                                                                           50
+                                                     Note:     The content of this table applies
+                                                               to 5-Lead SOT-23.
+
+
+
+
+                   Legend: XX...X           Customer-specific information
+                           Y                Year code (last digit of calendar year)
+                           YY               Year code (last 2 digits of calendar year)
+                           WW               Week code (week of January 1 is week ‘01’)
+                           NNN              Alphanumeric traceability code
+                                  e3        Pb-free JEDEC® designator for Matte Tin (Sn)
+                                 *          This package is Pb-free. The Pb-free JEDEC designator ( e3 )
+                                            can be found on the outer packaging for this package.
+
+                   Note:      In the event the full Microchip part number cannot be marked on one line, it will
+                              be carried over to the next line, thus limiting the number of available
+                              characters for customer-specific information.
+
+
+
+
+ 2019-2022 Microchip Technology Inc. and its subsidiaries                                                  DS20006229D-page 19
+                                                                                                          MCP1792/3
+
+/HDG3ODVWLF6PDOO2XWOLQH7UDQVLVWRU '% >627@
+  1RWH       )RUWKHPRVWFXUUHQWSDFNDJHGUDZLQJVSOHDVHVHHWKH0LFURFKLS3DFNDJLQJ6SHFLILFDWLRQORFDWHGDW
+              KWWSZZZPLFURFKLSFRPSDFNDJLQJ
+
+
+                                       D
+                                               b2
+
+
+
+
+                E1                                                    E
+
+
+
+
+                        1              2            3
+
+
+
+                                   e
+
+                                           e1
+
+
+
+
+                 A                                                   A2                                                 c
+                                                                               φ
+
+
+                                           b                    A1                      L
+
+                                                                          8QLWV             0,//,0(7(56
+                                                             'LPHQVLRQ/LPLWV      0,1         120         0$;
+                      1XPEHURI/HDGV                                      1                     
+                      /HDG3LWFK                                           H                 %6&
+                      2XWVLGH/HDG3LWFK                                  H                 %6&
+                      2YHUDOO+HLJKW                                       $        ±            ±         
+                      6WDQGRII                                            $                 ±         
+                      0ROGHG3DFNDJH+HLJKW                               $                       
+                      2YHUDOO:LGWK                                        (                       
+                      0ROGHG3DFNDJH:LGWK                                (                       
+                      2YHUDOO/HQJWK                                       '                       
+                      /HDG7KLFNQHVV                                       F                       
+                      /HDG:LGWK                                           E                       
+                      7DE/HDG:LGWK                                      E                       
+                      )RRW/HQJWK                                          /                 ±           ±
+                      /HDG$QJOH                                                              ±          
+1RWHV
+ 'LPHQVLRQV'DQG(GRQRWLQFOXGHPROGIODVKRUSURWUXVLRQV0ROGIODVKRUSURWUXVLRQVVKDOOQRWH[FHHGPPSHUVLGH
+ 'LPHQVLRQLQJDQGWROHUDQFLQJSHU$60(<0
+       %6& %DVLF'LPHQVLRQ7KHRUHWLFDOO\H[DFWYDOXHVKRZQZLWKRXWWROHUDQFHV
+
+                                                                                                0LFURFKLS 7HFKQRORJ\ 'UDZLQJ &%
+
+
+
+
+ 2019-2022 Microchip Technology Inc. and its subsidiaries                                                        DS20006229D-page 20
+                                                                                         MCP1792/3
+
+/HDG3ODVWLF6PDOO2XWOLQH7UDQVLVWRU '% >627@
+  1RWH       )RUWKHPRVWFXUUHQWSDFNDJHGUDZLQJVSOHDVHVHHWKH0LFURFKLS3DFNDJLQJ6SHFLILFDWLRQORFDWHGDW
+              KWWSZZZPLFURFKLSFRPSDFNDJLQJ
+
+
+
+
+ 2019-2022 Microchip Technology Inc. and its subsidiaries                                          DS20006229D-page 21
+                                                                                                      MCP1792/3
+
+/HDG3ODVWLF6PDOO2XWOLQH7UDQVLVWRU &% >627$@
+  1RWH       )RUWKHPRVWFXUUHQWSDFNDJHGUDZLQJVSOHDVHVHHWKH0LFURFKLS3DFNDJLQJ6SHFLILFDWLRQORFDWHGDW
+              KWWSZZZPLFURFKLSFRPSDFNDJLQJ
+
+
+                                     D
+                                          e1
+
+                                               e
+
+                          2                         1
+
+
+
+
+                                                                           E
+                                                                   E1
+
+
+
+
+                                   N
+
+                                         b
+
+
+
+        A                                                           A2         c                                        φ
+
+
+
+
+        A1                                                                                                          L
+
+                                                                         8QLWV            0,//,0(7(56
+                                                             'LPHQVLRQ/LPLWV      0,1       120         0$;
+                      1XPEHURI3LQV                                      1                    
+                      /HDG3LWFK                                          H                %6&
+                      2XWVLGH/HDG3LWFK                                 H                %6&
+                      2YHUDOO+HLJKW                                      $                ±         
+                      0ROGHG3DFNDJH7KLFNQHVV                           $                ±         
+                      6WDQGRII                                           $                ±         
+                      2YHUDOO:LGWK                                       (                ±         
+                      0ROGHG3DFNDJH:LGWK                               (                ±         
+                      2YHUDOO/HQJWK                                      '                ±         
+                      )RRW/HQJWK                                         /                ±         
+                      )RRW$QJOH                                                            ±          
+                      /HDG7KLFNQHVV                                      F                ±         
+                  /HDG:LGWK                                    E                     ±             
+1RWHV
+ 'LPHQVLRQV'DQG(GRQRWLQFOXGHPROGIODVKRUSURWUXVLRQV0ROGIODVKRUSURWUXVLRQVVKDOOQRWH[FHHGPPSHUVLGH
+ 'LPHQVLRQLQJDQGWROHUDQFLQJSHU$60(<0
+       %6& %DVLF'LPHQVLRQ7KHRUHWLFDOO\H[DFWYDOXHVKRZQZLWKRXWWROHUDQFHV
+
+                                                                                              0LFURFKLS 7HFKQRORJ\ 'UDZLQJ &%
+
+
+
+
+ 2019-2022 Microchip Technology Inc. and its subsidiaries                                                      DS20006229D-page 22
+                                                                                         MCP1792/3
+
+
+  Note:       For the most current package drawings, please see the Microchip Packaging Specification located at
+              http://www.microchip.com/packaging
+
+
+
+
+ 2019-2022 Microchip Technology Inc. and its subsidiaries                                         DS20006229D-page 23
+                                                                                                      MCP1792/3
+
+/HDG3ODVWLF6PDOO2XWOLQH7UDQVLVWRU '& >627@
+  1RWH         )RUWKHPRVWFXUUHQWSDFNDJHGUDZLQJVSOHDVHVHHWKH0LFURFKLS3DFNDJLQJ6SHFLILFDWLRQORFDWHGDW
+                KWWSZZZPLFURFKLSFRPSDFNDJLQJ
+
+
+                                   D
+                                              b2
+
+
+
+
+           E1                                                       E
+
+
+
+
+                    1          2      3            4   N
+
+
+
+                           e
+                                          e1
+
+
+
+
+            A                                                       A2                                                  c
+                                                                           φ
+
+
+                                          b                    A1                     L
+
+                                                                         8QLWV            0,//,0(7(56
+                                                             'LPHQVLRQ/LPLWV    0,1         120         0$;
+                        1XPEHURI/HDGV                                   1                    
+                        /HDG3LWFK                                        H                %6&
+                        2XWVLGH/HDG3LWFK                               H                %6&
+                        2YHUDOO+HLJKW                                    $       ±            ±         
+                        6WDQGRII                                         $                      
+                        0ROGHG3DFNDJH+HLJKW                            $                      
+                        2YHUDOO:LGWK                                     (                      
+                        0ROGHG3DFNDJH:LGWK                             (                      
+                        2YHUDOO/HQJWK                                    '                      
+                        /HDG7KLFNQHVV                                    F                      
+                        /HDG:LGWK                                        E                     
+                        7DE/HDG:LGWK                                   E                      
+                        )RRW/HQJWK                                       /                ±         
+                        /HDG$QJOH                                                                  
+1RWHV
+ 'LPHQVLRQV'DQG(GRQRWLQFOXGHPROGIODVKRUSURWUXVLRQV0ROGIODVKRUSURWUXVLRQVVKDOOQRWH[FHHGPPSHUVLGH
+ 'LPHQVLRQLQJDQGWROHUDQFLQJSHU$60(<0
+       %6& %DVLF'LPHQVLRQ7KHRUHWLFDOO\H[DFWYDOXHVKRZQZLWKRXWWROHUDQFHV
+                                                                                              0LFURFKLS 7HFKQRORJ\ 'UDZLQJ &%
+
+
+
+
+ 2019-2022 Microchip Technology Inc. and its subsidiaries                                                      DS20006229D-page 24
+                                                                                         MCP1792/3
+
+/HDG3ODVWLF6PDOO2XWOLQH7UDQVLVWRU '& >627@
+  1RWH       )RUWKHPRVWFXUUHQWSDFNDJHGUDZLQJVSOHDVHVHHWKH0LFURFKLS3DFNDJLQJ6SHFLILFDWLRQORFDWHGDW
+              KWWSZZZPLFURFKLSFRPSDFNDJLQJ
+
+
+
+
+ 2019-2022 Microchip Technology Inc. and its subsidiaries                                          DS20006229D-page 25
+                                                                                                     MCP1792/3
+
+5-Lead Plastic Small Outline Transistor (OT) [SOT23]
+
+  Note:      For the most current package drawings, please see the Microchip Packaging Specification located at
+             http://www.microchip.com/packaging
+
+                                                                                                 0.20 C 2X
+                                                                      D
+
+
+                                                                      e1
+                                                             A                                           D
+
+                                                 N
+
+
+
+                                                                                                             E/2
+                                      E1/2
+
+                            E1                                                                                          E
+                                                                                                 (DATUM D)
+                                                                                                 (DATUM A-B)
+
+                  0.15 C D
+           2X
+                         NOTE 1                   1               2
+
+                                                             e
+
+
+                                                             B                 NX b
+                                                                                    0.20     C A-B D
+
+                                                                 TOP VIEW
+
+
+              A
+
+
+
+                             A A2
+                                                                                                         0.20 C
+
+                                                                                                        SEATING PLANE
+              A
+     SEE SHEET 2                 A1                                                                 C
+
+                                                             SIDE VIEW
+
+                                                                      Microchip Technology Drawing C04-091-OT Rev E Sheet 1 of 2
+
+
+
+
+ 2019-2022 Microchip Technology Inc. and its subsidiaries                                                         DS20006229D-page 26
+                                                                                                 MCP1792/3
+
+5-Lead Plastic Small Outline Transistor (OT) [SOT23]
+
+  Note:       For the most current package drawings, please see the Microchip Packaging Specification located at
+              http://www.microchip.com/packaging
+
+
+
+
+    c
+
+
+
+
+                                                                       T
+                                                              L
+                                                             L1
+
+                                    VIEW A-A
+                                      SHEET 1
+
+
+
+                                                          Units               MILLIMETERS
+                                              Dimension Limits         MIN        NOM         MAX
+                           Number of Pins                  N                        5
+                           Pitch                            e                   0.95 BSC
+                           Outside lead pitch              e1                   1.90 BSC
+                           Overall Height                  A           0.90         -         1.45
+                           Molded Package Thickness        A2          0.89         -         1.30
+                           Standoff                        A1            -          -         0.15
+                           Overall Width                   E                    2.80 BSC
+                           Molded Package Width            E1                   1.60 BSC
+                           Overall Length                  D                    2.90 BSC
+                           Foot Length                     L           0.30         -         0.60
+                           Footprint                       L1                   0.60 REF
+                           Foot Angle                       I           0°          -         10°
+                           Lead Thickness                   c          0.08         -         0.26
+                           Lead Width                       b          0.20         -         0.51
+        Notes:
+        1. Dimensions D and E1 do not include mold flash or protrusions. Mold flash or
+           protrusions shall not exceed 0.25mm per side.
+        2. Dimensioning and tolerancing per ASME Y14.5M
+               BSC: Basic Dimension. Theoretically exact value shown without tolerances.
+               REF: Reference Dimension, usually without tolerance, for information purposes only.
+
+
+                                                                  Microchip Technology Drawing C04-091-OT Rev E Sheet 2 of 2
+
+
+
+
+ 2019-2022 Microchip Technology Inc. and its subsidiaries                                                 DS20006229D-page 27
+                                                                                                  MCP1792/3
+
+5-Lead Plastic Small Outline Transistor (OT) [SOT23]
+
+  Note:       For the most current package drawings, please see the Microchip Packaging Specification located at
+              http://www.microchip.com/packaging
+
+
+
+                                                             X
+
+                                                             5                  SILK SCREEN
+
+
+
+
+                                                                                            Y
+
+
+
+
+                                      Z    C                                                G
+
+
+
+
+                                                        1            2
+
+                                                                 E
+                                                                                   GX
+
+                                               RECOMMENDED LAND PATTERN
+
+
+
+
+                                                             Units               MILLIMETERS
+                                                  Dimension Limits       MIN         NOM        MAX
+                          Contact Pitch                       E                    0.95 BSC
+                          Contact Pad Spacing                 C                       2.80
+                          Contact Pad Width (X5)              X                                 0.60
+                          Contact Pad Length (X5)             Y                                 1.10
+                          Distance Between Pads               G          1.70
+                          Distance Between Pads              GX          0.35
+                          Overall Width                       Z                                 3.90
+
+     Notes:
+     1. Dimensioning and tolerancing per ASME Y14.5M
+            BSC: Basic Dimension. Theoretically exact value shown without tolerances.
+                                                                         Microchip Technology Drawing No. C04-2091B [OT]
+
+
+
+
+ 2019-2022 Microchip Technology Inc. and its subsidiaries                                                   DS20006229D-page 28
+                                                             MCP1792/3
+APPENDIX A:                 REVISION HISTORY
+
+Revision D (January 2022)
+• Updated Product Identification System
+• Added Product Identification System (Automotive)
+  to include automotive information and examples
+• Minor layout changes
+
+Revision C (April 2020)
+• Updated device Features
+• Updated Product Identification System
+
+Revision B (October 2019)
+• Updated device Features
+• Updated Package Types
+• Updated the AC/DC Characteristics table
+• Changed symbols in Figure 4-1
+• Added clarifying information in Section 4.4 “Cir-
+  cuit Protection” by specifying the type of diode
+  necessary to prevent output voltage drop
+• Updated text in Section 4.2 “Output Capaci-
+  tance Requirements”
+• Added extra paragraph in Section 4.6 “Shut-
+  down Input (SHDN) and Input UVLO”
+• Changed power dissipation value when operating
+  at a maximum VIN in Section 5.2 “Power Calcu-
+  lations”
+• Corrected device description in Product Identifica-
+  tion System
+• Minor typographical changes throughout
+
+Revision A (July 2019)
+• Initial release of this document
+
+
+
+
+ 2019-2022 Microchip Technology Inc. and its subsidiaries      DS20006229D-page 29
+                                                             MCP1792/3
+NOTES:
+
+
+
+
+ 2019-2022 Microchip Technology Inc. and its subsidiaries      DS20006229D-page 30
+                                                                                                            MCP1792/3
+PRODUCT IDENTIFICATION SYSTEM
+To order or obtain information, e.g., on pricing or delivery, refer to the factory or the listed sales office.
+                                                                                     Examples:
+ PART NO.       [X](1)      -XX          X            X           X/        XX
+                                                                                     a)    MCP1792-3302H/DB:  Tube,
+   Device Tape and            Output Featured Tolerance Temp. Package                                         3.3V output voltage,
+            Reel              Voltage  Code                                                                   Automotive temperature,
+                                                                                                              3-LD SOT-223 package
+    Device:               MCP1792:      100 mA High-Voltage Automotive LDO           b)    MCP1792-5002H/DB: Tube,
+                                                                                                              5.0V output voltage,
+                          MCP1793:      100 mA High-Voltage Automotive LDO                                    Automotive temperature,
+                                                                                                              3-LD SOT-223 package
+    Tape and Reel         <Blank> = Standard packaging (tube or tray)                c)    MCP1792T-4102H/DB: Tape and Reel,
+    Option:               T       = Tape and Reel                                                             4.1V output voltage,
+                                                                                                              Automotive temperature,
+                                                                                                              3-LD SOT-223 package
+    Standard Output       33        = 3.3V                                           d)    MCP1792T-5002H/DB: Tape and Reel,
+    Voltages:             50        = 5.0V                                                                    5.0V output voltage,
+                          41        = 4.1V                                                                    Automotive temperature,
+                                                                                                              3-LD SOT-223 package
+                                                                                     e)    MCP1792T-3302H/CB: Tape and Reel,
+    Temperature:          H         = -40C to +150C (Automotive)                                            3.3V output voltage,
+                                                                                                              Automotive temperature,
+                                                                                                              3-LD SOT-23A package
+    Feature Code:         0         = Fixed                                          f)    MCP1792T-5002H/CB: Tape and Reel,
+                                                                                                              5.0V output voltage,
+                                                                                                              Automotive temperature,
+    Tolerance:            2         = Standard Accuracy                                                       3-LD SOT-23A package
+                                                                                     g)    MCP1793T-3302H/DC: Tape and Reel,
+    Package Type:         DB        = 3-Lead Plastic Small Outline Transistor,                                3.3V output voltage,
+                                      SOT-223                                                                 Automotive temperature,
+                                                                                                              5-LD SOT-223 package
+                          CB        = 3-Lead Plastic Small Outline Transistor,       h)    MCP1793T-5002H/DC: Tape and Reel,
+                                      SOT-23A                                                                 5.0V output voltage,
+                          DC        = 5-Lead Plastic Small Outline Transistor,                                Automotive temperature,
+                                      SOT-223                                                                 5-LD SOT-223 package
+                          OT        = 5-Lead Plastic Small Outline Transistor,       i)    MCP1793T-4102H/DC: Tape and Reel,
+                                      SOT-23                                                                  4.1V output voltage,
+                                                                                                              Automotive temperature,
+                                                                                                              5-LD SOT-223 package
+    Qualification:        <Blank> = Standard Part                                    j)    MCP1793T-3302H/OT: Tape and Reel,
+                          VAO     = Automotive AEC-Q100 Qualified                                             3.3V output voltage,
+                                                                                                              Automotive temperature,
+                                                                                                              5-LD SOT-23 package
+                                                                                     k)    MCP1793T-5002H/OT: Tape and Reel,
+                                                                                                              5.0V output voltage,
+                                                                                                              Automotive temperature,
+                                                                                                              5-LD SOT-23 package
+                                                                                     l)    MCP1793T-4102H/OT: Tape and Reel,
+                                                                                                              4.1V output voltage,
+                                                                                                              Automotive temperature,
+                                                                                                              5-LD SOT-23 package
+
+                                                                                     Note 1:    Tape and Reel identifier only appears in the
+                                                                                                catalog part number description. This identifier is
+                                                                                                used for ordering purposes and is not printed on
+                                                                                                the device package. Check with your Microchip
+                                                                                                Sales Office for package availability with the
+                                                                                                Tape and Reel option.
+
+
+
+
+ 2019-2022 Microchip Technology Inc. and its subsidiaries                                                                 DS20006229D-page 31
+                                                                                                             MCP1792/3
+PRODUCT IDENTIFICATION SYSTEM (AUTOMOTIVE)
+To order or obtain information, e.g., on pricing or delivery, refer to the factory or the listed sales office.
+                                                                                        Examples:
+PART NO. [X](1)          -XX         X           X         X/        XX        XXX
+                                                                                         a)   MCP1792T-5002H/CBVAO: Tape and Reel,
+  Device Tape and Output Featured Tolerance Temp. Package Qualif.                                                5.0V output voltage,
+           Reel   Voltage Code                                                                                   3-LD SOT-23A package,
+                                                                                                                 Automotive Qualified
+    Device:               MCP1792:      100 mA High-Voltage Automotive LDO               b)   MCP1793T-3302H/OTVAO: Tape and Reel,
+                          MCP1793:      100 mA High-Voltage Automotive LDO                                       3.3V output voltage,
+                                                                                                                 5-LD SOT-23 package,
+                                                                                                                 Automotive Qualified
+    Tape and Reel         <Blank>    = Standard packaging (tube or tray)                 c)   MCP1792T-5002H/DBVAO: Tape and Reel,
+    Option:               T          = Tape and Reel                                                             5.0V output voltage,
+                                                                                                                 3-LD SOT-223 package,
+                                                                                                                 Automotive Qualified
+    Standard Output       33         = 3.3V                                              d)   MCP1793T-5002H/DCVAO: Tape and Reel,
+    Voltages:             50         = 5.0V                                                                      5.0V output voltage,
+                          41         = 4.1V                                                                      5-LD SOT-223 package,
+                                                                                                                 Automotive Qualified
+                                                                                         e)   MCP1792T-3302H/CBVAO: Tape and Reel,
+    Temperature:          H          = -40C to +150C (Automotive)                                              3.3V output voltage,
+                                                                                                                 5-LD SOT-23A package,
+                                                                                                                 Automotive Qualified
+    Feature Code:         0          = Fixed
+                                                                                         f)   MCP1793T-5002H/OTVAO: Tape and Reel,
+                                                                                                                 5.0V output voltage,
+    Tolerance:            2          = Standard Accuracy                                                         5-LD SOT-23 package,
+                                                                                                                 Automotive Qualified
+                                                                                         g)   MCP1792-4102H/DBVAO: Tube,
+    Package Type:         DB         = 3-Lead Plastic Small Outline Transistor,                                  4.1V output voltage,
+                                       SOT-223                                                                   3-LD SOT-223 package,
+                                                                                                                 Automotive Qualified
+                          CB         = 3-Lead Plastic Small Outline Transistor,
+                                       SOT-23A                                           h)   MCP1793T-3302H/DCVAO: Tape and Reel,
+                                                                                                                 3.3V output voltage,
+                          DC         = 5-Lead Plastic Small Outline Transistor,                                  5-LD SOT-223 package,
+                                       SOT-223                                                                   Automotive Qualified
+                          OT         = 5-Lead Plastic Small Outline Transistor, SOT-23   i)   MCP1792T-4102H/DBVAO: Tape and Reel,
+                                                                                                                 4.1V output voltage,
+                                                                                                                 3-LD SOT-223 package,
+    Qualification:        <Blank>    = Standard Part                                                             Automotive Qualified
+                          VAO        = Automotive AEC-Q100 Qualified                     j)   MCP1793T-4102H/DCVAO: Tape and Reel,
+                                                                                                                 4.1V output voltage,
+                                                                                                                 5-LD SOT-223 package,
+                                                                                                                 Automotive Qualified
+                                                                                         k)   MCP1792T-4102H/CBVAO: Tape and Reel,
+                                                                                                                 4.1V output voltage,
+                                                                                                                 3-LD SOT-23A package,
+                                                                                                                 Automotive Qualified
+                                                                                         l)   MCP1793T-4102H/OTVAO: Tape and Reel,
+                                                                                                                 4.1V output voltage,
+                                                                                                                 5-LD SOT-23 package,
+                                                                                                                 Automotive Qualified
+                                                                                         m)   MCP1792T-3302H/DBVAO: Tape and Reel,
+                                                                                                                 3.3V output voltage,
+                                                                                                                 3-LD SOT-223 package,
+                                                                                                                 Automotive Qualified
+
+                                                                                         Note 1:    Tape and Reel identifier only appears in the
+                                                                                                    catalog part number description. This
+                                                                                                    identifier is used for ordering purposes and is
+                                                                                                    not printed on the device package. Check
+                                                                                                    with your Microchip Sales Office for package
+                                                                                                    availability with the Tape and Reel option.
+
+
+
+
+ 2019-2022 Microchip Technology Inc. and its subsidiaries                                                                  DS20006229D-page 32
+Note the following details of the code protection feature on Microchip products:
+•     Microchip products meet the specifications contained in their particular Microchip Data Sheet.
+
+•     Microchip believes that its family of products is secure when used in the intended manner, within operating specifications, and
+      under normal conditions.
+
+•     Microchip values and aggressively protects its intellectual property rights. Attempts to breach the code protection features of
+      Microchip product is strictly prohibited and may violate the Digital Millennium Copyright Act.
+
+•     Neither Microchip nor any other semiconductor manufacturer can guarantee the security of its code. Code protection does not
+      mean that we are guaranteeing the product is “unbreakable”. Code protection is constantly evolving. Microchip is committed to
+      continuously improving the code protection features of our products.
+
+This publication and the information herein may be used only             Trademarks
+with Microchip products, including to design, test, and integrate        The Microchip name and logo, the Microchip logo, Adaptec,
+Microchip products with your application. Use of this informa-           AnyRate, AVR, AVR logo, AVR Freaks, BesTime, BitCloud,
+tion in any other manner violates these terms. Information               CryptoMemory, CryptoRF, dsPIC, flexPWR, HELDO, IGLOO,
+                                                                         JukeBlox, KeeLoq, Kleer, LANCheck, LinkMD, maXStylus,
+regarding device applications is provided only for your conve-
+                                                                         maXTouch, MediaLB, megaAVR, Microsemi, Microsemi logo,
+nience and may be superseded by updates. It is your responsi-            MOST, MOST logo, MPLAB, OptoLyzer, PIC, picoPower,
+bility to ensure that your application meets with your                   PICSTART, PIC32 logo, PolarFire, Prochip Designer, QTouch,
+specifications. Contact your local Microchip sales office for            SAM-BA, SenGenuity, SpyNIC, SST, SST Logo, SuperFlash,
+additional support or, obtain additional support at https://             Symmetricom, SyncServer, Tachyon, TimeSource, tinyAVR, UNI/O,
+                                                                         Vectron, and XMEGA are registered trademarks of Microchip
+www.microchip.com/en-us/support/design-help/client-support-              Technology Incorporated in the U.S.A. and other countries.
+services.
+                                                                         AgileSwitch, APT, ClockWorks, The Embedded Control Solutions
+THIS INFORMATION IS PROVIDED BY MICROCHIP "AS IS".                       Company, EtherSynch, Flashtec, Hyper Speed Control, HyperLight
+MICROCHIP MAKES NO REPRESENTATIONS OR WAR-                               Load, IntelliMOS, Libero, motorBench, mTouch, Powermite 3,
+RANTIES OF ANY KIND WHETHER EXPRESS OR IMPLIED,                          Precision Edge, ProASIC, ProASIC Plus, ProASIC Plus logo, Quiet-
+WRITTEN OR ORAL, STATUTORY OR OTHERWISE,                                 Wire, SmartFusion, SyncWorld, Temux, TimeCesium, TimeHub,
+                                                                         TimePictra, TimeProvider, TrueTime, WinPath, and ZL are
+RELATED TO THE INFORMATION INCLUDING BUT NOT                             registered trademarks of Microchip Technology Incorporated in the
+LIMITED TO ANY IMPLIED WARRANTIES OF NON-                                U.S.A.
+INFRINGEMENT, MERCHANTABILITY, AND FITNESS FOR A
+PARTICULAR PURPOSE, OR WARRANTIES RELATED TO                             Adjacent Key Suppression, AKS, Analog-for-the-Digital Age, Any
+ITS CONDITION, QUALITY, OR PERFORMANCE.                                  Capacitor, AnyIn, AnyOut, Augmented Switching, BlueSky,
+                                                                         BodyCom, CodeGuard, CryptoAuthentication, CryptoAutomotive,
+IN NO EVENT WILL MICROCHIP BE LIABLE FOR ANY INDI-                       CryptoCompanion, CryptoController, dsPICDEM, dsPICDEM.net,
+                                                                         Dynamic Average Matching, DAM, ECAN, Espresso T1S,
+RECT, SPECIAL, PUNITIVE, INCIDENTAL, OR CONSE-                           EtherGREEN, GridTime, IdealBridge, In-Circuit Serial
+QUENTIAL LOSS, DAMAGE, COST, OR EXPENSE OF ANY                           Programming, ICSP, INICnet, Intelligent Paralleling, Inter-Chip
+KIND WHATSOEVER RELATED TO THE INFORMATION OR                            Connectivity, JitterBlocker, Knob-on-Display, maxCrypto, maxView,
+ITS USE, HOWEVER CAUSED, EVEN IF MICROCHIP HAS                           memBrain, Mindi, MiWi, MPASM, MPF, MPLAB Certified logo,
+BEEN ADVISED OF THE POSSIBILITY OR THE DAMAGES                           MPLIB, MPLINK, MultiTRAK, NetDetach, NVM Express, NVMe,
+                                                                         Omniscient Code Generation, PICDEM, PICDEM.net, PICkit,
+ARE FORESEEABLE. TO THE FULLEST EXTENT                                   PICtail, PowerSmart, PureSilicon, QMatrix, REAL ICE, Ripple
+ALLOWED BY LAW, MICROCHIP'S TOTAL LIABILITY ON                           Blocker, RTAX, RTG4, SAM-ICE, Serial Quad I/O, simpleMAP,
+ALL CLAIMS IN ANY WAY RELATED TO THE INFORMATION                         SimpliPHY, SmartBuffer, SmartHLS, SMART-I.S., storClad, SQI,
+OR ITS USE WILL NOT EXCEED THE AMOUNT OF FEES, IF                        SuperSwitcher, SuperSwitcher II, Switchtec, SynchroPHY, Total
+ANY, THAT YOU HAVE PAID DIRECTLY TO MICROCHIP                            Endurance, TSHARC, USBCheck, VariSense, VectorBlox, VeriPHY,
+                                                                         ViewSpan, WiperLock, XpressConnect, and ZENA are trademarks
+FOR THE INFORMATION.                                                     of Microchip Technology Incorporated in the U.S.A. and other
+                                                                         countries.
+Use of Microchip devices in life support and/or safety applica-
+tions is entirely at the buyer's risk, and the buyer agrees to           SQTP is a service mark of Microchip Technology Incorporated in
+defend, indemnify and hold harmless Microchip from any and               the U.S.A.
+all damages, claims, suits, or expenses resulting from such
+use. No licenses are conveyed, implicitly or otherwise, under            The Adaptec logo, Frequency on Demand, Silicon Storage
+                                                                         Technology, Symmcom, and Trusted Time are registered
+any Microchip intellectual property rights unless otherwise              trademarks of Microchip Technology Inc. in other countries.
+stated.
+                                                                         GestIC is a registered trademark of Microchip Technology Germany
+                                                                         II GmbH & Co. KG, a subsidiary of Microchip Technology Inc., in
+                                                                         other countries.
+
+                                                                         All other trademarks mentioned herein are property of their
+                                                                         respective companies.
+
+                                                                         © 2019-2022, Microchip Technology Incorporated and its subsidiar-
+                                                                         ies.
+
+                                                                         All Rights Reserved.
+For information regarding Microchip’s Quality Management Systems,
+                                                                         ISBN: 978-1-5224-9306-8
+please visit www.microchip.com/quality.
+
+
+
+
+ 2019-2022 Microchip Technology Inc. and its subsidiaries                                                           DS20006229D-page 33
+                            Worldwide Sales and Service
+AMERICAS                    ASIA/PACIFIC            ASIA/PACIFIC                        EUROPE
+Corporate Office            Australia - Sydney      India - Bangalore                   Austria - Wels
+2355 West Chandler Blvd.    Tel: 61-2-9868-6733     Tel: 91-80-3090-4444                Tel: 43-7242-2244-39
+Chandler, AZ 85224-6199     China - Beijing         India - New Delhi                   Fax: 43-7242-2244-393
+Tel: 480-792-7200           Tel: 86-10-8569-7000    Tel: 91-11-4160-8631                Denmark - Copenhagen
+Fax: 480-792-7277                                                                       Tel: 45-4485-5910
+                            China - Chengdu         India - Pune
+Technical Support:                                                                      Fax: 45-4485-2829
+                            Tel: 86-28-8665-5511    Tel: 91-20-4121-0141
+http://www.microchip.com/
+                            China - Chongqing       Japan - Osaka                       Finland - Espoo
+support
+                            Tel: 86-23-8980-9588    Tel: 81-6-6152-7160                 Tel: 358-9-4520-820
+Web Address:
+www.microchip.com           China - Dongguan        Japan - Tokyo                       France - Paris
+                            Tel: 86-769-8702-9880   Tel: 81-3-6880- 3770                Tel: 33-1-69-53-63-20
+Atlanta                                                                                 Fax: 33-1-69-30-90-79
+Duluth, GA                  China - Guangzhou       Korea - Daegu
+Tel: 678-957-9614           Tel: 86-20-8755-8029    Tel: 82-53-744-4301                 Germany - Garching
+                                                                                        Tel: 49-8931-9700
+Fax: 678-957-1455           China - Hangzhou        Korea - Seoul
+Austin, TX                  Tel: 86-571-8792-8115   Tel: 82-2-554-7200                  Germany - Haan
+Tel: 512-257-3370                                                                       Tel: 49-2129-3766400
+                            China - Hong Kong SAR   Malaysia - Kuala Lumpur
+                            Tel: 852-2943-5100      Tel: 60-3-7651-7906                 Germany - Heilbronn
+Boston
+                                                                                        Tel: 49-7131-72400
+Westborough, MA             China - Nanjing         Malaysia - Penang
+Tel: 774-760-0087           Tel: 86-25-8473-2460    Tel: 60-4-227-8870                  Germany - Karlsruhe
+Fax: 774-760-0088                                                                       Tel: 49-721-625370
+                            China - Qingdao         Philippines - Manila
+Chicago                     Tel: 86-532-8502-7355   Tel: 63-2-634-9065                  Germany - Munich
+Itasca, IL                                                                              Tel: 49-89-627-144-0
+                            China - Shanghai        Singapore
+Tel: 630-285-0071                                                                       Fax: 49-89-627-144-44
+                            Tel: 86-21-3326-8000    Tel: 65-6334-8870
+Fax: 630-285-0075                                                                       Germany - Rosenheim
+                            China - Shenyang        Taiwan - Hsin Chu
+Dallas                                                                                  Tel: 49-8031-354-560
+                            Tel: 86-24-2334-2829    Tel: 886-3-577-8366
+Addison, TX                                                                             Israel - Ra’anana
+                            China - Shenzhen        Taiwan - Kaohsiung
+Tel: 972-818-7423           Tel: 86-755-8864-2200   Tel: 886-7-213-7830                 Tel: 972-9-744-7705
+Fax: 972-818-2924                                                                       Italy - Milan
+                            China - Suzhou          Taiwan - Taipei
+Detroit                                                                                 Tel: 39-0331-742611
+                            Tel: 86-186-6233-1526   Tel: 886-2-2508-8600
+Novi, MI                                                                                Fax: 39-0331-466781
+Tel: 248-848-4000           China - Wuhan           Thailand - Bangkok
+                            Tel: 86-27-5980-5300    Tel: 66-2-694-1351                  Italy - Padova
+Houston, TX                                                                             Tel: 39-049-7625286
+Tel: 281-894-5983           China - Xian            Vietnam - Ho Chi Minh
+                            Tel: 86-29-8833-7252    Tel: 84-28-5448-2100                Netherlands - Drunen
+Indianapolis                                                                            Tel: 31-416-690399
+Noblesville, IN             China - Xiamen                                              Fax: 31-416-690340
+                            Tel: 86-592-2388138
+Tel: 317-773-8323                                                                       Norway - Trondheim
+Fax: 317-773-5453           China - Zhuhai                                              Tel: 47-7288-4388
+Tel: 317-536-2380           Tel: 86-756-3210040
+                                                                                        Poland - Warsaw
+Los Angeles                                                                             Tel: 48-22-3325737
+Mission Viejo, CA
+                                                                                        Romania - Bucharest
+Tel: 949-462-9523                                                                       Tel: 40-21-407-87-50
+Fax: 949-462-9608
+Tel: 951-273-7800                                                                       Spain - Madrid
+                                                                                        Tel: 34-91-708-08-90
+Raleigh, NC                                                                             Fax: 34-91-708-08-91
+Tel: 919-844-7510
+                                                                                        Sweden - Gothenberg
+New York, NY                                                                            Tel: 46-31-704-60-40
+Tel: 631-435-6000
+                                                                                        Sweden - Stockholm
+San Jose, CA                                                                            Tel: 46-8-5090-4654
+Tel: 408-735-9110
+Tel: 408-436-4270                                                                       UK - Wokingham
+                                                                                        Tel: 44-118-921-5800
+Canada - Toronto                                                                        Fax: 44-118-921-5820
+Tel: 905-695-1980
+Fax: 905-695-2078
+
+
+
+
+DS20006229D-page 34                                             2019-2022 Microchip Technology Inc. and its subsidiaries
+

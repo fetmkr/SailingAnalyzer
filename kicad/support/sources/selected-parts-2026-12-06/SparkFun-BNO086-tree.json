@@ -1,0 +1,992 @@
+{
+  "sha": "fc8ed693a5193c8faec3098f29d206dea171958e",
+  "url": "https://api.github.com/repos/sparkfun/SparkFun_VR_IMU_Breakout_BNO086_QWIIC/git/trees/fc8ed693a5193c8faec3098f29d206dea171958e",
+  "tree": [
+    {
+      "path": ".cache",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "fa076c4a8ad5604896c0c5c6ec248cf9ea04da11",
+      "url": "https://api.github.com/repos/sparkfun/SparkFun_VR_IMU_Breakout_BNO086_QWIIC/git/trees/fa076c4a8ad5604896c0c5c6ec248cf9ea04da11"
+    },
+    {
+      "path": ".cache/plugin",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "09b941c5ca3bfa4820ae090f32ab189afd951c91",
+      "url": "https://api.github.com/repos/sparkfun/SparkFun_VR_IMU_Breakout_BNO086_QWIIC/git/trees/09b941c5ca3bfa4820ae090f32ab189afd951c91"
+    },
+    {
+      "path": ".cache/plugin/git-committers",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "57fe90c6d3de2d0f2e90f1625812a34d246696b0",
+      "url": "https://api.github.com/repos/sparkfun/SparkFun_VR_IMU_Breakout_BNO086_QWIIC/git/trees/57fe90c6d3de2d0f2e90f1625812a34d246696b0"
+    },
+    {
+      "path": ".cache/plugin/git-committers/page-authors.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c65bf111fccff411193af61f114049e0153bb461",
+      "size": 3212,
+      "url": "https://api.github.com/repos/sparkfun/SparkFun_VR_IMU_Breakout_BNO086_QWIIC/git/blobs/c65bf111fccff411193af61f114049e0153bb461"
+    },
+    {
+      "path": ".github",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "2657d9f65a09cf229619a7b0c0cbaf52c0842eff",
+      "url": "https://api.github.com/repos/sparkfun/SparkFun_VR_IMU_Breakout_BNO086_QWIIC/git/trees/2657d9f65a09cf229619a7b0c0cbaf52c0842eff"
+    },
+    {
+      "path": ".github/workflows",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "3a7b627e5438d5d910edfbc6f0cee156fd8ba4e8",
+      "url": "https://api.github.com/repos/sparkfun/SparkFun_VR_IMU_Breakout_BNO086_QWIIC/git/trees/3a7b627e5438d5d910edfbc6f0cee156fd8ba4e8"
+    },
+    {
+      "path": ".github/workflows/mkdocs.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7af88f613374388716d4a701c98412d6c6999885",
+      "size": 871,
+      "url": "https://api.github.com/repos/sparkfun/SparkFun_VR_IMU_Breakout_BNO086_QWIIC/git/blobs/7af88f613374388716d4a701c98412d6c6999885"
+    },
+    {
+      "path": ".gitignore",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e110aaf1122dfa8820c4c4914c5304d64ce7dd3b",
+      "size": 536,
+      "url": "https://api.github.com/repos/sparkfun/SparkFun_VR_IMU_Breakout_BNO086_QWIIC/git/blobs/e110aaf1122dfa8820c4c4914c5304d64ce7dd3b"
+    },
+    {
+      "path": "Hardware",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "cee8d877a225762a4a3a14abf68dfbc202f80a2b",
+      "url": "https://api.github.com/repos/sparkfun/SparkFun_VR_IMU_Breakout_BNO086_QWIIC/git/trees/cee8d877a225762a4a3a14abf68dfbc202f80a2b"
+    },
+    {
+      "path": "Hardware/Production",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "dc2ea690b7e21bfb444748209cf4893ac036bc63",
+      "url": "https://api.github.com/repos/sparkfun/SparkFun_VR_IMU_Breakout_BNO086_QWIIC/git/trees/dc2ea690b7e21bfb444748209cf4893ac036bc63"
+    },
+    {
+      "path": "Hardware/Production/SparkFun_VR_IMU_Breakout_BNO086_QWIIC-Panel.GBL",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "77fbe1d8b07149c3db2d15a9d26eb78edf662c40",
+      "size": 2345985,
+      "url": "https://api.github.com/repos/sparkfun/SparkFun_VR_IMU_Breakout_BNO086_QWIIC/git/blobs/77fbe1d8b07149c3db2d15a9d26eb78edf662c40"
+    },
+    {
+      "path": "Hardware/Production/SparkFun_VR_IMU_Breakout_BNO086_QWIIC-Panel.GBO",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "116d6bec8dcb7d0c5946de462cab6400bc7f5282",
+      "size": 7747439,
+      "url": "https://api.github.com/repos/sparkfun/SparkFun_VR_IMU_Breakout_BNO086_QWIIC/git/blobs/116d6bec8dcb7d0c5946de462cab6400bc7f5282"
+    },
+    {
+      "path": "Hardware/Production/SparkFun_VR_IMU_Breakout_BNO086_QWIIC-Panel.GBP",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c4e40b89b426ae43d1a1561429f1e5b350a2e450",
+      "size": 148,
+      "url": "https://api.github.com/repos/sparkfun/SparkFun_VR_IMU_Breakout_BNO086_QWIIC/git/blobs/c4e40b89b426ae43d1a1561429f1e5b350a2e450"
+    },
+    {
+      "path": "Hardware/Production/SparkFun_VR_IMU_Breakout_BNO086_QWIIC-Panel.GBS",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "67a3db7e664bbbf506224c85fcc20d87a9971ab4",
+      "size": 114053,
+      "url": "https://api.github.com/repos/sparkfun/SparkFun_VR_IMU_Breakout_BNO086_QWIIC/git/blobs/67a3db7e664bbbf506224c85fcc20d87a9971ab4"
+    },
+    {
+      "path": "Hardware/Production/SparkFun_VR_IMU_Breakout_BNO086_QWIIC-Panel.GKO",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "78a63d7b1614c60418a86ed8dff6bafe05a6f8ad",
+      "size": 385050,
+      "url": "https://api.github.com/repos/sparkfun/SparkFun_VR_IMU_Breakout_BNO086_QWIIC/git/blobs/78a63d7b1614c60418a86ed8dff6bafe05a6f8ad"
+    },
+    {
+      "path": "Hardware/Production/SparkFun_VR_IMU_Breakout_BNO086_QWIIC-Panel.GTL",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d0994d01090878720423314a0f3d858ca2b84379",
+      "size": 3978485,
+      "url": "https://api.github.com/repos/sparkfun/SparkFun_VR_IMU_Breakout_BNO086_QWIIC/git/blobs/d0994d01090878720423314a0f3d858ca2b84379"
+    },
+    {
+      "path": "Hardware/Production/SparkFun_VR_IMU_Breakout_BNO086_QWIIC-Panel.GTO",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e5666a8d600e87a6fd418aeeec0b77567cf49af9",
+      "size": 3885351,
+      "url": "https://api.github.com/repos/sparkfun/SparkFun_VR_IMU_Breakout_BNO086_QWIIC/git/blobs/e5666a8d600e87a6fd418aeeec0b77567cf49af9"
+    },
+    {
+      "path": "Hardware/Production/SparkFun_VR_IMU_Breakout_BNO086_QWIIC-Panel.GTP",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "25d6bb40204675b75e15b3b484ff77dd486773e3",
+      "size": 530144,
+      "url": "https://api.github.com/repos/sparkfun/SparkFun_VR_IMU_Breakout_BNO086_QWIIC/git/blobs/25d6bb40204675b75e15b3b484ff77dd486773e3"
+    },
+    {
+      "path": "Hardware/Production/SparkFun_VR_IMU_Breakout_BNO086_QWIIC-Panel.GTS",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "80ecfca6ae2f1e44a4a099ad86458b2f7cba82fd",
+      "size": 532570,
+      "url": "https://api.github.com/repos/sparkfun/SparkFun_VR_IMU_Breakout_BNO086_QWIIC/git/blobs/80ecfca6ae2f1e44a4a099ad86458b2f7cba82fd"
+    },
+    {
+      "path": "Hardware/Production/SparkFun_VR_IMU_Breakout_BNO086_QWIIC-Panel.TXT",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6cfeb39699ae429e2c4985f501e4fefdf0a490dd",
+      "size": 28838,
+      "url": "https://api.github.com/repos/sparkfun/SparkFun_VR_IMU_Breakout_BNO086_QWIIC/git/blobs/6cfeb39699ae429e2c4985f501e4fefdf0a490dd"
+    },
+    {
+      "path": "Hardware/Production/SparkFun_VR_IMU_Breakout_BNO086_QWIIC-Panel.brd",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "08832ff49a91e78749a0ce03cf28a0ba473f6a03",
+      "size": 1774506,
+      "url": "https://api.github.com/repos/sparkfun/SparkFun_VR_IMU_Breakout_BNO086_QWIIC/git/blobs/08832ff49a91e78749a0ce03cf28a0ba473f6a03"
+    },
+    {
+      "path": "Hardware/Production/SparkFun_VR_IMU_Breakout_BNO086_QWIIC-Panel_v10.zip",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e0213e0ddd98f05c25eb3d1f25048a0b55f8da32",
+      "size": 3778889,
+      "url": "https://api.github.com/repos/sparkfun/SparkFun_VR_IMU_Breakout_BNO086_QWIIC/git/blobs/e0213e0ddd98f05c25eb3d1f25048a0b55f8da32"
+    },
+    {
+      "path": "Hardware/Production/SparkFun_VR_IMU_Breakout_BNO086_QWIIC-PanelizerSettings.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "56e7fbec51dc9e94f7ac3cd5a5239a35d7966733",
+      "size": 52,
+      "url": "https://api.github.com/repos/sparkfun/SparkFun_VR_IMU_Breakout_BNO086_QWIIC/git/blobs/56e7fbec51dc9e94f7ac3cd5a5239a35d7966733"
+    },
+    {
+      "path": "Hardware/Production/SparkFun_VR_IMU_Breakout_BNO086_QWIIC.dru",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8cc87e2cff7c3d185b25ba97d4b10d04ae908515",
+      "size": 2143,
+      "url": "https://api.github.com/repos/sparkfun/SparkFun_VR_IMU_Breakout_BNO086_QWIIC/git/blobs/8cc87e2cff7c3d185b25ba97d4b10d04ae908515"
+    },
+    {
+      "path": "Hardware/Production/ordering_instructions.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9a475f771aa52e2359c64583c9d37e711767e79b",
+      "size": 252,
+      "url": "https://api.github.com/repos/sparkfun/SparkFun_VR_IMU_Breakout_BNO086_QWIIC/git/blobs/9a475f771aa52e2359c64583c9d37e711767e79b"
+    },
+    {
+      "path": "Hardware/SparkFun_VR_IMU_Breakout_BNO086_QWIIC.brd",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f345ec51b3b5941f18ab6dd85fb63e4dc6050563",
+      "size": 424298,
+      "url": "https://api.github.com/repos/sparkfun/SparkFun_VR_IMU_Breakout_BNO086_QWIIC/git/blobs/f345ec51b3b5941f18ab6dd85fb63e4dc6050563"
+    },
+    {
+      "path": "Hardware/SparkFun_VR_IMU_Breakout_BNO086_QWIIC.sch",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4d6f85bc17d73718fb717232f19bb749f5ee6660",
+      "size": 1210360,
+      "url": "https://api.github.com/repos/sparkfun/SparkFun_VR_IMU_Breakout_BNO086_QWIIC/git/blobs/4d6f85bc17d73718fb717232f19bb749f5ee6660"
+    },
+    {
+      "path": "Hardware/bno086.lbr",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5b8a45fb2fb40a51ee984c7d8903190deb861307",
+      "size": 26279,
+      "url": "https://api.github.com/repos/sparkfun/SparkFun_VR_IMU_Breakout_BNO086_QWIIC/git/blobs/5b8a45fb2fb40a51ee984c7d8903190deb861307"
+    },
+    {
+      "path": "LICENSE.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "37238686da3d06815b45154961d5744d28516153",
+      "size": 2883,
+      "url": "https://api.github.com/repos/sparkfun/SparkFun_VR_IMU_Breakout_BNO086_QWIIC/git/blobs/37238686da3d06815b45154961d5744d28516153"
+    },
+    {
+      "path": "README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bd60962c100da9b756d84e25300cd9d71fe4a311",
+      "size": 1787,
+      "url": "https://api.github.com/repos/sparkfun/SparkFun_VR_IMU_Breakout_BNO086_QWIIC/git/blobs/bd60962c100da9b756d84e25300cd9d71fe4a311"
+    },
+    {
+      "path": "Software",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "e9a41605d94f7889d38675d92b2d16eafb84de15",
+      "url": "https://api.github.com/repos/sparkfun/SparkFun_VR_IMU_Breakout_BNO086_QWIIC/git/trees/e9a41605d94f7889d38675d92b2d16eafb84de15"
+    },
+    {
+      "path": "Software/Arduino",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "744c8b382de0b4e4ff5d9970ba628fba06906668",
+      "url": "https://api.github.com/repos/sparkfun/SparkFun_VR_IMU_Breakout_BNO086_QWIIC/git/trees/744c8b382de0b4e4ff5d9970ba628fba06906668"
+    },
+    {
+      "path": "Software/Arduino/Example_01_RotationVector_MOD",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "1e637be7625239b7c69aff68177a0fbd38e9ed42",
+      "url": "https://api.github.com/repos/sparkfun/SparkFun_VR_IMU_Breakout_BNO086_QWIIC/git/trees/1e637be7625239b7c69aff68177a0fbd38e9ed42"
+    },
+    {
+      "path": "Software/Arduino/Example_01_RotationVector_MOD/Example_01_RotationVector_MOD.ino",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2e9f19bd388bfcce192c5436a99d69576ce71689",
+      "size": 4472,
+      "url": "https://api.github.com/repos/sparkfun/SparkFun_VR_IMU_Breakout_BNO086_QWIIC/git/blobs/2e9f19bd388bfcce192c5436a99d69576ce71689"
+    },
+    {
+      "path": "Software/Processing",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "b03548bf76c2eb181c2317d62445c3479601fcf9",
+      "url": "https://api.github.com/repos/sparkfun/SparkFun_VR_IMU_Breakout_BNO086_QWIIC/git/trees/b03548bf76c2eb181c2317d62445c3479601fcf9"
+    },
+    {
+      "path": "Software/Processing/Serial_Cube_Rotate",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "d480512ffc58a6f205ba9102cdcbe4cfe07091be",
+      "url": "https://api.github.com/repos/sparkfun/SparkFun_VR_IMU_Breakout_BNO086_QWIIC/git/trees/d480512ffc58a6f205ba9102cdcbe4cfe07091be"
+    },
+    {
+      "path": "Software/Processing/Serial_Cube_Rotate/Serial_Cube_Rotate.pde",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6cce6f0c585b083b8f0c28b740e951f7e9c9efef",
+      "size": 4330,
+      "url": "https://api.github.com/repos/sparkfun/SparkFun_VR_IMU_Breakout_BNO086_QWIIC/git/blobs/6cce6f0c585b083b8f0c28b740e951f7e9c9efef"
+    },
+    {
+      "path": "docs",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "f6ace36c9efbb8c1c74db7b3819fe521f8813a59",
+      "url": "https://api.github.com/repos/sparkfun/SparkFun_VR_IMU_Breakout_BNO086_QWIIC/git/trees/f6ace36c9efbb8c1c74db7b3819fe521f8813a59"
+    },
+    {
+      "path": "docs/arduino_examples.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "51e901de7bb332a2ac727ec4e8d2d73c8e07bd75",
+      "size": 25614,
+      "url": "https://api.github.com/repos/sparkfun/SparkFun_VR_IMU_Breakout_BNO086_QWIIC/git/blobs/51e901de7bb332a2ac727ec4e8d2d73c8e07bd75"
+    },
+    {
+      "path": "docs/arduino_library.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3bf690f4c72e61d9ef2b29964fc85785de432635",
+      "size": 2527,
+      "url": "https://api.github.com/repos/sparkfun/SparkFun_VR_IMU_Breakout_BNO086_QWIIC/git/blobs/3bf690f4c72e61d9ef2b29964fc85785de432635"
+    },
+    {
+      "path": "docs/assets",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "8c3cc322b65cb113153209d87e1739a052b656a6",
+      "url": "https://api.github.com/repos/sparkfun/SparkFun_VR_IMU_Breakout_BNO086_QWIIC/git/trees/8c3cc322b65cb113153209d87e1739a052b656a6"
+    },
+    {
+      "path": "docs/assets/MicroMod-logo-updated.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "91725ca138dedb57abda3cecbee9a72d96cd9a77",
+      "size": 26280,
+      "url": "https://api.github.com/repos/sparkfun/SparkFun_VR_IMU_Breakout_BNO086_QWIIC/git/blobs/91725ca138dedb57abda3cecbee9a72d96cd9a77"
+    },
+    {
+      "path": "docs/assets/Qwiic-registered-updated.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7bbfc2a1c3956ad4f75881b5a46cd21b736a6396",
+      "size": 60410,
+      "url": "https://api.github.com/repos/sparkfun/SparkFun_VR_IMU_Breakout_BNO086_QWIIC/git/blobs/7bbfc2a1c3956ad4f75881b5a46cd21b736a6396"
+    },
+    {
+      "path": "docs/assets/board_files",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "11d72806dda636f9552205321de3ffa948360941",
+      "url": "https://api.github.com/repos/sparkfun/SparkFun_VR_IMU_Breakout_BNO086_QWIIC/git/trees/11d72806dda636f9552205321de3ffa948360941"
+    },
+    {
+      "path": "docs/assets/board_files/SparkFun_VR_IMU_Breakout_BNO086_QWIIC_Schematic_v10.pdf",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1304c0c79132a4a350b115619e06b0e89c067b7e",
+      "size": 198384,
+      "url": "https://api.github.com/repos/sparkfun/SparkFun_VR_IMU_Breakout_BNO086_QWIIC/git/blobs/1304c0c79132a4a350b115619e06b0e89c067b7e"
+    },
+    {
+      "path": "docs/assets/board_files/SparkFun_VR_IMU_Breakout_BNO086_QWIIC_v10.zip",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "578d04cba3f553ce10fd608f4b16a3a972f6a7bd",
+      "size": 236243,
+      "url": "https://api.github.com/repos/sparkfun/SparkFun_VR_IMU_Breakout_BNO086_QWIIC/git/blobs/578d04cba3f553ce10fd608f4b16a3a972f6a7bd"
+    },
+    {
+      "path": "docs/assets/component_documentation",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "cbb850dcd46683d12f95b2f0765252ef767fb12e",
+      "url": "https://api.github.com/repos/sparkfun/SparkFun_VR_IMU_Breakout_BNO086_QWIIC/git/trees/cbb850dcd46683d12f95b2f0765252ef767fb12e"
+    },
+    {
+      "path": "docs/assets/component_documentation/BNO080-BNO085-Migration-Guide.pdf",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d65542d97d80731433fde1cfeac9f0dea39eccfc",
+      "size": 933401,
+      "url": "https://api.github.com/repos/sparkfun/SparkFun_VR_IMU_Breakout_BNO086_QWIIC/git/blobs/d65542d97d80731433fde1cfeac9f0dea39eccfc"
+    },
+    {
+      "path": "docs/assets/component_documentation/BNO080-BNO085-Sesnor-Calibration-Procedure.pdf",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "605898a81a4307bb10632d56c707ad34651fa994",
+      "size": 737712,
+      "url": "https://api.github.com/repos/sparkfun/SparkFun_VR_IMU_Breakout_BNO086_QWIIC/git/blobs/605898a81a4307bb10632d56c707ad34651fa994"
+    },
+    {
+      "path": "docs/assets/component_documentation/BNO080-BNO085-Tare-Function-Usage-Guide.pdf",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "eb09cae918842efd1e8a03c936e56d464c21a721",
+      "size": 227175,
+      "url": "https://api.github.com/repos/sparkfun/SparkFun_VR_IMU_Breakout_BNO086_QWIIC/git/blobs/eb09cae918842efd1e8a03c936e56d464c21a721"
+    },
+    {
+      "path": "docs/assets/component_documentation/BNO080_085-Datasheet_v1.16.pdf",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "14a366bb1ff209f276f7204e8802b43e19ee9046",
+      "size": 1503166,
+      "url": "https://api.github.com/repos/sparkfun/SparkFun_VR_IMU_Breakout_BNO086_QWIIC/git/blobs/14a366bb1ff209f276f7204e8802b43e19ee9046"
+    },
+    {
+      "path": "docs/assets/component_documentation/Sensor-Hub-Transport-Protocol.pdf",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0b3fddd6bcf1ba5e8eb49c10cff7045d66075d2a",
+      "size": 285573,
+      "url": "https://api.github.com/repos/sparkfun/SparkFun_VR_IMU_Breakout_BNO086_QWIIC/git/blobs/0b3fddd6bcf1ba5e8eb49c10cff7045d66075d2a"
+    },
+    {
+      "path": "docs/assets/img",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "2feb4c8ee9916eabe64d24c559721ab58542897c",
+      "url": "https://api.github.com/repos/sparkfun/SparkFun_VR_IMU_Breakout_BNO086_QWIIC/git/trees/2feb4c8ee9916eabe64d24c559721ab58542897c"
+    },
+    {
+      "path": "docs/assets/img/22857-SEN_SparkFun_VR_IMU_Breakout-BNO086_Qwiic- 05.jpg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "dd667f8c6c3a9e84d3add3ff288bcc295e9998bb",
+      "size": 164799,
+      "url": "https://api.github.com/repos/sparkfun/SparkFun_VR_IMU_Breakout_BNO086_QWIIC/git/blobs/dd667f8c6c3a9e84d3add3ff288bcc295e9998bb"
+    },
+    {
+      "path": "docs/assets/img/22857-SEN_SparkFun_VR_IMU_Breakout-BNO086_Qwiic- 06.jpg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8b9d9dac775b7d7c2f5c0500c9bad57332e58b6d",
+      "size": 162307,
+      "url": "https://api.github.com/repos/sparkfun/SparkFun_VR_IMU_Breakout_BNO086_QWIIC/git/blobs/8b9d9dac775b7d7c2f5c0500c9bad57332e58b6d"
+    },
+    {
+      "path": "docs/assets/img/22857-SEN_SparkFun_VR_IMU_Breakout-BNO086_Qwiic-3.3V_Power_Ground_Nets.jpg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1690b1b2e7180fee10a5f5c7a7b44a1554e02f3a",
+      "size": 295355,
+      "url": "https://api.github.com/repos/sparkfun/SparkFun_VR_IMU_Breakout_BNO086_QWIIC/git/blobs/1690b1b2e7180fee10a5f5c7a7b44a1554e02f3a"
+    },
+    {
+      "path": "docs/assets/img/22857-SEN_SparkFun_VR_IMU_Breakout-BNO086_Qwiic-IC.jpg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7d64618884d8c2ba89eff17ea584df73b5cb503c",
+      "size": 279812,
+      "url": "https://api.github.com/repos/sparkfun/SparkFun_VR_IMU_Breakout_BNO086_QWIIC/git/blobs/7d64618884d8c2ba89eff17ea584df73b5cb503c"
+    },
+    {
+      "path": "docs/assets/img/22857-SEN_SparkFun_VR_IMU_Breakout-BNO086_Qwiic-Jumpers-Back.jpg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8a0a37648d7bad1efc81d22bcc17e151661d1a69",
+      "size": 280123,
+      "url": "https://api.github.com/repos/sparkfun/SparkFun_VR_IMU_Breakout_BNO086_QWIIC/git/blobs/8a0a37648d7bad1efc81d22bcc17e151661d1a69"
+    },
+    {
+      "path": "docs/assets/img/22857-SEN_SparkFun_VR_IMU_Breakout-BNO086_Qwiic-Jumpers-Top.jpg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5d365f1e8b6be8e4812181ed89ef3fdf4cffe969",
+      "size": 278378,
+      "url": "https://api.github.com/repos/sparkfun/SparkFun_VR_IMU_Breakout_BNO086_QWIIC/git/blobs/5d365f1e8b6be8e4812181ed89ef3fdf4cffe969"
+    },
+    {
+      "path": "docs/assets/img/22857-SEN_SparkFun_VR_IMU_Breakout-BNO086_Qwiic-LED.jpg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d4306a0934ec7f87f7d8033159d2a03ff1053d6d",
+      "size": 278103,
+      "url": "https://api.github.com/repos/sparkfun/SparkFun_VR_IMU_Breakout_BNO086_QWIIC/git/blobs/d4306a0934ec7f87f7d8033159d2a03ff1053d6d"
+    },
+    {
+      "path": "docs/assets/img/22857-SEN_SparkFun_VR_IMU_Breakout-BNO086_Qwiic-Miscellaneous_Pins.jpg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e3b6b6fbd79c5950e0bab8c0040e7b37a3e199ba",
+      "size": 278108,
+      "url": "https://api.github.com/repos/sparkfun/SparkFun_VR_IMU_Breakout_BNO086_QWIIC/git/blobs/e3b6b6fbd79c5950e0bab8c0040e7b37a3e199ba"
+    },
+    {
+      "path": "docs/assets/img/22857-SEN_SparkFun_VR_IMU_Breakout-BNO086_Qwiic-Reference_Axis_Bottom.jpg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "267e155b99a02a1a3af43c7f701125b297c03571",
+      "size": 268726,
+      "url": "https://api.github.com/repos/sparkfun/SparkFun_VR_IMU_Breakout_BNO086_QWIIC/git/blobs/267e155b99a02a1a3af43c7f701125b297c03571"
+    },
+    {
+      "path": "docs/assets/img/22857-SEN_SparkFun_VR_IMU_Breakout-BNO086_Qwiic-Reference_Axis_Top.jpg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "022b7290f8a4e9db523a12e1f8c2c6e6675117d2",
+      "size": 279095,
+      "url": "https://api.github.com/repos/sparkfun/SparkFun_VR_IMU_Breakout_BNO086_QWIIC/git/blobs/022b7290f8a4e9db523a12e1f8c2c6e6675117d2"
+    },
+    {
+      "path": "docs/assets/img/22857-SEN_SparkFun_VR_IMU_Breakout-BNO086_Qwiic-SPI.jpg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "68213ae3fc449ff3096cd2793f59b825d463b60d",
+      "size": 287954,
+      "url": "https://api.github.com/repos/sparkfun/SparkFun_VR_IMU_Breakout_BNO086_QWIIC/git/blobs/68213ae3fc449ff3096cd2793f59b825d463b60d"
+    },
+    {
+      "path": "docs/assets/img/22857-SEN_SparkFun_VR_IMU_Breakout-BNO086_Qwiic-Serial_UART.jpg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4162c2c2b0f5741884fa6379fa6c3e468e40a080",
+      "size": 283229,
+      "url": "https://api.github.com/repos/sparkfun/SparkFun_VR_IMU_Breakout_BNO086_QWIIC/git/blobs/4162c2c2b0f5741884fa6379fa6c3e468e40a080"
+    },
+    {
+      "path": "docs/assets/img/22857-SEN_SparkFun_VR_IMU_Breakout-BNO086_Qwiic-bottom.jpg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "afa1c1ed0bb4185e1bff97fa45165dfc45620369",
+      "size": 331305,
+      "url": "https://api.github.com/repos/sparkfun/SparkFun_VR_IMU_Breakout_BNO086_QWIIC/git/blobs/afa1c1ed0bb4185e1bff97fa45165dfc45620369"
+    },
+    {
+      "path": "docs/assets/img/22857-SEN_SparkFun_VR_IMU_Breakout-BNO086_Qwiic-top.jpg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c2777a04d2c1665b597cf8bdbc9ba85651896e56",
+      "size": 346930,
+      "url": "https://api.github.com/repos/sparkfun/SparkFun_VR_IMU_Breakout_BNO086_QWIIC/git/blobs/c2777a04d2c1665b597cf8bdbc9ba85651896e56"
+    },
+    {
+      "path": "docs/assets/img/22857-SEN_SparkFun_VR_IMU_Breakout-BNO086_Qwiic_Connector_PTH_I2C.jpg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "64349deafa7ec4a14347f34141948962ddec1b2e",
+      "size": 297768,
+      "url": "https://api.github.com/repos/sparkfun/SparkFun_VR_IMU_Breakout_BNO086_QWIIC/git/blobs/64349deafa7ec4a14347f34141948962ddec1b2e"
+    },
+    {
+      "path": "docs/assets/img/Manual_Install_Processing_Library_toxiclibs.JPG",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e09f2e7442a5499f11575fe66f16e87b5b163d04",
+      "size": 209594,
+      "url": "https://api.github.com/repos/sparkfun/SparkFun_VR_IMU_Breakout_BNO086_QWIIC/git/blobs/e09f2e7442a5499f11575fe66f16e87b5b163d04"
+    },
+    {
+      "path": "docs/assets/img/SparkFun_Basic_Serial_CH340__BNO086_UART_Hookup_bb.jpg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e829690ea167abeacdd66396171632acb650daf8",
+      "size": 154137,
+      "url": "https://api.github.com/repos/sparkfun/SparkFun_VR_IMU_Breakout_BNO086_QWIIC/git/blobs/e829690ea167abeacdd66396171632acb650daf8"
+    },
+    {
+      "path": "docs/assets/img/SparkFun_RedBoard_IoT_ESP32_BNO086_ALT_I2C_Hookup_bb.jpg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "31935a51d215ecb7fe4a4df9b58d7a657b3a3757",
+      "size": 347231,
+      "url": "https://api.github.com/repos/sparkfun/SparkFun_VR_IMU_Breakout_BNO086_QWIIC/git/blobs/31935a51d215ecb7fe4a4df9b58d7a657b3a3757"
+    },
+    {
+      "path": "docs/assets/img/SparkFun_RedBoard_IoT_ESP32_BNO086_I2C_Hookup_bb.jpg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "99878fda11b54ca3f6c99e8ad14a438dbfd574e4",
+      "size": 603990,
+      "url": "https://api.github.com/repos/sparkfun/SparkFun_VR_IMU_Breakout_BNO086_QWIIC/git/blobs/99878fda11b54ca3f6c99e8ad14a438dbfd574e4"
+    },
+    {
+      "path": "docs/assets/img/SparkFun_RedBoard_IoT_ESP32_BNO086_SPI_Hookup_bb.jpg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ed2b886356bbb187e756980dede87285cbbccc75",
+      "size": 365648,
+      "url": "https://api.github.com/repos/sparkfun/SparkFun_VR_IMU_Breakout_BNO086_QWIIC/git/blobs/ed2b886356bbb187e756980dede87285cbbccc75"
+    },
+    {
+      "path": "docs/assets/img/SparkFun_VR_IMU_Breakout_BNO086_Qwiic_Board_Dimension_v10.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f612e05cc9d471d05db37f5607ffbc920a63aade",
+      "size": 51357,
+      "url": "https://api.github.com/repos/sparkfun/SparkFun_VR_IMU_Breakout_BNO086_QWIIC/git/blobs/f612e05cc9d471d05db37f5607ffbc920a63aade"
+    },
+    {
+      "path": "docs/assets/img/VR_IMU-BNO086_Arduino_Ex10_Timestamp_and_Rotation_Vector.JPG",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c950c988019e46a7386cfd2d7d34d55301e14822",
+      "size": 155391,
+      "url": "https://api.github.com/repos/sparkfun/SparkFun_VR_IMU_Breakout_BNO086_QWIIC/git/blobs/c950c988019e46a7386cfd2d7d34d55301e14822"
+    },
+    {
+      "path": "docs/assets/img/VR_IMU-BNO086_Arduino_Ex11_Raw_Readings_v2.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0b473d80412ed4e3c34a214eb6401372875ba8c4",
+      "size": 113358,
+      "url": "https://api.github.com/repos/sparkfun/SparkFun_VR_IMU_Breakout_BNO086_QWIIC/git/blobs/0b473d80412ed4e3c34a214eb6401372875ba8c4"
+    },
+    {
+      "path": "docs/assets/img/VR_IMU-BNO086_Arduino_Ex12_Gyro_Integrated_Rotation_Vector.JPG",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fb0c9703b6be9c4b2d24089f9b8700bc61ae32aa",
+      "size": 155511,
+      "url": "https://api.github.com/repos/sparkfun/SparkFun_VR_IMU_Breakout_BNO086_QWIIC/git/blobs/fb0c9703b6be9c4b2d24089f9b8700bc61ae32aa"
+    },
+    {
+      "path": "docs/assets/img/VR_IMU-BNO086_Arduino_Ex13_Euler_Angles_Pitch_Roll_Yaw.JPG",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "79d5cea63cdba9de92f6b043e1be453fa5a60a82",
+      "size": 141644,
+      "url": "https://api.github.com/repos/sparkfun/SparkFun_VR_IMU_Breakout_BNO086_QWIIC/git/blobs/79d5cea63cdba9de92f6b043e1be453fa5a60a82"
+    },
+    {
+      "path": "docs/assets/img/VR_IMU-BNO086_Arduino_Ex14_Tare.JPG",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7ad959a33b2ff5dcca320556df0a486bfbd48b74",
+      "size": 127995,
+      "url": "https://api.github.com/repos/sparkfun/SparkFun_VR_IMU_Breakout_BNO086_QWIIC/git/blobs/7ad959a33b2ff5dcca320556df0a486bfbd48b74"
+    },
+    {
+      "path": "docs/assets/img/VR_IMU-BNO086_Arduino_Ex15_Gravity.JPG",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a88e5b28de7b826e908c2db41c995d4503a5d509",
+      "size": 141766,
+      "url": "https://api.github.com/repos/sparkfun/SparkFun_VR_IMU_Breakout_BNO086_QWIIC/git/blobs/a88e5b28de7b826e908c2db41c995d4503a5d509"
+    },
+    {
+      "path": "docs/assets/img/VR_IMU-BNO086_Arduino_Ex16_Uncalibrated_Gyro.JPG",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a18a0e21ebc41d3d15e7b50032fb6c6e7e26d9cb",
+      "size": 149772,
+      "url": "https://api.github.com/repos/sparkfun/SparkFun_VR_IMU_Breakout_BNO086_QWIIC/git/blobs/a18a0e21ebc41d3d15e7b50032fb6c6e7e26d9cb"
+    },
+    {
+      "path": "docs/assets/img/VR_IMU-BNO086_Arduino_Ex1_Rotation_Vector.JPG",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5a38665f13bb5bf25bd5eba66dcdf2b5c032c7fb",
+      "size": 143033,
+      "url": "https://api.github.com/repos/sparkfun/SparkFun_VR_IMU_Breakout_BNO086_QWIIC/git/blobs/5a38665f13bb5bf25bd5eba66dcdf2b5c032c7fb"
+    },
+    {
+      "path": "docs/assets/img/VR_IMU-BNO086_Arduino_Ex1_Rotation_Vector_MOD.JPG",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5cc2008d83662582132669e2c3a56a1260a1d14c",
+      "size": 141605,
+      "url": "https://api.github.com/repos/sparkfun/SparkFun_VR_IMU_Breakout_BNO086_QWIIC/git/blobs/5cc2008d83662582132669e2c3a56a1260a1d14c"
+    },
+    {
+      "path": "docs/assets/img/VR_IMU-BNO086_Arduino_Ex2_Accelerometer_Gravity.JPG",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "45b97fd5342b9780aaee03794bc6920389b688d1",
+      "size": 133054,
+      "url": "https://api.github.com/repos/sparkfun/SparkFun_VR_IMU_Breakout_BNO086_QWIIC/git/blobs/45b97fd5342b9780aaee03794bc6920389b688d1"
+    },
+    {
+      "path": "docs/assets/img/VR_IMU-BNO086_Arduino_Ex3_Gyro.JPG",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "abc0ec691093e2dc036c0c8211c16f97f62f32c4",
+      "size": 139068,
+      "url": "https://api.github.com/repos/sparkfun/SparkFun_VR_IMU_Breakout_BNO086_QWIIC/git/blobs/abc0ec691093e2dc036c0c8211c16f97f62f32c4"
+    },
+    {
+      "path": "docs/assets/img/VR_IMU-BNO086_Arduino_Ex3_Gyro_Serial_Plotter_Output.JPG",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "101e4b1966591e5f3ce8d3b18a654043cf69b62d",
+      "size": 113509,
+      "url": "https://api.github.com/repos/sparkfun/SparkFun_VR_IMU_Breakout_BNO086_QWIIC/git/blobs/101e4b1966591e5f3ce8d3b18a654043cf69b62d"
+    },
+    {
+      "path": "docs/assets/img/VR_IMU-BNO086_Arduino_Ex3_Gyro_Serial_Plotter_Output_Older_Arduino_IDE_v1p8p19.JPG",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2a4fc6a99a8e7f49c6b41200f0e7d4b1771b2a4b",
+      "size": 93233,
+      "url": "https://api.github.com/repos/sparkfun/SparkFun_VR_IMU_Breakout_BNO086_QWIIC/git/blobs/2a4fc6a99a8e7f49c6b41200f0e7d4b1771b2a4b"
+    },
+    {
+      "path": "docs/assets/img/VR_IMU-BNO086_Arduino_Ex4_Magnetometer.JPG",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "90cd3750bd1166d465eb1580a9ee20e38831e694",
+      "size": 141986,
+      "url": "https://api.github.com/repos/sparkfun/SparkFun_VR_IMU_Breakout_BNO086_QWIIC/git/blobs/90cd3750bd1166d465eb1580a9ee20e38831e694"
+    },
+    {
+      "path": "docs/assets/img/VR_IMU-BNO086_Arduino_Ex5_StepCounter.JPG",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "53144cd7940b266453fe4167965d7da8fb4d2642",
+      "size": 118470,
+      "url": "https://api.github.com/repos/sparkfun/SparkFun_VR_IMU_Breakout_BNO086_QWIIC/git/blobs/53144cd7940b266453fe4167965d7da8fb4d2642"
+    },
+    {
+      "path": "docs/assets/img/VR_IMU-BNO086_Arduino_Ex6_StabilityClassifier.JPG",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "734a60244aeeda7c5332d05756c50668a3115206",
+      "size": 161263,
+      "url": "https://api.github.com/repos/sparkfun/SparkFun_VR_IMU_Breakout_BNO086_QWIIC/git/blobs/734a60244aeeda7c5332d05756c50668a3115206"
+    },
+    {
+      "path": "docs/assets/img/VR_IMU-BNO086_Arduino_Ex7_ActivityClassifier.JPG",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "701914aa907cafe31cda0023f3be46716edc2925",
+      "size": 149543,
+      "url": "https://api.github.com/repos/sparkfun/SparkFun_VR_IMU_Breakout_BNO086_QWIIC/git/blobs/701914aa907cafe31cda0023f3be46716edc2925"
+    },
+    {
+      "path": "docs/assets/img/VR_IMU-BNO086_Arduino_Ex8_AdvancedConfiguration.JPG",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a9b9d46725e6f4979646a9871427f2a10eac1344",
+      "size": 148145,
+      "url": "https://api.github.com/repos/sparkfun/SparkFun_VR_IMU_Breakout_BNO086_QWIIC/git/blobs/a9b9d46725e6f4979646a9871427f2a10eac1344"
+    },
+    {
+      "path": "docs/assets/img/VR_IMU-BNO086_Arduino_Ex9_LinearAccelerometer.JPG",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e3118e0b61a39f48842d67ef6ced95028cab0b11",
+      "size": 139269,
+      "url": "https://api.github.com/repos/sparkfun/SparkFun_VR_IMU_Breakout_BNO086_QWIIC/git/blobs/e3118e0b61a39f48842d67ef6ced95028cab0b11"
+    },
+    {
+      "path": "docs/assets/img/VR_IMU-BNO086_Arduino_Troubleshooting_Error_I2C_Not_Connected.JPG",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d2a82de5b0896e4f3e5ce78b6b5ed53658ce4f6a",
+      "size": 140192,
+      "url": "https://api.github.com/repos/sparkfun/SparkFun_VR_IMU_Breakout_BNO086_QWIIC/git/blobs/d2a82de5b0896e4f3e5ce78b6b5ed53658ce4f6a"
+    },
+    {
+      "path": "docs/assets/img/VR_IMU-BNO086_Processing_Serial_Port_Connections.JPG",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8b3a6c4478a2b0f43268fe538249b14873c70ec5",
+      "size": 152211,
+      "url": "https://api.github.com/repos/sparkfun/SparkFun_VR_IMU_Breakout_BNO086_QWIIC/git/blobs/8b3a6c4478a2b0f43268fe538249b14873c70ec5"
+    },
+    {
+      "path": "docs/assets/img/VR_IMU_BNO08X_Arduino_Processing_Serial_Cube_Visualization.gif",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e0c114daa7f7d9e44c1e93afbad9a088522fcb43",
+      "size": 2666644,
+      "url": "https://api.github.com/repos/sparkfun/SparkFun_VR_IMU_Breakout_BNO086_QWIIC/git/blobs/e0c114daa7f7d9e44c1e93afbad9a088522fcb43"
+    },
+    {
+      "path": "docs/assets/sfe_favicon.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3003abf592e863021f25e6941aec04826f8402d3",
+      "size": 14810,
+      "url": "https://api.github.com/repos/sparkfun/SparkFun_VR_IMU_Breakout_BNO086_QWIIC/git/blobs/3003abf592e863021f25e6941aec04826f8402d3"
+    },
+    {
+      "path": "docs/assets/sfe_logo_sm.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cca6dcb78098f4174b9c59bac4a80923378bb7fb",
+      "size": 5540,
+      "url": "https://api.github.com/repos/sparkfun/SparkFun_VR_IMU_Breakout_BNO086_QWIIC/git/blobs/cca6dcb78098f4174b9c59bac4a80923378bb7fb"
+    },
+    {
+      "path": "docs/github",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "d86b221fa8f0b8b5b4ae956f219ae7e5ee815fe9",
+      "url": "https://api.github.com/repos/sparkfun/SparkFun_VR_IMU_Breakout_BNO086_QWIIC/git/trees/d86b221fa8f0b8b5b4ae956f219ae7e5ee815fe9"
+    },
+    {
+      "path": "docs/github/contribute.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b5c8e2747835c2024fdc1195637ff2fa852b527a",
+      "size": 2429,
+      "url": "https://api.github.com/repos/sparkfun/SparkFun_VR_IMU_Breakout_BNO086_QWIIC/git/blobs/b5c8e2747835c2024fdc1195637ff2fa852b527a"
+    },
+    {
+      "path": "docs/github/file_issue.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0c86ed5e1a613c173d59f8e7f5fed81eb175d2df",
+      "size": 3697,
+      "url": "https://api.github.com/repos/sparkfun/SparkFun_VR_IMU_Breakout_BNO086_QWIIC/git/blobs/0c86ed5e1a613c173d59f8e7f5fed81eb175d2df"
+    },
+    {
+      "path": "docs/hard_copy.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1b47b972fc07c75cb05b0ecc488e2337787abc48",
+      "size": 412,
+      "url": "https://api.github.com/repos/sparkfun/SparkFun_VR_IMU_Breakout_BNO086_QWIIC/git/blobs/1b47b972fc07c75cb05b0ecc488e2337787abc48"
+    },
+    {
+      "path": "docs/hardware_hookup.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bcef114d9389a9a5e6d84ce5c212e374d0c52070",
+      "size": 21103,
+      "url": "https://api.github.com/repos/sparkfun/SparkFun_VR_IMU_Breakout_BNO086_QWIIC/git/blobs/bcef114d9389a9a5e6d84ce5c212e374d0c52070"
+    },
+    {
+      "path": "docs/hardware_overview.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ce4d36742f41a7a846329fcaca0eebf83fa870f5",
+      "size": 16862,
+      "url": "https://api.github.com/repos/sparkfun/SparkFun_VR_IMU_Breakout_BNO086_QWIIC/git/blobs/ce4d36742f41a7a846329fcaca0eebf83fa870f5"
+    },
+    {
+      "path": "docs/index.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f75cf33cc4dd2222a4011c199d379e5f9f59e7b0",
+      "size": 51,
+      "url": "https://api.github.com/repos/sparkfun/SparkFun_VR_IMU_Breakout_BNO086_QWIIC/git/blobs/f75cf33cc4dd2222a4011c199d379e5f9f59e7b0"
+    },
+    {
+      "path": "docs/introduction.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1d81d5385d441aab6c5cfd848d15050d52f31d06",
+      "size": 14622,
+      "url": "https://api.github.com/repos/sparkfun/SparkFun_VR_IMU_Breakout_BNO086_QWIIC/git/blobs/1d81d5385d441aab6c5cfd848d15050d52f31d06"
+    },
+    {
+      "path": "docs/javascript",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "2950226d1a430f8252c237a7e2513ad586380a82",
+      "url": "https://api.github.com/repos/sparkfun/SparkFun_VR_IMU_Breakout_BNO086_QWIIC/git/trees/2950226d1a430f8252c237a7e2513ad586380a82"
+    },
+    {
+      "path": "docs/javascript/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c67e49c260b2cc4926316bcf9a27f7b0fed1ae32",
+      "size": 149,
+      "url": "https://api.github.com/repos/sparkfun/SparkFun_VR_IMU_Breakout_BNO086_QWIIC/git/blobs/c67e49c260b2cc4926316bcf9a27f7b0fed1ae32"
+    },
+    {
+      "path": "docs/javascript/mathjax.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4bd5221c0dbf616b48f51cdf0c4264556fd8191c",
+      "size": 384,
+      "url": "https://api.github.com/repos/sparkfun/SparkFun_VR_IMU_Breakout_BNO086_QWIIC/git/blobs/4bd5221c0dbf616b48f51cdf0c4264556fd8191c"
+    },
+    {
+      "path": "docs/processing_example.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1fe63a8d649a2f28067d9cbfd91ca8c39c8b8c66",
+      "size": 4544,
+      "url": "https://api.github.com/repos/sparkfun/SparkFun_VR_IMU_Breakout_BNO086_QWIIC/git/blobs/1fe63a8d649a2f28067d9cbfd91ca8c39c8b8c66"
+    },
+    {
+      "path": "docs/processing_library.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "77f30041e6c5674d422e83607e22f465f6f0a3aa",
+      "size": 2571,
+      "url": "https://api.github.com/repos/sparkfun/SparkFun_VR_IMU_Breakout_BNO086_QWIIC/git/blobs/77f30041e6c5674d422e83607e22f465f6f0a3aa"
+    },
+    {
+      "path": "docs/resources.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "959c60e0b03fabbe29cd9240316392bb481902c1",
+      "size": 1594,
+      "url": "https://api.github.com/repos/sparkfun/SparkFun_VR_IMU_Breakout_BNO086_QWIIC/git/blobs/959c60e0b03fabbe29cd9240316392bb481902c1"
+    },
+    {
+      "path": "docs/single_page.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3a1ca2fae40ca8c799f0dbbffd6e4eccf6d7fe80",
+      "size": 584,
+      "url": "https://api.github.com/repos/sparkfun/SparkFun_VR_IMU_Breakout_BNO086_QWIIC/git/blobs/3a1ca2fae40ca8c799f0dbbffd6e4eccf6d7fe80"
+    },
+    {
+      "path": "docs/stylesheet",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "46dea9f06cc7dd4f2f6f330218a9117b7b166a25",
+      "url": "https://api.github.com/repos/sparkfun/SparkFun_VR_IMU_Breakout_BNO086_QWIIC/git/trees/46dea9f06cc7dd4f2f6f330218a9117b7b166a25"
+    },
+    {
+      "path": "docs/stylesheet/extra.css",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c783bf0639c3e3f3f122b6f1313decb4fc484645",
+      "size": 14288,
+      "url": "https://api.github.com/repos/sparkfun/SparkFun_VR_IMU_Breakout_BNO086_QWIIC/git/blobs/c783bf0639c3e3f3f122b6f1313decb4fc484645"
+    },
+    {
+      "path": "docs/troubleshooting.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "04042888baea09f5a57246b38ff5f31e1121b862",
+      "size": 2523,
+      "url": "https://api.github.com/repos/sparkfun/SparkFun_VR_IMU_Breakout_BNO086_QWIIC/git/blobs/04042888baea09f5a57246b38ff5f31e1121b862"
+    },
+    {
+      "path": "mkdocs.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "62f5ebf0efe332a4f29629f2d88c1d29609ab6df",
+      "size": 7807,
+      "url": "https://api.github.com/repos/sparkfun/SparkFun_VR_IMU_Breakout_BNO086_QWIIC/git/blobs/62f5ebf0efe332a4f29629f2d88c1d29609ab6df"
+    },
+    {
+      "path": "overrides",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "31fd2c383f1b975e0f7c9d57da38a105f7334dee",
+      "url": "https://api.github.com/repos/sparkfun/SparkFun_VR_IMU_Breakout_BNO086_QWIIC/git/trees/31fd2c383f1b975e0f7c9d57da38a105f7334dee"
+    },
+    {
+      "path": "overrides/.icons",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "90f4f95fc53abae1ad53aefa4569db35b197b961",
+      "url": "https://api.github.com/repos/sparkfun/SparkFun_VR_IMU_Breakout_BNO086_QWIIC/git/trees/90f4f95fc53abae1ad53aefa4569db35b197b961"
+    },
+    {
+      "path": "overrides/.icons/sfe-logo.svg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9bf94f2f81f94d4bdfa264e3d31876d41c20cc52",
+      "size": 615,
+      "url": "https://api.github.com/repos/sparkfun/SparkFun_VR_IMU_Breakout_BNO086_QWIIC/git/blobs/9bf94f2f81f94d4bdfa264e3d31876d41c20cc52"
+    },
+    {
+      "path": "overrides/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4932d1a4a42a8e0516fdec0b9e836b6bd8b19e9c",
+      "size": 143,
+      "url": "https://api.github.com/repos/sparkfun/SparkFun_VR_IMU_Breakout_BNO086_QWIIC/git/blobs/4932d1a4a42a8e0516fdec0b9e836b6bd8b19e9c"
+    },
+    {
+      "path": "overrides/main.html",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3c1dc70027cde696d58e9f4ece451dea223b3f33",
+      "size": 449,
+      "url": "https://api.github.com/repos/sparkfun/SparkFun_VR_IMU_Breakout_BNO086_QWIIC/git/blobs/3c1dc70027cde696d58e9f4ece451dea223b3f33"
+    },
+    {
+      "path": "overrides/partials",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "82e45074192adc8f3bb58012f456b96e62cfa349",
+      "url": "https://api.github.com/repos/sparkfun/SparkFun_VR_IMU_Breakout_BNO086_QWIIC/git/trees/82e45074192adc8f3bb58012f456b96e62cfa349"
+    },
+    {
+      "path": "overrides/partials/nav.html",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4f70c7bdbb392855e6254acb0ed4691dac441840",
+      "size": 2705,
+      "url": "https://api.github.com/repos/sparkfun/SparkFun_VR_IMU_Breakout_BNO086_QWIIC/git/blobs/4f70c7bdbb392855e6254acb0ed4691dac441840"
+    },
+    {
+      "path": "overrides/partials/tabs.html",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f6b1d027b10f7c3129cbbdabe74794302b7169d4",
+      "size": 1864,
+      "url": "https://api.github.com/repos/sparkfun/SparkFun_VR_IMU_Breakout_BNO086_QWIIC/git/blobs/f6b1d027b10f7c3129cbbdabe74794302b7169d4"
+    },
+    {
+      "path": "overrides/partials/toc-backup.html",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "089d0c813d52fc918eb638a608ca44f8482dfbc0",
+      "size": 2575,
+      "url": "https://api.github.com/repos/sparkfun/SparkFun_VR_IMU_Breakout_BNO086_QWIIC/git/blobs/089d0c813d52fc918eb638a608ca44f8482dfbc0"
+    }
+  ],
+  "truncated": false
+}

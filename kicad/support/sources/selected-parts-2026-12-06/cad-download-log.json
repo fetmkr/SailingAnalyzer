@@ -1,0 +1,26 @@
+[
+  {
+    "file": "SparkFun_VR_IMU_Breakout_BNO086_QWIIC.brd",
+    "url": "https://raw.githubusercontent.com/sparkfun/SparkFun_VR_IMU_Breakout_BNO086_QWIIC/fc8ed693a5193c8faec3098f29d206dea171958e/Hardware/SparkFun_VR_IMU_Breakout_BNO086_QWIIC.brd",
+    "returncode": 0,
+    "error": ""
+  },
+  {
+    "file": "SparkFun_VR_IMU_Breakout_BNO086_QWIIC.sch",
+    "url": "https://raw.githubusercontent.com/sparkfun/SparkFun_VR_IMU_Breakout_BNO086_QWIIC/fc8ed693a5193c8faec3098f29d206dea171958e/Hardware/SparkFun_VR_IMU_Breakout_BNO086_QWIIC.sch",
+    "returncode": 0,
+    "error": ""
+  },
+  {
+    "file": "LICENSE.md",
+    "url": "https://raw.githubusercontent.com/sparkfun/SparkFun_VR_IMU_Breakout_BNO086_QWIIC/fc8ed693a5193c8faec3098f29d206dea171958e/LICENSE.md",
+    "returncode": 0,
+    "error": ""
+  },
+  {
+    "file": "pcb_footprint.png",
+    "url": "https://images.docs.rakwireless.com/wisduo/rak4630-module/datasheet/pcb_footprint.png",
+    "returncode": 0,
+    "error": ""
+  }
+]

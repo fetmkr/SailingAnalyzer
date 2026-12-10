@@ -1,0 +1,12 @@
+{
+  "retrieved_date": "2026-12-06",
+  "url": "https://www.st.com/resource/en/datasheet/ocvpb22-14f6.pdf",
+  "product_url": "https://www.st.com/en/protections-and-emi-filters/ocvpb22-14f6.html",
+  "document": "DS15118 Rev 2",
+  "revision_date": "2026-06-22",
+  "initial_release": "2026-01-20",
+  "revision_change": "Updated confidentiality level to public",
+  "pdf_sha256": "6c2c9df7060228a9787555cda800d66b3afac086642cf20ed63cf9aad54a07ac",
+  "visual_review": "Rendered page 2 Table 1/Figure 1/Table 2 and page 6 Table 4 checked. System maximum output current 1.1 A and typical OCP threshold 1.25 A are different quantities.",
+  "selection_status": "Research candidate alongside OCVPB21-13F6; no schematic/PCB implementation or purchase."
+}

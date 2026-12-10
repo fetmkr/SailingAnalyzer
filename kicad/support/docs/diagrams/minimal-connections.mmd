@@ -1,0 +1,19 @@
+flowchart LR
+  GNSS["통합 GNSS<br/>SE868SY-D + 1.8V 변환<br/>L1/L5 칩 안테나 품번 미정"] <-->|"UART43/44 · PPS41"| MCU["RAK3112 확정<br/>ESP32-S3 · LoRa"]
+  IMU["BNO086"] <-->|"전용 I²C17/18 · INT14"| MCU
+  SD["microSD"] <-->|"전용 SPI2 10–13"| MCU
+  BTN["버튼2개"] -->|"GPIO2/21 직결 · 절전 깨우기"| MCU
+  MCU <-->|"I²C9/40"| UI["TCA9535 · LED4<br/>HIGH=ON · INT 미사용"]
+  MCU -->|"GPIO45"| SW["Qwiic 전원 스위치"] --> QWIIC["J13 Qwiic<br/>LCD-23453 OLED"]
+  MCU <-->|"I²C9/40"| QWIIC
+  MCU -->|"PWM39"| BUZ["PAM8904E · PT-2040PQ"]
+  USB["J2 내부 USB 개발"] <-->|"19/20"| MCU
+  N2K["NMEA2000 · 12V 명목"] <-->|CAN| CAN["ISO1042 절연 CAN"] <-->|"TWAI38/42"| MCU
+  N2K --> ISO["TMR6-2411WI · 절연5V"] -->|"D13"| RAW["SYS_RAW"]
+  USB -->|"D8"| EXT["VEXT_CHG"]
+  QI["기판 밖 Qi · 정전압5V"] -->|"D9"| EXT
+  EXT -->|"D10"| RAW
+  EXT --> CHG["TP4054 · 온도 추가 보류"] --> BAT["기판 밖 보호18650"]
+  BAT -->|"Q6"| RAW
+  RAW --> BB["TPS63070 · 3.3V"] --> MCU
+  NOTE["경기정: 배터리·충전 실장 / NMEA 미실장<br/>코치보트: NMEA 실장 / 배터리·TP4054·Q6 미실장<br/>J12 8개 표면 패드 · 이잉크 보류 · 포고 없음<br/>버튼 외 UI는 Qwiic 버스/풀업 공유"]

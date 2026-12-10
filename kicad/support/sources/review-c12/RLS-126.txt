@@ -1,0 +1,183 @@
+Features
+                                                          • Tested and proved in RECOM filter design
+                                                                                                                                       A c c e s s o r y
+                                                          • RoHS2+ compliant
+Line                                                      • SMD
+Inductors                                                                                                                              RLS-126
+Model Numbering                                                                                                                        Line
+                                                          RLS-126-R                                                                    Inductors  3
+                                                     Inductance                           Packaging (1)
+                                                                                                                                       for RECOM
+                                       Notes:
+                                           Note1: with suffix „-R“, standard packaging tape and reel                                   Power Supply
+                                       		         without suffix optional airbag packaging
+
+
+Specifications (measured @ Ta= 25°C, unless otherwise stated)
+BASIC CHARACTERISTICS
+Parameter                                                               Condition                                  Value
+Inductance                                    L                        100kHz/10mV                                   12.0µH ±20%
+DC Resistance                             RDC                               @ 25°C                                    420mΩ max.
+Rated Current                                 IR                        ∆T ≤ 40°C                                      0.80A max.                      M
+                                                                                                                                                           C O N V ER
+                                                                                                                                                                        T                     M
+                                                                                                                                                                                                  CO NVE R
+                                                                                                                                                                                                             T
+                                                                                                                                                   O                                      O
+                                                                                                                                               C                        E             C                      E
+
+Saturation Current                            Isat                     I ∆L/LI < 10%                                       1.4A typ.
+                                                                                                                                          RE                                R    RE                              R
+                                                                                                                                                                            S                                    S
+
+                                                                                                                                               RoHS 2 +                               REACH
+                                                                                                                                                compliant                                         compliant
+
+ Inductance vs. Current graph
+                                                                                                                                                       10 from 10
+                                                                                                                                          CO                                     CO
+                                                                                                                                                                            TS                                   TS
+                                                                                                                                           M                            C         M                          C
+                                                                                                                                               PL                       U             P                 U
+                                                                                                                                                       IA N       D                       LIA         D
+                                                                                                                                                            T PRO                             N T PRO
+
+
+                                       14.0
+
+                                       13.0
+
+
+
+
+                     Inductance [µH]
+                                       12.0
+
+                                       11.0
+
+                                       10.0
+
+                                        9.0
+
+                                        8.0
+                                          0.0             0.3         0.6           0.9         1.2          1.5
+                                                                       Current [A]
+
+ Impedance graph
+                                        105
+
+
+                                        104
+
+
+
+
+                 Impedance [Ω]
+                                        103
+
+
+                                        102
+
+
+                                        101
+
+
+
+                                              105               106           107            108             109
+                                                                      Frequenzy [Hz]
+
+
+www.recom-power.com                                                                                REV.: 2/2024                                                                                                       P-1
+                                                                                                                                 RLS-126
+A c c e s s o r y
+Specifications (measured @ Ta= 25°C, unless otherwise stated)
+
+ENVIRONMENTAL
+Parameter                                                                    Condition                                                                             Value
+Operating Temperature Range                                                 with derating                                                               -40°C to +125°C
+Operating Humidity                                                         non-condensing                                                                   95% RH max.
+
+
+
+
+DIMENSION AND PHYSICAL CHARACTERISTICS
+Parameter                                                                      Type                                                                                Value
+Dimension (LxWxH)                                                                                                                                       4.5 x 3.2 x 2.6mm
+Weight                                                                                                                                                         0.15g typ.
+  Dimension Drawing (mm)
+                                                       4.5
+
+
+
+                                                       120      3.2
+
+
+                                                             top marking
+
+
+                                                                2.6            Recommended Footprint Details
+                                                                                    4.8REF
+                                                                                         2.0REF
+                                                                                                                              Tolerance: xx.x= ±0.5mm
+
+
+                                                                                                   3.5REF
+
+                                                                                             0.7REF
+
+
+
+
+APPLICATION INFORMATION
+ Classification Reflow Profile for SMT
+
+                                                 350
+
+                                                 300                              Peak Temperature 250±5°C
+                                                                                       10 seconds max.
+                                                 250
+
+
+
+
+                              Temperature [C°]
+                                                               max. ramp up rate = 3°C/s                    max. ramp down rate 6°C/s
+                                                 200
+
+                                                 150
+                                                               preheating                   liquidous
+                                                 100
+
+                                                  50
+
+                                                   0
+                                                              1 to 2 minutes               40 secondes
+                                                                                 Time
+
+www.recom-power.com                                                         REV.: 2/2024                                                                             P-2
+                                                                                                                                                                           RLS-126
+A c c e s s o r y
+ Specifications (measured @ Ta= 25°C, unless otherwise stated)
+
+ PACKAGING INFORMATION
+ Parameter                                                                                                       Type                                                                                                           Value
+                                                                                                      tape and reel (carton)                                                                         355.0 x 340.0 x 35.0mm
+ Packaging Dimension (LxWxH)
+                                                                                                             airbag                                                                                  120.0 x 100.0 x 30.0mm
+                                                                                                            tape and reel                                                                                                    2000pcs
+ Packaging Quantity
+                                                                                                               airbag                                                                                                          50pcs
+ Tape Width                                                                                                                                                                                                                  12.0mm
+ Storage Temperature Range                                                                                                                                                                                      -55°C to +125°C
+ Storage Humidity                                                                                         non-condensing                                                                                              95% RH max.
+
+
+
+
+The product information and specifications may be subject to changes even without prior written notice.The product has been designed for various applications; its suitability lies in the responsibility of each customer. The products
+ are not authorized for use in safety-critical applications without RECOM’s explicit written consent. A safety-critical application is an application where a failure may reasonably be expected to endanger or cause loss of life, inflict
+      bodily harm or damage property. The applicant shall indemnify and hold harmless RECOM, its affiliated companies and its representatives against any damage claims in connection with the unauthorized use of RECOM
+                                                                                               products in such safety-critical applications.
+
+www.recom-power.com                                                                                         REV.: 2/2024                                                                                                             P-3
+

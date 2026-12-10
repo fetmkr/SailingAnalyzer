@@ -1,0 +1,41 @@
+{
+  "date": "2026-12-06",
+  "license": "KiCad library CC-BY-SA-4.0 with exception; see KiCad-library-LICENSE.md",
+  "imports": [
+    {
+      "type": "symbol",
+      "source": "symbols/Interface_Expansion.kicad_sym",
+      "name": "TCA9535PWR",
+      "sha256": "1d337decce50187cdb26e77b3a8625e4ee1d0be1aad64558e8a2c7f2e4b53e6d"
+    },
+    {
+      "type": "symbol",
+      "source": "symbols/Converter_DCDC.kicad_sym",
+      "name": "R-78E5.0-0.5",
+      "sha256": "a7cf168f1c4950f89ba3dfbbcccd199540e56cfcfa6ee459348e5f1dde3979f1"
+    },
+    {
+      "type": "symbol",
+      "source": "symbols/Device.kicad_sym",
+      "name": "LED",
+      "sha256": "d8cd2847723eef0397104b8647872c80147795358312230604a502750f87023d"
+    },
+    {
+      "type": "symbol",
+      "source": "symbols/Device.kicad_sym",
+      "name": "D_Schottky",
+      "sha256": "d8cd2847723eef0397104b8647872c80147795358312230604a502750f87023d"
+    },
+    {
+      "type": "symbol",
+      "source": "symbols/Device.kicad_sym",
+      "name": "D_TVS",
+      "sha256": "d8cd2847723eef0397104b8647872c80147795358312230604a502750f87023d"
+    },
+    {
+      "type": "footprint",
+      "source": "footprints/Converter_DCDC.pretty/Converter_DCDC_RECOM_R-78E-0.5_THT.kicad_mod",
+      "sha256": "82f4b86f02388342c22b1b529c02a44aaf5ae6ec14c04b3f1b5368475d6e712a"
+    }
+  ]
+}

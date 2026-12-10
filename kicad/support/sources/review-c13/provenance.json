@@ -1,0 +1,30 @@
+{
+  "date": "2026-12-09",
+  "downloaded": [
+    {
+      "file": "MCP1792-DS20006229D.pdf",
+      "source": "https://ww1.microchip.com/downloads/en/DeviceDoc/MCP1792-Family-Data-Sheet-DS20006229D.pdf",
+      "sha256": "98464c4589491b9b0e386ee2fb100c57e8a1850a241d44af4f9ef0e44f1aca6e"
+    },
+    {
+      "file": "Microchip-EV34C35A.pdf",
+      "source": "https://ww1.microchip.com/downloads/aemDocuments/documents/MSLD/ProductDocuments/UserGuides/50003613A.pdf",
+      "sha256": "0997fdf63e00f640535f9ae7e881e31b3f2c7dc8644c35225ace7d10c4990aac"
+    },
+    {
+      "file": "C3216X7R1E106K160AB.pdf",
+      "source": "https://www.components-store.kr/datasheets/4f/C3216X7R1E106K160AB.pdf",
+      "sha256": "b9dc96f83ddad4aac800166ea46ecbf7b6aeca0eda749576dcc86d702e545940"
+    },
+    {
+      "file": "HALMET-canbus.kicad_sch",
+      "source": "https://raw.githubusercontent.com/hatlabs/HALMET-hardware/main/canbus.kicad_sch",
+      "sha256": "c8a248762433304d5ded9030915a551b1bf36cbacb3de776f0add724cc6bc465"
+    }
+  ],
+  "notes": [
+    "TDK local distributor sheet is2016; current official product and2020 sheet checked separately.",
+    "HALMET CAN sheet is not the SH-ESP32 design. No HALMET LDO claim.",
+    "SH-ESP32 and OBP60 sources remain archived under review-c11. Protection sources under review-c12."
+  ]
+}

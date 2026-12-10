@@ -1,0 +1,339 @@
+                         南京拓品微电子有限公司
+                        NanJing Top Power ASIC Corp.
+
+
+
+
+                 南京拓品微电子有限公司
+                 NanJing Top Power ASIC Corp.
+
+
+
+
+                       数据手册
+                      DATASHEET
+
+
+
+
+                        TP4054
+                      (400mA Linear
+                 Li-lon Battery Charger)
+
+
+
+
+www.toppwr.com                      1                  REV_2.1
+                                   南京拓品微电子有限公司
+                                  NanJing Top Power ASIC Corp.
+
+
+DESCRIPTION
+     The TP4054 is a complete linear charger for single cell lithium-ion batteries. Its
+SOT23-5 package and low external component count make the TP4054 ideally suited
+for portable applications. Furthermore, the TP4054 can work within USB and wall
+adapter.
+     Thermal feedback regulates the charge current to limit the die temperature during
+high power operation or high ambient temperature. The charge voltage can be divided
+4.2 V, and the charge current can be programmed externally with a single resistor. The
+TP4054 automatically terminates the charge cycle when the charge current drops to
+1/10th the programmed value after the final float voltage reaching.
+     When the input supply (wall adapter or USB supply) is removed, the TP4054
+automatically enters a low current state, dropping the battery drain current to less than
+2uA. The TP4054 can be put into shut down mode, reducing the supply current to 45uA.
+Other features include under voltage lockout, automatic recharge and one status pins to
+indicate charge termination.
+
+FEATURES
+• Maximize Charge Rate Without Risk
+  of Overheating                                    • Preset Charge Voltage with 1%
+• For Single Cell titanic acid Lithium-                Accuracy Automatic Recharge
+  Ion Batteries                                     • One Charge Status Output Pins
+• Trickle, constant-current and                     • C/10 Charge Termination
+  constant-voltage control                          • 45uA Supply Current in Shutdown
+• Charges Single Cell Li-Ion Batteries              • Available in 5-Lead SOT-23 Package
+  Directly from USB Port
+
+
+APPLICATIONS
+·Miniature lithium battery
+·Cellular phone、PAD、MP3 player
+
+
+
+
+www.toppwr.com                                2                                   REV_2.1
+                                           南京拓品微电子有限公司
+                                         NanJing Top Power ASIC Corp.
+
+
+TYPICAL APPLICATION
+
+                                                            R1      VIN=5V
+                                               CVIN
+                              RCH=1K
+                                               10uF
+
+
+
+
+                                           4
+                                      Vcc
+                                 1
+                                   CHRG
+                                                             3
+                                                      BAT
+                                 2
+                                     GND
+                                           PROG
+                                                5                      +
+
+                                       RPROG                CBAT
+                                       1.66K                10u F
+
+
+
+
+                        Figure 1 400mA Single Cell Li-lon Charger
+Note: Proposed R1 dissipation resistor, it can get a larger charge current, and also
+improve the reliability of the machine. Resistance is selected according to the actual
+situation (0 ~ 0.6Ω).
+Complete Charge Cycle (650mAh Battery)
+
+
+
+
+ABSOLUTE MAXIMUM RATINGS                               • Maximum Junction Temperature：150℃
+• VCC：-0.3V～8V                                         • Operating Ambient Temperature
+• PROG：-0.3V～VCC+0.3V                                      Range：-40℃～85℃
+• BAT：-0.3V～7V                                         • Storage Temperature Range：-65℃～
+• CHRG：-0.3V～10V                                         125℃
+• BAT Pin Current：800mA                                •Lead Temperature(Soldering, 10sec)：
+• PROG Pin Current：800uA                                 260℃
+
+
+
+www.toppwr.com                                  3                                 REV_2.1
+                                          南京拓品微电子有限公司
+                                        NanJing Top Power ASIC Corp.
+
+
+PACKAGE DESCRIPTION
+
+                 PROG            Vcc                          ORDER PART NUMBER
+                   5              4
+                       54bM                                     TP4054-42-SOT235
+
+
+                   1      2       3                               PART MARKING
+                 CHRG GND BAT
+
+                                                                       54bM→4.2V
+
+
+
+
+                                                   30mV of the BAT pin voltage, TP4054
+Pin Description
+                                                   enters low power sleep mode, dropping
+CHRG (Pin1): Open Drain Charge                     BAT pin’s current to less than 2uA.
+Status Output When the battery is being
+charged, the CHRG pin is pulled low by             PROG（Pin5）：Charge current setting,
+the internal switch to indicate that               charge current monitoring and
+charging is in progress; otherwise, the            shutdown pin
+CHRG pin is in a high-impedance state.               A precision of 1% of the resistance
+GND (Pin2): Ground Terminal                        RPROG between the pin and ground to set
+BAT (Pin3): Battery Connection Pin                 the charge current. When in constant
+This pin provides the charging current to          charge current mode, the voltage of the
+the battery and adjusts the final float            pin is maintained at 1V.The PROG pin
+voltage to 4.2V. An accurate internal              can also be used to turn off the charger.
+resistor divider for this pin sets the float       Setting the resistor to ground, a 2.5uA
+voltage, which in the shutdown mode, the           current internally pulls the PROG pin
+internal resistor divider is disconnected.         high. When the pin voltage reaches the
+Vcc (Pin4): Positive Input Supply                  shutdown threshold voltage 2.7V, the
+Voltage                                            charger enters shutdown mode, charging
+This pin supplies power to the internal            is stopped and the input supply current to
+circuit. Vcc varies from 4V to 8V and              45μA.Re-connecting RPROG to ground
+should be bypassed by at least one 10μF            will cause the charger to return to normal
+capacitor. When Vcc drops to within                operation.
+
+
+
+
+www.toppwr.com                                 4                                     REV_2.1
+                                                   南京拓品微电子有限公司
+                                                 NanJing Top Power ASIC Corp.
+
+
+       ELECTRICAL CHARACTERISTICS
+       The ● denotes specifications which apply over the full operating temperature range, otherwise
+       specifications are at TA=25℃，VCC=5V，unless otherwise noted.
+SYMBOL          PARAMETER                        CONDITIONS                                MIN     TYP    MAX     UNITS
+
+VCC             Input Supply Voltage                                                   ● 4.0       5      8.0     V
+                                                 Charge Mode, RPROG = 10K              ●           150    500     μA
+                                                 Standby        Mode       (Charge     ●           45     100     μA
+ICC             Input Supply Current             Terminated)    Shutdown        Mode   ●           45     100     μA
+                                                 (RPROG Not Connected, VCC <
+                                                 VBAT, or VCC < VUV)
+                Regulated   Output     (Float)   0 ℃ ≤ TA ≤ 85 ℃ ， IBAT=25mA,
+VFLOAL                                                                                     4.158   4.2    4.242   V
+                Voltage                          RPROG=10K
+IBAT                                             RPROG = 10K, Current Mode             ● 85        100    115     mA
+(Take     the                                    RPROG = 1.66K, Current Mode           ● 340       400    460     mA
+cut-off         BAT Pin Current                  Standby Mode, VBAT = 4.3V             ● 0         -2.5   -6      mA
+voltage         (Except that VBAT=4.0V)          Shutdown      Mode    (RPROG    Not               ±1     ±2      μA
+4.2V      for                                    Connected)                                        -1     -2      μA
+example)                                         Sleep Mode, VCC = 0V
+ITRIKL          Trickle Charge Current           VBAT<VTRIKL, RPROG=10K                ● 15        25     35      mA
+                VCC Undervoltage Lockout         From VCC Low to High                  ● 3.4       3.6    3.8     V
+VUV
+                Threshold
+                C/10 Termination Current         RPROG=10K                             ● 8         10     12      mA
+ITERM
+                Threshold                        RPROG=1.66K                           ● 30        40     50      mA
+VPROG           PROG Pin Voltage                 RPROG=10K，Current Mode                ● 0.9       1.0    1.1     V
+                CHRG Pin Output versr Low        ICHRG =5mA                                0.1     0.3    0.5     V
+VCHRG
+                Voltage
+
+
+
+
+       www.toppwr.com                                           5                                          REV_2.1
+                                       南京拓品微电子有限公司
+                                     NanJing Top Power ASIC Corp.
+
+                                                         determined according to the required charging
+OPERATION                                                current:
+TP4054 is a single lithium ion battery charger           Formula one :
+using constant current/constant voltage
+                                                                   1000         4      
+algorithm. It is capable of providing 400mA              RPROG =          1.2 − I BAT 
+                                                                    I BAT       3      
+charging current (with the help of a thermally
+designed PCB layout) and an internal P-                  (IBAT>0.15A)
+channel power MOSFET and thermal
+                                                                                   1000
+regulation circuit. No isolation diodes or               Formula two: RPROG =             (IBAT≤0.15A)
+                                                                                    I BAT
+external current detection resistors; Thus, the
+basic charger circuit requires only two external
+components. Not only that, the TP4054 can
+also get a working power supply from a USB
+                                                         Charge termination
+power supply.                                            The charging cycle is terminated when the
+                                                         charging current drops to 1/10 of the set value
+Normal charging cycle                                    after reaching the final floating charging
+A charging cycle begins when the Vcc pin                 voltage. This condition is detected by using an
+voltage rises above the UVLO threshold level             internal filter comparator to monitor the PROG
+and a 1% precision setting resistor is connected         pins. Charging is terminated when the PROG
+between the PROG pin and ground or when a                pin voltage drops below 100mV for more than
+battery is connected to the charger output. If the       tTERM. The charging current is locked off, and
+BAT pin level is lower than the trickle charging         the TP4054 enters the standby mode. At this
+threshold voltage, then the charger enters the           time, the input power current drops to 45μA.
+trickle charging mode. In this mode, the                 (Note: C/10 terminates in trickle charging and
+TP4054 provides about 15% of the set charging            heat limiting modes).
+current in order to raise the current voltage to a       When charging, the transient load on the BAT
+safe level for full current charging.                    pin will cause the PROG pin voltage to drop
+When the BAT pin voltage rises above the                 below 100mV temporarily between 1/10 of the
+trickle charging threshold voltage, the charger          DC charging current to the set value. The 1.8ms
+enters the constant current mode, which                  filter time (tTERM) on the termination
+provides a constant charging current to the              comparator ensures that transient loads of this
+battery. When the BAT pin voltage reaches the            nature do not cause premature termination of
+final floating charging voltage, TP4054 enters           the charging cycle. Once the average charging
+the constant voltage mode and the charging               current drops below 1/10 of the set value, the
+current begins to decrease. When the charging            TP4054 terminates the charging cycle and
+current drops to 1/10 of the set value, the              stops providing any current through the BAT
+charging cycle ends.                                     pin. In this state, all loads on the BAT pins must
+                                                         be powered by batteries.
+Charging current setting                                 In standby mode, TP4054 continuously
+The charging current is set by a resistor                monitors the BAT pin voltage. If the pin voltage
+connected between the PROG pin and the                   drops below the recharging voltage threshold
+ground. The setting resistor and charging                (VRECHRG), another charging cycle starts and
+current are calculated by the following formula,         supplies current to the battery again. When
+and the resistance value of the resistor is              manual restart of the charging cycle is
+
+
+www.toppwr.com                                       6                                            REV_2.1
+                                      南京拓品微电子有限公司
+                                    NanJing Top Power ASIC Corp.
+
+performed in standby mode, either the charger          charging cycle. During the recharging cycle,
+must be cancelled and then the input voltage           the CHRG pin output re-enters a strong pull-
+applied, or the charger must be turned off and         down state.
+restarted using the PROG pin..
+
+Charging status indicator
+
+(CHRG)
+The CHRG pin can provide an indication that
+the input voltage is higher than the
+undervoltage lockout threshold level. About
+20 μ The weak pull-down current of A
+indicates that sufficient voltage is applied to
+the VCC pin to start the charging cycle. When
+a discharged battery is connected to a charger,
+the constant current part of the charging cycle
+begins and the pin level is pulled to ground.
+The CHRG pin can absorb up to 10mA of
+current to drive an LED indicating that a
+charging cycle is in progress.As the battery
+approaches full charge, the charger enters the
+constant voltage part of the charging cycle,
+and the charging current begins to decrease.
+When the charging current drops to less than
+1/10 of the set current, the charging cycle ends
+and the forced pull is triggered by a 20 μ A is
+replaced by a dropdown, indicating that the
+charging cycle has ended. If the input voltage
+is removed or drops below the undervoltage
+lockout threshold, the pin becomes high
+impedance.
+
+
+Automatic restart
+Once the charging cycle is terminated, the
+TP4054 immediately employs a comparator
+with a filter time (tRECHARGE) to continuously
+monitor the voltage on the BAT pin. The
+charging cycle restarts when the battery voltage
+drops below the recharging voltage point,
+which roughly corresponds to 80 to 90 percent
+of the battery capacity. This ensures that the
+battery is maintained at (or near) a full charge
+and obviates the need to start a periodic
+
+
+www.toppwr.com                                     7                                       REV_2.1
+                          南京拓品微电子有限公司
+                        NanJing Top Power ASIC Corp.
+
+
+Packaging description
+
+
+
+
+www.toppwr.com                       8                 REV_2.1
+                                      南京拓品微电子有限公司
+                                    NanJing Top Power ASIC Corp.
+
+
+Other Typical Applications
+
+Traffic light control circuit
+
+
+
+
+NOTES: In normal charging state, the red light is on and the green light is off. After charging, the
+red light goes off and the green light comes on.
+When there is no battery connection, the green light is on and the red light flashes periodically,
+indicating standby mode.
+
+
+
+
+www.toppwr.com                                    9                                          REV_2.1
+
