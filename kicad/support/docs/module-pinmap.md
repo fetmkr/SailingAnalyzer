@@ -1,8 +1,8 @@
-# C31 모듈과 핀맵
+# C34 모듈과 핀맵
 
-2026-12-12 · [실장 기준](C31/README.md) · [전체 BOM 및 핀맵](C31/C31.xlsx)
+2026-12-13 · [실장 기준](C34/README.md) · [전체 PL](C34/C34.xlsx)
 
-회로 기준이다. 보드는 C31과 다르다. GPIO 번호와 RAK 물리 패드 번호를 구분한다. BNO_SDA와 BNO_SCL은 UART 선택 시 각각 ESP RX와 TX로 사용한다. GPIO22~25는 ESP32-S3에 없다. 외부에 노출되지 않은 핀은 기존 모듈 가이드 기준이다.
+C34 · A4 12장. 6장은 TPS63070과 TPL5010·TPS22918, 7장은 MCP6002 배터리 측정과 충전 감지다. GPIO9 DONE, GPIO39/40 UI와 J13, GPIO45 부저, GPIO2·21 직접 기상. U18·R58·R80·D18은 삭제했다. U15와 J13은 주 전원 +3V3을 공유한다. R114를 연결하면 DONE 펄스가 필요하다. 펌웨어 적용 전에는 R114를 열어 둔다. J1 외부 UART 사용 전 R108·R109를 모두 제거한다. Q6와 D13은 함께 실장하지 않는다.
 
 ## 주요 IC
 
@@ -10,7 +10,7 @@
 |---|---|---|---|---|---|
 | U1 | RAK3112-9-SM-NI | 실장 | 실장 | 실장 | 실장 |
 | U2 | BNO086 | 실장 | 실장 | 실장 | 실장 |
-| U3 | PAM8904EGPR | 비움 | 비움 | 비움 | 비움 |
+| U3 | PAM8904EGPR | 실장 | 실장 | 실장 | 실장 |
 | U4 | USBLC6-2SC6 | 실장 | 실장 | 실장 | 실장 |
 | U5 | MCP6002T-I/SN | 실장 | 실장 | 비움 | 비움 |
 | U7 | TP4054 | 실장 | 실장 | 비움 | 비움 |
@@ -21,15 +21,16 @@
 | U15 | TCA9535PWR | 실장 | 실장 | 실장 | 실장 |
 | U16 | ISO1044BD | 비움 | 비움 | 실장 | 실장 |
 | U17 | MCP1792T-5002H/DB | 비움 | 비움 | 실장 | 실장 |
-| U18 | TPS22919DCKR | 실장 | 실장 | 실장 | 실장 |
 | U20 | TMR 6-2411WI | 비움 | 비움 | 실장 | 실장 |
 | U21 | USBLC6-2SC6 | 실장 | 실장 | 실장 | 실장 |
 | U22 | TPS22948DCKR | 실장 | 실장 | 실장 | 실장 |
 | U23 | SN74LVC1G34DBVR | 실장 | 실장 | 실장 | 실장 |
-| U24 | SN74LVC2G66DCTR | 실장 | 실장 | 실장 | 실장 |
 | U25 | USBLC6-2SC6 | 비움 | 비움 | 비움 | 비움 |
+| U26 | TPL5010DDCR | 실장 | 실장 | 실장 | 실장 |
+| U27 | TPS22918DBVR | 실장 | 실장 | 실장 | 실장 |
+| U28 | SN74LVC1G34DBVR | 실장 | 실장 | 비움 | 비움 |
 
-## ESP32-S3 전체 GPIO
+## ESP32
 
 | GPIO | RAK 패드 | 회로 net | 방향 | 현재 용도 | 제약 |
 |---|---|---|---|---|---|
@@ -42,7 +43,7 @@
 | 6 | — | 모듈 내부 | 출력 | SX1262 SPI3 MOSI | 외부 배정 금지 |
 | 7 | — | 모듈 내부 | 출력 | SX1262 SPI3 NSS | 외부 배정 금지 |
 | 8 | — | 모듈 내부 | 출력 | SX1262 NRESET | 외부 배정 금지 |
-| 9 | 28 | UI_SDA | 양방향 OD | UI SDA | R48 상시 풀업 · U24 경유 J13 |
+| 9 | 28 | WDT_DONE | 출력 | TPL5010 DONE | 정상 실행 또는 절전 ULP에서 상승 에지 |
 | 10 | 30 | SD_MISO | 입력 | microSD SPI2 MISO | 기존 펌웨어 핀 유지 · GPIO matrix |
 | 11 | 31 | SD_MOSI | 출력 | microSD SPI2 MOSI | 기존 펌웨어 핀 유지 · GPIO matrix |
 | 12 | 32 | SD_CS_N | 출력 | microSD SPI2 CS | active-low · 기존 펌웨어 핀 유지 |
@@ -68,18 +69,18 @@
 | 36 | 9 (NC) | NC | — | 메모리 구성으로 사용 불가 | 패드에 GPIO 이름이 있어도 연결 금지 |
 | 37 | 10 (NC) | NC | — | 메모리 구성으로 사용 불가 | 패드에 GPIO 이름이 있어도 연결 금지 |
 | 38 | 11 | MCU_GPIO38 | 출력 | CAN TX 또는 화면 MOSI | R71=CAN / R73=화면. 둘 중 하나만 실장 |
-| 39 | 12 | BUZZ_PWM | 출력 | 부저 PWM | U3·BZ1 최초 시험 미실장 |
-| 40 | 13 | UI_SCL | 양방향 OD | UI SCL | R49 상시 풀업 · U24 경유 J13 |
+| 39 | 12 | UI_SDA | 양방향 OD | UI SDA | R48 · J13 및 U15 공유 |
+| 40 | 13 | UI_SCL | 양방향 OD | UI SCL | R49 · J13 및 U15 공유 |
 | 41 | 18 | HOST_PPS_3V3 | 입력 | GNSS PPS | U12.12 경유 · R75 미실장 |
 | 42 | 19 | MCU_GPIO42 | 선택 | CAN RX 입력 또는 화면 CS 출력 | R72=CAN / R74=화면. 둘 중 하나만 실장 |
-| 43 | 7 | MCU_TX | 출력 | GNSS TX | R105 → HOST_TX_3V3 → U12.11 · ROM 로그 주의 |
-| 44 | 6 | HOST_RX_3V3 | 입력 | GNSS RX | U12.13 → ESP RX44 · J1.4 외부 TX 금지 |
-| 45 | 23 | QWIIC_PWR_EN | 출력 | Qwiic 동시 제어 | 부팅 LOW · HIGH에서 U18 전원과 U24 데이터 연결 |
+| 43 | 7 | MCU_TX | 출력 | GNSS 또는 J1 TX | R105 → J1.3 · R108 경유 U12.11 |
+| 44 | 6 | MCU_RX | 입력 | GNSS 또는 J1 RX | R110 → J1.4 · 외부 TX 전 R108·109 제거 |
+| 45 | 23 | BUZZ_PWM | 출력 | 부저 PWM | 부팅 LOW 유지 · R10 100kΩ |
 | 46 | 25 | NC | 미사용 | 스트랩 핀 보존 | 부팅 조건 확인 없이 추가 배정 금지 |
 | 47 | — | 모듈 내부 | 입력 | SX1262 DIO1 | 외부 배정 금지 |
 | 48 | — | 모듈 내부 | 입력 | SX1262 BUSY | 외부 배정 금지 |
 
-## RAK3112 물리 패드 1–44
+## RAK 패드
 
 | 모듈 패드 | 제조사 신호 | 현재 연결 | 비고 |
 |---|---|---|---|
@@ -88,47 +89,47 @@
 | 3 | USB_D+ | MCU_DP | R104 → USB_DP |
 | 4 | GPIO33 / NC | NC | 16MB 메모리 구성에서 사용 불가 |
 | 5 | GPIO34 / NC | NC | 16MB 메모리 구성에서 사용 불가 |
-| 6 | GPIO44 | HOST_RX_3V3 | U12.13 → ESP RX44 · J1.4 외부 TX 금지 |
-| 7 | GPIO43 | MCU_TX | R105 → HOST_TX_3V3 → U12.11 · ROM 로그 주의 |
+| 6 | GPIO44 | MCU_RX | R110 → J1.4 · 외부 TX 전 R108·109 제거 |
+| 7 | GPIO43 | MCU_TX | R105 → J1.3 · R108 경유 U12.11 |
 | 8 | GPIO35 / NC | NC | 16MB 메모리 구성에서 사용 불가 |
 | 9 | GPIO36 / NC | NC | 16MB 메모리 구성에서 사용 불가 |
 | 10 | GPIO37 / NC | NC | 16MB 메모리 구성에서 사용 불가 |
 | 11 | GPIO38 | MCU_GPIO38 | CAN 또는 화면 SPI 선택 · R71/R72와 R73/R74 동시 실장 금지 |
-| 12 | GPIO39 | BUZZ_PWM | U3·BZ1 최초 시험 미실장 |
-| 13 | GPIO40 | UI_SCL | R49 상시 풀업 · U24 경유 J13 |
-| 14 | GND | GND |  |
+| 12 | GPIO39 | UI_SDA | R48 · J13 및 U15 공유 |
+| 13 | GPIO40 | UI_SCL | R49 · J13 및 U15 공유 |
+| 14 | GND | GND | — |
 | 15 | RF_WIFI | WIFI_RF | R70 → 내장 또는 R93 → J15 |
-| 16 | GND | GND |  |
+| 16 | GND | GND | — |
 | 17 | RESET | MCU_RESET_N | MCU reset · J1 패드6 |
 | 18 | GPIO41 | HOST_PPS_3V3 | U12.12 경유 · R75 미실장 |
 | 19 | GPIO42 | MCU_GPIO42 | CAN 또는 화면 SPI 선택 · R71/R72와 R73/R74 동시 실장 금지 |
 | 20 | VDD | +3V3 | 3.3V 시스템 전원 |
 | 21 | VDD | +3V3 | 3.3V 시스템 전원 |
-| 22 | GND | GND |  |
-| 23 | GPIO45 | QWIIC_PWR_EN | 부팅 LOW · HIGH에서 U18 전원과 U24 데이터 연결 |
-| 24 | GPIO0 | MCU_BOOT_N |  |
+| 22 | GND | GND | — |
+| 23 | GPIO45 | BUZZ_PWM | 부팅 LOW 유지 · R10 100kΩ |
+| 24 | GPIO0 | MCU_BOOT_N | — |
 | 25 | GPIO46 | NC | 스트랩 · 현재 미사용 |
 | 26 | GPIO1 | VBAT_ADC | MCP6002 A → GPIO1/ADC1_CH0 · 330k/100k, Vbat=4.3×Vadc · 경기정만 실장 |
 | 27 | GPIO2 | PANEL_BUTTON_N | 버튼1 RTC 입력 |
-| 28 | GPIO9 | UI_SDA | R48 상시 풀업 · U24 경유 J13 |
+| 28 | GPIO9 | WDT_DONE | 정상 실행 또는 절전 ULP에서 상승 에지 |
 | 29 | GPIO4 / NC | NC | 내부 ANT_SW · 외부 사용 금지 |
-| 30 | GPIO10 | SD_MISO |  |
-| 31 | GPIO11 | SD_MOSI |  |
-| 32 | GPIO12 | SD_CS_N |  |
-| 33 | GPIO13 | SD_SCK |  |
-| 34 | GPIO14 | BNO_INT_N |  |
-| 35 | GND | GND |  |
-| 36 | GND | GND |  |
+| 30 | GPIO10 | SD_MISO | — |
+| 31 | GPIO11 | SD_MOSI | — |
+| 32 | GPIO12 | SD_CS_N | — |
+| 33 | GPIO13 | SD_SCK | — |
+| 34 | GPIO14 | BNO_INT_N | — |
+| 35 | GND | GND | — |
+| 36 | GND | GND | — |
 | 37 | RF_LORA | LORA_RF | R69 → J16 선 또는 J10 U.FL 한 쪽만 |
-| 38 | GND | GND |  |
+| 38 | GND | GND | — |
 | 39 | GPIO18 | BNO_SCL | I²C R8 2.2kΩ · UART ESP TX18 → U2.19 RX |
 | 40 | GPIO17 | BNO_SDA | I²C R9 2.2kΩ · UART U2.20 TX → ESP RX17 |
 | 41 | GPIO21 | PANEL_BUTTON2_N | 버튼2 RTC 입력 |
-| 42 | GND | GND |  |
+| 42 | GND | GND | — |
 | 43 | NC | NC | 연결 금지 |
 | 44 | NC | NC | 연결 금지 |
 
-## TCA9535 확장 핀 전체
+## 확장 IO
 
 | 포트 | IC 핀 | 회로 net | 방향 | 기능 | 동작 |
 |---|---|---|---|---|---|
@@ -136,10 +137,10 @@
 | P01 | 5 | LED2_ON | 출력 | LED2 | 1=켜짐, 0=꺼짐 |
 | P02 | 6 | LED3_ON | 출력 | LED3 | 1=켜짐, 0=꺼짐 |
 | P03 | 7 | LED4_ON | 출력 | LED4 | 1=켜짐, 0=꺼짐 |
-| P04 | 8 | CHRG_N | 입력 전용 | TP4054 충전 중 LOW | 경기정 R60 · 코치 R106 풀다운, 무시 |
+| P04 | 8 | CHRG_N | 입력 전용 | TP4054 충전 중 LOW | 경기정 U28 출력 · 코치 R106 풀다운, 무시 |
 | P05 | 9 | CHG_IN_OK | 입력 | 충전 입력 유무 | 경기정 U5B · 코치 R82 풀다운, 무시 |
-| P06 | 10 | BUZZ_EN1 | 출력 | 부저 EN1 | 초기0 · 기존 풀다운 |
-| P07 | 11 | BUZZ_EN2 | 출력 | 부저 EN2 | 초기0 · 기존 풀다운 |
+| P06 | 10 | BUZZ_EN1 | 출력 | 부저 EN1 | 초기 0 · R11 10kΩ 풀다운 |
+| P07 | 11 | BUZZ_EN2 | 출력 | 부저 EN2 | 초기 0 · R12 10kΩ 풀다운 |
 | P10 | 13 | HOST_RESET_HIGH | 출력 | GNSS reset 제어 | 초기0 · 기존 풀다운 |
 | P11 | 14 | BNO_RST_N | 출력 | BNO086 RESET_N | 초기1 · 기존10k 풀업 |
 | P12 | 15 | DISP_DC | 출력 | 화면 DC | 10k 풀다운 · latch0 설정 후 출력 전환 |
@@ -148,3 +149,74 @@
 | P15 | 18 | UI_SPARE_P15 | 입력(예비) | 예비 포트 | R57 10k 풀다운 유지 · J12 연결 없음 |
 | P16 | 19 | UI_SPARE_P16 | 입력 | 예비 | R83 10k 풀다운 |
 | P17 | 20 | UI_SPARE_P17 | 입력 | 예비 | R84 10k 풀다운 |
+
+## 커넥터
+
+| 참조 | 핀 | 회로망 | 용도 |
+|---|---|---|---|
+| J1 | 1 | +3V3 | 3.3V 관측 전용 |
+| J1 | 2 | GND | 공통 접지 |
+| J1 | 3 | SVC_TX | 어댑터 RX · R105 |
+| J1 | 4 | SVC_RX | 어댑터 TX · R108·109 제거 후 |
+| J1 | 5 | /MCU_BOOT_N | 부트 선택 |
+| J1 | 6 | /MCU_RESET_N | 리셋 |
+| J2 | A1 | GND | GCT USB4105-GF-A-120 · USB 2.0 |
+| J2 | A4 | VBUS_5V | GCT USB4105-GF-A-120 · USB 2.0 |
+| J2 | A5 | Net-(J2-CC1) | GCT USB4105-GF-A-120 · USB 2.0 |
+| J2 | A6 | USB_DP | GCT USB4105-GF-A-120 · USB 2.0 |
+| J2 | A7 | USB_DM | GCT USB4105-GF-A-120 · USB 2.0 |
+| J2 | A8 | NC | GCT USB4105-GF-A-120 · USB 2.0 |
+| J2 | A9 | VBUS_5V | GCT USB4105-GF-A-120 · USB 2.0 |
+| J2 | B1 | GND | GCT USB4105-GF-A-120 · USB 2.0 |
+| J2 | B4 | VBUS_5V | GCT USB4105-GF-A-120 · USB 2.0 |
+| J2 | B5 | Net-(J2-CC2) | GCT USB4105-GF-A-120 · USB 2.0 |
+| J2 | B6 | USB_DP | GCT USB4105-GF-A-120 · USB 2.0 |
+| J2 | B7 | USB_DM | GCT USB4105-GF-A-120 · USB 2.0 |
+| J2 | B8 | NC | GCT USB4105-GF-A-120 · USB 2.0 |
+| J2 | B9 | VBUS_5V | GCT USB4105-GF-A-120 · USB 2.0 |
+| J2 | SH | GND | GCT USB4105-GF-A-120 · USB 2.0 |
+| J2 | A12 | GND | GCT USB4105-GF-A-120 · USB 2.0 |
+| J2 | B12 | GND | GCT USB4105-GF-A-120 · USB 2.0 |
+| J3 | 1 | BUTTON_CABLE | 버튼 1 · GPIO2 |
+| J3 | 2 | GND | 버튼 1 · GPIO2 |
+| J4 | 1 | BUTTON2_CABLE | 버튼 2 · GPIO21 |
+| J4 | 2 | GND | 버튼 2 · GPIO21 |
+| J5 | 1 | VBAT | 경기정 JST PH 2.0mm · 1번 VBAT |
+| J5 | 2 | GND | 경기정 JST PH 2.0mm · 1번 VBAT |
+| J6 | 1 | SOLAR_5V | 경기정 Qi / solar / 5V · 안정화 5V만 |
+| J6 | 2 | GND | 경기정 Qi / solar / 5V · 안정화 5V만 |
+| J8 | 1 | N2K_SHIELD | 코치 NMEA 2000 · 절연 경계 유지 |
+| J8 | 2 | N2K_NET_S | 코치 NMEA 2000 · 절연 경계 유지 |
+| J8 | 3 | N2K_GND | 코치 NMEA 2000 · 절연 경계 유지 |
+| J8 | 4 | N2K_CANH | 코치 NMEA 2000 · 절연 경계 유지 |
+| J8 | 5 | N2K_CANL | 코치 NMEA 2000 · 절연 경계 유지 |
+| J9 | 1 | SD_DAT2 | microSD SPI2 |
+| J9 | 2 | SD_CS_N | microSD SPI2 |
+| J9 | 3 | SD_MOSI | microSD SPI2 |
+| J9 | 4 | +3V3 | microSD SPI2 |
+| J9 | 5 | SD_SCK | microSD SPI2 |
+| J9 | 6 | GND | microSD SPI2 |
+| J9 | 7 | SD_MISO | microSD SPI2 |
+| J9 | 8 | SD_DAT1 | microSD SPI2 |
+| J9 | 9 | NC | microSD SPI2 |
+| J9 | 10 | NC | microSD SPI2 |
+| J9 | SH | GND | microSD SPI2 |
+| J10 | 1 | LORA_RF_ANT | LoRa U.FL · J16과 안테나 하나만 |
+| J10 | 2 | GND | LoRa U.FL · J16과 안테나 하나만 |
+| J12 | 1 | DISP_3V3 | 테스트 패드 · R73~76 기본 미실장 |
+| J12 | 2 | GND | 테스트 패드 · R73~76 기본 미실장 |
+| J12 | 3 | PPS_MON | 테스트 패드 · R73~76 기본 미실장 |
+| J12 | 4 | DISP_MOSI | 테스트 패드 · R73~76 기본 미실장 |
+| J12 | 5 | DISP_CS | 테스트 패드 · R73~76 기본 미실장 |
+| J12 | 6 | DISP_DC | 테스트 패드 · R73~76 기본 미실장 |
+| J12 | 7 | DISP_RST_N | 테스트 패드 · R73~76 기본 미실장 |
+| J12 | 8 | DISP_BUSY | 테스트 패드 · R73~76 기본 미실장 |
+| J13 | 1 | GND | J13 주 전원 공유 · 외부 급전 금지 |
+| J13 | 2 | +3V3 | J13 주 전원 공유 · 외부 급전 금지 |
+| J13 | 3 | UI_SDA | J13 주 전원 공유 · 외부 급전 금지 |
+| J13 | 4 | UI_SCL | J13 주 전원 공유 · 외부 급전 금지 |
+| J14 | 1 | GNSS_RF_EXTERNAL | 외장 GNSS · R43 제거 및 R81 실장 |
+| J14 | 2 | GND | 외장 GNSS · R43 제거 및 R81 실장 |
+| J15 | 1 | Net-(J15-RF) | 외장 Wi-Fi · R70 제거 및 R93 실장 |
+| J15 | 2 | GND | 외장 Wi-Fi · R70 제거 및 R93 실장 |
+| J16 | 1 | LORA_RF_ANT | LoRa 선 안테나 패드 |

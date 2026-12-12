@@ -1,12 +1,12 @@
 {
   "title": "경기정·코치보트 모듈 연결도",
-  "date": "2026-12-12",
+  "date": "2026-12-13",
   "figjam_url": "https://www.figma.com/board/L1UA6BUivirEkTdgzNfmHh/",
-  "figjam_status": "C31 local only. Remote FigJam not updated.",
+  "figjam_status": "C34 local only",
   "project": "sailing_device_main",
-  "pcb": "Unchanged routing draft, incompatible with C31.",
+  "pcb": "250 footprints. Parity 0. Unrouted 313. Not for fabrication.",
   "current": {
-    "GNSS": "SE868SYD160T001000 + U12 SN74AXC4T245PWR, R39 R40 5.1k, R105 0R",
+    "GNSS": "SE868SYD160T001000 + U12 SN74AXC4T245PWR, R39 R40 5.1k, R105 499R CTS TP10 R107 100k DNP.",
     "IMU": "U2 GPIO17 SDA / ESP RX, GPIO18 SCL / ESP TX. I2C R8 R9 R97 R99 or UART-SHTP R98. Keep R4.",
     "USB": "GCT USB4105-GF-A-120, R103/R104 0R, U21",
     "removed": [
@@ -15,37 +15,43 @@
       "R37",
       "R38",
       "C34",
-      "TP3"
+      "TP3",
+      "U24",
+      "C80",
+      "U18",
+      "R58",
+      "R80",
+      "D18"
     ],
     "off_board": "LoRa on left case wall; 18650 bottom; Qi coil/receiver in separate case space below PCB",
     "Qi_input": "regulated 5V/GND to J6; Qi OR solar, one source at a time",
-    "GPIO": "Buttons GPIO2/21 directly, GNSS UART43/44 PPS41, BNO17/18 INT14, UI9/40, SD10–13, USB19/20. GPIO45 U18 power and U24 data. Firmware port pending.",
+    "GPIO": "UI39/40, GPIO9 WDT_DONE, GPIO45 BUZZ_PWM, buttons 2/21 EXT1, GNSS 43/44 PPS41, BNO17/18 INT14, SD10–13, USB19/20. Firmware port pending.",
     "external_RF": "J14 R81 only after removing R43. R94 for board bias only.",
-    "buzzer": "U3 BZ1 deferred pending EP13.",
-    "CAN_isolation": "Coach ISO1044BD MCP1792T-5002H/DB TMR 6-2411WI D13 R71 R72. No Q6.",
+    "buzzer": "Fit U3 BZ1 R10-R12 C12-C15. GND pin 5 and EP13. Differential BZ1.",
+    "CAN_isolation": "Coach D7 ESD2CANFD24DBZR to N2K_GND. ISO1044BD MCP1792 TMR6 D13. No Q6.",
     "connector_direction": "Seven side-entry J2/J3/J4/J5/J6/J8/J13 + microSD J9 face bottom (+Y); J14 vertical; J1 and J12 are surface pads.",
-    "Qwiic": "UI +3V3 permanent R48 R49. GPIO45 controls U18 power and U24 signals. U25 DNP.",
-    "J1": "J1.3 GNSS host TX after R105. J1.4 probe only.",
+    "Qwiic": "J13 and U15 share +3V3 and UI39/40. No external power.",
+    "J1": "3.3V UART only. Remove R108 and R109 for service. R105/R110 499R.",
     "eink": "Deferred. J12 pads remain; no assigned SPI SCK in C15.",
     "J12": "Eight surface test pads F(57,58)mm; pin3 PPS_MON via R75 DNP, not SPI SCK. E-ink deferred.",
-    "debug_OLED": "SparkFun LCD-23453, 1.3in 128x64, directly via J13 Qwiic, SDA9/SCL40; BNO17/18 separate.",
+    "debug_OLED": "SparkFun LCD-23453, 1.3in 128x64, directly via J13 Qwiic, SDA39/SCL40; BNO17/18 separate.",
     "battery": "Protected18650; J5.1=VBAT/J5.2=GND; MCP6002A ADC retained",
     "power": "NMEA protection → TMR6-2411WI isolated5V → D13 → SYS_RAW. USB D8/Qi D9 → VEXT_CHG → D10 → SYS_RAW. Coach omits battery/TP4054/Q6. MCP1792T-5002H/DB powers CAN bus side.",
     "charging_temperature": "User deferred modification; TP4054 circuit unchanged.",
-    "BLE_WiFi": "R70 fitted onboard or R93 to J15. J15 fitted.",
+    "BLE_WiFi": "Pad 15 to R70 onboard AE2 or R93 J15 only.",
     "LoRa": "J16 wire or J10 U.FL, one antenna only",
-    "charge_status": "Race P04 CHRG_N P05 CHG_IN_OK. Coach R106 R82 hold LOW.",
-    "EN": "Race 330k / 100k. Coach 10k open. R101 power save."
+    "charge_status": "Race U28 to P04, Q7/Q8 to U5B then P05. Coach R106/R82 LOW.",
+    "EN": "Race 330k/100k with C81 100nF. Coach 10k only.",
+    "watchdog": "Sheet 6. U8 3V3_AON to U26, U27. R114 to U27 ON. Sheet 7 MCP6002."
   },
   "verification": [
-    "KiCad 10.0.8, 719 pins, 4 variant BOM exports. See ../C31/checks.json."
+    "See ../C34/checks.json and ../C34/drc.json"
   ],
   "layout_node": "56-222",
   "unresolved": [
-    "U3 EP13",
-    "PCB synchronization",
-    "Firmware UART and Qwiic recovery tests",
-    "Thermal, charging, RF and power tests"
+    "Routing",
+    "Shared bus fault testing",
+    "Audio and hardware testing"
   ],
   "source_files": [
     "power-flow.mmd",
@@ -192,9 +198,9 @@
     }
   },
   "source_sha256": {
-    "power-flow.mmd": "12bbfd3841f2cebfff3ef3c137de14e5c4c9eefa145bc6316f9109c57784ee7b",
-    "module-connections.mmd": "d367e03fd8e16e6975c932110c101f52a902abe59b4a336fb5b8e57cc02a4598",
-    "minimal-connections.mmd": "90da5cbd8d98e53575fb8c0a09f19c74e7a3ee5ef628b08a1c63ab8f1e8ced81"
+    "power-flow.mmd": "a08cdef22ea8a270a69c8a49d5fd4f80de9fac008017e4415ae6c94ba242112d",
+    "module-connections.mmd": "c2ba3748ccca1208dda9dfc97a4375e9a207cbe7e03eb31d58835becf872e244",
+    "minimal-connections.mmd": "09efc7c33ce04ce273fb2f10676bd038c3a9c4254109496e4b2559fb6caebe27"
   },
   "figjam_issue": "C8 image upload blocked by Chrome extension file URL access; native picker fallback interrupted by user activity. Deliverable tab marking rejected by automatic approval review; no retry or workaround.",
   "review_c9": {
@@ -214,5 +220,5 @@
     ],
     "placement": "user sketch: upper BLE/BNO/GNSS, lower power/CAN/SD/buzzer"
   },
-  "revision": "C31"
+  "revision": "C34"
 }

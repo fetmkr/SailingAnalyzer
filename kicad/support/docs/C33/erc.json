@@ -1,0 +1,86 @@
+{
+    "$schema": "https://schemas.kicad.org/erc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-12-12T20:59:57",
+    "ignored_checks": [
+        {
+            "description": "Global label only appears once in the schematic",
+            "key": "single_global_label"
+        },
+        {
+            "description": "Four connection points are joined together",
+            "key": "four_way_junction"
+        },
+        {
+            "description": "SPICE model issue",
+            "key": "simulation_model_issue"
+        },
+        {
+            "description": "Assigned footprint doesn't match footprint filters",
+            "key": "footprint_filter"
+        }
+    ],
+    "included_severities": [
+        "error",
+        "warning"
+    ],
+    "kicad_version": "10.0.8",
+    "sheets": [
+        {
+            "path": "/",
+            "uuid_path": "/a729c322-5241-53ff-80d6-d15cfefef77e",
+            "violations": []
+        },
+        {
+            "path": "/IMU/",
+            "uuid_path": "/a729c322-5241-53ff-80d6-d15cfefef77e/ee05139f-9262-5a0a-8767-8aac292acec5",
+            "violations": []
+        },
+        {
+            "path": "/Buttons and LEDs/",
+            "uuid_path": "/a729c322-5241-53ff-80d6-d15cfefef77e/3c1a2d71-61d6-547c-a4b0-a9eddc12347c",
+            "violations": []
+        },
+        {
+            "path": "/Audio/",
+            "uuid_path": "/a729c322-5241-53ff-80d6-d15cfefef77e/10fe92bd-bd5a-5691-a5c4-b6f6fc4bfde9",
+            "violations": []
+        },
+        {
+            "path": "/Battery and charging/",
+            "uuid_path": "/a729c322-5241-53ff-80d6-d15cfefef77e/e8c0bb6f-580c-5e93-8551-c940c560bf03",
+            "violations": []
+        },
+        {
+            "path": "/3V3 and battery ADC/",
+            "uuid_path": "/a729c322-5241-53ff-80d6-d15cfefef77e/7b46934a-7be7-58a6-95ca-e13156d5fddf",
+            "violations": []
+        },
+        {
+            "path": "/Display and Qwiic/",
+            "uuid_path": "/a729c322-5241-53ff-80d6-d15cfefef77e/7e429810-6781-5c62-8070-7509dc18cb98",
+            "violations": []
+        },
+        {
+            "path": "/NMEA2000 CAN/",
+            "uuid_path": "/a729c322-5241-53ff-80d6-d15cfefef77e/55e16511-8e26-5eaf-bc2b-7106c31f9893",
+            "violations": []
+        },
+        {
+            "path": "/USB and RF options/",
+            "uuid_path": "/a729c322-5241-53ff-80d6-d15cfefef77e/aad08cf2-4585-5cbf-899f-ff0621f4d4c0",
+            "violations": []
+        },
+        {
+            "path": "/GNSS receiver/",
+            "uuid_path": "/a729c322-5241-53ff-80d6-d15cfefef77e/8115381e-37b1-5c48-8434-4f57ace7b035",
+            "violations": []
+        },
+        {
+            "path": "/GNSS IO 1.8V/",
+            "uuid_path": "/a729c322-5241-53ff-80d6-d15cfefef77e/cecb93d3-d627-5afe-837a-e2d78480abba",
+            "violations": []
+        }
+    ],
+    "source": "sailing_device_main.kicad_sch"
+}

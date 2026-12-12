@@ -1,17 +1,19 @@
-# C31 커넥터와 패드
+# C34 커넥터와 패드
 
-[실장 기준](C31/README.md) · [전체 핀맵](module-pinmap.md)
+[실장 기준](C34/README.md) · [전체 핀맵](module-pinmap.md)
 
-회로 핀 기준이다. 보드 외형과 방향은 이전 배치이며 J2는 GCT로 다시 맞춰야 한다. 커넥터 실제 극성을 측정한다.
+회로 핀 기준이다. J2는 GCT USB4105이며 외곽선에 맞춘 배치 초안이다. 커넥터 실제 극성을 측정한다.
+
+J1 정비 시 전원을 끄고 R108과 R109를 모두 제거한 뒤 3.3V UART를 연결한다. J13은 U15와 주 전원 및 GPIO39/40을 공유한다.
 
 | 참조 | 핀 | 회로망 | 용도 |
 |---|---|---|---|
-| J1 | 1 | +3V3 | 내부 정비 패드 · 핀4 외부 TX 금지 |
-| J1 | 2 | GND | 내부 정비 패드 · 핀4 외부 TX 금지 |
-| J1 | 3 | HOST_TX_3V3 | 내부 정비 패드 · 핀4 외부 TX 금지 |
-| J1 | 4 | HOST_RX_3V3 | 내부 정비 패드 · 핀4 외부 TX 금지 |
-| J1 | 5 | MCU_BOOT_N | 내부 정비 패드 · 핀4 외부 TX 금지 |
-| J1 | 6 | MCU_RESET_N | 내부 정비 패드 · 핀4 외부 TX 금지 |
+| J1 | 1 | +3V3 | 3.3V 관측 전용 |
+| J1 | 2 | GND | 공통 접지 |
+| J1 | 3 | SVC_TX | 어댑터 RX · R105 |
+| J1 | 4 | SVC_RX | 어댑터 TX · R108·109 제거 후 |
+| J1 | 5 | /MCU_BOOT_N | 부트 선택 |
+| J1 | 6 | /MCU_RESET_N | 리셋 |
 | J2 | A1 | GND | GCT USB4105-GF-A-120 · USB 2.0 |
 | J2 | A4 | VBUS_5V | GCT USB4105-GF-A-120 · USB 2.0 |
 | J2 | A5 | Net-(J2-CC1) | GCT USB4105-GF-A-120 · USB 2.0 |
@@ -63,10 +65,10 @@
 | J12 | 6 | DISP_DC | 테스트 패드 · R73~76 기본 미실장 |
 | J12 | 7 | DISP_RST_N | 테스트 패드 · R73~76 기본 미실장 |
 | J12 | 8 | DISP_BUSY | 테스트 패드 · R73~76 기본 미실장 |
-| J13 | 1 | GND | 3.3V Qwiic · GPIO45 HIGH에서 연결 |
-| J13 | 2 | QWIIC_3V3 | 3.3V Qwiic · GPIO45 HIGH에서 연결 |
-| J13 | 3 | QWIIC_SDA | 3.3V Qwiic · GPIO45 HIGH에서 연결 |
-| J13 | 4 | QWIIC_SCL | 3.3V Qwiic · GPIO45 HIGH에서 연결 |
+| J13 | 1 | GND | J13 주 전원 공유 · 외부 급전 금지 |
+| J13 | 2 | +3V3 | J13 주 전원 공유 · 외부 급전 금지 |
+| J13 | 3 | UI_SDA | J13 주 전원 공유 · 외부 급전 금지 |
+| J13 | 4 | UI_SCL | J13 주 전원 공유 · 외부 급전 금지 |
 | J14 | 1 | GNSS_RF_EXTERNAL | 외장 GNSS · R43 제거 및 R81 실장 |
 | J14 | 2 | GND | 외장 GNSS · R43 제거 및 R81 실장 |
 | J15 | 1 | Net-(J15-RF) | 외장 Wi-Fi · R70 제거 및 R93 실장 |
