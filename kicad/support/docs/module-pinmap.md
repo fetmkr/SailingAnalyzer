@@ -1,5 +1,11 @@
 # 경기정·코치보트 모듈 목록과 ESP32 전체 핀맵
 
+**2026-12-10 C23 최신:** U1=RAK3112-9-SM-NI 확정. 패드15→R70→Wi-Fi/BLE 칩 안테나, 패드37→R69→J10 LoRa U.FL. R93/J15는 외부 Wi-Fi 선택 DNP. MHF4 케이블 제거. 실제 회로·PCB·라이브러리·PDF·PL·핀맵·주문표 반영. 221개 회로부품/215개 PCB풋프린트, 11장 A4. 아래 MHF형/NC/재고 근거는 과거 이력이다. [C23 연결·검증·남은 배선](rak-ni-c23.md).
+
+
+**2026-12-10 C22 현재:** J2=GCT USB4105-GF-A USB-C(실물), CC1/2 각5.1k. U5A 배터리 ADC 유지, U5B CHG_IN_OK→U15 P05(pin9), TP4054 CHRG_N→P04(pin8); P04 입력전용/R60 VEXT_CHG 풀업. VBAT_PROT→VBAT. GNSS LNA_EN→1.8V 버퍼→전류제한3.3V→RF초크→J14 바이어스티는 기본미실장. 100×62mm/4층,209풋프린트,223회로부품/11장A4. J2/J5/J1/U21 이동과치수추가,배선초안. 경기정35/코치5대. 자세한검증·구매·한계는 [C22 기록](usb-bias-sense-c22.md). 아래날짜별기록은이전이력이다.
+
+
 **2026-12-09 C15 최신 — 버튼 ESP32 직결:** 사용자 승인으로 **버튼1 GPIO2(RAK27), 버튼2 GPIO21(RAK41), GNSS PPS GPIO41(RAK18)**로 변경했다. J3/J4의 기존 ESD·1k/100nF·10k 풀업은 유지하고 U15 INT는 NC로 분리했다. R60을 P04 풀다운으로 재사용, R82/R83/R84를 P05/P16/P17 10k 풀다운으로 추가했다. J12.3은 R75 기본DNP를 통한 PPS 관측용이며 GPIO41의 화면 SCK 예약은 해제했다. USB19/20 개발·GNSS UART43/44는 유지한다. 회로198개/PCB183개,100×62mm·4층·무배선,11장A4/C15. **배터리 온도 방식은 미정이며 TP4054 유지, Qwiic 추가 보호 확대는 보류, 기존 시험기 펌웨어와 엑셀·PL·FigJam·기존 연결도는 변경하지 않았다.** 상세: [변경·검증·미완료](review-c15.md). 아래 날짜별 기록은 이전 판본의 이력이다.
 
 **2026-12-09 C14 최신 — 잔여 검토·내일 PCB 작업 준비:** 사용자 TMR6W 결정으로 **U20=TMR 6-2411WI 확정**. 내부 USB J2에 U21 USBLC6-2SC6와 C70 100nF/50V/0603을 추가했다. 기존193개 연결·PCB178개 위치/패드 보존, 현재 회로195개/PCB180개·100×62mm·4층·무배선·11장A4다. 제조사 랜드 내부에만0.15mm 간격 규칙을 적용해 기존DRC22건 해소; 기타DRC0/미배선418, ERC는 PAM EP13 미확인1건 유지. 핀맵의 옛 CAN전원/GPIO45/TCA4307 표기, LED 초기화 설명과 커넥터 좌표를 현 CAD로 정정했다. **오늘 배선하지 않으며12월10일 PCB 작업을 진행한다. 엑셀·PL·FigJam·기존 연결도 보류 유지**(86파일 동일). 안테나 정확한 품번/keepout·LED 패키지·부저 EP13·최종 열/서지/충전 헤드룸은 남아 있다. 아래 날짜별 기록은 해당 판본의 이력이다. [검토·변경·남은 항목](review-c14.md).
@@ -38,26 +44,26 @@
 
 **C6 · 2026-12-08:** J1 GH6을 여섯 신호 그대로 내부 정비 패드로 교체했다. 패드1=3V3,2=GND,3=TX43,4=RX44,5=BOOT_N,6=RESET_N. J2 USB와 나머지 커넥터·GPIO는 동일하다. [치수·BOM 제외·프로젝트 예외](j1-service-pads.md).
 
-**단일 PCB:** GNSS/RF/1.8V/변환 포함 메인 한 프로젝트. J7/J15 삭제. C3 PCB100×50mm, BNO086은 상단 BLE/GNSS 사이 (50,10)mm. GPIO·전기 연결 유지. [통합 배치 기록](unified-board.md).
+**단일 PCB:** GNSS/RF/1.8V/변환 포함 메인 한 프로젝트. J7 삭제. 옛 도터 커넥터 J15는 삭제했고 현재 J15 번호는 외부 Wi-Fi U.FL로 재사용한다. C3 PCB100×50mm, BNO086은 상단 BLE/GNSS 사이 (50,10)mm. GPIO·전기 연결 유지. [통합 배치 기록](unified-board.md).
 
 **2026-12-08 전원:** TP4054 + RAK19007 전환 회로 반영. [제조사 대조·한계](tp4054-rak19007.md). J6=Qi 안정화5V 또는 솔라 GH2, NTC 제거; 통합 PCB에 배치, Qi 수신부/코일/배터리는 외부 하부. GPIO 배정은 유지.
 
 **2026-12-08 선택 회로 반영:** UI SDA9 복원, CAN/화면 0Ω 선택, Qwiic 전원·버스 분리, 외부 GNSS RF 옵션이 실제 회로에 추가됐다. PCB 배치는 반영했고 펌웨어 적용·실물 검증은 후속이다. [실장 선택표·커넥터](expansion-selection.md).
 
-2026-12-08 현재 KiCad 통합 회로 기준. **RAK3112 MHF4형 / ESP32-S3 / 16MB Flash / 8MB PSRAM** 작업 기준이다(사용자 2026-12-07: “일단 mhf4 로 생각하자”). RAK 또는 Seeed 모듈을 쓴다는 결정은 유지하며, Seeed에 이 핀맵을 그대로 적용하지 않는다. 아래 방향은 ESP32 기준이다. **GPIO 번호와 RAK 모듈 물리 패드 번호는 서로 다르다.**
+2026-12-10 C23 통합 회로 기준. **RAK3112-9-SM-NI / ESP32-S3 / 16MB Flash / 8MB PSRAM** 확정이다. 아래 방향은 ESP32 기준이다. **GPIO 번호와 RAK 모듈 물리 패드 번호는 서로 다르다.**
 
-**현재 연결:** GNSS UART1은 기존 시험기의 TX43/RX44를 유지한다. BNO086은 전용 I²C0 SDA17/SCL18와 INT14, SD는 기존 SPI2 MISO10/MOSI11/CS12/SCK13, LoRa는 내부 SPI3다. UI는 별도 I²C1 SCL40/SDA9, 콘솔은 USB19/20이다. GPIO1/ADC1_CH0은 MCP6002 A 배터리 버퍼 입력이며 330k/100k 분압으로 Vbat=4.3×Vadc다. B채널은 R22로 입력을 정의한 예비 버퍼와 TP2까지만 연결하고 GPIO9는 UI SDA로 복원했다. SD 논리 카드 접점과10k 풀업을 회로에 추가했으며 물리 소켓은 Hirose DM3D-SF로 반영했으며 전원 차단부는 후속 설계다. 버스 번호는 새 PCB 펌웨어 적용 계약이며 실제 보드에 배포한 상태는 아니다.
+**현재 연결:** GNSS UART1은 기존 시험기의 TX43/RX44를 유지한다. BNO086은 전용 I²C0 SDA17/SCL18와 INT14, SD는 기존 SPI2 MISO10/MOSI11/CS12/SCK13, LoRa는 내부 SPI3다. UI는 별도 I²C1 SCL40/SDA9, 콘솔은 USB19/20이다. GPIO1/ADC1_CH0은 MCP6002 A 배터리 버퍼 입력이며 330k/100k 분압으로 Vbat=4.3×Vadc다. B채널은 충전 입력 감지 CHG_IN_OK→U15 P05/TP2이며 GPIO9는 UI SDA다. SD 논리 카드 접점과10k 풀업을 회로에 추가했으며 물리 소켓은 Hirose DM3D-SF로 반영했으며 전원 차단부는 후속 설계다. 버스 번호는 새 PCB 펌웨어 적용 계약이며 실제 보드에 배포한 상태는 아니다.
 
 ## 모델별 실장 구성
 
-**C15 현재 실장 구분:** 경기정은 보호18650·TP4054·Q6·배터리 측정을 사용하고 NMEA 전원/CAN부를 미실장한다. 코치보트는 NMEA 전원/CAN부를 사용하고 배터리·U7·Q6·충전부를 미실장한다. 한 PCB의 두 구성이다. 구매용 실장 BOM/엑셀은 갱신 보류 중이다.
+**C15 현재 실장 구분:** 경기정은 보호18650·TP4054·Q6·배터리 측정을 사용하고 NMEA 전원/CAN부를 미실장한다. 코치보트는 NMEA 전원/CAN부를 사용하고 배터리·U7·Q6·충전부를 미실장한다. 한 PCB의 두 구성이다. 구매용 실장 BOM/엑셀은 C23 기준이다.
 
 | 기능 블록 | 경기정형 | 코치보트형 | 상태/조건 |
 |---|---|---|---|
 | MCU/GNSS/IMU/SD/UI/부저 | 실장 | 실장 | 기존 핀 유지 |
 | TPS63070 / GNSS LDO | 실장 | 실장 | 공통3.3V / GNSS1.8V |
 | 보호18650 / TP4054 / Q6 / Qi / 배터리 측정 | 실장 | 미실장 | 보드 BQ29700 제거, 보호는 팩 내부 |
-| NMEA 커넥터 / CAN / 입력 보호 / MCP1792 | 미실장 | 실장 | CAN GPIO38/42, 버스측 N2K_GND |
+| NMEA 커넥터 / CAN / 입력 보호 / TPS7B6950 | 미실장 | 실장 | CAN GPIO38/42, 버스측 N2K_GND |
 | TMR6-2411WI / D13 | 미실장 | 실장 | 절연5V→SYS_RAW→TPS63070, 충전 입력과 분리 |
 | 내부 USB J2 / U21 ESD | 공통 | 공통 | 개발·복구용. D8/D10으로 시스템 공급 |
 
@@ -65,11 +71,11 @@ NMEA와 USB는 쇼트키 OR이며 NMEA 우선순위를 지정하지 않는다. �
 
 ## 모듈과 주요 부품
 
-현재 회로 원본은 [netlist](../reports/main-netlist.xml)와 [11장 A4 PDF](../preview/main-circuits.pdf)다. 기존 CSV BOM/엑셀/PL은 갱신 보류되어 C15와 일치하지 않는다. 아래 수량은 해당 모델에 실장할 때의 수량이며, “확정”과 “회로 제안”은 별개다.
+현재 회로 원본은 [netlist](../reports/main-netlist.xml)와 [11장 A4 PDF](../preview/main-circuits.pdf)다. CSV BOM/엑셀/PL은 C23으로 동기화했다. 아래 수량은 해당 모델에 실장할 때의 수량이며, “확정”과 “회로 제안”은 별개다.
 
 | 역할 | 부품/모듈 | 수량 | 참조번호 | 선정 상태 |
 |---|---|---|---|---|
-| MCU·LoRa·Wi-Fi·BLE | RAK3112 MHF4형 | 1 | U1 | MHF4형을 현재 작업 기준으로 채택. 정확한 주문 품번은 미정 |
+| MCU·LoRa·Wi-Fi·BLE | RAK3112-9-SM-NI | 1 | U1 | 사용자 확정. No MHF, RF 패드15/37 연결 |
 | GNSS | Telit SE868SY-D / SE868SYD160T001000 | 1 | U10 | 기본 수신기 확정; 표준1.8V형, 기존 UART1 TX43/RX44 유지 |
 | GNSS 안테나 | L1/L5 칩 안테나 · 품번 미정 | 1 | AE1 | 방식 확정; PCB에는 영역만 예약, 제조사 정합/keepout 후속; 기존 패치 라이브러리 보존 |
 | IMU | BNO086 칩 | 1 | U2 | 직접 실장; 전용 I²C0 SDA17/SCL18,400kHz/0x4A,INT14 |
@@ -79,8 +85,8 @@ NMEA와 USB는 쇼트키 OR이며 NMEA 우선순위를 지정하지 않는다. �
 | GPIO 확장 | TCA9535PWR | 1 | U15 | 현재 회로 제안; I²C1 0x20 |
 | 버튼 | IP68 외장 패널형, 순간동작 NO | 2 | J3 / J4 | 개수·형태·인터럽트 요구 확정; 상세 MPN 미선정 |
 | LED | 단색 독립 on/off | 4 | D1–D4 | 방식·개수 확정; 색상·패키지·MPN 미선정 |
-| NMEA2000 CAN | ISO1042DWVR | 1 | U16 | 코치보트형만 실장; IC는 회로 제안; ESP32 내장 TWAI |
-| CAN 버스측5V | MCP1792T-5002H/DB | 1 | U17 | 55V입력/5V100mA LDO, 코치보트 CAN측 전용; 방열 조건 C13 참고 |
+| NMEA2000 CAN | ISO1050DUBR | 1 | U16 | 코치보트형만 실장; 사용자 확정 C21; ESP32 내장 TWAI |
+| CAN 버스측5V | TPS7B6950QDCYRQ1 | 1 | U17 | 40V입력/5V150mA LDO, 코치보트 CAN측 전용; ±3% 전체조건, 방열 조건 C21 참고 |
 | NMEA 본체 절연5V | TMR 6-2411WI | 1 | U20 | 사용자6W확정.9–36V→5V/1.2A; D13→SYS_RAW |
 | 배터리 | 18650 리튬이온 1S1P | 1 | BT1 / J5 | PCB 밖 하부, 경기정만; J5 JST-PH S2B-PH-SM4-TB(LF)(SN), 케이블 PHR-2; 셀 모델·용량 미선정 |
 | 충전 / 배터리 전환 | TP4054-42-SOT235 + RAK19007 방식 | 1세트 | U7 / D9·D11·D12 / Q6 | 경기정용.2.7kΩ 약298mA. D8/D10 USB 경로는 코치보트도 유지 |
@@ -90,7 +96,7 @@ NMEA와 USB는 쇼트키 OR이며 NMEA 우선순위를 지정하지 않는다. �
 | GNSS 레벨 변환 | SN74AXC1T45DCKR | 3 | U12–U14 | UART TX/RX와 PPS; 고정 방향 |
 | 내부 USB 서비스 | JST GH4 고정 극성 | 1 | J2 | 1=5V,2=D-,3=D+,4=GND; U21 ESD 추가, 내부용 비방수 커넥터 |
 | 버튼/USB ESD | USBLC6-2SC6 | 2 | U4 / U21 | U4=버튼2개, U21=USB D+/D−; C70 VBUS 디커플링 |
-| CAN 보호 | STPS2H100A + SMBJ26CA-E3/52 + PESD1CAN,215 | 각1 | D5–D7 / F1 | F1=3403.0168.24 T1.6A.10–18V 정상 목표, 서지 시험 별도 |
+| CAN 보호 | STPS2H100A + SMBJ26CA-E3/52 + SM712.TCT | 각1 | D5–D7 / F1 | F1=3403.0168.24 T1.6A.10–18V 정상 목표, 서지 시험 별도 |
 | 로컬 기록 저장 | microSD 카드 + 소켓 | 1세트 | J9 | SPI2 전용 연결 및 풀업 반영; Hirose DM3D-SF 소켓/풋프린트 반영; 전원 차단부 미정 |
 | 배터리 ADC 버퍼 | MCP6002T-I/SN | 1 | U5 | MCP6002 사용자 선정; SOIC8은 설계 선택. A→GPIO1, B예비→TP2; 3.3V, 경기정만 실장 |
 | 테스트 확장 | PCB 표면 패드2×4 / 2.54mm | 구매0 | J12 | 기존8개 연결 보존; R73–R76 기본 미실장 |
@@ -155,7 +161,7 @@ LoRa SX1262와 Wi-Fi/BLE는 RAK3112 내부 기능이다. 별도 LoRa 모듈이�
 
 ## RAK3112 물리 패드 1–44
 
-전원·접지·RF·RESET·NC를 포함한다. MHF4형 기준으로 패드15·37은 NC다. LoRa·Wi-Fi/BLE 안테나는 모듈의 MHF4 커넥터에 연결한다. CAD 풋프린트가 회전돼 있어도 패드 번호는 유지한다. 임의의 좌우 배치도 대신 번호와 신호 대응을 사용한다.
+전원·접지·RF·RESET·NC를 포함한다. NI형 패드15는 WIFI_RF, 패드37은 LORA_RF에 연결한다. CAD 풋프린트가 회전돼 있어도 패드 번호는 유지한다. 임의의 좌우 배치도 대신 번호와 신호 대응을 사용한다.
 
 | 모듈 패드 | 제조사 신호 | 현재 연결 | 비고 |
 |---|---|---|---|
@@ -173,7 +179,7 @@ LoRa SX1262와 Wi-Fi/BLE는 RAK3112 내부 기능이다. 별도 LoRa 모듈이�
 | 12 | GPIO39 | BUZZ_PWM |  |
 | 13 | GPIO40 | UI_SCL |  |
 | 14 | GND | GND |  |
-| 15 | RF_WIFI / NC | 미연결 | MHF4형: 외부 RF 패드 연결 금지 |
+| 15 | RF_WIFI | WIFI_RF | R70→내장 칩 / R93→J15 외부 옵션(DNP) |
 | 16 | GND | GND |  |
 | 17 | RESET | MCU_RESET_N | MCU reset; J1 패드6 |
 | 18 | GPIO41 | HOST_PPS_3V3 | GNSS PPS 입력 |
@@ -195,7 +201,7 @@ LoRa SX1262와 Wi-Fi/BLE는 RAK3112 내부 기능이다. 별도 LoRa 모듈이�
 | 34 | GPIO14 | BNO_INT_N |  |
 | 35 | GND | GND |  |
 | 36 | GND | GND |  |
-| 37 | RF_LORA / NC | 미연결 | MHF4형: 외부 RF 패드 연결 금지 |
+| 37 | RF_LORA | LORA_RF | R69→J10 LoRa U.FL |
 | 38 | GND | GND |  |
 | 39 | GPIO18 | BNO_SCL |  |
 | 40 | GPIO17 | BNO_SDA |  |

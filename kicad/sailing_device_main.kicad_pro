@@ -243,7 +243,7 @@
       "internal_id": "",
       "mfg": "",
       "mpn": "",
-      "sch_revision": ""
+      "sch_revision": "C27"
     },
     "layer_pairs": [],
     "layer_presets": [],
@@ -662,7 +662,7 @@
       {
         "filename": "sailing_device_main.kicad_sch",
         "name": "sailing_device_main",
-        "uuid": "00000000-0000-0000-0000-000000000000"
+        "uuid": "a729c322-5241-53ff-80d6-d15cfefef77e"
       }
     ],
     "used_designators": "",

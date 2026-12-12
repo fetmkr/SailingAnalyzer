@@ -1,17 +1,16 @@
 {
   "title": "경기정·코치보트 모듈 연결도",
-  "date": "2026-12-09",
+  "date": "2026-12-10",
   "figjam_url": "https://www.figma.com/board/L1UA6BUivirEkTdgzNfmHh/",
-  "figjam_status": "C15 detailed/minimal/native connections and layout image updated; reload verified",
+  "figjam_status": "Last live verification C15. C21 updates are local only; FigJam web original not updated.",
   "project": "sailing_device_main",
-  "pcb": "100×62mm C15 temporary, 4 layers, 183 footprints, no tracks/vias/copper fills",
+  "pcb": "100x62mm / 4 layers / 215 footprints; routing draft,255 unconnected",
   "current": {
-    "GNSS": "SE868SY-D + 1.8V LDO + translators on main PCB; chip antenna MPN TBD",
+    "GNSS": "SE868SY-D with 1.8V LDO/translators; Taoglas GGBLA.125.A chip antenna, C16 placement, final RF matching pending",
     "IMU": "BNO086 (50,10)mm between upper BLE/Wi-Fi and GNSS; reverse side x40–60/y0–22mm clear",
-    "USB": "J2 internal fixed-polarity service connector. OCVPB21/pogo removed.",
+    "USB": "J2 USB4105-GF-A USB-C; CC1/2 5.1k; D-/D+19/20; front +1mm",
     "removed": [
       "J7",
-      "J15",
       "U9",
       "R37",
       "R38",
@@ -21,18 +20,21 @@
     "off_board": "LoRa on left case wall; 18650 bottom; Qi coil/receiver in separate case space below PCB",
     "Qi_input": "regulated 5V/GND to J6; Qi OR solar, one source at a time",
     "GPIO": "Buttons GPIO2/21 directly, GNSS UART43/44 PPS41, BNO17/18 INT14, UI9/40, SD10–13, USB19/20. GPIO45 direct Qwiic power. Firmware port pending.",
-    "external_RF": "J14/R81 retained; active antenna bias not implemented",
+    "external_RF": "J14 GNSS external antenna, 3.3V/100mA bias tee via U10 LNA_EN/U23/U22/L5; default DNP",
     "buzzer": "PT-2040PQ courtyard center (85,48)mm; lower right",
-    "CAN_isolation": "Left-side NMEA power/CAN placement; functional isolation boundary and final manufacturing/thermal verification remain in CAD.",
+    "CAN_isolation": "C21 ISO1050DUBR with TPS7B6950QDCYRQ1 CAN-side5V and SM712.TCT; left-side NMEA. U16(22,42.7)mm, D7(13.8,47)mm. TMR6W maintained; local rerouting and thermal/surge validation pending.",
     "connector_direction": "Seven side-entry J2/J3/J4/J5/J6/J8/J13 + microSD J9 face bottom (+Y); J14 vertical; J1 and J12 are surface pads.",
     "Qwiic": "J13 B(74.5,58), SH4. GPIO45→TPS22919. SDA9/SCL40 shared with U15; UI pullups are switched; buttons independent, other UI not fault-isolated.",
-    "J1": "Six service pads B(51,58)mm; GNSS UART shared observation, USB for development; no purchased connector.",
+    "J1": "Six service pads B(38,49.4)mm; UART43/44 shared GNSS observation",
     "eink": "Deferred. J12 pads remain; no assigned SPI SCK in C15.",
     "J12": "Eight surface test pads F(57,58)mm; pin3 PPS_MON via R75 DNP, not SPI SCK. E-ink deferred.",
     "debug_OLED": "SparkFun LCD-23453, 1.3in 128x64, directly via J13 Qwiic, SDA9/SCL40; BNO17/18 separate.",
-    "battery": "KC-certified protected 18650 pack; J5.1=VBAT_PROT, J5.2=GND; board BQ29700 block removed",
-    "power": "NMEA protection → TMR6-2411WI isolated5V → D13 → SYS_RAW. USB D8/Qi D9 → VEXT_CHG → D10 → SYS_RAW. Coach omits battery/TP4054/Q6. MCP1792 powers CAN bus side.",
-    "charging_temperature": "User deferred modification; TP4054 circuit unchanged."
+    "battery": "Protected18650; J5.1=VBAT/J5.2=GND; MCP6002A ADC retained",
+    "power": "NMEA protection → TMR6-2411WI isolated5V → D13 → SYS_RAW. USB D8/Qi D9 → VEXT_CHG → D10 → SYS_RAW. Coach omits battery/TP4054/Q6. TPS7B6950 powers CAN bus side.",
+    "charging_temperature": "User deferred modification; TP4054 circuit unchanged.",
+    "BLE_WiFi": "RAK3112-9-SM-NI pad15→R70→C74/L3/L4→AE2; R93/J15 external option DNP, no MHF cable",
+    "LoRa": "RAK3112-9-SM-NI pad37→R69→J10 U.FL; C57/C58 DNP tuning",
+    "charge_status": "MCP6002B CHG_IN_OK→U15 P05, TP4054 CHRG_N→P04 input only"
   },
   "verification": [
     "Edited existing detailed/minimal diagrams and replaced old layout diagram with unified PCB layout.",
@@ -44,11 +46,13 @@
     "2026-12-08 C6: local J1 service-pad layout updated, 1221 independent checks PASS. FigJam remote update pending.",
     "2026-12-08 C6: existing FigJam layout selected and Replace image attempted. File chooser upload did not complete; tool continuation expired. Remote C6 replacement/save could not be verified.",
     "2026-12-09 C8: edited and visually verified existing detailed status3-325 and minimal UI8-185; no new diagram section created.",
-    "2026-12-09 C15: existing detailed/minimal diagrams edited in place. Button→TCA connector removed and old INT connector reassigned Button→MCU GPIO2/21. Added NMEA protection→TMR6→SYS_RAW/D13 branch and corresponding minimal branch. Updated LED HIGH, PPS41, CAN LDO/protection, TP4054 hold, statuses and OLED/test pads. Replaced image node56-222 via native file picker and Resize to fit. Reloaded board; all nonempty text lines persisted, current image and all three existing sections verified visually. No new diagram section created."
+    "2026-12-09 C15: existing detailed/minimal diagrams edited in place. Button→TCA connector removed and old INT connector reassigned Button→MCU GPIO2/21. Added NMEA protection→TMR6→SYS_RAW/D13 branch and corresponding minimal branch. Updated LED HIGH, PPS41, CAN LDO/protection, TP4054 hold, statuses and OLED/test pads. Replaced image node56-222 via native file picker and Resize to fit. Reloaded board; all nonempty text lines persisted, current image and all three existing sections verified visually. No new diagram section created.",
+    "2026-12-10 C21: local CAN parts/power diagrams updated; no live FigJam edit. CAD 170-net logical equivalence checked with U16 TX/RX pin-number swap.",
+    "2026-12-10 C23 local CAD/diagrams updated; remote FigJam NOT updated."
   ],
   "layout_node": "56-222",
   "unresolved": [
-    "Chip antenna MPN/keepout/matching",
+    "Final enclosure RF matching/antenna validation",
     "PAM8904E EP13",
     "Active external antenna bias",
     "Qi receiver/coil MPN, case fit, RF/heading/thermal verification",
@@ -222,5 +226,6 @@
       62
     ],
     "placement": "user sketch: upper BLE/BNO/GNSS, lower power/CAN/SD/buzzer"
-  }
+  },
+  "revision": "C23"
 }

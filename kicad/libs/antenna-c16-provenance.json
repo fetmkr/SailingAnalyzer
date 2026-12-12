@@ -1,0 +1,17 @@
+{
+  "date": "2026-12-10",
+  "manufacturer_sources": {
+    "Taoglas_GGBLA.125.A_RevN.pdf": "443de6fa2b59baf1311ba6b2b1ba29a34795ce1790999c5c7ca548d25dbf8812",
+    "Diodes_PAM8904E_DS41667_Rev4-2.pdf": "1317d1ff68b3e6729e519a5afb4d7698818ee6fc8759fd6a16ec65a80236e050",
+    "Johanson_2450AT18B0100001E_Rev5.pdf": "732b9d2a047e19bd9625fd5dbe794b4946bc26cb06b3b3b449550a6d14dc163a"
+  },
+  "nominal_body_models": "Two generated simple envelopes; no fabricated terminals. L_0402 upstream KiCad generic model.",
+  "KLC_exceptions": [
+    "S4.6 visible NC per user",
+    "S6.2 project MPN field",
+    "F6.3 manufacturer rectangular lands and copper-only RF extensions",
+    "F9.3 project-relative models"
+  ],
+  "RF_validation": "Unrouted and untuned; manufacturer reference values only",
+  "preserved_libraries": "All pre-existing symbols and footprints; two antenna symbols and three footprints added."
+}

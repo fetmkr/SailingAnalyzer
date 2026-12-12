@@ -1,6 +1,6 @@
 # 버튼·LED·Qwiic·CAN 현재 회로 · C15 · 2026-12-09
 
-현재 기준은 `sailing_device_main`의 C15 netlist다. 버튼2개, 단색LED4개, TCA9535, ISO1042, Qwiic 전원 리셋을 포함한다. **기존 시험기 펌웨어는 수정하지 않았다.** 아래 초기화 절차는 새 PCB용 구현 계약이다. 이전 버전의 회로/부품/검증 기록은 [수정 전 문서](../reports/review-c14/before/docs/kicad/support/docs/ui-can.md)에 보존했다. 현재 검증과 미완료 항목은 [C15](review-c14.md), 전원 계산과 공개 사례는 [C13](review-c13.md)을 따른다.
+현재 기준은 `sailing_device_main`의 C21 netlist다. 버튼2개, 단색LED4개, TCA9535, ISO1050, Qwiic 전원 리셋을 포함한다. **기존 시험기 펌웨어는 수정하지 않았다.** 아래 초기화 절차는 새 PCB용 구현 계약이다. 이전 버전의 회로/부품/검증 기록은 [수정 전 문서](../reports/review-c14/before/docs/kicad/support/docs/ui-can.md)에 보존했다. 현재 검증과 미완료 항목은 [C15](review-c14.md), 전원 계산과 공개 사례는 [C13](review-c13.md)을 따른다.
 
 ## 버튼 인터럽트와 저전력 깨우기
 
@@ -61,17 +61,17 @@ UI와 Qwiic은 데이터선/풀업을 공유하므로 **전원OFF 중에는 TCA9
 
 ## CAN 전원과 필수 주변회로
 
-ESP32-S3 내장TWAI로 Classical CAN250kbit/s를 사용한다. ISO1042 논리측은+3V3/GND, 버스측은N2K_5V/N2K_GND다. 두 접지는 연결하지 않는다.
+ESP32-S3 내장TWAI로 Classical CAN250kbit/s를 사용한다. ISO1050 논리측은+3V3/GND, 버스측은N2K_5V/N2K_GND다. 두 접지는 연결하지 않는다. U16 핀3 TXD←GPIO38, 핀2 RXD→GPIO42. 버스측 허용4.75–5.25V에 대해 U17의 전체 조건 오차4.85–5.15V가 들어온다.
 
 - 입력 목표: 명목12V, 커넥터10–18V. F1 SCHURTER3403.0168.24 T1.6A → D5 STPS2H100A. D6 SMBJ26CA는F1 뒤/D5 앞에서N2K_GND로 연결한다.
-- CAN 버스측: **U17 MCP1792T-5002H/DB**,5V/100mA LDO. C53/C67 10µF50V1210, C54 10µF25V1206. 탭4/핀2는N2K_GND 방열 구리에 연결한다. 기존RECOM/L2는 제거했다.
+- CAN 버스측: **U17 TPS7B6950QDCYRQ1**,5V/150mA LDO. C53/C67 10µF50V1210, C54 10µF25V1206. 탭4/핀2는N2K_GND 방열 구리에 연결한다. 기존RECOM/L2는 제거했다.
 - 본체측: **U20 TMR 6-2411WI,6W 사용자 확정**. N2K전원→절연5V→D13→SYS_RAW→TPS63070→3.3V. USB는D8/D10으로SYS_RAW에OR하며 NMEA는TP4054를 통과하지 않는다.
 - 코치보트는배터리·TP4054·Q6·충전부미실장. NMEA가 들어온 상태에서배터리/Q6를 추가한 혼합구성으로 쓰지 않는다.
-- D7 PESD1CAN 데이터선보호와 R61/C51 실드 연결을 유지한다. R62 120Ω 종단은 기본미실장이다.
+- D7 SM712.TCT 데이터선보호를 사용한다. R61은 CAN_TX 풀업, C51은 논리측 3.3V 바이패스다. R62 120Ω 종단은 기본미실장이다.
 
-열/서지 설계조건·각 전압 한계는 [C13 계산](review-c13.md)을 따른다. U17의 최대 정상조건 발열 예산1.01W, 국부Ta≤60°C/유효θJA≤79°C/W는 미배선 상태에서 실현됐다고 주장할 수 없다. 내일NMEA 구획에 방열면을 설계하고 최종 케이스에서 검증한다.
+현재 열/서지 조건은 [C21 검토](can-iso1050-c21.md)를 따른다. C13은 이전 부품 이력이다. U17의 최대 정상조건 발열 예산0.97W, 국부Ta≤60°C/유효θJA≤79°C/W는 미배선 상태에서 실현됐다고 주장할 수 없다. 최종 케이스에서 온도 상승과 과도 응답을 검증한다.
 
-공개 사례의 역할은 구분한다. [OpenBoat Keypad](https://open-boat-projects.org/en/obpkeypad-6-1/)는SN65HVD230 모듈 사례, [Hat SH-ESP32 회로](https://docs.hatlabs.fi/sh-esp32/revisions/assets/SH-ESP32-2.0.3-schema.pdf)는 별도 디지털절연/버스측전원 사례, [Timo NMEA2000](https://ttlappalainen.github.io/NMEA2000/page_h_w_set_up.html)은 절연 본체급전 구조의 참고다. 이들을 정확히 같은TMR/MCP1792를 채택한 사례로 표시하지 않는다.
+공개 사례의 역할은 구분한다. [OpenBoat Keypad](https://open-boat-projects.org/en/obpkeypad-6-1/)는SN65HVD230 모듈 사례, [Hat SH-ESP32 회로](https://docs.hatlabs.fi/sh-esp32/revisions/assets/SH-ESP32-2.0.3-schema.pdf)는 별도 디지털절연/버스측전원 사례, [Timo NMEA2000](https://ttlappalainen.github.io/NMEA2000/page_h_w_set_up.html)은 절연 본체급전 구조의 참고다. 이들을 정확히 같은TMR/TPS7B6950를 채택한 사례로 표시하지 않는다.
 
 ## 1.8V와 3.3V 변환
 

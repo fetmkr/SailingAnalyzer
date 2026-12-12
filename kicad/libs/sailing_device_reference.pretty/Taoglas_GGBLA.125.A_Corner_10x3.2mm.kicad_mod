@@ -1,0 +1,23 @@
+(
+footprint
+"Taoglas_GGBLA.125.A_Corner_10x3.2mm"
+(version 20241229)
+(generator "pcbnew")
+(layer "F.Cu")
+(descr "Manufacturer nominal land, RF reference geometry and project-relative body model; https://www.taoglas.com/datasheets/GGBLA.125.A.pdf")
+(tags "antenna RF")
+(attr smd)
+(property "Reference" "REF**" (at 0 -3) (layer "F.SilkS") (effects (font (size 1 1) (thickness 0.15))))
+(property "Value" "Taoglas_GGBLA.125.A_Corner_10x3.2mm" (at 0 4) (layer "F.Fab") (effects (font (size 1 1) (thickness 0.15))))
+(fp_rect (start -5.0 -1.6) (end 5.0 1.6) (stroke (width 0.1) (type default)) (fill none) (layer "F.Fab"))
+(fp_text user "${REFERENCE}" (at 0 0) (layer "F.Fab") (effects (font (size 0.7 0.7) (thickness 0.1))))
+(pad "1" smd rect (at 0 0) (size 6.1 2.9) (layers "F.Cu" "F.Paste" "F.Mask") (solder_mask_margin 0.1))
+(pad "2" smd rect (at -4.625 0) (size 1.35 2.9) (layers "F.Cu" "F.Paste" "F.Mask") (solder_mask_margin 0.1))
+(pad "3" smd rect (at 4.625 0) (size 1.35 2.9) (layers "F.Cu" "F.Paste" "F.Mask") (solder_mask_margin 0.1))
+(pad "1" smd custom (at 1.2 0) (size 0.01 0.01) (layers "F.Cu") (options (clearance outline) (anchor rect)) (primitives (gr_poly (pts (xy -0.650000 0.000000) (xy 0.650000 0.000000) (xy 0.650000 8.500000) (xy -0.650000 8.500000)) (width 0) (fill yes))))
+(pad "2" smd custom (at -4.8 -0.95) (size 0.01 0.01) (layers "F.Cu") (options (clearance outline) (anchor rect)) (primitives (gr_poly (pts (xy -1.500000 -0.500000) (xy 0.175000 -0.500000) (xy 0.175000 0.500000) (xy -1.500000 0.500000)) (width 0) (fill yes))))
+(pad "3" smd custom (at 4.8 -0.95) (size 0.01 0.01) (layers "F.Cu") (options (clearance outline) (anchor rect)) (primitives (gr_poly (pts (xy -0.175000 -0.500000) (xy 2.200000 -0.500000) (xy 2.200000 -0.500000) (xy 2.330734 -0.494292) (xy 2.460472 -0.477212) (xy 2.588229 -0.448889) (xy 2.713030 -0.409539) (xy 2.833927 -0.359462) (xy 2.950000 -0.299038) (xy 3.060365 -0.228728) (xy 3.164181 -0.149067) (xy 3.260660 -0.060660) (xy 3.349067 0.035819) (xy 3.428728 0.139635) (xy 3.499038 0.250000) (xy 3.559462 0.366073) (xy 3.609539 0.486970) (xy 3.648889 0.611771) (xy 3.677212 0.739528) (xy 3.694292 0.869266) (xy 3.700000 1.000000) (xy 3.700000 8.950000) (xy 2.700000 8.950000) (xy 2.700000 1.000000) (xy 2.700000 1.000000) (xy 2.698097 0.956422) (xy 2.692404 0.913176) (xy 2.682963 0.870590) (xy 2.669846 0.828990) (xy 2.653154 0.788691) (xy 2.633013 0.750000) (xy 2.609576 0.713212) (xy 2.583022 0.678606) (xy 2.553553 0.646447) (xy 2.521394 0.616978) (xy 2.486788 0.590424) (xy 2.450000 0.566987) (xy 2.411309 0.546846) (xy 2.371010 0.530154) (xy 2.329410 0.517037) (xy 2.286824 0.507596) (xy 2.243578 0.501903) (xy 2.200000 0.500000) (xy -0.175000 0.500000)) (width 0) (fill yes))))
+(fp_rect (start -6.55 -1.85) (end 8.75 8.75) (stroke (width 0.05) (type default)) (fill none) (layer "F.CrtYd"))
+(model "${KIPRJMOD}/libs/3dmodels/sailing_device_reference.3dshapes/Taoglas_GGBLA.125.A_Corner_10x3.2mm.step" (offset (xyz 0 0 0)) (scale (xyz 1 1 1)) (rotate (xyz 0 0 0)))
+(fp_line (start -3 1.9) (end 3 1.9) (stroke (width 0.12) (type default)) (layer "F.SilkS"))
+)

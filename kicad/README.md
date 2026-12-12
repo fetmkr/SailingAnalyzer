@@ -1,4 +1,33 @@
+**2026-12-10 C27 최신:** J2=HRO TYPE-C-31-M-12 / C165948 사용자 교체 확정. 전용 프로젝트 심볼·제조사2020-12-08 랜드·단순 외형STEP·회로 캐시·PCB·PDF·회로BOM 및 기존 웹 구매목록 반영. JLC 즉시 실장188338개 확인,40대 재고 실장으로 프리오더/직접구매 대상에서 제외. USB 전기 연결·위치·1mm 돌출 유지, 새DRC오류0(기존미배선258/ERC1). 구GCT품번은 과거이력이며 현재 구매하지 않는다. [상세](support/docs/usb-hro-c27.md).
+
+**2026-12-10 C26 최신:** 수동 RF 튜닝/선택18개를0603으로 통일(LoRa C57/R69/C58 포함). GQM High-Q C0G·Coilcraft0603DC와 제조사 랜드 적용. 회로 연결/명목값/기본 OPEN 선택 유지. 실제 CAD·PDF·구매HTML/JSON·기존5 XLSX·2 CSV 동기화. 새 RF9품번 JLC 재조회, L2/C74는 프리오더 또는 직접 실장 미선택. DRC오류0·경고32·기존미배선258·기존ERC1. 최종 RF 정합은 실측 전이다. 아래 C25 및 이전0402 기록은 이력이다. [상세](support/docs/rf0603-c26.md).
+
 # 경기정 단말기 KiCad
+
+**2026-12-10 C25 최신:** LoRa는 J16 선 납땜 패드 기본, J10 U.FL은 실장된 대안. 두 안테나 동시 연결 금지. C57/R69/C58 π 정합 자리 유지(값 미검증·0402). 프리오더 품목의 JLC 실장/직접 납땜은 사용자 선택 전이며 조달 HTML에서 선택 가능. 224회로/218PCB·11장A4, DRC오류0·기존ERC1·배선초안. [상세](support/docs/lora-wire-c25.md).
+
+**2026-12-10 C24 최신:** U.FL J14/J15 및 U22/U23/L5/C76–C79는40대 전부 실장. 경기정 기본은 칩 GNSS R43·WiFi R70 실장, 외부 R81/R93 OPEN. R94 OPEN+R95 100k로 바이어스 기본OFF. 외부 사용 시 선택 링크 변경. 값 미정 RF shunt 패드는 임의 실장하지 않음. 회로223/PCB217·A4 11장, DRC오류0·미배선258·기존ERC EP13 1건. [구현·구매·검증](support/docs/rf-population-c24.md).
+
+**2026-12-10 C23 최신:** U1=RAK3112-9-SM-NI 확정. 패드15→R70→Wi-Fi/BLE 칩 안테나, 패드37→R69→J10 LoRa U.FL. R93/J15는 외부 Wi-Fi 선택 DNP. MHF4 케이블 제거. 실제 회로·PCB·라이브러리·PDF·PL·핀맵·주문표 반영. 221개 회로부품/215개 PCB풋프린트, 11장 A4. 아래 MHF형/NC/재고 근거는 과거 이력이다. [C23 연결·검증·남은 배선](support/docs/rak-ni-c23.md).
+
+
+**2026-12-10 C22 현재:** J2=GCT USB4105-GF-A USB-C(실물), CC1/2 각5.1k. U5A 배터리 ADC 유지, U5B CHG_IN_OK→U15 P05(pin9), TP4054 CHRG_N→P04(pin8); P04 입력전용/R60 VEXT_CHG 풀업. VBAT_PROT→VBAT. GNSS LNA_EN→1.8V 버퍼→전류제한3.3V→RF초크→J14 바이어스티는 기본미실장. 100×62mm/4층,209풋프린트,223회로부품/11장A4. J2/J5/J1/U21 이동과치수추가,배선초안. 경기정35/코치5대. 자세한검증·구매·한계는 [C22 기록](support/docs/usb-bias-sense-c22.md). 아래날짜별기록은이전이력이다.
+
+
+**2026-12-10 C21a 필드 위치 수정:** U16 부품 번호·모델명을 심볼 바로 위로 옮기고 ISO1050 라이브러리 기본 위치와 회로 내 캐시를 함께 수정했다. 1.27mm 글꼴·그리드 유지. 미러된 심볼은 라이브러리 좌표뿐 아니라 실제 인스턴스의 Reference/Value 위치도 최종 PDF 확대 화면으로 검토한다. 170개 연결망과 PCB는 유지, 11장 A4 PDF 재출력. 검증: `support/reports/can-fields-c21a/verification.json`.
+
+
+**2026-12-10 C21 CAN 교체:** 사용자 승인으로 U16=**ISO1050DUBR(C16428)** 확정. 핀2 RXD/핀3 TXD, 제조사 DUB8 normal land를 적용했다. 호환 전원·보호를 위해 U17=TPS7B6950QDCYRQ1(C108469), D7=Semtech SM712.TCT(C12067)로 설계 선정했다. TMR 6-2411WI 6W/경기정·코치보트 선택실장/MCU GPIO는 유지한다. 세 부품 JLC 즉시실장 재고를 확인해 DigiKey 별도 구매 대상에서 제외했다. 회로·PCB·프로젝트 라이브러리·BOM·엑셀3종·11장 A4 PDF·로컬 연결도를 갱신했다. 보드는 배선 초안이며 교체 주변 재배선, 열·서지 시험은 남아 있다. 과거 부품 라이브러리는 보존한다. [선정 근거·정격·검증](support/docs/can-iso1050-c21.md).
+
+**2026-12-10 C20 Q6 확정:** 사용자 교체 승인으로 Q6는 Alpha & Omega Semiconductor **AO3401A**, LCSC/JLC **C15127**이다. 기존 NCE40P05Y 라이브러리는 보존한다. 전용 심볼·AOS PO-00001 N 제조사 권장 랜드(0.8×0.8mm)·단순 STEP를 추가했고 회로/PCB/엑셀2종/검토 BOM/PDF에 반영했다. G1/S2/D3 및 모든 네트, 기존 배선·비아·부품 위치 유지. 배터리형만 실장, NMEA형 제외 유지. JLC Basic 등록 확인, 현재 재고 수량은 공개 페이지에서 미확인. [변경 근거와 검증](support/docs/q6-c20.md).
+
+**2026-12-10 C19 전체 도면 재정리:** U1 라벨이 핀 이름을 덮던 오류를 수정하고, IMU·UI·전원부를 재배치했다. 75개 라이브러리의 핀/필드 50mil, 회로 연결 50mil 그리드, 주석60mil·제목80mil. 11장A4. 출력 획 기준 글자 충돌/배선 관통0건 및 확대 검토, 기존209부품·632핀·170연결망과 이름 완전 동일. PCB/부품 선정은 유지하며 ERC 기존EP13 1건. 전체 KLC 통과 선언은 아니다. [범위·한계·검증](support/docs/schematic-c19.md), [현재 PDF](support/preview/main-circuits.pdf). 아래 C17/C18의 시각 확인 완료 표현을 무결함 보증으로 사용하지 않는다.
+
+**2026-12-10 C18 글자·필드 가독성 정리:** 프로젝트 라이브러리 75개 중 부품 심볼73개의 기본 Reference/Value 위치를 몸체 가까이 정리하고, 전체11장의 배치된 심볼211개에도 적용했다. 필드1.27mm·일반 주석1.524mm·페이지 제목2.032mm, KiCad 기본 획 글꼴. 전원 심볼2개는 기존1.27mm 유지. **209개 부품·632핀·170개 연결망/이름 및 부품 위치·배선은 C17과 동일**하다. A4 PDF11장 재출력. [적용 기준·검증](support/docs/schematic-c18.md), [현재 PDF](support/preview/main-circuits.pdf).
+
+**2026-12-10 C17 회로도 전체 정리:** 11장 전체의 부품·라벨 정렬과 불필요한 배선 꺾임을 정리하고 A4 PDF를 다시 출력했다. **209개 부품·632핀·170개 연결망과 신호 이름이 원본과 동일**하며 부품 선정/값/풋프린트/DNP 및 PCB는 그대로다. ERC는 기존 PAM EP13 1건만 유지. 엑셀·FigJam·펌웨어는 변경하지 않았다. [정리·검증 기록](support/docs/schematic-c17.md), [현재 PDF](support/preview/main-circuits.pdf).
+
+**2026-12-10 C16 안테나 확정·배치:** GNSS **Taoglas GGBLA.125.A**, Wi-Fi/BLE **Johanson 2450AT18B0100001E**를 사용자 승인으로 프로젝트 라이브러리/회로/PCB/두 엑셀에 반영했다. 100×62mm·4층, 왼쪽 위 BLE/상단 중앙BNO(50,10) 유지/오른쪽 위GNSS. Taoglas RevN §11 모서리용 정합을 사용하며 BNO 아래GND 유지. RAK는현MHF4형, J15 U.FL 케이블입력 추가·패드15/37 NC 유지. 기존패치 라이브러리 보존. **회로209개/PCB195개/11장A4**, 새RF는무배선, 국부재배치로 기존배선 일부해제(트랙1183/비아165/미연결185), DRC오류0·경고3, ERC기존EP13 1건. 최종정합/조립/제조완료아님. 리뷰2–7은 의견만, U20/C54 옛설명만정정. FigJam·펌웨어·GitHub push 미변경. 상세: [안테나](support/docs/antenna-c16.md), [리뷰](support/docs/review-c16.md).
 
 **2026-12-09 R1 실제 PCB 배선 시작:** 사용자 “2층 GND,3층 파워랑 GND…선도 연결…이슈” 승인으로 이전 무배선 지시를 종료했다. **100×62mm·4층·183개, IMU(50,10)mm 유지. L2는 연속 시스템GND/절연NMEA GND, L3는 전원+GND 및 절연5V/SYS_RAW 인입**이다. 로컬 전원·크리스털·MCU 바이패스 등23개 위치/방향 조정, 트랙1378·비아208·구리영역8을 저장했다. **DRC 간격/단락 등0, 미연결423→113**으로 아직 제조/전원투입용 완성본이 아니다. 전원/접지 미연결, SD 경로·버튼ESD 근접 배치, USB/RF/CAN·열/SI 후속이 남는다. 회로·핀맵·부품 선정 C15 및 충전 온도 보류 유지. 엑셀/기능 연결은 동일하며 FigJam R1 배선 이미지 갱신은 하지 않았다. 상세: `kicad/support/docs/routing-r1.md`, 층별 그림: `kicad/support/preview/routing-r1/layers-overview.png`. 이후 수동 배선을 생성기로 덮어쓰지 않는다.
 
@@ -30,10 +59,10 @@
 
 | 파일 | 내용 |
 |---|---|
-| [회로도](sailing_device_main.kicad_sch) | C15,198개 부품, 가로 A4 11장, 한 단계 하위 시트 |
+| [회로도](sailing_device_main.kicad_sch) | C18,209개 부품, 가로 A4 11장, 한 단계 하위 시트 |
 | [PCB](sailing_device_main.kicad_pcb) | C15,100×62mm 임시 외곽,4층,183개,무배선 |
 | [배치 개요](support/preview/unified-placement.png) | 갱신 보류된 과거 배치 이미지 / [앞면 PDF](support/preview/unified-F.pdf) · [뒷면 PDF](support/preview/unified-B.pdf)(거울상) |
-| [PDF](support/preview/support-circuits.pdf) | 현재 통합 회로도 11장 A4 |
+| [PDF](support/preview/main-circuits.pdf) | C18 통합 회로도 11장 A4 |
 | [통합 PL](../outputs/01a24af4-7313-7d73-ad4b-991217d8d4cc/경기정_통합보드_PL.xlsx) | 갱신 보류: 최신 C15 CAD와 불일치, 기존 조회 재고 |
 | [부품·전체 핀맵](../outputs/01a24af4-7313-7d73-ad4b-991217d8d4cc/경기정_부품목록_ESP32_전체핀맵.xlsx) | 엑셀은 갱신 보류. 최신 연결은 아래 Markdown 핀맵/CAD 참고 |
 
