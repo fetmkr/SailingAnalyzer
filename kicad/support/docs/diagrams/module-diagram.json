@@ -4,7 +4,7 @@
   "figjam_url": "https://www.figma.com/board/L1UA6BUivirEkTdgzNfmHh/",
   "figjam_status": "C34 local only",
   "project": "sailing_device_main",
-  "pcb": "250 footprints. Parity 0. Unrouted 313. Not for fabrication.",
+  "pcb": "250 footprints. Placement only. No tracks or vias. Parity 0. Unrouted 499. Three isolated L3 zones. Not for fabrication.",
   "current": {
     "GNSS": "SE868SYD160T001000 + U12 SN74AXC4T245PWR, R39 R40 5.1k, R105 499R CTS TP10 R107 100k DNP.",
     "IMU": "U2 GPIO17 SDA / ESP RX, GPIO18 SCL / ESP TX. I2C R8 R9 R97 R99 or UART-SHTP R98. Keep R4.",

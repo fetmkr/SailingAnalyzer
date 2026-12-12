@@ -1,6 +1,6 @@
 # C34 · 전원 재기동과 배터리 측정
 
-2026-12-13 · KiCad 10.0.8 · **배선 중, 제작 보류**
+2026-12-13 · KiCad 10.0.8 · **배치 초안, 제작 보류**
 
 [전체 회로도](../../preview/main-circuits.pdf) · [PL과 핀맵 엑셀](C34.xlsx) · [핀별 연결표](../module-pinmap.md) · [검증 결과](checks.json) · [ERC](erc.json) · [DRC](drc.json)
 
@@ -38,8 +38,18 @@ U5A는 VBAT 분압을 버퍼링해 GPIO1로 전달한다. U5B는 Q7·Q8을 통�
 
 **2026-12-13 주문 기록** 사용자가 C34 추가 부품 주문을 완료했다고 확인했다. 엑셀의 CSV 기준 부족 수량은 이번 주문 전 비교 자료다. 실제 주문 수량과 입고 여부는 별도 확인한다.
 
+## PCB 재배치
+
+[앞면 배치도](top.png) · [뒷면 배치도](bottom.png) · [KiCad 보드](../../../sailing_device_main.kicad_pcb)
+
+이전 배선은 커밋 `022f621`에 보존했다. 주문 당시 엑셀에 기록한 미배선 수는 이 커밋 기준이다. 현재 보드에서 기존 트랙 916개와 비아 158개를 모두 걷어내고, 풋프린트 250개 중 151개의 위치를 조정했다. 배치도는 부품별 조립 여유 영역을 기준으로 그렸다. 뒷면은 보드를 좌우로 뒤집은 시점이다.
+
+- 100×62mm 4층 외곽과 치수선 27개, 구리 영역 및 배치·배선 제한 영역 14개를 유지했다. 2층은 시스템 GND와 NMEA GND, 3층은 전원과 GND를 사용한다. BNO086의 중심은 좌측 상단 기준 (50, 10)mm다. 뒤쪽 20×22mm에는 부품을 배치하지 않았다.
+- 안테나, 주요 모듈, 커넥터, microSD, LED, 부저 위치와 방향을 유지했다. U4는 버튼 커넥터 사이, D13은 U20 출력 부근으로 옮겼다. U26·U27과 주변 회로는 U8 옆에 모았다. 패드 중심 간 직선거리는 검증 결과에 기록했다.
+- 3층 +3V3, SYS_RAW, +1V8_GNSS가 아직 연결되지 않았다. 배선 시 전원 비아와 리턴 경로를 정하고 구리 영역을 다시 채워야 한다. U1 패드 15에서 상단 AE2까지의 경로와 NMEA 절연 경계 사이 여유, J2 USB 차동쌍과 SD 신호, U8 스위칭 루프를 우선 확인한다. 주변 부품 위치는 배선하면서 조정할 수 있다.
+
 ## 검증 범위와 근거
 
-회로도 251개 참조 중 BT1은 J5에 연결하는 외장 배터리다. PCB 250개 풋프린트의 전기 핀 748개와 외장 팩 2핀을 대조했다. 기계 고정용 MP는 신호 핀에서 제외했다. ERC 0건, 회로도와 보드 불일치 0건, 미배선 외 DRC 오류 0건, 경고 19건, 미배선 313건이다. 이는 연결 정보의 일치 여부를 확인한 결과다. 물리 배선과 펌웨어, 실기 검증이 남았다.
+회로도 251개 참조 중 BT1은 J5에 연결하는 외장 배터리다. PCB 250개 풋프린트의 전기 핀 748개와 외장 팩 2핀을 대조했다. 기계 고정용 MP는 신호 핀에서 제외했다. ERC 0건, 회로도와 보드 불일치 0건, 미배선 외 DRC 오류 0건, 경고 3건, 미배선 499건이다. 이는 연결 정보의 일치 여부를 확인한 결과다. 물리 배선과 펌웨어, 실기 검증이 남았다.
 
 [TI TPL5010 데이터시트](https://www.ti.com/lit/ds/symlink/tpl5010.pdf) 표 3과 RST 타이밍, [TPS22918](https://www.ti.com/lit/ds/symlink/tps22918.pdf) CT·QOD와 DBV 랜드, [SN74LVC1G34](https://www.ti.com/lit/ds/symlink/sn74lvc1g34.pdf) Ioff, [TPS63070](https://www.ti.com/lit/ds/symlink/tps63070.pdf) EN 임계값, [ESP32-S3 슬립](https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/api-reference/system/sleep_modes.html), [RAK3112 인터페이스](https://docs.rakwireless.com/product-categories/wisduo/rak3112-module/interface-access/)를 기준으로 한다.
