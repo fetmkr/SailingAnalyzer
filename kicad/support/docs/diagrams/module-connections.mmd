@@ -1,27 +1,27 @@
-%% C23 2026-12-10 local diagram; remote FigJam not updated
+%% C31 2026-12-12 local diagram; remote FigJam not updated
 flowchart LR
   MCU["RAK3112-9-SM-NI<br/>ESP32-S3 + 내부 SX1262 SPI3"]
   ANT["GNSS 안테나<br/>GGBLA.125.A L1/L5 칩 안테나"] --> GNSS["GNSS · Telit SE868SY-D<br/>표준 1.8V형"]
-  GNSS <-->|UART + PPS| LS["SN74AXC1T45 ×3<br/>1.8V / 3.3V 변환"]
+  GNSS <-->|UART + PPS| LS["U12 SN74AXC4T245PWR ×1<br/>1.8V / 3.3V 변환"]
   MCU <-->|"TX43 / RX44 / PPS41 · PCB 내부"| LS
   BB -->|3.3V| LDO["TPS7A2018 · 1.8V"] --> GNSS
-  BNO["BNO086 칩 직접 실장"] <-->|"I²C0 SDA17 / SCL18 · 400kHz · 0x4A<br/>INT14 입력 · PS1/PS0=0/0"| MCU
+  BNO["BNO086 칩 직접 실장"] <-->|"I²C0 SDA17 / SCL18 · 400kHz · 0x4A<br/>INT14 · UART 선택 RX17 TX18 · PS1=1 PS0=0"| MCU
   MCU <-->|"I²C1 SCL40 / SDA9 · 주소0x20"| IO["TCA9535 I/O 확장<br/>선정 확정 · INT 미사용"]
   BTN["IP68 외장 패널 버튼 ×2<br/>상세 품번 미정"] -->|"GPIO2 / GPIO21 직접 입력<br/>active LOW · RTC 절전 깨우기"| MCU
-  IO -->|"P00–P03 · HIGH=ON"| LED["단색 LED ×4<br/>각각 ON/OFF · 품번/색상 미정"]
-  MCU -->|PWM GPIO39| PAM["PAM8904E"]
+  IO -->|"P00–P03 · HIGH=ON"| LED["단색 LED ×4<br/>0603 또는 3mm 중 하나"]
+  MCU -->|PWM GPIO39| PAM["PAM8904E · EP13 확인 전 미실장"]
   IO -->|"EN1/EN2 · P06/P07"| PAM
   PAM -->|차동 구동| BUZ["Mallory PT-2040PQ"]
-  MCU <-->|"TWAI TX38 / RX42<br/>R71/R72 실장 시 CAN"| CAN["ISO1050 절연 CAN<br/>코치보트형만 실장"]
+  MCU <-->|"TWAI TX38 / RX42<br/>R71/R72 실장 시 CAN"| CAN["ISO1044BD 절연 CAN<br/>코치보트형만 실장"]
   CAN <-->|"CAN_H / CAN_L<br/>Classical CAN 250kbit/s"| N2K["외부 NMEA2000 버스<br/>버스측 GND는 시스템 GND와 분리"]
-  USB["J2 USB-C USB4105-GF-A<br/>CC1/2 각5.1k"] <-->|"D−19 / D+20<br/>PC 펌웨어 · SD 데이터"| MCU
+  USB["J2 USB-C USB4105-GF-A-120<br/>CC1/2 각5.1k"] <-->|"D−19 / D+20<br/>PC 펌웨어 · SD 데이터"| MCU
   MCU <-->|"SPI2 전용 · 20MHz<br/>MISO10 / MOSI11 / CS12 / SCK13"| SD["microSD 로컬 기록<br/>Hirose DM3D-SF · 전원 차단부 후속 설계"]
   IO -.- RESET["리셋 제어<br/>P10 → GNSS HOST_RESET_HIGH<br/>P11 → BNO_RST_N"]
   ATHLETE["경기정형 전원<br/>보호18650 · TP4054<br/>RAK19007 방식 USB/Qi·배터리 전환<br/>TP4054 온도 추가 보류<br/>NMEA부 미실장"] --> BB["공통 TPS63070<br/>3.3V 유지 확정"]
   COACH["코치보트형 전원<br/>NMEA → TMR6-2411WI 절연5V<br/>D13 → SYS_RAW 직접 · 배터리·TP4054·Q6 미실장"] --> BB
   BB -->|공통3.3V| MCU
   POWERNOTE["NMEA5V와 PC USB5V 직접 병렬 금지<br/>입력 선택·역류 차단 및 절연 유지<br/>GNSS 통합 한 PCB<br/>경기정/코치보트는 선택 실장<br/>세부 경로: power-flow.mmd"]
-  NOTE["GPS UART43/44 · SD SPI2 · LoRa SPI3 기존 배정 유지<br/>GPIO는 ESP32-S3 번호 · GPIO9 UI SDA 복원<br/>코어1 수집 → 최대1MiB PSRAM 버퍼 → 코어0 SD 기록<br/>잠든 동안 RAK/TCA9535 전원 유지; UI 풀업은 Qwiic 스위치 전원<br/>펌웨어는 새 버튼/PPS 배정 포팅 필요"]
+  NOTE["GPS UART43/44 · SD SPI2 · LoRa SPI3 기존 배정 유지<br/>GPIO는 ESP32-S3 번호 · GPIO9 UI SDA 복원<br/>코어1 수집 → 최대1MiB PSRAM 버퍼 → 코어0 SD 기록<br/>잠든 동안 RAK/TCA9535 전원 유지; UI 풀업은 상시 3.3V<br/>펌웨어는 새 버튼/PPS 배정 포팅 필요"]
   ATHLETE -->|VBAT| ADC["측정 입력 차단 · 330k/100k<br/>MCP6002 A · 1k/100nF"] -->|"ADC1_CH0 · GPIO1 / RAK26"| MCU
   CHGIN["VEXT_CHG"] --> COMP["MCP6002 B · CHG_IN_OK"] -->|"P05"| IO
   CHGSTAT["TP4054 CHRG_N"] -->|"P04 입력전용"| IO
@@ -32,10 +32,10 @@ flowchart LR
 
 
   MCU -->|"GPIO41 PPS 관측 / GPIO38·42 선택"| DISP["J12 표면 테스트 패드8개 · 2×4 / 2.54mm<br/>3V3/GND/PPS_MON/IO38/IO42/P12/P13/P14<br/>구멍·커넥터 없음 · R73–R76 기본 미실장<br/>SPI SCK 없음 · 이잉크 보류"]
-  MCU <-->|"UI I²C SDA9/SCL40 직접"| GR["J13 Qwiic · 스위치3.3V"]
+  MCU <-->|"UI SDA9/SCL40"| BUS["U24 SN74LVC2G66DCTR"] <--> GR["J13 Qwiic · 스위치3.3V"]
   GR <-->|"개발 디버그 OLED · 주소0x3D"| OLED["SparkFun LCD-23453<br/>1.3인치 128×64 Qwiic"]
   GP["U18 TPS22919<br/>센서 전원 재인가"] -->|"3.3V"| GR
-  RFALT["J14 외부 GNSS RF<br/>능동 안테나 별도 바이어스"] -.->|"R81 선택 · R43 제거"| GNSS
+  RFALT["J14 외장 GNSS · 보드 급전 시 R94 실장"] -.->|"R81 선택 · R43 제거"| GNSS
 
   MOUNT["장착 모드 확정 · 펌웨어 후속<br/>바닥 Prone / 마스트 Upright 선택<br/>Heel·Trim·Yaw 보정 · 배별 프로필 저장"] -.->|"설정 · 전기 배선 아님"| MCU
 
@@ -46,7 +46,8 @@ flowchart LR
   IO <-->|"P12 / P13 / P14 예비"| DISP
 
   MCU -->|"GPIO45 / RAK23 직접 ON"| GP
+  MCU -->|GPIO45| BUS
 
-  MCU -->|"RF37 / R69"| LORAANT["J10 U.FL → 측벽 LoRa"]
+  MCU -->|"RF37 / R69"| LORAANT["J16 선 기본 또는 J10 U.FL"]
   MCU -->|"RF15 / R70"| WIFIANT["C74/L3/L4 → AE2 칩 안테나"]
   MCU -.->|"R93 DNP · R70 제거"| WIFIEXT["J15 외부 Wi-Fi 옵션"]

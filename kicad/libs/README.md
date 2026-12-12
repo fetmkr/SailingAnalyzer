@@ -1,3 +1,14 @@
+**2026-12-12 · C31 회로 기준**　[실장표와 검증](../support/docs/C31/README.md) · [핀맵](../support/docs/module-pinmap.md)
+
+기본 Race_I2C. BNO086은 GPIO17/18로 I²C를 쓰며 R97·R99·R8·R9 대신 R98을 넣으면 UART-SHTP를 선택할 수 있다. Qwiic은 GPIO45로 U18·U24를 제어하며 UI 풀업은 상시 3.3V다. GNSS U12는 SN74AXC4T245PWR 한 개, R39·40은 5.1kΩ이다. J2는 GCT USB4105-GF-A-120이다. 코치보트는 ISO1044BD와 MCP1792T-5002H/DB, TMR 6-2411WI 및 D13을 사용하며 Q6와 배터리·충전부를 제외한다.
+
+**기존 PCB는 C31과 불일치한다.** 제작 전 동기화와 검증이 필요하다. U3 EP13 미확인으로 ERC 1건이 남아 U3·BZ1은 첫 실장에서 제외한다. C30 이전의 품번과 실장 지시는 이력으로만 본다.
+
+[C31 심볼과 3D 출처](../support/sources/c31/README.md)
+---
+
+## 이전 설계 기록
+
 # sailing_device_reference 프로젝트 라이브러리
 
 **2026-12-09 C12 NMEA:** 구체 심볼5개·풋프린트4개·STEP 단순 외형4개 추가. 기존 심볼/풋프린트 유지. F1은 설치된 공식 KiCad `Fuse_Schurter_UMT250`를 복사하고 STEP 참조만 프로젝트 상대 경로로 변경했다. 라이선스는 `KiCad-library-LICENSE.md`를 따른다. 제조사 랜드와 프로젝트 Normal 가공값의 구분은 [출처](review-c12-provenance.json), [적용 설명](../support/docs/review-c12.md)에 기록했다.

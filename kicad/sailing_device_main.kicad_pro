@@ -666,7 +666,24 @@
       }
     ],
     "used_designators": "",
-    "variants": []
+    "variants": [
+      {
+        "name": "Race_I2C",
+        "description": "Race I2C BNO086"
+      },
+      {
+        "name": "Race_UART",
+        "description": "Race UART BNO086"
+      },
+      {
+        "name": "Coach_I2C",
+        "description": "Coach I2C BNO086"
+      },
+      {
+        "name": "Coach_UART",
+        "description": "Coach UART BNO086"
+      }
+    ]
   },
   "sheets": [],
   "text_variables": {},

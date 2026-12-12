@@ -1,3 +1,14 @@
+**2026-12-12 · C31 회로 기준**　[실장표와 검증](C31/README.md) · [핀맵](module-pinmap.md)
+
+기본 Race_I2C. BNO086은 GPIO17/18로 I²C를 쓰며 R97·R99·R8·R9 대신 R98을 넣으면 UART-SHTP를 선택할 수 있다. Qwiic은 GPIO45로 U18·U24를 제어하며 UI 풀업은 상시 3.3V다. GNSS U12는 SN74AXC4T245PWR 한 개, R39·40은 5.1kΩ이다. J2는 GCT USB4105-GF-A-120이다. 코치보트는 ISO1044BD와 MCP1792T-5002H/DB, TMR 6-2411WI 및 D13을 사용하며 Q6와 배터리·충전부를 제외한다.
+
+**기존 PCB는 C31과 불일치한다.** 제작 전 동기화와 검증이 필요하다. U3 EP13 미확인으로 ERC 1건이 남아 U3·BZ1은 첫 실장에서 제외한다. C30 이전의 품번과 실장 지시는 이력으로만 본다.
+
+R71·72는 코치보트에서만 실장한다. R73·74는 비운다. P04는 입력 전용이며 코치형 R106으로 LOW에 둔다. P05는 R82를 유지한다.
+---
+
+## 이전 설계 기록
+
 # 버튼·LED·Qwiic·CAN 현재 회로 · C15 · 2026-12-09
 
 현재 기준은 `sailing_device_main`의 C21 netlist다. 버튼2개, 단색LED4개, TCA9535, ISO1050, Qwiic 전원 리셋을 포함한다. **기존 시험기 펌웨어는 수정하지 않았다.** 아래 초기화 절차는 새 PCB용 구현 계약이다. 이전 버전의 회로/부품/검증 기록은 [수정 전 문서](../reports/review-c14/before/docs/kicad/support/docs/ui-can.md)에 보존했다. 현재 검증과 미완료 항목은 [C15](review-c14.md), 전원 계산과 공개 사례는 [C13](review-c13.md)을 따른다.

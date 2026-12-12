@@ -1,3 +1,14 @@
+**2026-12-12 · C31 회로 기준**　[실장표와 검증](C31/README.md) · [핀맵](module-pinmap.md)
+
+기본 Race_I2C. BNO086은 GPIO17/18로 I²C를 쓰며 R97·R99·R8·R9 대신 R98을 넣으면 UART-SHTP를 선택할 수 있다. Qwiic은 GPIO45로 U18·U24를 제어하며 UI 풀업은 상시 3.3V다. GNSS U12는 SN74AXC4T245PWR 한 개, R39·40은 5.1kΩ이다. J2는 GCT USB4105-GF-A-120이다. 코치보트는 ISO1044BD와 MCP1792T-5002H/DB, TMR 6-2411WI 및 D13을 사용하며 Q6와 배터리·충전부를 제외한다.
+
+**기존 PCB는 C31과 불일치한다.** 제작 전 동기화와 검증이 필요하다. U3 EP13 미확인으로 ERC 1건이 남아 U3·BZ1은 첫 실장에서 제외한다. C30 이전의 품번과 실장 지시는 이력으로만 본다.
+
+제조 자료는 보류한다. 이전 CPL과 웹 재고, 주문 내역은 현 회로의 발주 지시로 쓰지 않는다.
+---
+
+## 이전 설계 기록
+
 # KiCad → JLCPCB / EasyEDA 인계
 
 2026-11-30 확인. **JLCPCB 제조를 위해 EasyEDA로 바꿀 필요는 없다.** KiCad를 설계 원본으로 유지하고 Gerber·드릴·BOM·부품 좌표를 제출할 수 있다. [JLCPCB KiCad 10 BOM/CPL 안내](https://jlcpcb.com/help/article/how-to-generate-the-bom-and-centroid-file-from-kicad), [제조 파일 안내](https://jlcpcb.com/help/article/how-to-generate-gerber-files-in-different-software).

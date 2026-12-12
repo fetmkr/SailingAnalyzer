@@ -21,23 +21,20 @@ SailingAnalyzer/
     └── support/   # 설계 근거·검토·미리보기·제조사 자료·작업 스크립트
 ```
 
-## 현재 상태: R1 배치·배선 검토 초안
+## 현재 설계
 
-- 100 × 62 mm, 4층, PCB 풋프린트 183개.
-- 2층은 시스템 GND와 별도 NMEA 절연 GND, 3층은 전원 + GND.
-- BNO086 위치와 아래쪽 GND를 유지합니다.
-- 현재 활성화된 DRC 규칙 기준 단락·간격 등 위반 0건, **미연결 113건**. 일부 전원·접지도 미연결이며 제작·전원 투입용 완성본이 아닙니다.
-- 배치를 세밀하게 고정하지 않습니다. 연결이 복잡해지면 RF·IMU·절연·전원 루프 등 필수 제약을 지키면서 위치 제약이 적은 부품을 옮겨 개선합니다.
-- USB/RF/CAN 배선, SD 경로, 버튼 보호소자 위치, 발열·신호 품질·실물 검증 등이 남아 있습니다.
+**2026-12-12 · C31 회로 기준**　[실장표와 검증](kicad/support/docs/C31/README.md) · [핀맵](kicad/support/docs/module-pinmap.md)
 
-[현재 배선 검토](kicad/support/docs/routing-r1.md) · [회로도 PDF](kicad/support/preview/main-circuits.pdf) · [검증 결과](kicad/support/reports/routing-r1/verification.json)
+기본 Race_I2C. BNO086은 GPIO17/18로 I²C를 쓰며 R97·R99·R8·R9 대신 R98을 넣으면 UART-SHTP를 선택할 수 있다. Qwiic은 GPIO45로 U18·U24를 제어하며 UI 풀업은 상시 3.3V다. GNSS U12는 SN74AXC4T245PWR 한 개, R39·40은 5.1kΩ이다. J2는 GCT USB4105-GF-A-120이다. 코치보트는 ISO1044BD와 MCP1792T-5002H/DB, TMR 6-2411WI 및 D13을 사용하며 Q6와 배터리·충전부를 제외한다.
 
-![R1 PCB 4층 배치·배선](kicad/support/preview/routing-r1/layers-overview.png)
+**기존 PCB는 C31과 불일치한다.** 제작 전 동기화와 검증이 필요하다. U3 EP13 미확인으로 ERC 1건이 남아 U3·BZ1은 첫 실장에서 제외한다. C30 이전의 품번과 실장 지시는 이력으로만 본다.
+
+[기본 회로도](kicad/support/preview/main-circuits.pdf) · [PL 및 핀맵 Excel](kicad/support/docs/C31/C31.xlsx) · [이전 배선 검토](kicad/support/docs/routing-r1.md)
 
 ## 보관 범위
 
-회로·보드·라이브러리·설계 문서·제조사 참고자료를 포함합니다. KiCad 자동 백업, 잠금 파일, 개인 작업 설정, 패키지 캐시 및 과거 대형 검토 스냅샷은 Git에서 제외하고 로컬에 유지합니다. 최신 R1 검증 결과는 포함합니다. 과거 문서의 로컬 보고서 링크는 저장소에 없을 수 있습니다.
+회로·보드·라이브러리·설계 문서·제조사 참고자료를 포함합니다. KiCad 자동 백업, 잠금 파일, 개인 작업 설정, 패키지 캐시 및 과거 대형 검토 스냅샷은 Git에서 제외하고 로컬에 유지합니다. 이전 R1 검증 결과는 포함합니다. 과거 문서의 로컬 보고서 링크는 저장소에 없을 수 있습니다.
 
-`support/scripts/`에는 설계 과정의 생성·이행 스크립트도 포함됩니다. 일부는 과거 작업 경로나 백업을 전제로 하므로, 현재 CAD를 재생성하는 명령으로 일괄 실행하지 않습니다. 최신 상태는 위 프로젝트 파일과 R1 검토 문서를 기준으로 합니다.
+`support/scripts/`에는 설계 과정의 생성·이행 스크립트도 포함됩니다. 일부는 과거 작업 경로나 백업을 전제로 하므로, 현재 CAD를 재생성하는 명령으로 일괄 실행하지 않습니다. 최신 상태는 C31 회로도와 실장표를 기준으로 합니다.
 
 기존 저장소의 `LICENSE`를 유지합니다. 포함된 제조사 데이터시트와 제3자 원본 자료의 저작권·라이선스는 각 원저작자의 조건을 따릅니다.
