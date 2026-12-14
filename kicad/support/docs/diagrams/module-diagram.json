@@ -1,10 +1,10 @@
 {
   "title": "경기정·코치보트 모듈 연결도",
-  "date": "2026-12-13",
+  "date": "2026-12-14",
   "figjam_url": "https://www.figma.com/board/L1UA6BUivirEkTdgzNfmHh/",
-  "figjam_status": "C34 local only",
+  "figjam_status": "C36 local only",
   "project": "sailing_device_main",
-  "pcb": "250 footprints. Placement only. No tracks or vias. Parity 0. Unrouted 499. Three isolated L3 zones. Not for fabrication.",
+  "pcb": "C36 main 239 footprints, NMEA 19 footprints. No routing. Not for fabrication.",
   "current": {
     "GNSS": "SE868SYD160T001000 + U12 SN74AXC4T245PWR, R39 R40 5.1k, R105 499R CTS TP10 R107 100k DNP.",
     "IMU": "U2 GPIO17 SDA / ESP RX, GPIO18 SCL / ESP TX. I2C R8 R9 R97 R99 or UART-SHTP R98. Keep R4.",
@@ -25,7 +25,7 @@
     ],
     "off_board": "LoRa on left case wall; 18650 bottom; Qi coil/receiver in separate case space below PCB",
     "Qi_input": "regulated 5V/GND to J6; Qi OR solar, one source at a time",
-    "GPIO": "UI39/40, GPIO9 WDT_DONE, GPIO45 BUZZ_PWM, buttons 2/21 EXT1, GNSS 43/44 PPS41, BNO17/18 INT14, SD10–13, USB19/20. Firmware port pending.",
+    "GPIO": "UI39/40, GPIO9 WDT_DONE, GPIO45 BUZZ_PWM, buttons 2/21 EXT1, GNSS 43/44 PPS41, BNO17/18 INT14, SD MISO13 MOSI11 CS12 SCK46, GPIO10 ADC1_CH9, USB19/20. Firmware port pending.",
     "external_RF": "J14 R81 only after removing R43. R94 for board bias only.",
     "buzzer": "Fit U3 BZ1 R10-R12 C12-C15. GND pin 5 and EP13. Differential BZ1.",
     "CAN_isolation": "Coach D7 ESD2CANFD24DBZR to N2K_GND. ISO1044BD MCP1792 TMR6 D13. No Q6.",
@@ -35,17 +35,19 @@
     "eink": "Deferred. J12 pads remain; no assigned SPI SCK in C15.",
     "J12": "Eight surface test pads F(57,58)mm; pin3 PPS_MON via R75 DNP, not SPI SCK. E-ink deferred.",
     "debug_OLED": "SparkFun LCD-23453, 1.3in 128x64, directly via J13 Qwiic, SDA39/SCL40; BNO17/18 separate.",
-    "battery": "Protected18650; J5.1=VBAT/J5.2=GND; MCP6002A ADC retained",
+    "battery": "Protected18650; J5.1=VBAT/J5.2=GND; MCP6042A ADC retained",
     "power": "NMEA protection → TMR6-2411WI isolated5V → D13 → SYS_RAW. USB D8/Qi D9 → VEXT_CHG → D10 → SYS_RAW. Coach omits battery/TP4054/Q6. MCP1792T-5002H/DB powers CAN bus side.",
     "charging_temperature": "User deferred modification; TP4054 circuit unchanged.",
     "BLE_WiFi": "Pad 15 to R70 onboard AE2 or R93 J15 only.",
     "LoRa": "J16 wire or J10 U.FL, one antenna only",
     "charge_status": "Race U28 to P04, Q7/Q8 to U5B then P05. Coach R106/R82 LOW.",
     "EN": "Race 330k/100k with C81 100nF. Coach 10k only.",
-    "watchdog": "Sheet 6. U8 3V3_AON to U26, U27. R114 to U27 ON. Sheet 7 MCP6002."
+    "watchdog": "Sheet 6. U8 3V3_AON to U26, U27. R114 to U27 ON. Sheet 7 MCP6042.",
+    "current_sense": "U27 -> 3V3_SW -> R117 20mOhm -> +3V3. INA190A2QDDFRQ1 EN U15.P16. 1 V/A via 499R and 100nF to GPIO10.",
+    "U5": "MCP6042T-I/SN. A: VBAT/4.3 to GPIO1 via R21/C17. B: CHG_IN_OK to U15.P05. Race only."
   },
   "verification": [
-    "See ../C34/checks.json and ../C34/drc.json"
+    "See ../C35/checks.json and ../C35/drc.json"
   ],
   "layout_node": "56-222",
   "unresolved": [
@@ -198,9 +200,9 @@
     }
   },
   "source_sha256": {
-    "power-flow.mmd": "a08cdef22ea8a270a69c8a49d5fd4f80de9fac008017e4415ae6c94ba242112d",
-    "module-connections.mmd": "c2ba3748ccca1208dda9dfc97a4375e9a207cbe7e03eb31d58835becf872e244",
-    "minimal-connections.mmd": "09efc7c33ce04ce273fb2f10676bd038c3a9c4254109496e4b2559fb6caebe27"
+    "power-flow.mmd": "140b9a25cb31226ba4cf3aeb9ae92c4b877627fa9f97ff7ca57cc37530de3180",
+    "module-connections.mmd": "4e68dfc15811a32771fbe02424b181a098222f2d871f88a31497e2b6c0a6db52",
+    "minimal-connections.mmd": "5db737678f11b187f605f34214f7e01725808ce4f9b9605f77c6e3cee2fadaf5"
   },
   "figjam_issue": "C8 image upload blocked by Chrome extension file URL access; native picker fallback interrupted by user activity. Deliverable tab marking rejected by automatic approval review; no retry or workaround.",
   "review_c9": {
@@ -220,5 +222,5 @@
     ],
     "placement": "user sketch: upper BLE/BNO/GNSS, lower power/CAN/SD/buzzer"
   },
-  "revision": "C34"
+  "revision": "C36"
 }

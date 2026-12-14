@@ -1,0 +1,155 @@
+{
+  "original_nets": 198,
+  "original_pins": 767,
+  "main": {
+    "footprints": 242,
+    "layers": 4,
+    "pages": 12,
+    "erc": 0,
+    "parity": 0,
+    "unrouted": 499,
+    "isolated_copper_warnings": 3
+  },
+  "nmea": {
+    "footprints": 21,
+    "layers": 2,
+    "pages": 1,
+    "erc": 0,
+    "parity": 0,
+    "unrouted": 26,
+    "isolated_copper_warnings": 0
+  },
+  "Coach_I2C": "C35 assembly retained except J17/J18 and U5 MPN; race omits complete NMEA board",
+  "Coach_UART": "C35 assembly retained except J17/J18 and U5 MPN; race omits complete NMEA board",
+  "Race_I2C": "C35 assembly retained except J17/J18 and U5 MPN; race omits complete NMEA board",
+  "Race_UART": "C35 assembly retained except J17/J18 and U5 MPN; race omits complete NMEA board",
+  "U5": {
+    "mpn": "MCP6042T-I/SN",
+    "old": "MCP6002T-I/SN",
+    "matched_main_nets": 187,
+    "matched_main_pin_nodes": 721,
+    "pcb_geometry_unchanged": true,
+    "bom_variants_compared": 4,
+    "hardware_validation_pending": true
+  },
+  "mounting": {
+    "main": {
+      "position_mm": {
+        "H1": [
+          4,
+          26
+        ],
+        "H2": [
+          96,
+          26
+        ],
+        "H3": [
+          96,
+          58
+        ]
+      },
+      "diameter_mm": 2.9,
+      "seat_mm": 7,
+      "drill_file_matched": true,
+      "nets_unchanged": 187,
+      "BOM_unchanged": true,
+      "moved_anchors_mm": {
+        "J14": [
+          90,
+          28.75
+        ],
+        "Q5": [
+          90.5,
+          24
+        ],
+        "R42": [
+          87,
+          23.25
+        ],
+        "TP6": [
+          85.5,
+          26
+        ],
+        "L5": [
+          90.75,
+          32.25
+        ],
+        "BZ1": [
+          78.25,
+          49
+        ],
+        "C14": [
+          88.75,
+          46.25
+        ],
+        "C64": [
+          71.75,
+          48.75
+        ],
+        "C66": [
+          75,
+          48.75
+        ],
+        "J13": [
+          74,
+          58
+        ],
+        "J3": [
+          81.625,
+          58
+        ],
+        "J4": [
+          88.75,
+          58
+        ]
+      }
+    },
+    "nmea": {
+      "position_mm": {
+        "H4": [
+          4,
+          19
+        ],
+        "H5": [
+          36,
+          12
+        ]
+      },
+      "diameter_mm": 2.9,
+      "seat_mm": 7,
+      "drill_file_matched": true,
+      "nets_unchanged": 16,
+      "BOM_unchanged": true,
+      "moved_anchors_mm": {
+        "U20": [
+          11.8,
+          22
+        ],
+        "D7": [
+          9.5,
+          19.15
+        ],
+        "TP12": [
+          13.25,
+          19
+        ],
+        "D5": [
+          4,
+          4.5
+        ],
+        "U17": [
+          6,
+          11.25
+        ],
+        "F1": [
+          6,
+          13
+        ],
+        "D6": [
+          6,
+          7.5
+        ]
+      }
+    }
+  }
+}

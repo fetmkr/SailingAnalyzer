@@ -1,4 +1,4 @@
-%% C34 2026-12-13 local diagram; remote FigJam not updated
+%% C35 2026-12-14 local diagram; remote FigJam not updated
 flowchart LR
   MCU["RAK3112-9-SM-NI<br/>ESP32-S3 + 내부 SX1262 SPI3"]
   ANT["GNSS 안테나<br/>GGBLA.125.A L1/L5 칩 안테나"] --> GNSS["GNSS · Telit SE868SY-D<br/>표준 1.8V형"]
@@ -15,15 +15,15 @@ flowchart LR
   MCU <-->|"TWAI TX38 / RX42<br/>R71/R72 실장 시 CAN"| CAN["ISO1044BD 절연 CAN<br/>D7 ESD2CANFD24DBZR<br/>코치보트형만 실장"]
   CAN <-->|"CAN_H / CAN_L<br/>Classical CAN 250kbit/s"| N2K["외부 NMEA2000 버스<br/>버스측 GND는 시스템 GND와 분리"]
   USB["J2 USB-C USB4105-GF-A-120<br/>CC1/2 각5.1k"] <-->|"D−19 / D+20<br/>PC 펌웨어 · SD 데이터"| MCU
-  MCU <-->|"SPI2 전용 · 20MHz<br/>MISO10 / MOSI11 / CS12 / SCK13"| SD["microSD 로컬 기록<br/>Hirose DM3D-SF · 주 전원과 함께 재기동"]
+  MCU <-->|"SPI2 전용 · 20MHz<br/>MISO13 / MOSI11 / CS12 / SCK46"| SD["microSD 로컬 기록<br/>Hirose DM3D-SF · 주 전원과 함께 재기동"]
   IO -.- RESET["리셋 제어<br/>P10 → GNSS HOST_RESET_HIGH<br/>P11 → BNO_RST_N"]
   ATHLETE["경기정형 전원<br/>보호18650 · TP4054<br/>RAK19007 방식 USB/Qi·배터리 전환<br/>TP4054 온도 추가 보류<br/>NMEA부 미실장"] --> BB["공통 TPS63070<br/>3V3_AON"]
   COACH["코치보트형 전원<br/>NMEA → TMR6-2411WI 절연5V<br/>D13 → SYS_RAW 직접 · 배터리·TP4054·Q6 미실장"] --> BB
   MAIN -->|공통3.3V| MCU
   POWERNOTE["NMEA5V와 PC USB5V 직접 병렬 금지<br/>입력 선택·역류 차단 및 절연 유지<br/>GNSS 통합 한 PCB<br/>경기정/코치보트는 선택 실장<br/>세부 경로: power-flow.mmd"]
-  NOTE["GPS UART43/44 · SD SPI2 · LoRa SPI3 기존 배정 유지<br/>GPIO는 ESP32-S3 번호 · GPIO9 DONE · UI SDA39<br/>코어1 수집 → 최대1MiB PSRAM 버퍼 → 코어0 SD 기록<br/>잠든 동안 RAK/TCA9535 전원 유지; UI 풀업은 주 전원 3.3V<br/>펌웨어는 새 버튼/PPS 배정 포팅 필요"]
-  ATHLETE -->|VBAT| ADC["측정 입력 차단 · 330k/100k<br/>MCP6002 A · 1k/100nF"] -->|"ADC1_CH0 · GPIO1 / RAK26"| MCU
-  CHGIN["VEXT_CHG"] --> SENSE["Q7·Q8"] --> COMP["MCP6002 B · CHG_IN_OK"] -->|"P05"| IO
+  NOTE["GPS UART43/44 · SD SPI2 변경 · LoRa SPI3 유지<br/>GPIO는 ESP32-S3 번호 · GPIO9 DONE · UI SDA39<br/>코어1 수집 → 최대1MiB PSRAM 버퍼 → 코어0 SD 기록<br/>잠든 동안 RAK/TCA9535 전원 유지; UI 풀업은 주 전원 3.3V<br/>펌웨어는 새 버튼/PPS 배정 포팅 필요"]
+  ATHLETE -->|VBAT| ADC["측정 입력 차단 · 330k/100k<br/>MCP6042 A · 1k/100nF"] -->|"ADC1_CH0 · GPIO1 / RAK26"| MCU
+  CHGIN["VEXT_CHG"] --> SENSE["Q7·Q8"] --> COMP["MCP6042 B · CHG_IN_OK"] -->|"P05"| IO
   CHGSTAT["TP4054 CHRG_RAW_N"] --> BUF["U28 CHRG_N"] -->|"P04 입력전용"| IO
   classDef pending fill:#fff3cd,stroke:#c88700,stroke-dasharray:6 4,color:#533a00;
   classDef main fill:#e5efff,stroke:#3873c2,color:#14375b;
@@ -53,7 +53,9 @@ flowchart LR
 
   BB --> WDT["U26 TPL5010"]
   MCU -->|"GPIO9 DONE"| WDT
-  WDT -->|"RST via R114"| MAIN["U27 TPS22918 · +3V3"]
-  BB -->|"3V3_AON"| MAIN
+  WDT -->|"RST via R114"| SW["U27 TPS22918 · 3V3_SW"]
+  BB -->|"3V3_AON"| SW
   MAIN --> GR
   MAIN --> IO
+  SW --> SHUNT["R117 20mΩ"] --> MAIN["+3V3"]
+  SHUNT -.-> ISENSE["U29 INA190A2QDDFRQ1 · P16 HIGH"] -->|"1V/A · GPIO10"| MCU

@@ -1,8 +1,10 @@
-**2026-12-13 · C34 회로 및 PCB 배치 초안**　[실장표와 검증](../support/docs/C34/README.md) · [핀맵](../support/docs/module-pinmap.md)
+**C36 · U5**　MCP6042T-I/SN 심볼을 추가했다. MCP6002와 동일한 Microchip SOIC-8 SN 풋프린트를 공유한다. [검증 근거](../support/docs/C36/README.md)
 
-C34 · A4 12장. 6장은 TPS63070과 TPL5010·TPS22918, 7장은 MCP6002 배터리 측정과 충전 감지다. GPIO9 DONE, GPIO39/40 UI와 J13, GPIO45 부저, GPIO2·21 직접 기상. U18·R58·R80·D18은 삭제했다. U15와 J13은 주 전원 +3V3을 공유한다. R114를 연결하면 DONE 펄스가 필요하다. 펌웨어 적용 전에는 R114를 열어 둔다. J1 외부 UART 사용 전 R108·R109를 모두 제거한다. Q6와 D13은 함께 실장하지 않는다.
+**2026-12-14 · C35 회로 및 PCB 배치 초안**　[실장표와 검증](../support/docs/C35/README.md) · [핀맵](../support/docs/module-pinmap.md)
 
-**제작 보류.** ERC 0건, 회로도와 PCB 불일치 0건, 트랙·비아 0개, 미배선 499건, DRC 경고 3건. C33까지의 기록은 이력이다.
+C35 · A4 12장. 6장 U27 출력과 +3V3 사이에 7장 R117 20mΩ을 넣고 U29 INA190A2QDDFRQ1로 측정한다. GPIO10 ADC1_CH9, U15 P16 측정 활성화, SD SPI2 MISO13·MOSI11·CS12·SCK46이다. 기존 SD 설정으로 실행하지 않는다. GPIO9 DONE, GPIO39/40 UI, GPIO45 부저, GPIO2·21 기상은 유지한다. 펌웨어 적용 전 R114를 열어 둔다. J1 외부 UART 사용 전 R108·109를 분리한다. Q6와 D13은 동시에 실장하지 않는다.
+
+**제작 보류.** ERC 0건, 회로도와 PCB 불일치 0건, 트랙·비아 0개, 미배선 499건, DRC 경고 3건. C34까지의 기록은 이력이다.
 
 [C32 심볼과 3D 출처](../support/sources/c32/README.md)
 
@@ -32,7 +34,7 @@ C34 · A4 12장. 6장은 TPS63070과 TPL5010·TPS22918, 7장은 MCP6002 배터�
 | STEP | [3dmodels/sailing_device_reference.3dshapes](3dmodels/sailing_device_reference.3dshapes) | 41 |
 | 3D 편집 원본 | [3dmodels/source](3dmodels/source) | 기존 생성 코드 보존 |
 
-심볼과 풋프린트는 각각 한 라이브러리로 등록된다. KiCad에서 `sailing_device_reference:BNO086`처럼 선택한다. 두 라이브러리 테이블과 모든 실제 회로/시험 보드의 참조를 함께 수정했다. 시험 프로젝트는 `${KIPRJMOD}/../../libs/`, 메인 프로젝트는 `${KIPRJMOD}/libs/`를 사용한다.
+심볼과 풋프린트는 각각 한 라이브러리로 등록된다. KiCad에서 `sailing_device_reference:BNO086`처럼 선택한다. 두 라이브러리 테이블과 모든 실제 회로/시험 보드의 참조를 함께 수정했다. 시험 프로젝트는 `${KIPRJMOD}/../../libs/`, 메인과 NMEA 프로젝트는 `${KIPRJMOD}/libs/`를 사용한다.
 
 심볼 이름은 중복이 없었다. C_0805_2012Metric 풋프린트 두 개는 패드·실크·Fab·Courtyard 등 전체 도형이 같고 STEP 유무만 달라 기존 STEP가 있는 정의로 통합했다. 다른 부품의 핀·치수·형상이나 보드 배치는 변경하지 않았다. 3D 모델 22개는 원본과 바이트가 같다. [독립 검증](../support/reports/library-merge.json), [통합 전 원본](../support/tests/archive/library-before-merge-2026-12-07.zip).
 

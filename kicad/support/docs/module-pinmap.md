@@ -1,8 +1,21 @@
-# C34 모듈과 핀맵
+# C36 모듈과 핀맵
 
-2026-12-13 · [실장 기준](C34/README.md) · [전체 PL](C34/C34.xlsx)
+2026-12-14 · [실장 기준](C36/README.md) · [C34 주문 당시 PL](C34/C34.xlsx)
 
-C34 · A4 12장. 6장은 TPS63070과 TPL5010·TPS22918, 7장은 MCP6002 배터리 측정과 충전 감지다. GPIO9 DONE, GPIO39/40 UI와 J13, GPIO45 부저, GPIO2·21 직접 기상. U18·R58·R80·D18은 삭제했다. U15와 J13은 주 전원 +3V3을 공유한다. R114를 연결하면 DONE 펄스가 필요하다. 펌웨어 적용 전에는 R114를 열어 둔다. J1 외부 UART 사용 전 R108·R109를 모두 제거한다. Q6와 D13은 함께 실장하지 않는다.
+C36 · 메인 A4 12장, NMEA A4 1장. 6장 U27 출력과 +3V3 사이에 7장 R117 20mΩ을 넣고 U29 INA190A2QDDFRQ1로 측정한다. GPIO10 ADC1_CH9, U15 P16 측정 활성화, SD SPI2 MISO13·MOSI11·CS12·SCK46이다. 기존 SD 설정으로 실행하지 않는다. GPIO9 DONE, GPIO39/40 UI, GPIO45 부저, GPIO2·21 기상은 유지한다. 펌웨어 적용 전 R114를 열어 둔다. J1 외부 UART 사용 전 R108·109를 분리한다. Q6와 D13은 동시에 실장하지 않는다.
+
+## [코치보트 전용 내부 케이블](C36/README.md)
+
+메인 J17과 NMEA 보드 J18은 같은 번호끼리 잇는다. U16·U17·U20과 J8은 NMEA 보드에 있다. R71·R72와 D13은 메인에 있다. 양쪽 2·5번에 N2K_GND를 연결하지 않는다.
+
+| 번호 | 신호 | 방향 |
+|---|---|---|
+| 1 | NMEA_ISO_5V | U20 → 메인 D13 |
+| 2 | GND | 시스템 접지 |
+| 3 | CAN_TX | GPIO38 → R71 → U16.2 |
+| 4 | CAN_RX | U16.3 → R72 → GPIO42 |
+| 5 | GND | 시스템 접지 |
+| 6 | +3V3 | 메인 → U16.1 |
 
 ## 주요 IC
 
@@ -12,7 +25,7 @@ C34 · A4 12장. 6장은 TPS63070과 TPL5010·TPS22918, 7장은 MCP6002 배터�
 | U2 | BNO086 | 실장 | 실장 | 실장 | 실장 |
 | U3 | PAM8904EGPR | 실장 | 실장 | 실장 | 실장 |
 | U4 | USBLC6-2SC6 | 실장 | 실장 | 실장 | 실장 |
-| U5 | MCP6002T-I/SN | 실장 | 실장 | 비움 | 비움 |
+| U5 | MCP6042T-I/SN | 실장 | 실장 | 비움 | 비움 |
 | U7 | TP4054 | 실장 | 실장 | 비움 | 비움 |
 | U8 | TPS63070RNMR | 실장 | 실장 | 실장 | 실장 |
 | U10 | SE868SYD160T001000 | 실장 | 실장 | 실장 | 실장 |
@@ -29,13 +42,14 @@ C34 · A4 12장. 6장은 TPS63070과 TPL5010·TPS22918, 7장은 MCP6002 배터�
 | U26 | TPL5010DDCR | 실장 | 실장 | 실장 | 실장 |
 | U27 | TPS22918DBVR | 실장 | 실장 | 실장 | 실장 |
 | U28 | SN74LVC1G34DBVR | 실장 | 실장 | 비움 | 비움 |
+| U29 | INA190A2QDDFRQ1 | 실장 | 실장 | 실장 | 실장 |
 
 ## ESP32
 
 | GPIO | RAK 패드 | 회로 net | 방향 | 현재 용도 | 제약 |
 |---|---|---|---|---|---|
 | 0 | 24 | MCU_BOOT_N | 입력 | 부트/다운로드 선택 | 10k 풀업 · 일반 사용자 버튼과 별개 |
-| 1 | 26 | VBAT_ADC | 입력 | 배터리 전압 측정 | MCP6002 A → ADC1_CH0 · 330k/100k, Vbat=4.3×Vadc · 경기정만 실장 |
+| 1 | 26 | VBAT_ADC | 입력 | 배터리 전압 측정 | MCP6042 A → ADC1_CH0 · 330k/100k, Vbat=4.3×Vadc · 경기정만 실장 |
 | 2 | 27 | PANEL_BUTTON_N | 입력 | 버튼1 직접 인터럽트 / deep-sleep wake | R13 10k 풀업, R14 1k/C16 100nF · active-low |
 | 3 | — | 모듈 내부 | 입력 | SX1262 SPI3 MISO | 외부 배정 금지 · JTAG 소스 스트랩 겸용 |
 | 4 | 29 (NC) | 모듈 내부 | 출력 | SX1262 ANT_SW 전원 | 외부 배정 금지 · 외부29번 사용 금지 |
@@ -44,10 +58,10 @@ C34 · A4 12장. 6장은 TPS63070과 TPL5010·TPS22918, 7장은 MCP6002 배터�
 | 7 | — | 모듈 내부 | 출력 | SX1262 SPI3 NSS | 외부 배정 금지 |
 | 8 | — | 모듈 내부 | 출력 | SX1262 NRESET | 외부 배정 금지 |
 | 9 | 28 | WDT_DONE | 출력 | TPL5010 DONE | 정상 실행 또는 절전 ULP에서 상승 에지 |
-| 10 | 30 | SD_MISO | 입력 | microSD SPI2 MISO | 기존 펌웨어 핀 유지 · GPIO matrix |
+| 10 | 30 | CURRENT_ADC | 아날로그 입력 | ADC1_CH9 | U29 → R118·C87, 1V/A |
 | 11 | 31 | SD_MOSI | 출력 | microSD SPI2 MOSI | 기존 펌웨어 핀 유지 · GPIO matrix |
 | 12 | 32 | SD_CS_N | 출력 | microSD SPI2 CS | active-low · 기존 펌웨어 핀 유지 |
-| 13 | 33 | SD_SCK | 출력 | microSD SPI2 SCK | 20MHz 초기값 · 기존 펌웨어 핀 유지 |
+| 13 | 33 | SD_MISO | 입력 | microSD SPI2 MISO | DAT0 · R67 풀업 |
 | 14 | 34 | BNO_INT_N | 입력 | BNO086 데이터 인터럽트 | active-low · RTC IO |
 | 15 | — | — | — | RAK3112 외부 미노출 | 사용 가능한 여유 핀으로 계산하지 않음 |
 | 16 | — | — | — | RAK3112 외부 미노출 | 사용 가능한 여유 핀으로 계산하지 않음 |
@@ -76,7 +90,7 @@ C34 · A4 12장. 6장은 TPS63070과 TPL5010·TPS22918, 7장은 MCP6002 배터�
 | 43 | 7 | MCU_TX | 출력 | GNSS 또는 J1 TX | R105 → J1.3 · R108 경유 U12.11 |
 | 44 | 6 | MCU_RX | 입력 | GNSS 또는 J1 RX | R110 → J1.4 · 외부 TX 전 R108·109 제거 |
 | 45 | 23 | BUZZ_PWM | 출력 | 부저 PWM | 부팅 LOW 유지 · R10 100kΩ |
-| 46 | 25 | NC | 미사용 | 스트랩 핀 보존 | 부팅 조건 확인 없이 추가 배정 금지 |
+| 46 | 25 | SD_SCK | 출력 | microSD SPI2 SCK | 스트랩 · 풀업 금지 · 부팅 확인 |
 | 47 | — | 모듈 내부 | 입력 | SX1262 DIO1 | 외부 배정 금지 |
 | 48 | — | 모듈 내부 | 입력 | SX1262 BUSY | 외부 배정 금지 |
 
@@ -108,15 +122,15 @@ C34 · A4 12장. 6장은 TPS63070과 TPL5010·TPS22918, 7장은 MCP6002 배터�
 | 22 | GND | GND | — |
 | 23 | GPIO45 | BUZZ_PWM | 부팅 LOW 유지 · R10 100kΩ |
 | 24 | GPIO0 | MCU_BOOT_N | — |
-| 25 | GPIO46 | NC | 스트랩 · 현재 미사용 |
-| 26 | GPIO1 | VBAT_ADC | MCP6002 A → GPIO1/ADC1_CH0 · 330k/100k, Vbat=4.3×Vadc · 경기정만 실장 |
+| 25 | GPIO46 | SD_SCK | 스트랩 · 기본 LOW |
+| 26 | GPIO1 | VBAT_ADC | MCP6042 A → GPIO1/ADC1_CH0 · 330k/100k, Vbat=4.3×Vadc · 경기정만 실장 |
 | 27 | GPIO2 | PANEL_BUTTON_N | 버튼1 RTC 입력 |
 | 28 | GPIO9 | WDT_DONE | 정상 실행 또는 절전 ULP에서 상승 에지 |
 | 29 | GPIO4 / NC | NC | 내부 ANT_SW · 외부 사용 금지 |
-| 30 | GPIO10 | SD_MISO | — |
+| 30 | GPIO10 | CURRENT_ADC | ADC1_CH9 |
 | 31 | GPIO11 | SD_MOSI | — |
 | 32 | GPIO12 | SD_CS_N | — |
-| 33 | GPIO13 | SD_SCK | — |
+| 33 | GPIO13 | SD_MISO | R67 풀업 |
 | 34 | GPIO14 | BNO_INT_N | — |
 | 35 | GND | GND | — |
 | 36 | GND | GND | — |
@@ -147,7 +161,7 @@ C34 · A4 12장. 6장은 TPS63070과 TPL5010·TPS22918, 7장은 MCP6002 배터�
 | P13 | 16 | DISP_RST_N | 출력 | 화면 RESET_N | 10k 풀다운 · latch0 설정 후 출력 전환 |
 | P14 | 17 | DISP_BUSY | 입력 | 화면 BUSY | 10k 풀다운 · BUSY 극성은 패널별 |
 | P15 | 18 | UI_SPARE_P15 | 입력(예비) | 예비 포트 | R57 10k 풀다운 유지 · J12 연결 없음 |
-| P16 | 19 | UI_SPARE_P16 | 입력 | 예비 | R83 10k 풀다운 |
+| P16 | 19 | CURRENT_EN | 출력 | U29 ENABLE | R83 100kΩ 풀다운 · HIGH 기록, LOW 절전 |
 | P17 | 20 | UI_SPARE_P17 | 입력 | 예비 | R84 10k 풀다운 |
 
 ## 커넥터

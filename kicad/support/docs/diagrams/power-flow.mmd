@@ -1,4 +1,4 @@
-%% C34 2026-12-13 local diagram; remote FigJam not updated
+%% C35 2026-12-14 local diagram; remote FigJam not updated
 flowchart LR
   USB["J2 내부 USB 5V"] --> DU["D8 쇼트키"]
   QI["J6 Qi / solar / 안정화 5V"] --> DQ["D9 쇼트키"]
@@ -14,14 +14,16 @@ flowchart LR
   RAW --> BB["TPS63070 · 3V3_AON<br/>경기정 EN 330k/100k + C81 100nF · 코치 10k/개방"]
   MAIN --> MCU["RAK3112 / BNO086 / SD / UI"]
   MAIN --> GNSS["TPS7A2018 · 1.8V<br/>GNSS / 레벨 변환"]
-  PACK --> ADC["Q1/Q2 차단 · 분압<br/>MCP6002 버퍼"] --> MCU
+  PACK --> ADC["Q1/Q2 차단 · 분압<br/>MCP6042 버퍼"] --> MCU
   SAFE --> BUS5["U17 MCP1792T-5002H/DB<br/>CAN측5V / 100mA LDO"]
   BUS5 --> CANBUS["ISO1044BD 버스측 · D7 24V<br/>N2K_GND"]
   MAIN --> CANLOGIC["ISO1044BD 논리측<br/>시스템 GND"]
   CANBUS <-.->|신호 절연| CANLOGIC
-  NOTE["C34 · 코치보트는 배터리·TP4054·Q6 미실장<br/>NMEA 절연5V는 충전부를 통과하지 않고 SYS_RAW에 직접 공급<br/>USB·Qi와 D10/D13 뒤에서 합류 · 절연 입력/출력 GND 분리<br/>TP4054 유지, 온도 회로 보류 / 열·서지·피크부하 실기 검증 후속"]
+  NOTE["C35 · 코치보트는 배터리·TP4054·Q6 미실장<br/>NMEA 절연5V는 충전부를 통과하지 않고 SYS_RAW에 직접 공급<br/>USB·Qi와 D10/D13 뒤에서 합류 · 절연 입력/출력 GND 분리<br/>TP4054 유지, 온도 회로 보류 / 열·서지·피크부하 실기 검증 후속"]
 
   BB --> WDT["U26 TPL5010"]
   MCU -->|"GPIO9 DONE"| WDT
-  WDT -->|"RST via R114"| MAIN["U27 TPS22918 · +3V3"]
-  BB -->|"3V3_AON"| MAIN
+  WDT -->|"RST via R114"| SW["U27 TPS22918 · 3V3_SW"]
+  BB -->|"3V3_AON"| SW
+  SW --> SHUNT["R117 20mΩ"] --> MAIN["+3V3"]
+  SHUNT -.-> ISENSE["U29 INA190A2QDDFRQ1 · P16 HIGH"] -->|"1V/A · GPIO10"| MCU

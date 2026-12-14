@@ -1,12 +1,26 @@
-**C34 공유 회로도 원칙**　선택 부품은 기본 회로도와 공유 PDF에 모두 표시하고 적용 조건을 주석으로 설명한다. 실장 여부는 사용자가 결정한다. 기존 네 가지 실장 구성은 비교용으로 보존한다. 기본 전체 목록을 그대로 실장하지 않는다. Q6와 D13은 동시 실장 금지다.
+# C36 · 메인과 NMEA 2000 독립 PCB
 
-**2026-12-13 · C34 회로 및 PCB 배치 초안**　[실장표와 검증](support/docs/C34/README.md) · [핀맵](support/docs/module-pinmap.md)
+[공통 메인](sailing_device_main.kicad_pro) · [코치보트 NMEA 2000](sailing_device_nmea.kicad_pro) · [6핀 케이블, 회로도, 배치와 검증](support/docs/C36/README.md)
 
-C34 · A4 12장. 6장은 TPS63070과 TPL5010·TPS22918, 7장은 MCP6002 배터리 측정과 충전 감지다. GPIO9 DONE, GPIO39/40 UI와 J13, GPIO45 부저, GPIO2·21 직접 기상. U18·R58·R80·D18은 삭제했다. U15와 J13은 주 전원 +3V3을 공유한다. R114를 연결하면 DONE 펄스가 필요하다. 펌웨어 적용 전에는 R114를 열어 둔다. J1 외부 UART 사용 전 R108·R109를 모두 제거한다. Q6와 D13은 함께 실장하지 않는다.
+[NMEA 회로도](sailing_device_nmea.kicad_sch) · [NMEA PCB](sailing_device_nmea.kicad_pcb)
 
-**제작 보류.** ERC 0건, 회로도와 PCB 불일치 0건, 트랙·비아 0개, 미배선 499건, DRC 경고 3건. C33까지의 기록은 이력이다.
+경기정은 메인 한 장, 코치보트는 메인과 NMEA 두 장이다. 기존 W1과 마우스바이트를 없애고 J17과 J18을 JST GH 6핀으로 1대1 연결한다. Q6와 D13을 같이 장착하지 않는다. 두 보드 모두 배선 전이며 제작은 보류한다.
 
-[앞면 배치](support/docs/C34/top.png) · [뒷면 배치](support/docs/C34/bottom.png) · 기존 배선은 커밋 `022f621`에서 확인할 수 있다.
+경기정 U5는 MCP6042T-I/SN으로 변경했다. SOIC-8 패드와 주변 회로는 동일하다.
+
+[M2.5 고정홀 도면](support/docs/C36/mounting.pdf) · [중심 좌표 CSV](support/docs/C36/mounting.csv) · Ø2.9 mm 비도금, 메인 3곳과 NMEA 2곳.
+
+## C35 이하 이력
+
+**C35 공유 회로도 원칙**　선택 부품은 기본 회로도와 공유 PDF에 모두 표시하고 적용 조건을 주석으로 설명한다. 실장 여부는 사용자가 결정한다. 기존 네 가지 실장 구성은 비교용으로 보존한다. 기본 전체 목록을 그대로 실장하지 않는다. Q6와 D13은 동시 실장 금지다.
+
+**2026-12-14 · C35 회로 및 PCB 배치 초안**　[실장표와 검증](support/docs/C35/README.md) · [핀맵](support/docs/module-pinmap.md)
+
+C35 · A4 12장. 6장 U27 출력과 +3V3 사이에 7장 R117 20mΩ을 넣고 U29 INA190A2QDDFRQ1로 측정한다. GPIO10 ADC1_CH9, U15 P16 측정 활성화, SD SPI2 MISO13·MOSI11·CS12·SCK46이다. 기존 SD 설정으로 실행하지 않는다. GPIO9 DONE, GPIO39/40 UI, GPIO45 부저, GPIO2·21 기상은 유지한다. 펌웨어 적용 전 R114를 열어 둔다. J1 외부 UART 사용 전 R108·109를 분리한다. Q6와 D13은 동시에 실장하지 않는다.
+
+**제작 보류.** ERC 0건, 회로도와 PCB 불일치 0건, 트랙·비아 0개, 미배선 499건, DRC 경고 3건. C34까지의 기록은 이력이다.
+
+[앞면 배치](support/docs/C35/top.png) · [뒷면 배치](support/docs/C35/bottom.png) · 기존 배선은 커밋 `022f621`에서 확인할 수 있다.
 
 
 
