@@ -1,3 +1,13 @@
+**C36 · Littelfuse SMAJ6.0CA**　D19는 양방향 TVS로 단자 1은 SOLAR_5V, 2는 GND다. [제조사 권장 랜드 5쪽](https://www.littelfuse.com/assetdocs/tvs-diodes-smaj-datasheet?assetguid=13c2a823-03b8-4d1f-9ddc-9b44670aed9d#page=5) 기준 두 패드는 각각 2.10 × 1.80 mm, 안쪽 간격 2.30 mm, 중심 간격 4.40 mm다. STEP은 [KiCad 라이브러리](https://www.kicad.org/libraries/license/)의 Diode_SMD.3dshapes/D_SMA.step을 복사한 외형 확인용 범용 모델이다. 모델의 띠로 극성을 판단하지 않는다.
+
+**C36 · SN74AXC4T245PWR_1AB_2BA**　U12 전용 심볼은 [TI 표 7-1](https://www.ti.com/lit/ds/symlink/sn74axc4t245.pdf#page=20)에 따라 1DIR은 HIGH, 2DIR과 두 OE는 LOW로 고정한 회로에 사용한다. 입력 핀은 4·5·10·11, 출력 핀은 6·7·12·13이다. 10번 2B2는 GND에 직결되므로 2DIR을 HIGH로 변경하지 않는다. 방향이 달라지면 결선과 심볼을 함께 재검토한다. 기존 범용 양방향 심볼과 품번, 풋프린트는 유지한다.
+
+**C36 · U30 BMP581_I2C**　기압·온도 센서 전용 심볼이다. [Bosch BST-BMP581-DS004-13 표 28, 그림 23·26·29~32](https://www.bosch-sensortec.com/media/boschsensortec/downloads/datasheets/bst-bmp581-ds004.pdf#page=46)를 적용했다. 7번은 INT를 끈 접지 구성에서만 수동 핀으로 표시한다. INT를 쓸 경우 먼저 GND 연결을 해제하고 출력 핀으로 변경한다.
+
+Bosch_BMP581_LGA-10_2x2mm_P0.5mm는 보드 윗면 기준 왼쪽 위가 1번이고 오른쪽 위에 압력 구멍이 있다. 0.50 mm 피치, 좌우 패드 0.325 × 0.300 mm, 상하 패드 0.300 × 0.325 mm다. U30만 2.2 × 2.2 mm 공통 솔더마스크 개구와 개별 페이스트를 사용한다. F.Cu에서 비아와 구리 채움을 제한했다. 배선 시 센서 밑에 무관한 신호를 통과시키지 않는다. STEP은 배치 확인용 간이 모델이다.
+
+**이전 부품 · BME280_I2C**　KiCad 10.0.8 Sensor:BME280 기반 I²C 전용 심볼이다. CSB를 VDDIO에 연결하므로 핀 5 SDO는 주소 입력이다. KiCad Package_LGA의 Bosch_LGA-8_2.5x2.5mm_P0.65mm_ClockwisePinNumbering 및 STEP 모델을 프로젝트에 포함했다. Bosch 그림 21 기준 반시계 90° 회전, 패드 0.35 × 0.50 mm, 피치 0.65 mm. [KiCad 라이브러리 이용 조건](https://www.kicad.org/libraries/license/) · [실장과 연결](../support/docs/C36/README.md)
+
 **C36 · U5**　MCP6042T-I/SN 심볼을 추가했다. MCP6002와 동일한 Microchip SOIC-8 SN 풋프린트를 공유한다. [검증 근거](../support/docs/C36/README.md)
 
 **2026-12-14 · C35 회로 및 PCB 배치 초안**　[실장표와 검증](../support/docs/C35/README.md) · [핀맵](../support/docs/module-pinmap.md)

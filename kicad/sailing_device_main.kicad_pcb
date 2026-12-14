@@ -97,6 +97,7 @@
 			(outputdirectory "")
 		)
 	)
+	(footprint "sailing_device_reference:Littelfuse_SMAJ_DO-214AC_Bidirectional" (layer "F.Cu") (uuid "4859dc64-fd1c-5937-8520-5124575acf8a") (at 155.10 152.87) (descr "Littelfuse SMAJ6.0CA DO-214AC 2.1 x 1.8 mm lands, 2.3 mm gap per SMAJ datasheet p5, bidirectional") (tags "TVS SMAJ DO-214AC bidirectional") (attr smd) (path "/a729c322-5241-53ff-80d6-d15cfefef77e/e8c0bb6f-580c-5e93-8551-c940c560bf03/87a88c2a-81ff-5efc-8f13-f56e85a663c9") (variant (name "Coach_I2C") (dnp yes)) (variant (name "Coach_UART") (dnp yes)) (property "Reference" "D19" (at 0 0) (layer "F.Fab") (effects (font (size 0.65 0.65) (thickness 0.1))) (uuid "7104b850-8f0c-5ce3-8713-83c0a305af15")) (property "Value" "SMAJ6.0CA" (at 0 0) (layer "F.Fab") (hide yes) (effects (font (size 0.65 0.65) (thickness 0.1))) (uuid "71b2754b-2aa9-5938-a3e2-baa0dca85b89")) (property "Datasheet" "https://www.littelfuse.com/assetdocs/tvs-diodes-smaj-datasheet?assetguid=13c2a823-03b8-4d1f-9ddc-9b44670aed9d" (at 0 0) (layer "F.Fab") (hide yes) (effects (font (size 0.65 0.65) (thickness 0.1))) (uuid "358b43d1-0b40-5742-83b3-7b84098770ee")) (property "Manufacturer" "Littelfuse" (at 0 0) (layer "F.Fab") (hide yes) (effects (font (size 0.65 0.65) (thickness 0.1))) (uuid "12e65cbc-143b-57b0-9e22-fd549977936d")) (property "MPN" "SMAJ6.0CA" (at 0 0) (layer "F.Fab") (hide yes) (effects (font (size 0.65 0.65) (thickness 0.1))) (uuid "7f422588-1b3e-5892-b9e0-995b60771d7e")) (property "Design_Note" "Race J6 input before D9. Short GND return. Keep D11. Verify ESD at U7." (at 0 0) (layer "F.Fab") (hide yes) (effects (font (size 0.65 0.65) (thickness 0.1))) (uuid "f0af966f-8ea6-548b-8e5e-4ee4cf17d6ab")) (property "Selection_Status" "Selected" (at 0 0) (layer "F.Fab") (hide yes) (effects (font (size 0.65 0.65) (thickness 0.1))) (uuid "03175262-d7ab-537c-8e2d-36e1a5adad83")) (property "Description" "6V bidirectional TVS, 400W 10/1000us. IEC 61000-4-2 30kV contact and air." (at 0 0) (layer "F.Fab") (hide yes) (effects (font (size 0.65 0.65) (thickness 0.1))) (uuid "48aee822-2680-55f9-9b49-edc88ccfe1c5")) (property "DigiKey" "SMAJ6.0CALFCT-ND" (at 0 0) (layer "F.Fab") (hide yes) (effects (font (size 0.65 0.65) (thickness 0.1))) (uuid "b562cc82-4f7a-51c3-b147-d6187b5509c9")) (property "Purchase_URL" "https://www.digikey.kr/ko/products/detail/littelfuse-inc/SMAJ6-0CA/762253" (at 0 0) (layer "F.Fab") (hide yes) (effects (font (size 0.65 0.65) (thickness 0.1))) (uuid "a59f8e60-8675-5333-a7f1-feb878b9d659")) (fp_line (start -3.5 -1.65) (end 3.5 -1.65) (stroke (width 0.05) (type solid)) (layer "F.CrtYd") (uuid "86f06910-1155-5338-b046-ccd9a41af21a")) (fp_line (start 3.5 -1.65) (end 3.5 1.65) (stroke (width 0.05) (type solid)) (layer "F.CrtYd") (uuid "b0303669-3d93-5c11-8b36-834ccea3096c")) (fp_line (start 3.5 1.65) (end -3.5 1.65) (stroke (width 0.05) (type solid)) (layer "F.CrtYd") (uuid "03ee70ba-9769-5f20-b75a-fe977e33da8f")) (fp_line (start -3.5 1.65) (end -3.5 -1.65) (stroke (width 0.05) (type solid)) (layer "F.CrtYd") (uuid "fb8e4f00-7a42-5f1f-bfe0-2a464b6e93b4")) (fp_line (start -2.15 -1.3) (end 2.15 -1.3) (stroke (width 0.1) (type solid)) (layer "F.Fab") (uuid "16329ea7-1556-5e24-bce4-17dc5790ec16")) (fp_line (start 2.15 -1.3) (end 2.15 1.3) (stroke (width 0.1) (type solid)) (layer "F.Fab") (uuid "82fb0f3d-6d47-5745-ab7d-9d027ad3d89e")) (fp_line (start 2.15 1.3) (end -2.15 1.3) (stroke (width 0.1) (type solid)) (layer "F.Fab") (uuid "95c47894-8d94-51f6-b2a2-e544b6e55332")) (fp_line (start -2.15 1.3) (end -2.15 -1.3) (stroke (width 0.1) (type solid)) (layer "F.Fab") (uuid "ee63fe4e-44b1-5618-a52e-e29d57298f5d")) (fp_line (start -2.15 -1.43) (end 2.15 -1.43) (stroke (width 0.12) (type solid)) (layer "F.SilkS") (uuid "72dfd397-7662-5431-89e5-aa79edb3b4b6")) (fp_line (start 2.15 1.43) (end -2.15 1.43) (stroke (width 0.12) (type solid)) (layer "F.SilkS") (uuid "463066c9-c288-5fce-a2d1-86d4579c389a")) (pad "1" smd rect (at -2.2 0) (size 2.1 1.8) (layers "F.Cu" "F.Mask" "F.Paste") (net "SOLAR_5V") (pinfunction "A1") (pintype "passive") (uuid "501bc373-9cb0-5692-8713-c5cf371bd127")) (pad "2" smd rect (at 2.2 0) (size 2.1 1.8) (layers "F.Cu" "F.Mask" "F.Paste") (net "GND") (pinfunction "A2") (pintype "passive") (uuid "c9b28ad0-1fde-570a-a963-565f52301e3f")) (model "${KIPRJMOD}/libs/3dmodels/sailing_device_reference.3dshapes/Littelfuse_SMAJ_DO-214AC_Bidirectional.step" (offset (xyz 0 0 0)) (scale (xyz 1 1 1)) (rotate (xyz 0 0 0))))
 	(footprint "sailing_device_reference:R_0603_1608Metric"
 		(layer "F.Cu")
 		(uuid "00c37f05-ee4f-502d-bf17-816ee6b11e2a")
@@ -3342,6 +3343,191 @@
 			)
 		)
 	)
+	(footprint "sailing_device_reference:C_0603_1608Metric"
+		(layer "F.Cu")
+		(uuid "22b1fcfb-0584-53f0-8d12-4313e27d5c8f")
+		(at 162.15 129.75 180)
+		(descr "Capacitor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
+		(tags "capacitor")
+		(property "Reference" "C89"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "f076bd54-f6df-52cf-8c7f-bdbe4a4cac1d")
+			(effects
+				(font
+					(size 0.65 0.65)
+					(thickness 0.1)
+				)
+			)
+		)
+		(property "Value" "100nF"
+			(at 0 1.43 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "995782f6-d097-565a-b87d-16b0bedbff1e")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "b0354cba-7547-5586-9eb7-9fc67e399690")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Yageo CC0603KRX7R9BB104 0603 100nF·50V"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "b4798a78-b2c6-5460-8493-d5eb8c7331ea")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "CC0603KRX7R9BB104"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "e903cb14-5bef-5e6c-82fc-c7977e37935e")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Design_Note" "U30.1 VDDIO bypass"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "9e45a80f-a07c-56ce-b36b-d13ddee45c09")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Selection_Status" "C36 / BMP581"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "37cbbb42-bab2-50fd-bf70-3b2a7dd93bac")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "Yageo"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "b9f1c2a7-c403-596e-99ea-37a95521630c")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(path "/a729c322-5241-53ff-80d6-d15cfefef77e/7e429810-6781-5c62-8070-7509dc18cb98/169e75ab-b9fb-57b9-8f78-8f9c8ad4e2be")
+		(attr smd)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_line
+			(start -0.14058 -0.51)
+			(end 0.14058 -0.51)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "65040510-8d9e-5ea4-af3c-a5d75b1b74c8")
+		)
+		(fp_line
+			(start -0.14058 0.51)
+			(end 0.14058 0.51)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "f8c68347-fc51-5f40-afe8-0d056016b7f5")
+		)
+		(fp_rect
+			(start -1.48 -0.73)
+			(end 1.48 0.73)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.CrtYd")
+			(uuid "b34884e4-55ec-5275-9f48-b5d1fe98209e")
+		)
+		(fp_rect
+			(start -0.8 -0.4)
+			(end 0.8 0.4)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.Fab")
+			(uuid "4db8fd06-d409-5ad3-a885-7bc39b1b4ac0")
+		)
+		(fp_text user "${REFERENCE}"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(uuid "252febb5-895d-54fd-ab97-3282c9008ced")
+			(effects
+				(font
+					(size 0.4 0.4)
+					(thickness 0.06)
+				)
+			)
+		)
+		(pad "1" smd roundrect
+			(at -0.775 0 180)
+			(size 0.9 0.95)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(roundrect_rratio 0.25)
+			(net "+3V3")
+			(uuid "7bf178fc-c8ec-5895-9d0a-5fdfcf0893c5")
+		)
+		(pad "2" smd roundrect
+			(at 0.775 0 180)
+			(size 0.9 0.95)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(roundrect_rratio 0.25)
+			(net "GND")
+			(uuid "f37385c1-8eac-56bc-8bc2-f71b7143c9fd")
+		)
+		(embedded_fonts no)
+		(model "${KIPRJMOD}/libs/3dmodels/sailing_device_reference.3dshapes/C_0603_1608Metric.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+	)
 	(footprint "sailing_device_reference:CEVA_BNO086_LGA-28_5.2x3.8mm_P0.5mm"
 		(layer "F.Cu")
 		(uuid "24cbbc1e-b00c-4c53-8f0d-db98b069e509")
@@ -3405,7 +3591,7 @@
 				)
 			)
 		)
-		(property "Design_Note" "I2C 0x4A or UART-SHTP 3 Mbaud. PS1 selectable by R97/R98, PS0 low via R4. See CEVA v1.17 figs 1-11 and 1-18."
+		(property "Design_Note" "I2C 0x4A or UART-SHTP 3 Mbaud. PS1 selectable by R97/R98, PS0 tied directly to GND. See CEVA v1.17 figs 1-11 and 1-18."
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -3601,7 +3787,7 @@
 			(size 0.25 0.675)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "/IMU/BNO_PS0_STRAP")
+			(net "GND")
 			(uuid "46147326-fae0-436d-b1eb-b7ef54e4ca9e")
 		)
 		(pad "7" smd roundrect
@@ -4588,202 +4774,6 @@
 		)
 		(embedded_fonts no)
 	)
-	(footprint "sailing_device_reference:R_0603_1608Metric"
-		(layer "F.Cu")
-		(uuid "301c1253-c12c-5889-9b61-1c95ad7c9449")
-		(at 157 122.75)
-		(descr "Resistor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
-		(tags "resistor")
-		(property "Reference" "R116"
-			(at 0 0 0)
-			(layer "F.Fab")
-			(uuid "b6ffb27a-9d47-5613-a69f-b4907514a455")
-			(effects
-				(font
-					(size 0.65 0.65)
-					(thickness 0.1)
-				)
-			)
-		)
-		(property "Value" "100k 1%"
-			(at 0 1.43 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "c8266ef6-5689-51d4-baff-dc5d46ec5023")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Datasheet" "https://api.pim.na.industrial.panasonic.com/file_stream/main/fileversion/1263"
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "df04e93e-abca-511f-b7a0-c5a97473f61a")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Panasonic ERJ-3EKF1003V 0603 100k 1%"
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "3e9e450e-f859-5c7c-80e4-97059211c861")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer" "Panasonic Industry"
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "664ad9ee-27c5-5f0d-82cb-61e25b7cd2ec")
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "MPN" "ERJ-3EKF1003V"
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "e8b1cf1d-620b-5092-992f-f161e30a52be")
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "LCSC" ""
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "51ccd984-acc8-5216-83fc-e8c6c97aa397")
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Design_Note" "Race. Hold Q7 off when Q8 is off."
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "e66bbd52-f3c7-5ee1-9b7f-d05b9777eb11")
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Selection_Status" "C34 prototype"
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "cc2288c8-f27d-59b8-8597-7292b9010a68")
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-			)
-		)
-		(path "/a729c322-5241-53ff-80d6-d15cfefef77e/03f8d76f-3163-537e-84aa-5b9d5ed008a0/b8283389-7f32-5c75-810e-931fc87b26d3")
-		(attr smd)
-		(duplicate_pad_numbers_are_jumpers no)
-		(fp_line
-			(start -0.237258 -0.5225)
-			(end 0.237258 -0.5225)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "200f139a-8d3b-57f8-9ad4-0a708d6d0254")
-		)
-		(fp_line
-			(start -0.237258 0.5225)
-			(end 0.237258 0.5225)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "ebb354a3-d7cb-5ee0-961d-7cc2a07ec772")
-		)
-		(fp_rect
-			(start -1.48 -0.73)
-			(end 1.48 0.73)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(fill no)
-			(layer "F.CrtYd")
-			(uuid "535000af-dab9-5887-aa05-0e238b2b16a0")
-		)
-		(fp_rect
-			(start -0.8 -0.4125)
-			(end 0.8 0.4125)
-			(stroke
-				(width 0.1)
-				(type solid)
-			)
-			(fill no)
-			(layer "F.Fab")
-			(uuid "90d5c87b-97f8-5326-b8be-ff86fb4eb873")
-		)
-		(fp_text user "${REFERENCE}"
-			(at 0 0 0)
-			(layer "F.Fab")
-			(uuid "9f68af3f-7fca-5903-a204-bd3d706bf75e")
-			(effects
-				(font
-					(size 0.5 0.5)
-					(thickness 0.06)
-				)
-			)
-		)
-		(pad "1" smd roundrect
-			(at -0.825 0)
-			(size 0.8 0.95)
-			(layers "F.Cu" "F.Mask" "F.Paste")
-			(roundrect_rratio 0.25)
-			(net "VEXT_CHG")
-			(uuid "ecf0d79d-dd63-5d4a-b88a-6323dc91de64")
-		)
-		(pad "2" smd roundrect
-			(at 0.825 0)
-			(size 0.8 0.95)
-			(layers "F.Cu" "F.Mask" "F.Paste")
-			(roundrect_rratio 0.25)
-			(net "Net-(Q7-G)")
-			(uuid "7105b9e9-e489-527a-8ede-9f056793a1d5")
-		)
-		(embedded_fonts no)
-		(model "${KIPRJMOD}/libs/3dmodels/sailing_device_reference.3dshapes/R_0603_1608Metric.step"
-			(offset
-				(xyz 0 0 0)
-			)
-			(scale
-				(xyz 1 1 1)
-			)
-			(rotate
-				(xyz 0 0 0)
-			)
-		)
-	)
 	(footprint "sailing_device_reference:C_0603_1608Metric"
 		(layer "F.Cu")
 		(uuid "3037e628-60da-4c34-91b0-877db22a1157")
@@ -5411,6 +5401,190 @@
 		)
 		(embedded_fonts no)
 		(model "${KIPRJMOD}/libs/3dmodels/sailing_device_reference.3dshapes/LED_D3.0mm.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+	)
+	(footprint "sailing_device_reference:C_0603_1608Metric"
+		(layer "F.Cu")
+		(uuid "34825f0c-8c4c-5ea8-8e9c-ac5575710f6c")
+		(at 165.275 127.85)
+		(descr "Capacitor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
+		(tags "capacitor")
+		(property "Reference" "C88"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(uuid "07ce3dd0-d86a-5d92-b74a-e2a093e95a48")
+			(effects
+				(font
+					(size 0.65 0.65)
+					(thickness 0.1)
+				)
+			)
+		)
+		(property "Value" "100nF"
+			(at 0 1.43 180)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "1d8ec0e9-2392-5ef1-b73a-b6d9cfef0eca")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 180)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "2e6d1c99-6001-52f1-bd39-b7c1209e1081")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Yageo CC0603KRX7R9BB104 0603 100nF·50V"
+			(at 0 0 180)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "73d714ed-3cbe-581d-ad25-150c0d38a555")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "CC0603KRX7R9BB104"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "b50b892d-93f1-5f93-9909-b37cf3adf595")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Design_Note" "U30.10 VDD bypass"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "4664fdae-cab3-580d-967d-f9369c9ca7f8")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Selection_Status" "C36 / BMP581"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "2de89a96-bb81-57f5-8ee9-dde2a425abdd")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "Yageo"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "73f9cf96-bcd6-5353-b4fa-45158e2737ec")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(path "/a729c322-5241-53ff-80d6-d15cfefef77e/7e429810-6781-5c62-8070-7509dc18cb98/8228e974-de38-5efa-8fbd-7ba28440afa6")
+		(attr smd)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_line
+			(start -0.14058 0.51)
+			(end 0.14058 0.51)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "3c33e671-efa1-5c47-9511-03ed0eb6013f")
+		)
+		(fp_line
+			(start -0.14058 -0.51)
+			(end 0.14058 -0.51)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "bb5180c5-f802-5c1c-8fc8-a9b2a6ea27b7")
+		)
+		(fp_rect
+			(start -1.48 -0.73)
+			(end 1.48 0.73)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.CrtYd")
+			(uuid "8ee1c44f-592a-541c-89f4-58b1f72ff5df")
+		)
+		(fp_rect
+			(start -0.8 -0.4)
+			(end 0.8 0.4)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.Fab")
+			(uuid "0d1dafde-9872-531e-9e5b-70e202ae50cb")
+		)
+		(fp_text user "${REFERENCE}"
+			(at 0 0 180)
+			(layer "F.Fab")
+			(uuid "9485e189-4426-5125-a655-4c24856633ee")
+			(effects
+				(font
+					(size 0.4 0.4)
+					(thickness 0.06)
+				)
+			)
+		)
+		(pad "1" smd roundrect
+			(at -0.775 0)
+			(size 0.9 0.95)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(roundrect_rratio 0.25)
+			(net "+3V3")
+			(uuid "cf313399-7c7e-59db-8c44-830126d85fed")
+		)
+		(pad "2" smd roundrect
+			(at 0.775 0)
+			(size 0.9 0.95)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(roundrect_rratio 0.25)
+			(net "GND")
+			(uuid "e06838e8-bdb7-5a46-839f-66c0f8664f2d")
+		)
+		(embedded_fonts no)
+		(model "${KIPRJMOD}/libs/3dmodels/sailing_device_reference.3dshapes/C_0603_1608Metric.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -8283,7 +8457,7 @@
 				)
 			)
 		)
-		(property "Design_Note" "Race. Enable Q7 when main +3V3 is on."
+		(property "Design_Note" "Race. VEXT_CHG on gate. R29 discharges gate. P05 LOW with external input. Not a voltage qualification circuit."
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -8428,7 +8602,7 @@
 			(at -1 -0.95)
 			(size 0.7 0.6)
 			(layers "F.Cu" "F.Mask" "F.Paste")
-			(net "+3V3")
+			(net "VEXT_CHG")
 			(solder_mask_margin 0.05)
 			(solder_paste_margin -0.05)
 			(uuid "2ab2ea3b-b055-5713-b641-bcc88b1bfc48")
@@ -8446,7 +8620,7 @@
 			(at 1 0)
 			(size 0.7 0.6)
 			(layers "F.Cu" "F.Mask" "F.Paste")
-			(net "Net-(Q7-G)")
+			(net "CHG_IN_N")
 			(solder_mask_margin 0.05)
 			(solder_paste_margin -0.05)
 			(uuid "f7503532-73c0-52b9-8bac-c9e0c77524b6")
@@ -10163,250 +10337,6 @@
 		)
 		(embedded_fonts no)
 		(model "${KIPRJMOD}/libs/3dmodels/sailing_device_reference.3dshapes/R_0603_1608Metric.step"
-			(offset
-				(xyz 0 0 0)
-			)
-			(scale
-				(xyz 1 1 1)
-			)
-			(rotate
-				(xyz 0 0 0)
-			)
-		)
-	)
-	(footprint "sailing_device_reference:Nexperia_SOT23_ADC_Reflow"
-		(layer "F.Cu")
-		(uuid "4f3fde2e-ac8b-598d-871e-51d3c447afe2")
-		(at 157 125.5 180)
-		(descr "Nexperia SOT23 shared package: G1 S2 D3 for BSS84/2N7002; copper 0.7x0.6, paste 0.6x0.5 per 2N7002 Fig14; mask +0.05; nominal SOT23 STEP. https://assets.nexperia.com/documents/data-sheet/2N7002.pdf")
-		(tags "manufacturer reflow SOT")
-		(property "Reference" "Q7"
-			(at 0 0 0)
-			(layer "F.Fab")
-			(uuid "9e52507b-8c26-5c02-a59d-88f04b7d7548")
-			(effects
-				(font
-					(size 0.65 0.65)
-					(thickness 0.1)
-				)
-			)
-		)
-		(property "Value" "BSS84"
-			(at 0 1.43 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "52a61b81-a5c6-5674-8499-022c8532b0d1")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Datasheet" "https://www.onsemi.com/download/data-sheet/pdf/bss84-d.pdf"
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "92ffcdea-7b15-5d85-a0ee-0738ad4bbd9a")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "P-channel SOT-23 G1 S2 D3. VBAT divider switch."
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "05870f89-c22e-5c84-b3c5-67a1a4e8f1b2")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MPN" "BSS84"
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "77ae298e-4098-548a-a82d-1d684e8de298")
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Design_Note" "Race. S at VEXT_CHG, D to isolated R22 input. Gate pulled up by R116."
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "e1b69db8-494f-510d-a51d-a73bb4f99f2d")
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Selection_Status" "C34 prototype"
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "34317ffa-5b4e-5ce9-af68-9073a8cebc67")
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Manufacturer" "onsemi"
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "fabbb3da-46bb-59d4-b4a8-870d8ffb946d")
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-			)
-		)
-		(path "/a729c322-5241-53ff-80d6-d15cfefef77e/03f8d76f-3163-537e-84aa-5b9d5ed008a0/efe48615-d5ed-5842-894f-9276cf735b7c")
-		(attr smd)
-		(duplicate_pad_numbers_are_jumpers no)
-		(fp_line
-			(start -0.65 1.56)
-			(end 0.65 1.56)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "9f67ccfb-902d-5885-a5d5-b498cbb23101")
-		)
-		(fp_line
-			(start -0.65 -1.56)
-			(end 0.65 -1.56)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "807f953f-a39c-5b7a-a159-dace78260626")
-		)
-		(fp_line
-			(start -1.55 -1.7)
-			(end -1.25 -1.7)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "031c5b6e-5c14-51ee-b05c-6efce8c4231a")
-		)
-		(fp_rect
-			(start -1.65 -1.8)
-			(end 1.65 1.8)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(fill no)
-			(layer "F.CrtYd")
-			(uuid "9ad262d2-a5f8-5b9e-82b5-1d99d8007d8e")
-		)
-		(fp_line
-			(start 0.65 1.45)
-			(end -0.65 1.45)
-			(stroke
-				(width 0.1)
-				(type solid)
-			)
-			(layer "F.Fab")
-			(uuid "56414474-1e38-5d3e-b6a7-d89a24dbe3fd")
-		)
-		(fp_line
-			(start 0.65 -1.45)
-			(end 0.65 1.45)
-			(stroke
-				(width 0.1)
-				(type solid)
-			)
-			(layer "F.Fab")
-			(uuid "be29ddc4-e55b-574d-a2a6-bbc0be72f567")
-		)
-		(fp_line
-			(start -0.35 -1.45)
-			(end 0.65 -1.45)
-			(stroke
-				(width 0.1)
-				(type solid)
-			)
-			(layer "F.Fab")
-			(uuid "66583811-0947-5468-9a82-7f9fd50652ed")
-		)
-		(fp_line
-			(start -0.65 1.45)
-			(end -0.65 -1.15)
-			(stroke
-				(width 0.1)
-				(type solid)
-			)
-			(layer "F.Fab")
-			(uuid "5d17b07b-bb26-5ad9-b411-9924afd710aa")
-		)
-		(fp_line
-			(start -0.65 -1.15)
-			(end -0.35 -1.45)
-			(stroke
-				(width 0.1)
-				(type solid)
-			)
-			(layer "F.Fab")
-			(uuid "39159099-ee12-58cb-ae96-fca37cb43897")
-		)
-		(fp_text user "${REFERENCE}"
-			(at 0 0 90)
-			(layer "F.Fab")
-			(uuid "b2f90631-9fc5-57c0-b28f-f3018592688a")
-			(effects
-				(font
-					(size 0.5 0.5)
-					(thickness 0.075)
-				)
-			)
-		)
-		(pad "1" smd rect
-			(at -1 -0.95 180)
-			(size 0.7 0.6)
-			(layers "F.Cu" "F.Mask" "F.Paste")
-			(net "Net-(Q7-G)")
-			(solder_mask_margin 0.05)
-			(solder_paste_margin -0.05)
-			(uuid "24a9974c-84c7-5e44-9a2e-cdb38675cc2c")
-		)
-		(pad "2" smd rect
-			(at -1 0.95 180)
-			(size 0.7 0.6)
-			(layers "F.Cu" "F.Mask" "F.Paste")
-			(net "VEXT_CHG")
-			(solder_mask_margin 0.05)
-			(solder_paste_margin -0.05)
-			(uuid "3c45f2ba-42ab-5c14-a582-462a9b8d1727")
-		)
-		(pad "3" smd rect
-			(at 1 0 180)
-			(size 0.7 0.6)
-			(layers "F.Cu" "F.Mask" "F.Paste")
-			(net "VEXT_SENSE")
-			(solder_mask_margin 0.05)
-			(solder_paste_margin -0.05)
-			(uuid "2bc52fa1-febe-5d8f-aaac-d2d68682661a")
-		)
-		(embedded_fonts no)
-		(model "${KIPRJMOD}/libs/3dmodels/sailing_device_reference.3dshapes/Nexperia_SOT23_ADC_Reflow.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -15551,190 +15481,6 @@
 			(roundrect_rratio 0.25)
 			(net "/MCU_RESET_N")
 			(uuid "384a8226-c103-4f03-9be8-a65bc53ba96b")
-		)
-		(embedded_fonts no)
-		(model "${KIPRJMOD}/libs/3dmodels/sailing_device_reference.3dshapes/R_0603_1608Metric.step"
-			(offset
-				(xyz 0 0 0)
-			)
-			(scale
-				(xyz 1 1 1)
-			)
-			(rotate
-				(xyz 0 0 0)
-			)
-		)
-	)
-	(footprint "sailing_device_reference:R_0603_1608Metric"
-		(layer "F.Cu")
-		(uuid "98e8fdef-dff3-41a4-aca6-650a603c09fd")
-		(at 145 114)
-		(descr "Resistor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
-		(tags "resistor")
-		(property "Reference" "R4"
-			(at 0 0 0)
-			(layer "F.Fab")
-			(uuid "1d6f18fe-3744-47bc-adbd-15d7af14cf8c")
-			(effects
-				(font
-					(size 0.65 0.65)
-					(thickness 0.1)
-				)
-			)
-		)
-		(property "Value" "0R"
-			(at 0 1.43 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "01115286-bae9-4fc7-afa9-eb2162ddd308")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Datasheet" "https://industrial.panasonic.com/cdbs/www-data/pdf/RDA0000/AOA0000C301.pdf"
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "8a01d08c-b8f5-4993-afef-76ebc6cbf031")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Panasonic ERJ-3GEY0R00V 0603 0R jumper"
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "af0041a0-6a01-4853-909c-d86bfef3a589")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MPN" "ERJ-3GEY0R00V"
-			(at 0 0 0)
-			(layer "F.SilkS")
-			(hide yes)
-			(uuid "540c5a65-72b7-4d79-ad7f-bde7788b4b96")
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Design_Note" "PS0 LOW for I2C and UART-SHTP."
-			(at 0 0 0)
-			(layer "F.SilkS")
-			(hide yes)
-			(uuid "86005e93-d28e-44cb-ac82-c16cd7e55e7a")
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Selection_Status" "C31 prototype"
-			(at 0 0 0)
-			(layer "F.SilkS")
-			(hide yes)
-			(uuid "20d575a4-1259-450f-90e3-d94f90d8a6c4")
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Manufacturer" "Panasonic Industry"
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "9c9f01cc-92aa-4f0f-8b84-767776a6a66f")
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-			)
-		)
-		(path "/a729c322-5241-53ff-80d6-d15cfefef77e/ee05139f-9262-5a0a-8767-8aac292acec5/ef954818-274b-5d3b-9504-c56c44e14d88")
-		(attr smd)
-		(duplicate_pad_numbers_are_jumpers no)
-		(fp_line
-			(start -0.237258 -0.5225)
-			(end 0.237258 -0.5225)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "57d7a44b-ced7-4345-9c07-4a535564832d")
-		)
-		(fp_line
-			(start -0.237258 0.5225)
-			(end 0.237258 0.5225)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "8b771509-6e47-4e39-bd23-2d3159ec6538")
-		)
-		(fp_rect
-			(start -1.48 -0.73)
-			(end 1.48 0.73)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(fill no)
-			(layer "F.CrtYd")
-			(uuid "376846dd-d445-4aec-aa1f-0423cd29fe0b")
-		)
-		(fp_rect
-			(start -0.8 -0.4125)
-			(end 0.8 0.4125)
-			(stroke
-				(width 0.1)
-				(type solid)
-			)
-			(fill no)
-			(layer "F.Fab")
-			(uuid "79e2c526-54f1-460f-a6d2-9d630af6c556")
-		)
-		(fp_text user "${REFERENCE}"
-			(at 0 0 0)
-			(layer "F.Fab")
-			(uuid "1a71c6b3-b503-40cf-962b-8b04522a2c99")
-			(effects
-				(font
-					(size 0.5 0.5)
-					(thickness 0.06)
-				)
-			)
-		)
-		(pad "1" smd roundrect
-			(at -0.825 0)
-			(size 0.8 0.95)
-			(layers "F.Cu" "F.Mask" "F.Paste")
-			(roundrect_rratio 0.25)
-			(net "GND")
-			(uuid "8fafb1ab-a12a-42da-b4eb-f858e7442a9c")
-		)
-		(pad "2" smd roundrect
-			(at 0.825 0)
-			(size 0.8 0.95)
-			(layers "F.Cu" "F.Mask" "F.Paste")
-			(roundrect_rratio 0.25)
-			(net "/IMU/BNO_PS0_STRAP")
-			(uuid "49015775-0da3-489f-ae53-44759d784023")
 		)
 		(embedded_fonts no)
 		(model "${KIPRJMOD}/libs/3dmodels/sailing_device_reference.3dshapes/R_0603_1608Metric.step"
@@ -21523,6 +21269,7 @@
 			)
 		)
 	)
+	(footprint "sailing_device_reference:Bosch_BMP581_LGA-10_2x2mm_P0.5mm" (layer "F.Cu") (uuid "c598dc16-4f60-5a3f-8d22-3fbd05e56453") (at 165 130) (descr "BMP581 LGA-10, Bosch DS004-13 figs 29-32, top pin 1 upper left. https://www.bosch-sensortec.com/media/boschsensortec/downloads/datasheets/bst-bmp581-ds004.pdf") (tags "Bosch BMP581 LGA pressure") (property "Reference" "U30" (at 0 0 0) (layer "F.Fab") (hide yes) (uuid "cf2322f0-ea22-50cc-83b6-8abc88c6711f") (effects (font (size 0.65 0.65) (thickness 0.1)))) (property "Value" "BMP581" (at 0 1.43 0) (layer "F.Fab") (hide yes) (uuid "d20a2e3b-3045-5f78-9d53-075dd1275959") (effects (font (size 1 1) (thickness 0.15)))) (property "Datasheet" "https://www.bosch-sensortec.com/media/boschsensortec/downloads/datasheets/bst-bmp581-ds004.pdf" (at 0 0 0) (layer "F.Fab") (hide yes) (uuid "6dcac907-0ee3-561d-8c69-0bf208d78e3a") (effects (font (size 1.27 1.27)))) (property "Description" "Bosch BMP581 pressure and temperature, I2C mode, INT grounded and disabled" (at 0 0 0) (layer "F.Fab") (hide yes) (uuid "9a8a213a-7b6e-54bd-8dda-5964ccc0e623") (effects (font (size 1.27 1.27)))) (property "MPN" "BMP581" (at 0 0 0) (layer "F.Fab") (hide yes) (uuid "5c640ece-56fa-5aab-814e-a087eb962d5c") (effects (font (size 1.27 1.27) (thickness 0.15)))) (property "Design_Note" "I2C 0x46. CSB high, SDO low. Keep INT_CONFIG.int_en=0 (pin 7 grounded). Keep port clear." (at 0 0 0) (layer "F.Fab") (hide yes) (uuid "fba82bc7-fffa-5bdd-a354-8de906f85cb8") (effects (font (size 1.27 1.27) (thickness 0.15)))) (property "Selection_Status" "C36 / BMP581" (at 0 0 0) (layer "F.Fab") (hide yes) (uuid "15e276c8-7a96-5109-84b4-d357fef7cc01") (effects (font (size 1.27 1.27) (thickness 0.15)))) (property "Manufacturer" "Bosch Sensortec" (at 0 0 0) (layer "F.Fab") (hide yes) (uuid "8cf052bc-5c40-5225-8459-3d4e9bc999c7") (effects (font (size 1.27 1.27) (thickness 0.15)))) (path "/a729c322-5241-53ff-80d6-d15cfefef77e/7e429810-6781-5c62-8070-7509dc18cb98/58c52a9d-8d0e-5f38-808c-a2eba28fbff9") (attr smd allow_soldermask_bridges) (fp_line (start -1 -0.55) (end -0.55 -1) (stroke (width 0.1) (type solid)) (layer "F.Fab") (uuid "61a77821-4a03-585d-a895-accedbad5313")) (fp_line (start -0.55 -1) (end 1 -1) (stroke (width 0.1) (type solid)) (layer "F.Fab") (uuid "57e0f6c4-4067-5be2-97b4-f20fd7dbdad6")) (fp_line (start 1 -1) (end 1 1) (stroke (width 0.1) (type solid)) (layer "F.Fab") (uuid "ab60a5ad-3265-5e67-9035-d439d746444e")) (fp_line (start 1 1) (end -1 1) (stroke (width 0.1) (type solid)) (layer "F.Fab") (uuid "1fab9696-2d99-5949-b330-ee29a26b508c")) (fp_line (start -1 1) (end -1 -0.55) (stroke (width 0.1) (type solid)) (layer "F.Fab") (uuid "49baf98d-c935-58dd-91dc-bb5def8d604a")) (fp_line (start -1.3 -1.3) (end 1.3 -1.3) (stroke (width 0.05) (type solid)) (layer "F.CrtYd") (uuid "60d6091c-3203-5a70-b1f7-75d01f6ad8cd")) (fp_line (start 1.3 -1.3) (end 1.3 1.3) (stroke (width 0.05) (type solid)) (layer "F.CrtYd") (uuid "2ddaa635-2350-5a22-89b1-fd4b73a1ecef")) (fp_line (start 1.3 1.3) (end -1.3 1.3) (stroke (width 0.05) (type solid)) (layer "F.CrtYd") (uuid "dc89cc24-4970-5384-b91e-de8dd1b2a56e")) (fp_line (start -1.3 1.3) (end -1.3 -1.3) (stroke (width 0.05) (type solid)) (layer "F.CrtYd") (uuid "5d2c8369-d346-5676-b7f6-d54af2dd5f7b")) (fp_line (start 1.22 -1.22) (end 0.83 -1.22) (stroke (width 0.12) (type solid)) (layer "F.SilkS") (uuid "f603cf33-1a58-5226-8a5d-c9869874dcfe")) (fp_line (start 1.22 -1.22) (end 1.22 -0.83) (stroke (width 0.12) (type solid)) (layer "F.SilkS") (uuid "15a8738f-e094-56ae-a045-f5b36075eedf")) (fp_line (start 1.22 1.22) (end 0.83 1.22) (stroke (width 0.12) (type solid)) (layer "F.SilkS") (uuid "85fc8ada-b3eb-5dbc-b45c-cbb3e8b865a2")) (fp_line (start 1.22 1.22) (end 1.22 0.83) (stroke (width 0.12) (type solid)) (layer "F.SilkS") (uuid "7c35351c-5939-5f8a-8441-cb0fa08e86af")) (fp_line (start -1.22 1.22) (end -0.83 1.22) (stroke (width 0.12) (type solid)) (layer "F.SilkS") (uuid "e21f405a-bde8-5713-bc92-c2fe11203a7c")) (fp_line (start -1.22 1.22) (end -1.22 0.83) (stroke (width 0.12) (type solid)) (layer "F.SilkS") (uuid "e317124f-0c5b-5a40-9aaf-4a9e57316c80")) (fp_poly (pts (xy -1.25 -1.25) (xy -0.8 -1.25) (xy -1.25 -0.8)) (stroke (width 0) (type solid)) (fill yes) (layer "F.SilkS") (uuid "30a8cc55-a604-566d-8767-ae6b6355b5a8")) (fp_circle (center 0.605 -0.605) (end 0.68 -0.605) (stroke (width 0.05) (type solid)) (fill none) (layer "F.Fab") (uuid "e9c9377e-e0a0-510c-8b86-4bb924004c34")) (fp_text user "${REFERENCE}" (at 0 0.1) (layer "F.Fab") (effects (font (size 0.45 0.45) (thickness 0.07))) (uuid "55d6eab1-4cc8-5368-aa50-ccb47f22fa9b")) (fp_rect (start -1.1 -1.1) (end 1.1 1.1) (stroke (width 0) (type solid)) (fill yes) (layer "F.Mask") (uuid "ebce2347-7f2a-5100-8192-dddbe5d2b20b")) (pad "1" smd rect (at -0.7625 -0.25) (size 0.325 0.3) (layers "F.Cu" "F.Paste" "F.Mask") (net "+3V3") (uuid "2be830a1-7221-5606-9cde-23e3b96b0f04")) (pad "2" smd rect (at -0.7625 0.25) (size 0.325 0.3) (layers "F.Cu" "F.Paste" "F.Mask") (net "UI_SCL") (uuid "55c50dd2-7c44-5fc1-a764-8530effe1637")) (pad "3" smd rect (at -0.5 0.7625) (size 0.3 0.325) (layers "F.Cu" "F.Paste" "F.Mask") (net "GND") (uuid "f6cce986-6306-56d4-b441-7c8a883a75eb")) (pad "4" smd rect (at 0 0.7625) (size 0.3 0.325) (layers "F.Cu" "F.Paste" "F.Mask") (net "UI_SDA") (uuid "c9d48909-5871-5e45-8658-178b7bc422b7")) (pad "5" smd rect (at 0.5 0.7625) (size 0.3 0.325) (layers "F.Cu" "F.Paste" "F.Mask") (net "GND") (uuid "fb8a8b5a-6eda-53b9-8f4f-a1f48d5341e7")) (pad "6" smd rect (at 0.7625 0.25) (size 0.325 0.3) (layers "F.Cu" "F.Paste" "F.Mask") (net "+3V3") (uuid "6b2880ba-2bd0-57c6-8f30-7f4130c6c2a3")) (pad "7" smd rect (at 0.7625 -0.25) (size 0.325 0.3) (layers "F.Cu" "F.Paste" "F.Mask") (net "GND") (uuid "9b715816-f1b7-5b9d-8be5-de6dd03e12b3")) (pad "8" smd rect (at 0.5 -0.7625) (size 0.3 0.325) (layers "F.Cu" "F.Paste" "F.Mask") (net "GND") (uuid "7163697e-69ff-5bd7-868b-66581aa54954")) (pad "9" smd rect (at 0 -0.7625) (size 0.3 0.325) (layers "F.Cu" "F.Paste" "F.Mask") (net "GND") (uuid "b50c018f-93ad-5606-8add-c205efd784d4")) (pad "10" smd rect (at -0.5 -0.7625) (size 0.3 0.325) (layers "F.Cu" "F.Paste" "F.Mask") (net "+3V3") (uuid "b0122426-5e4c-50c7-88e5-8b8258b0075e")) (zone (net "") (layer "F.Cu") (uuid "a06856d2-ffb7-57b0-81d6-254e18662a8a") (hatch edge 0.3) (connect_pads (clearance 0)) (min_thickness 0.1) (keepout (tracks allowed) (vias not_allowed) (pads allowed) (copperpour not_allowed) (footprints allowed)) (fill (thermal_gap 0.3) (thermal_bridge_width 0.3)) (polygon (pts (xy 163.9 128.9) (xy 166.1 128.9) (xy 166.1 131.1) (xy 163.9 131.1)))) (embedded_fonts no) (model "${KIPRJMOD}/libs/3dmodels/sailing_device_reference.3dshapes/Bosch_BMP581_LGA-10_2x2mm_P0.5mm.step" (offset (xyz 0 0 0)) (scale (xyz 1 1 1)) (rotate (xyz 0 0 0))))
 	(footprint "sailing_device_reference:R_0603_1608Metric"
 		(layer "F.Cu")
 		(uuid "c8d1c4bb-d9a8-4ac0-b0ba-c603dbc9d71f")
@@ -28963,7 +28710,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Design_Note" "C22 P05 presence input pulldown. MCU reads comparator; not an output."
+		(property "Design_Note" "10k pull-up on U15 P05. Fit on both builds. Coach reads HIGH without Q8."
 			(at 0 0 180)
 			(layer "B.SilkS")
 			(hide yes)
@@ -29001,7 +28748,7 @@
 				)
 			)
 		)
-		(path "/a729c322-5241-53ff-80d6-d15cfefef77e/3c1a2d71-61d6-547c-a4b0-a9eddc12347c/fccbb0cc-4954-46d9-894d-1fd58af06bd1")
+		(path "/a729c322-5241-53ff-80d6-d15cfefef77e/03f8d76f-3163-537e-84aa-5b9d5ed008a0/fccbb0cc-4954-46d9-894d-1fd58af06bd1")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -29063,7 +28810,7 @@
 			(size 0.8 0.95)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
-			(net "CHG_IN_OK")
+			(net "+3V3")
 			(uuid "bda95358-45f5-4831-adb6-17aa0ef4f8f6")
 		)
 		(pad "2" smd roundrect
@@ -29071,7 +28818,7 @@
 			(size 0.8 0.95)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
-			(net "GND")
+			(net "CHG_IN_N")
 			(uuid "ed422c5c-9f16-4b82-b135-fba20c95e92b")
 		)
 		(embedded_fonts no)
@@ -29551,198 +29298,6 @@
 		)
 		(embedded_fonts no)
 	)
-	(footprint "sailing_device_reference:R_0603_1608Metric"
-		(layer "B.Cu")
-		(uuid "1138596f-6f3d-4498-b268-48d4995f18e4")
-		(at 185 115)
-		(descr "Resistor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
-		(tags "resistor")
-		(property "Reference" "R96"
-			(at 0 0 0)
-			(layer "B.Fab")
-			(uuid "db374228-c3a5-40a0-9214-360334351be8")
-			(effects
-				(font
-					(size 0.65 0.65)
-					(thickness 0.1)
-				)
-				(justify mirror)
-			)
-		)
-		(property "Value" "10k"
-			(at 0 -1.43 180)
-			(layer "B.Fab")
-			(hide yes)
-			(uuid "61796daa-6498-448a-b27c-f9371ed38641")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-				(justify mirror)
-			)
-		)
-		(property "Datasheet" "https://industrial.panasonic.com/ww/products/pt/small-and-high-power-chip-resistors/models/ERJPA3F1002V"
-			(at 0 0 180)
-			(layer "B.Fab")
-			(hide yes)
-			(uuid "e83a6c34-dd50-41ed-96fe-b03ef9e9f5e3")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify mirror)
-			)
-		)
-		(property "Description" "Panasonic ERJ-PA3F1002V 0603 10k 1%"
-			(at 0 0 180)
-			(layer "B.Fab")
-			(hide yes)
-			(uuid "2917cdf0-95d6-4db8-b337-067c39fafb08")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify mirror)
-			)
-		)
-		(property "MPN" "ERJ-PA3F1002V"
-			(at 0 0 180)
-			(layer "B.SilkS")
-			(hide yes)
-			(uuid "275584f0-05c9-4197-ae97-670ff9cb3c95")
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-				(justify mirror)
-			)
-		)
-		(property "Manufacturer" "Panasonic Industry"
-			(at 0 0 0)
-			(layer "B.Fab")
-			(hide yes)
-			(uuid "2e8816db-7644-426b-9abe-b58e7408eaec")
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "LCSC" ""
-			(at 0 0 180)
-			(layer "B.Fab")
-			(hide yes)
-			(uuid "45611e69-c994-46e7-b693-5f60758495eb")
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-				(justify mirror)
-			)
-		)
-		(property "DesignNote" "Hold the unused input 2B2 low. 2DIR is fixed low. 2A2 is a spare output left open."
-			(at 0 0 180)
-			(layer "B.Fab")
-			(hide yes)
-			(uuid "82bc998a-5de1-4c3c-ba34-4343f01c1bf8")
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-				(justify mirror)
-			)
-		)
-		(path "/a729c322-5241-53ff-80d6-d15cfefef77e/cecb93d3-d627-5afe-837a-e2d78480abba/37df05c4-f3ed-4a9c-9f5a-48119879a10d")
-		(attr smd)
-		(duplicate_pad_numbers_are_jumpers no)
-		(fp_line
-			(start -0.237258 -0.5225)
-			(end 0.237258 -0.5225)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "B.SilkS")
-			(uuid "0b32ad5e-de96-4701-a837-eb6b1d1fa192")
-		)
-		(fp_line
-			(start -0.237258 0.5225)
-			(end 0.237258 0.5225)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "B.SilkS")
-			(uuid "4510c38f-e4f6-45cc-bb6f-adfe23dffb52")
-		)
-		(fp_rect
-			(start -1.48 0.73)
-			(end 1.48 -0.73)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(fill no)
-			(layer "B.CrtYd")
-			(uuid "6dd93c25-1830-4a53-b491-276f798291dc")
-		)
-		(fp_rect
-			(start -0.8 0.4125)
-			(end 0.8 -0.4125)
-			(stroke
-				(width 0.1)
-				(type solid)
-			)
-			(fill no)
-			(layer "B.Fab")
-			(uuid "56494ff2-4c4b-467d-b94a-56db5802e126")
-		)
-		(fp_text user "${REFERENCE}"
-			(at 0 0 0)
-			(layer "B.Fab")
-			(uuid "d3e6d1ea-f747-4ee0-af7d-3de993dd41a6")
-			(effects
-				(font
-					(size 0.5 0.5)
-					(thickness 0.06)
-				)
-				(justify mirror)
-			)
-		)
-		(pad "1" smd roundrect
-			(at -0.825 0)
-			(size 0.8 0.95)
-			(layers "B.Cu" "B.Mask" "B.Paste")
-			(roundrect_rratio 0.25)
-			(net "Net-(U12-2B2)")
-			(uuid "7848e688-216d-47bf-9819-6edc72f498db")
-		)
-		(pad "2" smd roundrect
-			(at 0.825 0)
-			(size 0.8 0.95)
-			(layers "B.Cu" "B.Mask" "B.Paste")
-			(roundrect_rratio 0.25)
-			(net "GND")
-			(uuid "2668c56c-12f6-4624-9971-88c966a259e1")
-		)
-		(embedded_fonts no)
-		(model "${KIPRJMOD}/libs/3dmodels/sailing_device_reference.3dshapes/R_0603_1608Metric.step"
-			(offset
-				(xyz 0 0 0)
-			)
-			(scale
-				(xyz 1 1 1)
-			)
-			(rotate
-				(xyz 0 0 0)
-			)
-		)
-	)
 	(footprint "sailing_device_reference:TestPoint_Pad_D1.0mm"
 		(layer "B.Cu")
 		(uuid "12837804-5b53-463e-a31b-52c5dbae72b8")
@@ -29761,7 +29316,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "CHG_IN"
+		(property "Value" "CHG_IN_N"
 			(at 0 -1.55 180)
 			(layer "B.Fab")
 			(hide yes)
@@ -29814,7 +29369,7 @@
 				)
 			)
 		)
-		(property "Design_Note" "PCB test pad only. CHG_IN_OK only valid on Race."
+		(property "Design_Note" "CHG_IN_N test pad. LOW indicates external input on Race."
 			(at 0 0 0)
 			(layer "B.SilkS")
 			(hide yes)
@@ -29905,7 +29460,7 @@
 			(at 0 0)
 			(size 1 1)
 			(layers "B.Cu" "B.Mask")
-			(net "CHG_IN_OK")
+			(net "CHG_IN_N")
 			(uuid "49ae90fc-77d3-4852-9ea0-2752380bfc64")
 		)
 		(embedded_fonts no)
@@ -30172,7 +29727,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Design_Note" "Assembly selector; see expansion-selection.md. R75 series damping initial value, not measured timing."
+		(property "Design_Note" "Fit with C61 and C62 to supply 3.3V at J12 pin 1."
 			(at 0 0 180)
 			(layer "B.Fab")
 			(hide yes)
@@ -30185,7 +29740,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Selection_Status" "Engineering implementation; not purchase or manufacturing approval"
+		(property "Selection_Status" "Optional J12 power group"
 			(at 0 0 180)
 			(layer "B.Fab")
 			(hide yes)
@@ -31657,7 +31212,7 @@
 			(size 1.5 0.45)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.11111)
-			(net "Net-(U12-2B2)")
+			(net "GND")
 			(uuid "69dcd4d3-4826-4e16-959b-f1a234a6b1d4")
 		)
 		(pad "11" smd roundrect
@@ -32166,202 +31721,6 @@
 			(uuid "cff397eb-ed1f-45a2-b659-f38380b822f5")
 		)
 		(embedded_fonts no)
-	)
-	(footprint "sailing_device_reference:R_0603_1608Metric"
-		(layer "B.Cu")
-		(uuid "27f603e6-0185-45c3-9769-0ca429a87f4a")
-		(at 163.25 123.5)
-		(descr "Resistor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
-		(tags "resistor")
-		(property "Reference" "R87"
-			(at 0 -2.5 0)
-			(layer "B.Fab")
-			(uuid "4d1a25b7-9202-4394-96df-3331d345c32b")
-			(effects
-				(font
-					(size 0.7 0.7)
-					(thickness 0.1)
-				)
-				(justify mirror)
-			)
-		)
-		(property "Value" "100k 1%"
-			(at 0 -1.43 0)
-			(layer "B.Fab")
-			(hide yes)
-			(uuid "7841f00d-e6ee-49a5-891a-d78e0c8cdd80")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-				(justify mirror)
-			)
-		)
-		(property "Datasheet" "https://api.pim.na.industrial.panasonic.com/file_stream/main/fileversion/1263"
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "8b0c37eb-939d-4c8c-86aa-2f86eb8bbb1c")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Description" "Panasonic ERJ-3EKF1003V 0603 100k 1%"
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "cbfe1751-7095-4234-930c-846798eee008")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MPN" "ERJ-3EKF1003V"
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "6803eea5-88d8-46e4-8725-b79f4a4b620b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Manufacturer" "Panasonic Industry"
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "25b79994-7f55-4570-9f73-822f44db2c0a")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Design_Note" "C22 engineering selection; see usb-bias-sense-c22.md"
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "830fb3da-2613-450d-bd98-6e3fa67eeb9c")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "LCSC" ""
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "973d130f-33a5-4783-80ec-4e88f49cb2a3")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(path "/a729c322-5241-53ff-80d6-d15cfefef77e/03f8d76f-3163-537e-84aa-5b9d5ed008a0/c13ea085-ec33-4211-8596-d9055d1b6de7")
-		(attr smd)
-		(duplicate_pad_numbers_are_jumpers no)
-		(fp_line
-			(start -0.237258 -0.5225)
-			(end 0.237258 -0.5225)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "B.SilkS")
-			(uuid "12428ac7-8d16-47e9-a89a-a7880d77bc21")
-		)
-		(fp_line
-			(start -0.237258 0.5225)
-			(end 0.237258 0.5225)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "B.SilkS")
-			(uuid "e8175933-42ee-48f1-af65-95936d9f3c72")
-		)
-		(fp_rect
-			(start -1.48 0.73)
-			(end 1.48 -0.73)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(fill no)
-			(layer "B.CrtYd")
-			(uuid "9f3f048d-a3b9-47aa-8a54-6124d348afb4")
-		)
-		(fp_rect
-			(start -0.8 0.4125)
-			(end 0.8 -0.4125)
-			(stroke
-				(width 0.1)
-				(type solid)
-			)
-			(fill no)
-			(layer "B.Fab")
-			(uuid "ec2f4ea1-2569-40e8-80e3-4a553730b08e")
-		)
-		(fp_text user "${REFERENCE}"
-			(at 0 0 0)
-			(layer "B.Fab")
-			(uuid "f7268b9c-8e58-4e43-8537-a922b28cb49a")
-			(effects
-				(font
-					(size 0.5 0.5)
-					(thickness 0.06)
-				)
-				(justify mirror)
-			)
-		)
-		(pad "1" smd roundrect
-			(at -0.825 0)
-			(size 0.8 0.95)
-			(layers "B.Cu" "B.Mask" "B.Paste")
-			(roundrect_rratio 0.25)
-			(net "Net-(U5B-+)")
-			(uuid "6f420c35-e942-4ff0-a43f-01444d8ea10c")
-		)
-		(pad "2" smd roundrect
-			(at 0.825 0)
-			(size 0.8 0.95)
-			(layers "B.Cu" "B.Mask" "B.Paste")
-			(roundrect_rratio 0.25)
-			(net "GND")
-			(uuid "4ca13edc-4905-4f3d-8e32-5c8460e88ed5")
-		)
-		(variant
-			(name "Coach_I2C")
-			(dnp yes)
-		)
-		(variant
-			(name "Coach_UART")
-			(dnp yes)
-		)
-		(embedded_fonts no)
-		(model "${KIPRJMOD}/libs/3dmodels/sailing_device_reference.3dshapes/R_0603_1608Metric.step"
-			(offset
-				(xyz 0 0 0)
-			)
-			(scale
-				(xyz 1 1 1)
-			)
-			(rotate
-				(xyz 0 0 0)
-			)
-		)
 	)
 	(footprint "sailing_device_reference:R_0603_1608Metric"
 		(layer "B.Cu")
@@ -32911,263 +32270,6 @@
 		)
 		(embedded_fonts no)
 	)
-	(footprint "sailing_device_reference:Nexperia_SOT23_ADC_Reflow"
-		(layer "B.Cu")
-		(uuid "3373ca62-99aa-4ae1-9bd3-d15fe45b5dbe")
-		(at 157 136)
-		(descr "Nexperia SOT23 shared package: G1 S2 D3 for BSS84/2N7002; copper 0.7x0.6, paste 0.6x0.5 per 2N7002 Fig14; mask +0.05; nominal SOT23 STEP. https://assets.nexperia.com/documents/data-sheet/2N7002.pdf")
-		(tags "manufacturer reflow SOT")
-		(property "Reference" "Q1"
-			(at 0 0 0)
-			(layer "B.Fab")
-			(uuid "bc9dcb6f-2737-4c95-a18c-8c281da2f043")
-			(effects
-				(font
-					(size 0.65 0.65)
-					(thickness 0.1)
-				)
-				(justify mirror)
-			)
-		)
-		(property "Value" "BSS84"
-			(at 0 -2.8 180)
-			(layer "B.Fab")
-			(hide yes)
-			(uuid "dd7bcc28-4dc2-492a-9bf3-993eccac4e69")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-				(justify mirror)
-			)
-		)
-		(property "Datasheet" "https://www.onsemi.com/download/data-sheet/pdf/bss84-d.pdf"
-			(at 0 0 180)
-			(layer "B.Fab")
-			(hide yes)
-			(uuid "b6caa3df-8577-4c7a-b9c9-e8a4e9ad1989")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify mirror)
-			)
-		)
-		(property "Description" "P-channel SOT-23 G1 S2 D3. VBAT divider switch."
-			(at 0 0 180)
-			(layer "B.Fab")
-			(hide yes)
-			(uuid "18f80c9c-2890-4110-a15d-15afb52a0864")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify mirror)
-			)
-		)
-		(property "MPN" "BSS84"
-			(at 0 0 0)
-			(layer "B.SilkS")
-			(hide yes)
-			(uuid "34c774f4-ab4c-4484-ae15-1a8c85811981")
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Design_Note" "S=VBAT, D=switched divider. OFF blocks battery-to-opamp input path; ordinary single MOSFET, not reverse-battery protection."
-			(at 0 0 0)
-			(layer "B.SilkS")
-			(hide yes)
-			(uuid "fdc1680e-94a2-443a-b9c6-5fa0189ffba0")
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Selection_Status" "Prototype / C28"
-			(at 0 0 0)
-			(layer "B.SilkS")
-			(hide yes)
-			(uuid "8d3a2ec4-9c8d-4699-872c-6abb32a7084d")
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Manufacturer" "onsemi"
-			(at 0 0 0)
-			(layer "B.Fab")
-			(hide yes)
-			(uuid "2230b25c-0bcd-4029-81e5-bc8fc433f6f4")
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-			)
-		)
-		(path "/a729c322-5241-53ff-80d6-d15cfefef77e/03f8d76f-3163-537e-84aa-5b9d5ed008a0/e936cc19-8ecb-5884-9ea1-b0c485003add")
-		(attr smd)
-		(duplicate_pad_numbers_are_jumpers no)
-		(fp_line
-			(start -1.55 1.7)
-			(end -1.25 1.7)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "B.SilkS")
-			(uuid "b65e185d-de2a-4943-9c6e-3532cb8c685f")
-		)
-		(fp_line
-			(start -0.65 -1.56)
-			(end 0.65 -1.56)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "B.SilkS")
-			(uuid "788d1087-ddb0-414f-9ece-eaebe2dbb8c4")
-		)
-		(fp_line
-			(start -0.65 1.56)
-			(end 0.65 1.56)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "B.SilkS")
-			(uuid "b2002db2-d5e9-4202-9164-b49b1959af00")
-		)
-		(fp_rect
-			(start -1.65 1.8)
-			(end 1.65 -1.8)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(fill no)
-			(layer "B.CrtYd")
-			(uuid "51f59975-812c-46c6-b5c2-7b3d41a76d11")
-		)
-		(fp_line
-			(start -0.65 -1.45)
-			(end -0.65 1.15)
-			(stroke
-				(width 0.1)
-				(type solid)
-			)
-			(layer "B.Fab")
-			(uuid "e9a56ec5-e4d2-463e-b7fe-3ded55a2f01b")
-		)
-		(fp_line
-			(start -0.65 1.15)
-			(end -0.35 1.45)
-			(stroke
-				(width 0.1)
-				(type solid)
-			)
-			(layer "B.Fab")
-			(uuid "6e978da7-6c20-4be1-a558-be8bc5f84d20")
-		)
-		(fp_line
-			(start -0.35 1.45)
-			(end 0.65 1.45)
-			(stroke
-				(width 0.1)
-				(type solid)
-			)
-			(layer "B.Fab")
-			(uuid "1bcd3cf2-a144-40b4-9d4a-383bb21a62fb")
-		)
-		(fp_line
-			(start 0.65 -1.45)
-			(end -0.65 -1.45)
-			(stroke
-				(width 0.1)
-				(type solid)
-			)
-			(layer "B.Fab")
-			(uuid "129ad06f-da2d-4447-88b1-94bcf6a9a5e3")
-		)
-		(fp_line
-			(start 0.65 1.45)
-			(end 0.65 -1.45)
-			(stroke
-				(width 0.1)
-				(type solid)
-			)
-			(layer "B.Fab")
-			(uuid "fa3414cf-3287-4c28-9136-226464b08beb")
-		)
-		(fp_text user "${REFERENCE}"
-			(at 0 0 90)
-			(layer "B.Fab")
-			(uuid "05d78463-ddb6-4b7a-a0f9-9f05a79e7168")
-			(effects
-				(font
-					(size 0.5 0.5)
-					(thickness 0.075)
-				)
-				(justify mirror)
-			)
-		)
-		(pad "1" smd rect
-			(at -1 0.95)
-			(size 0.7 0.6)
-			(layers "B.Cu" "B.Mask" "B.Paste")
-			(net "Net-(Q1-G)")
-			(solder_mask_margin 0.05)
-			(solder_paste_margin -0.05)
-			(uuid "95152ace-c6e8-4fa0-af60-ef5e2ef5bed8")
-		)
-		(pad "2" smd rect
-			(at -1 -0.95)
-			(size 0.7 0.6)
-			(layers "B.Cu" "B.Mask" "B.Paste")
-			(net "VBAT")
-			(solder_mask_margin 0.05)
-			(solder_paste_margin -0.05)
-			(uuid "ebe41395-d2d8-4f26-9b23-dbfc29ced232")
-		)
-		(pad "3" smd rect
-			(at 1 0)
-			(size 0.7 0.6)
-			(layers "B.Cu" "B.Mask" "B.Paste")
-			(net "Net-(Q1-D)")
-			(solder_mask_margin 0.05)
-			(solder_paste_margin -0.05)
-			(uuid "f7b38876-f9e5-4a5a-82bf-1e2fa0a9153a")
-		)
-		(variant
-			(name "Coach_I2C")
-			(dnp yes)
-		)
-		(variant
-			(name "Coach_UART")
-			(dnp yes)
-		)
-		(embedded_fonts no)
-		(model "${KIPRJMOD}/libs/3dmodels/sailing_device_reference.3dshapes/Nexperia_SOT23_ADC_Reflow.step"
-			(offset
-				(xyz 0 0 0)
-			)
-			(scale
-				(xyz 1 1 1)
-			)
-			(rotate
-				(xyz 0 0 0)
-			)
-		)
-	)
 	(footprint "sailing_device_reference:C_0805_2012Metric"
 		(layer "B.Cu")
 		(uuid "368eb37a-0c26-4d56-9a64-e29cae12df7a")
@@ -33428,7 +32530,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Design_Note" "0x20 on shared switched rail. P04 and P05 inputs only. R106 on coach, R60 and U28 on race."
+		(property "Design_Note" "0x20. P04 CHRG_N and P05 CHG_IN_N are active LOW inputs. Read P04 only on Race with P05 LOW."
 			(at 0 0 180)
 			(layer "B.SilkS")
 			(hide yes)
@@ -33647,7 +32749,7 @@
 			(size 1.5 0.45)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.111111)
-			(net "CHG_IN_OK")
+			(net "CHG_IN_N")
 			(solder_mask_margin 0.05)
 			(uuid "18e62df9-a7b3-4481-8333-d588183b7698")
 		)
@@ -34411,202 +33513,6 @@
 			)
 		)
 	)
-	(footprint "sailing_device_reference:R_0603_1608Metric"
-		(layer "B.Cu")
-		(uuid "3c15fc50-2401-4605-ae05-ffa70e234ecb")
-		(at 154.25 123.65 -90)
-		(descr "Resistor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
-		(tags "resistor")
-		(property "Reference" "R88"
-			(at 0 -2.5 0)
-			(layer "B.Fab")
-			(uuid "1ad7ee28-8f0f-406b-abcd-a3deb6ee0ab5")
-			(effects
-				(font
-					(size 0.7 0.7)
-					(thickness 0.1)
-				)
-				(justify mirror)
-			)
-		)
-		(property "Value" "100k 1%"
-			(at 0 -1.43 0)
-			(layer "B.Fab")
-			(hide yes)
-			(uuid "e8fcc614-b737-4d19-9873-f098ce2faeb0")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-				(justify mirror)
-			)
-		)
-		(property "Datasheet" "https://api.pim.na.industrial.panasonic.com/file_stream/main/fileversion/1263"
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "42ebb8ce-1119-4e1c-b20e-8d43a130ee16")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Description" "Panasonic ERJ-3EKF1003V 0603 100k 1%"
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "928157b3-bd15-491b-94e2-16d1d904fa89")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MPN" "ERJ-3EKF1003V"
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "1b74a442-8f81-43cd-868e-728116cbe913")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Manufacturer" "Panasonic Industry"
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "fe840f13-f6f0-4101-9eda-8bc05b5d8744")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Design_Note" "C22 engineering selection; see usb-bias-sense-c22.md"
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "80802937-addc-4c37-a380-e8cec955071f")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "LCSC" ""
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "fde745f6-ef6f-4be8-bfa0-e18b9dabe559")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(path "/a729c322-5241-53ff-80d6-d15cfefef77e/03f8d76f-3163-537e-84aa-5b9d5ed008a0/d4e4f40b-3912-4717-bfcd-1c4a816e201a")
-		(attr smd)
-		(duplicate_pad_numbers_are_jumpers no)
-		(fp_line
-			(start -0.237258 0.5225)
-			(end 0.237258 0.5225)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "B.SilkS")
-			(uuid "52e4cd7b-9520-4218-845f-1020803b0f40")
-		)
-		(fp_line
-			(start -0.237258 -0.5225)
-			(end 0.237258 -0.5225)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "B.SilkS")
-			(uuid "edf975ea-aab4-4d28-9c75-1a79ed7fc8ba")
-		)
-		(fp_rect
-			(start -1.48 0.73)
-			(end 1.48 -0.73)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(fill no)
-			(layer "B.CrtYd")
-			(uuid "44ee7b13-bf1d-4b06-a21b-1cb499f15892")
-		)
-		(fp_rect
-			(start -0.8 0.4125)
-			(end 0.8 -0.4125)
-			(stroke
-				(width 0.1)
-				(type solid)
-			)
-			(fill no)
-			(layer "B.Fab")
-			(uuid "c14f5224-768b-4a07-9a75-af1fa8d85cdc")
-		)
-		(fp_text user "${REFERENCE}"
-			(at 0 0 0)
-			(layer "B.Fab")
-			(uuid "ad958322-a92c-486a-8838-0e06645ae720")
-			(effects
-				(font
-					(size 0.5 0.5)
-					(thickness 0.06)
-				)
-				(justify mirror)
-			)
-		)
-		(pad "1" smd roundrect
-			(at -0.825 0 270)
-			(size 0.8 0.95)
-			(layers "B.Cu" "B.Mask" "B.Paste")
-			(roundrect_rratio 0.25)
-			(net "+3V3")
-			(uuid "45ecc978-6ad3-4e51-9522-f3d26590f4b8")
-		)
-		(pad "2" smd roundrect
-			(at 0.825 0 270)
-			(size 0.8 0.95)
-			(layers "B.Cu" "B.Mask" "B.Paste")
-			(roundrect_rratio 0.25)
-			(net "Net-(U5B--)")
-			(uuid "d653325c-8a22-4401-8125-45aed21ed6d3")
-		)
-		(variant
-			(name "Coach_I2C")
-			(dnp yes)
-		)
-		(variant
-			(name "Coach_UART")
-			(dnp yes)
-		)
-		(embedded_fonts no)
-		(model "${KIPRJMOD}/libs/3dmodels/sailing_device_reference.3dshapes/R_0603_1608Metric.step"
-			(offset
-				(xyz 0 0 0)
-			)
-			(scale
-				(xyz 1 1 1)
-			)
-			(rotate
-				(xyz 0 0 0)
-			)
-		)
-	)
 	(footprint "sailing_device_reference:C_0603_1608Metric"
 		(layer "B.Cu")
 		(uuid "3f3c3763-000a-4e33-b37d-d62fd41bf840")
@@ -34674,7 +33580,7 @@
 				)
 			)
 		)
-		(property "Design_Note" ""
+		(property "Design_Note" "Battery divider filter across R16. Always connected to VBAT through R15. Check U5 input and output during power cycling."
 			(at 0 0 0)
 			(layer "B.SilkS")
 			(hide yes)
@@ -34686,7 +33592,7 @@
 				)
 			)
 		)
-		(property "Selection_Status" "Prototype / C28"
+		(property "Selection_Status" "C36 prototype"
 			(at 0 0 0)
 			(layer "B.SilkS")
 			(hide yes)
@@ -38340,203 +37246,6 @@
 	)
 	(footprint "sailing_device_reference:R_0603_1608Metric"
 		(layer "B.Cu")
-		(uuid "74048423-d4db-41cd-8375-3ab5fae6629d")
-		(at 161 139 180)
-		(descr "Resistor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
-		(tags "resistor")
-		(property "Reference" "R20"
-			(at 0 0 0)
-			(layer "B.Fab")
-			(uuid "0700b025-290c-4544-b453-286a7c74cfb9")
-			(effects
-				(font
-					(size 0.65 0.65)
-					(thickness 0.1)
-				)
-				(justify mirror)
-			)
-		)
-		(property "Value" "1M"
-			(at 0 -1.43 180)
-			(layer "B.Fab")
-			(hide yes)
-			(uuid "6ae1754d-7b20-40c1-8541-ca2e15c78f80")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-				(justify mirror)
-			)
-		)
-		(property "Datasheet" "https://api.pim.na.industrial.panasonic.com/file_stream/main/fileversion/1263"
-			(at 0 0 180)
-			(layer "B.Fab")
-			(hide yes)
-			(uuid "f4fe7649-ef74-450e-a0a2-9c4c34417460")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify mirror)
-			)
-		)
-		(property "Description" "Panasonic ERJ-3EKF1004V 0603 1M 1%"
-			(at 0 0 180)
-			(layer "B.Fab")
-			(hide yes)
-			(uuid "ac0eb677-f8ac-4335-8a1e-81b966aecc38")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify mirror)
-			)
-		)
-		(property "MPN" "ERJ-3EKF1004V"
-			(at 0 0 0)
-			(layer "B.SilkS")
-			(hide yes)
-			(uuid "2e0df141-4e74-4d02-956c-883f8109a4fb")
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Design_Note" "Measurement control rail discharge/pull-down."
-			(at 0 0 0)
-			(layer "B.SilkS")
-			(hide yes)
-			(uuid "8665f0ac-0ea7-4059-ac7c-151d015ec65b")
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Selection_Status" "MCP6042T-I/SN selected for U5. Retain existing SOIC-8 land and passive values."
-			(at 0 0 0)
-			(layer "B.SilkS")
-			(hide yes)
-			(uuid "6d3efc47-a730-4cfd-8a67-8b465f8815fd")
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Manufacturer" "Panasonic Industry"
-			(at 0 0 0)
-			(layer "B.Fab")
-			(hide yes)
-			(uuid "0320060f-e6f6-4f75-946c-61aa8b313bbc")
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-			)
-		)
-		(path "/a729c322-5241-53ff-80d6-d15cfefef77e/03f8d76f-3163-537e-84aa-5b9d5ed008a0/d22e3923-4c15-5264-a7d1-1681d05501a1")
-		(attr smd)
-		(duplicate_pad_numbers_are_jumpers no)
-		(fp_line
-			(start -0.237258 0.5225)
-			(end 0.237258 0.5225)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "B.SilkS")
-			(uuid "c4f24cec-53ac-4068-b4dc-321f02ff0926")
-		)
-		(fp_line
-			(start -0.237258 -0.5225)
-			(end 0.237258 -0.5225)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "B.SilkS")
-			(uuid "7e1ab97c-a6e6-49dd-8ef5-42874b73b090")
-		)
-		(fp_rect
-			(start -1.48 0.73)
-			(end 1.48 -0.73)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(fill no)
-			(layer "B.CrtYd")
-			(uuid "f32f7b19-7597-4823-a4de-174cbce32ee8")
-		)
-		(fp_rect
-			(start -0.8 0.4125)
-			(end 0.8 -0.4125)
-			(stroke
-				(width 0.1)
-				(type solid)
-			)
-			(fill no)
-			(layer "B.Fab")
-			(uuid "dfd89fda-5fd9-4c8c-9e99-0925c502a297")
-		)
-		(fp_text user "${REFERENCE}"
-			(at 0 0 180)
-			(layer "B.Fab")
-			(uuid "6f5c1af7-33c0-4240-a18f-900ff19dfa1a")
-			(effects
-				(font
-					(size 0.5 0.5)
-					(thickness 0.06)
-				)
-				(justify mirror)
-			)
-		)
-		(pad "1" smd roundrect
-			(at -0.825 0 180)
-			(size 0.8 0.95)
-			(layers "B.Cu" "B.Mask" "B.Paste")
-			(roundrect_rratio 0.25)
-			(net "+3V3")
-			(uuid "39596042-5464-4c2f-8e92-43676b6d2286")
-		)
-		(pad "2" smd roundrect
-			(at 0.825 0 180)
-			(size 0.8 0.95)
-			(layers "B.Cu" "B.Mask" "B.Paste")
-			(roundrect_rratio 0.25)
-			(net "GND")
-			(uuid "bd284f2e-0700-4915-b4ec-b093a2d3127d")
-		)
-		(variant
-			(name "Coach_I2C")
-			(dnp yes)
-		)
-		(variant
-			(name "Coach_UART")
-			(dnp yes)
-		)
-		(embedded_fonts no)
-		(model "${KIPRJMOD}/libs/3dmodels/sailing_device_reference.3dshapes/R_0603_1608Metric.step"
-			(offset
-				(xyz 0 0 0)
-			)
-			(scale
-				(xyz 1 1 1)
-			)
-			(rotate
-				(xyz 0 0 0)
-			)
-		)
-	)
-	(footprint "sailing_device_reference:R_0603_1608Metric"
-		(layer "B.Cu")
 		(uuid "7c36e01c-42f2-4479-9b7a-b0ab612f0f9d")
 		(at 150.25 127.25)
 		(descr "Resistor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
@@ -38700,7 +37409,7 @@
 			(size 0.8 0.95)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
-			(net "Net-(Q1-D)")
+			(net "VBAT")
 			(uuid "ee3b0bc0-f0f2-4f0b-ab4d-e66e77df803c")
 		)
 		(pad "2" smd roundrect
@@ -39088,202 +37797,6 @@
 			(roundrect_rratio 0.25)
 			(net "GND")
 			(uuid "880bd1ce-280e-4660-961d-8b56ab4721e7")
-		)
-		(embedded_fonts no)
-		(model "${KIPRJMOD}/libs/3dmodels/sailing_device_reference.3dshapes/R_0603_1608Metric.step"
-			(offset
-				(xyz 0 0 0)
-			)
-			(scale
-				(xyz 1 1 1)
-			)
-			(rotate
-				(xyz 0 0 0)
-			)
-		)
-	)
-	(footprint "sailing_device_reference:R_0603_1608Metric"
-		(layer "B.Cu")
-		(uuid "806163b8-0837-44a1-a56c-e91153e115e2")
-		(at 160 123.5)
-		(descr "Resistor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
-		(tags "resistor")
-		(property "Reference" "R90"
-			(at 0 -2.5 0)
-			(layer "B.Fab")
-			(uuid "b7acdce7-2bf7-4146-ac3f-c58c90bee905")
-			(effects
-				(font
-					(size 0.7 0.7)
-					(thickness 0.1)
-				)
-				(justify mirror)
-			)
-		)
-		(property "Value" "1M 1%"
-			(at 0 -1.43 0)
-			(layer "B.Fab")
-			(hide yes)
-			(uuid "8e7d3ebf-60e9-413f-aa1e-85d9d886ab1a")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-				(justify mirror)
-			)
-		)
-		(property "Datasheet" "https://api.pim.na.industrial.panasonic.com/file_stream/main/fileversion/1263"
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "4b58db15-0698-4646-aed4-cb939a59551c")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Description" "Panasonic ERJ-3EKF1004V 0603 1M 1%"
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "56f8fb08-b868-4f32-bceb-97ab4e477022")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MPN" "ERJ-3EKF1004V"
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "24847229-2b93-491e-afb2-bcef77b28af9")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Manufacturer" "Panasonic Industry"
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "aac284d4-0f42-4c14-9880-d35d10544ebc")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Design_Note" "C22 engineering selection; see usb-bias-sense-c22.md"
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "7d0f1192-091d-4493-9c2c-0f2eac25ea41")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "LCSC" ""
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "3a64548c-7404-4808-9dc4-23ad85c7a5cc")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(path "/a729c322-5241-53ff-80d6-d15cfefef77e/03f8d76f-3163-537e-84aa-5b9d5ed008a0/865e19e4-c308-4f35-91f6-1b561700efb5")
-		(attr smd)
-		(duplicate_pad_numbers_are_jumpers no)
-		(fp_line
-			(start -0.237258 -0.5225)
-			(end 0.237258 -0.5225)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "B.SilkS")
-			(uuid "1c90565f-4781-463e-81ac-738f2a175c0c")
-		)
-		(fp_line
-			(start -0.237258 0.5225)
-			(end 0.237258 0.5225)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "B.SilkS")
-			(uuid "8ab101b3-bb17-460f-8d01-57fabd90cf6f")
-		)
-		(fp_rect
-			(start -1.48 0.73)
-			(end 1.48 -0.73)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(fill no)
-			(layer "B.CrtYd")
-			(uuid "57881ed3-e0af-47e3-b128-b8eb0c8d2596")
-		)
-		(fp_rect
-			(start -0.8 0.4125)
-			(end 0.8 -0.4125)
-			(stroke
-				(width 0.1)
-				(type solid)
-			)
-			(fill no)
-			(layer "B.Fab")
-			(uuid "091fd8e4-4794-4790-b507-9376527efd00")
-		)
-		(fp_text user "${REFERENCE}"
-			(at 0 0 0)
-			(layer "B.Fab")
-			(uuid "ed375ff8-16f1-49fe-812f-6aaba8d0d11f")
-			(effects
-				(font
-					(size 0.5 0.5)
-					(thickness 0.06)
-				)
-				(justify mirror)
-			)
-		)
-		(pad "1" smd roundrect
-			(at -0.825 0)
-			(size 0.8 0.95)
-			(layers "B.Cu" "B.Mask" "B.Paste")
-			(roundrect_rratio 0.25)
-			(net "Net-(U5B-+)")
-			(uuid "a1dd901a-1ada-4d40-9cb8-9aa66699bab8")
-		)
-		(pad "2" smd roundrect
-			(at 0.825 0)
-			(size 0.8 0.95)
-			(layers "B.Cu" "B.Mask" "B.Paste")
-			(roundrect_rratio 0.25)
-			(net "CHG_IN_OK")
-			(uuid "f1fd8d32-dbd0-4a9c-88cf-c01c78b573de")
-		)
-		(variant
-			(name "Coach_I2C")
-			(dnp yes)
-		)
-		(variant
-			(name "Coach_UART")
-			(dnp yes)
 		)
 		(embedded_fonts no)
 		(model "${KIPRJMOD}/libs/3dmodels/sailing_device_reference.3dshapes/R_0603_1608Metric.step"
@@ -40051,203 +38564,6 @@
 			(roundrect_rratio 0.25)
 			(net "UI_SCL")
 			(uuid "3135ed7e-3bf6-4e58-a383-ad7eb8b54f12")
-		)
-		(embedded_fonts no)
-		(model "${KIPRJMOD}/libs/3dmodels/sailing_device_reference.3dshapes/R_0603_1608Metric.step"
-			(offset
-				(xyz 0 0 0)
-			)
-			(scale
-				(xyz 1 1 1)
-			)
-			(rotate
-				(xyz 0 0 0)
-			)
-		)
-	)
-	(footprint "sailing_device_reference:R_0603_1608Metric"
-		(layer "B.Cu")
-		(uuid "83d14ecc-d0a4-4849-85ef-2d06920acc5c")
-		(at 153.5 135.25 180)
-		(descr "Resistor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
-		(tags "resistor")
-		(property "Reference" "R19"
-			(at 0 0 0)
-			(layer "B.Fab")
-			(uuid "a135ba8a-7afe-47f6-aab3-bc735a001f9b")
-			(effects
-				(font
-					(size 0.65 0.65)
-					(thickness 0.1)
-				)
-				(justify mirror)
-			)
-		)
-		(property "Value" "1M"
-			(at 0 -1.43 180)
-			(layer "B.Fab")
-			(hide yes)
-			(uuid "9ae0c919-2dc0-45be-ac0e-e0f13606a07f")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-				(justify mirror)
-			)
-		)
-		(property "Datasheet" "https://api.pim.na.industrial.panasonic.com/file_stream/main/fileversion/1263"
-			(at 0 0 180)
-			(layer "B.Fab")
-			(hide yes)
-			(uuid "59b960a4-9c01-4a07-bd52-a5bf8ad78442")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify mirror)
-			)
-		)
-		(property "Description" "Panasonic ERJ-3EKF1004V 0603 1M 1%"
-			(at 0 0 180)
-			(layer "B.Fab")
-			(hide yes)
-			(uuid "b73d06c9-fca2-4203-9b6c-7fc81b56b7fa")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify mirror)
-			)
-		)
-		(property "MPN" "ERJ-3EKF1004V"
-			(at 0 0 0)
-			(layer "B.SilkS")
-			(hide yes)
-			(uuid "92c2269f-9b84-4f05-aa25-fed0e8153d2f")
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Design_Note" "PMOS gate-source pull-up; default measurement off."
-			(at 0 0 0)
-			(layer "B.SilkS")
-			(hide yes)
-			(uuid "81b016f5-6757-4e80-9195-cf065f50ac3d")
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Selection_Status" "MCP6042T-I/SN selected for U5. Retain existing SOIC-8 land and passive values."
-			(at 0 0 0)
-			(layer "B.SilkS")
-			(hide yes)
-			(uuid "4ff3faa8-71dd-4322-a5e7-184362accb88")
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Manufacturer" "Panasonic Industry"
-			(at 0 0 0)
-			(layer "B.Fab")
-			(hide yes)
-			(uuid "cab06065-f9a4-4207-8d59-aec220b2f577")
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-			)
-		)
-		(path "/a729c322-5241-53ff-80d6-d15cfefef77e/03f8d76f-3163-537e-84aa-5b9d5ed008a0/acd3b793-bcfa-585e-a88a-e5a2e8044f65")
-		(attr smd)
-		(duplicate_pad_numbers_are_jumpers no)
-		(fp_line
-			(start -0.237258 0.5225)
-			(end 0.237258 0.5225)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "B.SilkS")
-			(uuid "6c1285b5-2c69-4dae-a7bb-64957236cd8f")
-		)
-		(fp_line
-			(start -0.237258 -0.5225)
-			(end 0.237258 -0.5225)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "B.SilkS")
-			(uuid "7d14c8ff-5c62-4503-9840-0921446c7ba1")
-		)
-		(fp_rect
-			(start -1.48 0.73)
-			(end 1.48 -0.73)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(fill no)
-			(layer "B.CrtYd")
-			(uuid "60015cc6-3555-44bc-b9fa-752c230d0e22")
-		)
-		(fp_rect
-			(start -0.8 0.4125)
-			(end 0.8 -0.4125)
-			(stroke
-				(width 0.1)
-				(type solid)
-			)
-			(fill no)
-			(layer "B.Fab")
-			(uuid "dddce247-86d8-46fa-87e4-b7bb279819e4")
-		)
-		(fp_text user "${REFERENCE}"
-			(at 0 0 180)
-			(layer "B.Fab")
-			(uuid "f3c2bb24-5dc7-470d-909a-7e7eb839661d")
-			(effects
-				(font
-					(size 0.5 0.5)
-					(thickness 0.06)
-				)
-				(justify mirror)
-			)
-		)
-		(pad "1" smd roundrect
-			(at -0.825 0 180)
-			(size 0.8 0.95)
-			(layers "B.Cu" "B.Mask" "B.Paste")
-			(roundrect_rratio 0.25)
-			(net "VBAT")
-			(uuid "ed421615-5461-4dfd-a115-1a42bce99ab3")
-		)
-		(pad "2" smd roundrect
-			(at 0.825 0 180)
-			(size 0.8 0.95)
-			(layers "B.Cu" "B.Mask" "B.Paste")
-			(roundrect_rratio 0.25)
-			(net "Net-(Q1-G)")
-			(uuid "e8e0b667-2bc7-4a85-a449-339046afd2c4")
-		)
-		(variant
-			(name "Coach_I2C")
-			(dnp yes)
-		)
-		(variant
-			(name "Coach_UART")
-			(dnp yes)
 		)
 		(embedded_fonts no)
 		(model "${KIPRJMOD}/libs/3dmodels/sailing_device_reference.3dshapes/R_0603_1608Metric.step"
@@ -42996,7 +41312,7 @@
 			(size 0.8 0.95)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
-			(net "Net-(U5A--)")
+			(net "/Power monitor/VBAT_BUF")
 			(uuid "cdbf944f-2d33-473a-b430-bf9e9440749f")
 		)
 		(pad "2" smd roundrect
@@ -44607,7 +42923,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Design_Note" ""
+		(property "Design_Note" "Fit C61 and C62 only with R76 for J12 power."
 			(at 0 0 180)
 			(layer "B.Fab")
 			(hide yes)
@@ -44620,7 +42936,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Selection_Status" "Prototype / C28"
+		(property "Selection_Status" "Optional J12 power group"
 			(at 0 0 180)
 			(layer "B.Fab")
 			(hide yes)
@@ -44705,6 +43021,22 @@
 			(roundrect_rratio 0.25)
 			(net "GND")
 			(uuid "069d24e4-3ed9-41b7-8d15-70aa84716f64")
+		)
+		(variant
+			(name "Coach_I2C")
+			(dnp yes)
+		)
+		(variant
+			(name "Coach_UART")
+			(dnp yes)
+		)
+		(variant
+			(name "Race_I2C")
+			(dnp yes)
+		)
+		(variant
+			(name "Race_UART")
+			(dnp yes)
 		)
 		(embedded_fonts no)
 	)
@@ -48827,7 +47159,7 @@
 				)
 			)
 		)
-		(property "Design_Note" "A: unity battery buffer. Feedback before R21, not at capacitive ADC load. B: VEXT_SENSE detection, HIGH present. 100k/100k input, 1M positive feedback, 3V3/2 reference. Nominal rising3.47V/falling3.14V; firmware debounce100ms. Not charge-complete detection. VDD=3V3; 100nF local bypass and1uF bulk. Both channels on switched +3V3. Verify settling and ringing with R21 1k and C17 100nF at startup."
+		(property "Design_Note" "A: VBAT / 4.3 buffer. Feedback before R21. B: unloaded follower of A output. No connection to P05. Verify R21 and C17 settling at GPIO1."
 			(at 0 0 0)
 			(layer "B.SilkS")
 			(hide yes)
@@ -48962,7 +47294,7 @@
 			(size 1.55 0.6)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.083333333)
-			(net "Net-(U5A--)")
+			(net "/Power monitor/VBAT_BUF")
 			(solder_mask_margin 0.05)
 			(solder_paste_margin 0)
 			(uuid "da518210-cb12-407f-9503-825a0817add4")
@@ -48972,7 +47304,7 @@
 			(size 1.55 0.6)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.083333333)
-			(net "Net-(U5A--)")
+			(net "/Power monitor/VBAT_BUF")
 			(solder_mask_margin 0.05)
 			(solder_paste_margin 0)
 			(uuid "3091f360-5aae-4a7f-930c-556df1489a2d")
@@ -49002,7 +47334,7 @@
 			(size 1.55 0.6)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.083333333)
-			(net "Net-(U5B-+)")
+			(net "/Power monitor/VBAT_BUF")
 			(solder_mask_margin 0.05)
 			(solder_paste_margin 0)
 			(uuid "231d6433-e2b1-47ec-b9b6-b9e1d071256a")
@@ -49022,7 +47354,7 @@
 			(size 1.55 0.6)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.083333333)
-			(net "CHG_IN_OK")
+			(net "Net-(U5B--)")
 			(solder_mask_margin 0.05)
 			(solder_paste_margin 0)
 			(uuid "136eb383-65d8-4f2c-a4da-13e414f0aaa2")
@@ -49340,7 +47672,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Design_Note" ""
+		(property "Design_Note" "Fit C61 and C62 only with R76 for J12 power."
 			(at 0 0 180)
 			(layer "B.Fab")
 			(hide yes)
@@ -49353,7 +47685,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Selection_Status" "Confirmed for first assembly - TDK 1uF 25V X7R 10% 0603"
+		(property "Selection_Status" "Optional J12 power group"
 			(at 0 0 180)
 			(layer "B.Fab")
 			(hide yes)
@@ -49438,6 +47770,22 @@
 			(roundrect_rratio 0.25)
 			(net "GND")
 			(uuid "f8c4bc54-d12d-477f-a75b-f911a1124f4d")
+		)
+		(variant
+			(name "Coach_I2C")
+			(dnp yes)
+		)
+		(variant
+			(name "Coach_UART")
+			(dnp yes)
+		)
+		(variant
+			(name "Race_I2C")
+			(dnp yes)
+		)
+		(variant
+			(name "Race_UART")
+			(dnp yes)
 		)
 		(embedded_fonts no)
 	)
@@ -49848,203 +48196,6 @@
 				(xyz 0 0 0)
 			)
 		)
-	)
-	(footprint "sailing_device_reference:C_0603_1608Metric"
-		(layer "B.Cu")
-		(uuid "dc438483-80c3-4932-9d52-512d413e7aec")
-		(at 157.75 123.65 90)
-		(descr "Capacitor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
-		(tags "capacitor")
-		(property "Reference" "C75"
-			(at 0 -2.5 0)
-			(layer "B.Fab")
-			(uuid "f1dd8818-7a0b-4242-a4c8-ef501d5c5872")
-			(effects
-				(font
-					(size 0.7 0.7)
-					(thickness 0.1)
-				)
-				(justify mirror)
-			)
-		)
-		(property "Value" "10nF"
-			(at 0 -1.43 0)
-			(layer "B.Fab")
-			(hide yes)
-			(uuid "b9bd8dca-df5e-4655-8e0e-7a38c33dc01a")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-				(justify mirror)
-			)
-		)
-		(property "Datasheet" ""
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "6a06b154-fcf7-42d3-b81d-f65258728636")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Description" "Samsung Electro-Mechanics CL10B103KB8NNNC 0603 10nF·50V"
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "c203c007-d7e5-4c9b-8497-8ecf39dac67f")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MPN" "CL10B103KB8NNNC"
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "ef0cffd9-eb69-45a7-bf4f-def8e9717a5d")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Manufacturer" "Samsung Electro-Mechanics"
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "6559fdb0-e4d3-41b4-aa43-7c9de3d3bc1b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Design_Note" "C22 engineering selection; see usb-bias-sense-c22.md"
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "e2561627-6214-43a0-93c1-0f72a86d20cb")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "LCSC" ""
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "a744651b-67cd-4253-b5be-c9f0863e5698")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Selection_Status" "Prototype / C28"
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "1fabf05a-57d0-4ff9-bc6c-b53f8b245b9d")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(path "/a729c322-5241-53ff-80d6-d15cfefef77e/03f8d76f-3163-537e-84aa-5b9d5ed008a0/ef525614-a096-4e96-a2cc-cd39bfbe1aef")
-		(attr smd)
-		(duplicate_pad_numbers_are_jumpers no)
-		(fp_line
-			(start -0.14058 -0.51)
-			(end 0.14058 -0.51)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "B.SilkS")
-			(uuid "54d83703-37ce-4dbc-99db-351fe126fffb")
-		)
-		(fp_line
-			(start -0.14058 0.51)
-			(end 0.14058 0.51)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "B.SilkS")
-			(uuid "a43d37b6-1b85-4537-a3ea-f745e542bff3")
-		)
-		(fp_rect
-			(start -1.48 0.73)
-			(end 1.48 -0.73)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(fill no)
-			(layer "B.CrtYd")
-			(uuid "8d875823-6283-4f6f-b493-194b7dbd1d8c")
-		)
-		(fp_rect
-			(start -0.8 0.4)
-			(end 0.8 -0.4)
-			(stroke
-				(width 0.1)
-				(type solid)
-			)
-			(fill no)
-			(layer "B.Fab")
-			(uuid "688c8994-b42b-45fc-8512-4bec374c84a0")
-		)
-		(fp_text user "${REFERENCE}"
-			(at 0 0 0)
-			(layer "B.Fab")
-			(uuid "1267ac73-d553-40fd-9496-de456af50c18")
-			(effects
-				(font
-					(size 0.4 0.4)
-					(thickness 0.06)
-				)
-				(justify mirror)
-			)
-		)
-		(pad "1" smd roundrect
-			(at -0.775 0 90)
-			(size 0.9 0.95)
-			(layers "B.Cu" "B.Mask" "B.Paste")
-			(roundrect_rratio 0.25)
-			(net "Net-(U5B--)")
-			(uuid "4b06790a-5890-4d3e-9a0b-818319da07c1")
-		)
-		(pad "2" smd roundrect
-			(at 0.775 0 90)
-			(size 0.9 0.95)
-			(layers "B.Cu" "B.Mask" "B.Paste")
-			(roundrect_rratio 0.25)
-			(net "GND")
-			(uuid "1bdfdb3d-9a6c-4da5-bef6-35e28f1a98e8")
-		)
-		(variant
-			(name "Coach_I2C")
-			(dnp yes)
-		)
-		(variant
-			(name "Coach_UART")
-			(dnp yes)
-		)
-		(embedded_fonts no)
 	)
 	(footprint "sailing_device_reference:C_0603_1608Metric"
 		(layer "B.Cu")
@@ -51466,459 +49617,6 @@
 			)
 		)
 	)
-	(footprint "sailing_device_reference:R_0603_1608Metric"
-		(layer "B.Cu")
-		(uuid "ec6e0708-2fa7-47ce-a59a-13472be69daa")
-		(at 156 123.65 90)
-		(descr "Resistor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
-		(tags "resistor")
-		(property "Reference" "R89"
-			(at 0 -2.5 0)
-			(layer "B.Fab")
-			(uuid "b4abfaea-489e-427d-b0ab-b0c54e6302d3")
-			(effects
-				(font
-					(size 0.7 0.7)
-					(thickness 0.1)
-				)
-				(justify mirror)
-			)
-		)
-		(property "Value" "100k 1%"
-			(at 0 -1.43 0)
-			(layer "B.Fab")
-			(hide yes)
-			(uuid "33c9bae9-8d44-4f1a-a3cf-06750e67d51c")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-				(justify mirror)
-			)
-		)
-		(property "Datasheet" "https://api.pim.na.industrial.panasonic.com/file_stream/main/fileversion/1263"
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "d644289b-5e7b-4f9a-950c-eb09d8e81021")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Description" "Panasonic ERJ-3EKF1003V 0603 100k 1%"
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "332fa69d-aa9d-4a81-b5d6-43aed1acac8d")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MPN" "ERJ-3EKF1003V"
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "7683fa55-b3b4-4db9-97eb-1aa44beb5f3a")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Manufacturer" "Panasonic Industry"
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "74c672db-a7f1-44fd-bcc5-fc421a739d75")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Design_Note" "C22 engineering selection; see usb-bias-sense-c22.md"
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "858c718d-70ce-43ee-a43b-45caedd0767e")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "LCSC" ""
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "e7523284-35a9-42f8-8934-0d86bf231f9a")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(path "/a729c322-5241-53ff-80d6-d15cfefef77e/03f8d76f-3163-537e-84aa-5b9d5ed008a0/4c82f2d9-6d9a-40a7-9d0f-548321e0dff8")
-		(attr smd)
-		(duplicate_pad_numbers_are_jumpers no)
-		(fp_line
-			(start -0.237258 -0.5225)
-			(end 0.237258 -0.5225)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "B.SilkS")
-			(uuid "092266f2-0c04-48cb-a5c4-ac3f94110138")
-		)
-		(fp_line
-			(start -0.237258 0.5225)
-			(end 0.237258 0.5225)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "B.SilkS")
-			(uuid "6eb92069-dc73-42f9-96b0-622e2eaebeeb")
-		)
-		(fp_rect
-			(start -1.48 0.73)
-			(end 1.48 -0.73)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(fill no)
-			(layer "B.CrtYd")
-			(uuid "cdff8dcb-0dfe-4a6d-8c96-55c334e962fb")
-		)
-		(fp_rect
-			(start -0.8 0.4125)
-			(end 0.8 -0.4125)
-			(stroke
-				(width 0.1)
-				(type solid)
-			)
-			(fill no)
-			(layer "B.Fab")
-			(uuid "343cbf62-ea5b-43ca-8a12-ac65f075eb2c")
-		)
-		(fp_text user "${REFERENCE}"
-			(at 0 0 0)
-			(layer "B.Fab")
-			(uuid "92de5f37-310b-473a-8a6a-c44925d08a22")
-			(effects
-				(font
-					(size 0.5 0.5)
-					(thickness 0.06)
-				)
-				(justify mirror)
-			)
-		)
-		(pad "1" smd roundrect
-			(at -0.825 0 90)
-			(size 0.8 0.95)
-			(layers "B.Cu" "B.Mask" "B.Paste")
-			(roundrect_rratio 0.25)
-			(net "Net-(U5B--)")
-			(uuid "ed29be0c-59c4-4493-9cb7-0727dfaebaa0")
-		)
-		(pad "2" smd roundrect
-			(at 0.825 0 90)
-			(size 0.8 0.95)
-			(layers "B.Cu" "B.Mask" "B.Paste")
-			(roundrect_rratio 0.25)
-			(net "GND")
-			(uuid "f0056cda-d1f9-417d-a81c-68cc4fece250")
-		)
-		(variant
-			(name "Coach_I2C")
-			(dnp yes)
-		)
-		(variant
-			(name "Coach_UART")
-			(dnp yes)
-		)
-		(embedded_fonts no)
-		(model "${KIPRJMOD}/libs/3dmodels/sailing_device_reference.3dshapes/R_0603_1608Metric.step"
-			(offset
-				(xyz 0 0 0)
-			)
-			(scale
-				(xyz 1 1 1)
-			)
-			(rotate
-				(xyz 0 0 0)
-			)
-		)
-	)
-	(footprint "sailing_device_reference:Nexperia_SOT23_ADC_Reflow"
-		(layer "B.Cu")
-		(uuid "f17d684a-3db4-451c-9c36-adb9dc2a463c")
-		(at 161 136)
-		(descr "Nexperia SOT23 shared package: G1 S2 D3 for BSS84/2N7002; copper 0.7x0.6, paste 0.6x0.5 per 2N7002 Fig14; mask +0.05; nominal SOT23 STEP. https://assets.nexperia.com/documents/data-sheet/2N7002.pdf")
-		(tags "manufacturer reflow SOT")
-		(property "Reference" "Q2"
-			(at 0 0 0)
-			(layer "B.Fab")
-			(uuid "c493ea04-12af-4963-ac2c-82d2c861bd53")
-			(effects
-				(font
-					(size 0.65 0.65)
-					(thickness 0.1)
-				)
-				(justify mirror)
-			)
-		)
-		(property "Value" "2N7002-7-F"
-			(at 0 -2.8 180)
-			(layer "B.Fab")
-			(hide yes)
-			(uuid "c4935d99-fa41-45e2-a66e-40668109c39f")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-				(justify mirror)
-			)
-		)
-		(property "Datasheet" "https://www.diodes.com/datasheet/download/2N7002.pdf"
-			(at 0 0 180)
-			(layer "B.Fab")
-			(hide yes)
-			(uuid "ff29f09e-358b-4586-aaef-5de31adf9a74")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify mirror)
-			)
-		)
-		(property "Description" "N-channel SOT-23 G1 S2 D3."
-			(at 0 0 180)
-			(layer "B.Fab")
-			(hide yes)
-			(uuid "2166ddc7-bb4e-4680-9516-8ef0224ac1b9")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify mirror)
-			)
-		)
-		(property "MPN" "2N7002-7-F"
-			(at 0 0 0)
-			(layer "B.SilkS")
-			(hide yes)
-			(uuid "42af4c05-f74b-458a-bc50-11690c3c0354")
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Design_Note" "Gate from +3V3; turns measurement PMOS on only while system rail is present."
-			(at 0 0 0)
-			(layer "B.SilkS")
-			(hide yes)
-			(uuid "dc13b2a1-30ef-4436-9003-2c848114e119")
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Selection_Status" "Prototype / C28"
-			(at 0 0 0)
-			(layer "B.SilkS")
-			(hide yes)
-			(uuid "84c10688-6188-40a5-81aa-1c59bcdbb6b8")
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Manufacturer" "Diodes Incorporated"
-			(at 0 0 0)
-			(layer "B.Fab")
-			(hide yes)
-			(uuid "f07c6f43-d4d5-467f-bd9d-c815860231a4")
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-			)
-		)
-		(path "/a729c322-5241-53ff-80d6-d15cfefef77e/03f8d76f-3163-537e-84aa-5b9d5ed008a0/ee270372-4b4a-53ca-bbec-15c052fec0b3")
-		(attr smd)
-		(duplicate_pad_numbers_are_jumpers no)
-		(fp_line
-			(start -1.55 1.7)
-			(end -1.25 1.7)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "B.SilkS")
-			(uuid "4670c412-3afa-4e35-bb47-c234e1fda7ac")
-		)
-		(fp_line
-			(start -0.65 -1.56)
-			(end 0.65 -1.56)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "B.SilkS")
-			(uuid "e3e9cdb2-a894-426f-980b-9e0d98ef1457")
-		)
-		(fp_line
-			(start -0.65 1.56)
-			(end 0.65 1.56)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "B.SilkS")
-			(uuid "48b8b0ba-7e18-43b3-8eeb-e058f6a502cb")
-		)
-		(fp_rect
-			(start -1.65 1.8)
-			(end 1.65 -1.8)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(fill no)
-			(layer "B.CrtYd")
-			(uuid "9f3069d1-b35c-42db-b417-0632b5d85dc1")
-		)
-		(fp_line
-			(start -0.65 -1.45)
-			(end -0.65 1.15)
-			(stroke
-				(width 0.1)
-				(type solid)
-			)
-			(layer "B.Fab")
-			(uuid "6b8d8876-aad7-48dd-9653-4542690aa770")
-		)
-		(fp_line
-			(start -0.65 1.15)
-			(end -0.35 1.45)
-			(stroke
-				(width 0.1)
-				(type solid)
-			)
-			(layer "B.Fab")
-			(uuid "10ba66e5-21a4-4891-9816-d945b64ed09d")
-		)
-		(fp_line
-			(start -0.35 1.45)
-			(end 0.65 1.45)
-			(stroke
-				(width 0.1)
-				(type solid)
-			)
-			(layer "B.Fab")
-			(uuid "fda7dc8a-22ce-44c8-85df-a5e64e18f87f")
-		)
-		(fp_line
-			(start 0.65 -1.45)
-			(end -0.65 -1.45)
-			(stroke
-				(width 0.1)
-				(type solid)
-			)
-			(layer "B.Fab")
-			(uuid "4cc6e51d-6c30-4a6a-91ce-faf56ebb6d15")
-		)
-		(fp_line
-			(start 0.65 1.45)
-			(end 0.65 -1.45)
-			(stroke
-				(width 0.1)
-				(type solid)
-			)
-			(layer "B.Fab")
-			(uuid "c7dbb83b-3737-44b9-a30a-413c2371e185")
-		)
-		(fp_text user "${REFERENCE}"
-			(at 0 0 90)
-			(layer "B.Fab")
-			(uuid "2a4ea06e-c8c7-4d56-b076-dbfd609a71b5")
-			(effects
-				(font
-					(size 0.5 0.5)
-					(thickness 0.075)
-				)
-				(justify mirror)
-			)
-		)
-		(pad "1" smd rect
-			(at -1 0.95)
-			(size 0.7 0.6)
-			(layers "B.Cu" "B.Mask" "B.Paste")
-			(net "+3V3")
-			(solder_mask_margin 0.05)
-			(solder_paste_margin -0.05)
-			(uuid "e59a9f80-f580-4cb9-9ba1-c91145c698c3")
-		)
-		(pad "2" smd rect
-			(at -1 -0.95)
-			(size 0.7 0.6)
-			(layers "B.Cu" "B.Mask" "B.Paste")
-			(net "GND")
-			(solder_mask_margin 0.05)
-			(solder_paste_margin -0.05)
-			(uuid "09ef67a4-c08b-432c-8827-09fba4dfa66f")
-		)
-		(pad "3" smd rect
-			(at 1 0)
-			(size 0.7 0.6)
-			(layers "B.Cu" "B.Mask" "B.Paste")
-			(net "Net-(Q1-G)")
-			(solder_mask_margin 0.05)
-			(solder_paste_margin -0.05)
-			(uuid "c49d14df-9532-4b80-bd22-1df99f81c2da")
-		)
-		(variant
-			(name "Coach_I2C")
-			(dnp yes)
-		)
-		(variant
-			(name "Coach_UART")
-			(dnp yes)
-		)
-		(embedded_fonts no)
-		(model "${KIPRJMOD}/libs/3dmodels/sailing_device_reference.3dshapes/Nexperia_SOT23_ADC_Reflow.step"
-			(offset
-				(xyz 0 0 0)
-			)
-			(scale
-				(xyz 1 1 1)
-			)
-			(rotate
-				(xyz 0 0 0)
-			)
-		)
-	)
 	(footprint "sailing_device_reference:C_0603_1608Metric"
 		(layer "B.Cu")
 		(uuid "f1894b00-d28e-4bb9-9d6f-77d8b0eb397a")
@@ -53221,204 +50919,6 @@
 			(roundrect_rratio 0.25)
 			(net "GND")
 			(uuid "c0400b7d-e2f6-4041-90b6-22c90c67e73f")
-		)
-		(embedded_fonts no)
-		(model "${KIPRJMOD}/libs/3dmodels/sailing_device_reference.3dshapes/R_0603_1608Metric.step"
-			(offset
-				(xyz 0 0 0)
-			)
-			(scale
-				(xyz 1 1 1)
-			)
-			(rotate
-				(xyz 0 0 0)
-			)
-		)
-	)
-	(footprint "sailing_device_reference:R_0603_1608Metric"
-		(layer "B.Cu")
-		(uuid "fa1e661e-4c6e-4bed-9f26-dcf83c708922")
-		(at 162 125.75 180)
-		(descr "Resistor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
-		(tags "resistor")
-		(property "Reference" "R22"
-			(at 0 0 0)
-			(layer "B.Fab")
-			(uuid "0c38988f-1811-42fd-9fb1-cdbe8ada4ccb")
-			(effects
-				(font
-					(size 0.65 0.65)
-					(thickness 0.1)
-				)
-				(justify mirror)
-			)
-		)
-		(property "Value" "100k 1%"
-			(at 0 -1.43 270)
-			(layer "B.Fab")
-			(hide yes)
-			(uuid "000a72c9-30af-48d6-9cbc-65406538da8d")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-				(justify mirror)
-			)
-		)
-		(property "Datasheet" "https://api.pim.na.industrial.panasonic.com/file_stream/main/fileversion/1263"
-			(at 0 0 270)
-			(layer "B.Fab")
-			(hide yes)
-			(uuid "e2e50dc9-3913-4290-b75c-dc270aa2328c")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify mirror)
-			)
-		)
-		(property "Description" "Panasonic ERJ-3EKF1003V 0603 100k 1%"
-			(at 0 0 270)
-			(layer "B.Fab")
-			(hide yes)
-			(uuid "7e267675-286b-413e-850f-b89d37a16c44")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify mirror)
-			)
-		)
-		(property "MPN" "ERJ-3EKF1003V"
-			(at 0 0 0)
-			(layer "B.SilkS")
-			(hide yes)
-			(uuid "1812856e-8394-419f-b26e-04eb7da20f90")
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Design_Note" "From VEXT_SENSE through Q7 and Q8. Switched domain only."
-			(at 0 0 0)
-			(layer "B.SilkS")
-			(hide yes)
-			(uuid "fe93a8a4-f7cf-45e9-8959-9efef5b6cf47")
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Manufacturer" "Panasonic Industry"
-			(at 0 0 0)
-			(layer "B.Fab")
-			(hide yes)
-			(uuid "af7af519-7b40-467d-a039-7b71f86983cd")
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "LCSC" ""
-			(at 0 0 270)
-			(layer "B.Fab")
-			(hide yes)
-			(uuid "9c2ca008-2479-499d-8f09-09ab8957566c")
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-				(justify mirror)
-			)
-		)
-		(path "/a729c322-5241-53ff-80d6-d15cfefef77e/03f8d76f-3163-537e-84aa-5b9d5ed008a0/c7bb3421-0feb-4517-917f-ea1c0f72bc34")
-		(attr smd)
-		(duplicate_pad_numbers_are_jumpers no)
-		(fp_line
-			(start -0.237258 0.5225)
-			(end 0.237258 0.5225)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "B.SilkS")
-			(uuid "2107a0de-f43c-46a3-8618-8c9247775177")
-		)
-		(fp_line
-			(start -0.237258 -0.5225)
-			(end 0.237258 -0.5225)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "B.SilkS")
-			(uuid "5834daea-e1a1-4d54-b3a0-2ebae1ed58d1")
-		)
-		(fp_rect
-			(start -1.48 0.73)
-			(end 1.48 -0.73)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(fill no)
-			(layer "B.CrtYd")
-			(uuid "c840426d-e331-4474-8967-57d180bdda36")
-		)
-		(fp_rect
-			(start -0.8 0.4125)
-			(end 0.8 -0.4125)
-			(stroke
-				(width 0.1)
-				(type solid)
-			)
-			(fill no)
-			(layer "B.Fab")
-			(uuid "a96fb462-27de-4ba2-9c23-caa90c8409ec")
-		)
-		(fp_text user "${REFERENCE}"
-			(at 0 0 270)
-			(layer "B.Fab")
-			(uuid "60434a71-87fd-465d-97cd-7701dd24c86c")
-			(effects
-				(font
-					(size 0.5 0.5)
-					(thickness 0.06)
-				)
-				(justify mirror)
-			)
-		)
-		(pad "1" smd roundrect
-			(at -0.825 0 180)
-			(size 0.8 0.95)
-			(layers "B.Cu" "B.Mask" "B.Paste")
-			(roundrect_rratio 0.25)
-			(net "VEXT_SENSE")
-			(uuid "f8284b5e-2e7c-4663-a37f-9fe0ee58ba7e")
-		)
-		(pad "2" smd roundrect
-			(at 0.825 0 180)
-			(size 0.8 0.95)
-			(layers "B.Cu" "B.Mask" "B.Paste")
-			(roundrect_rratio 0.25)
-			(net "Net-(U5B-+)")
-			(uuid "d9c3986d-15c7-4eb0-b75d-b21a2b8675c8")
-		)
-		(variant
-			(name "Coach_I2C")
-			(dnp yes)
-		)
-		(variant
-			(name "Coach_UART")
-			(dnp yes)
 		)
 		(embedded_fonts no)
 		(model "${KIPRJMOD}/libs/3dmodels/sailing_device_reference.3dshapes/R_0603_1608Metric.step"

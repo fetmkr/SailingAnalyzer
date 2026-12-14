@@ -2,13 +2,150 @@
   "original_nets": 198,
   "original_pins": 767,
   "main": {
-    "footprints": 242,
+    "footprints": 232,
     "layers": 4,
     "pages": 12,
     "erc": 0,
     "parity": 0,
     "unrouted": 499,
-    "isolated_copper_warnings": 3
+    "isolated_copper_warnings": 3,
+    "battery_divider": {
+      "removed": [
+        "Q1",
+        "Q2",
+        "R19",
+        "R20"
+      ],
+      "R15.1": "VBAT",
+      "BAT_DIV": [
+        "R15.2",
+        "R16.1",
+        "C19.1",
+        "U5.3"
+      ],
+      "C19": "10nF CL10B103KB8NNNC",
+      "pin_nodes": 723,
+      "preserved_pin_nodes": 722,
+      "assembly_BOMs_checked": 4,
+      "power_off_validation_pending": true
+    },
+    "pin_nodes": 706,
+    "charge_sense": {
+      "removed": [
+        "C75",
+        "Q7",
+        "R116",
+        "R22",
+        "R87",
+        "R88",
+        "R89",
+        "R90"
+      ],
+      "P05_active_low": true,
+      "debounce_ms": 100,
+      "fit_R82_10k_both": true,
+      "Q8_race_only": true,
+      "checked_nodes": {
+        "CHG_IN_N": "TP2.1 Q8.3 R82.2 U15.9",
+        "VEXT_CHG": "Q8.1",
+        "+3V3": "R82.1",
+        "/Power monitor/VBAT_BUF": "U5.1 U5.2 R21.1 U5.5",
+        "Net-(U5B--)": "U5.6 U5.7",
+        "/Power monitor/BAT_DIV": "U5.3 C19.1 R15.2 R16.1",
+        "CHRG_N": "U28.4 U15.8 R106.1"
+      },
+      "checked_boms": 4,
+      "firmware_updated": false,
+      "bench_tested": false
+    },
+    "simplification": {
+      "removed": [
+        "R4",
+        "R96"
+      ],
+      "grounded": [
+        "U2.6",
+        "U12.10"
+      ],
+      "fixed_U12_DIR1_DIR2": [
+        "+1V8_GNSS",
+        "GND"
+      ],
+      "preserved_other_pin_nets": 700,
+      "J12_power_group": [
+        "C61",
+        "C62",
+        "R76"
+      ],
+      "assembly_examples_fitted_rows": {
+        "Race_UART": 186,
+        "Coach_I2C": 170,
+        "Coach_UART": 167,
+        "Race_I2C": 189
+      },
+      "unchanged_footprint_positions": 231
+    },
+    "J6_tvs": {
+      "ref": "D19",
+      "mpn": "SMAJ6.0CA",
+      "manufacturer": "Littelfuse",
+      "nets": [
+        "SOLAR_5V",
+        "GND"
+      ],
+      "preserved_pin_nodes": 702,
+      "unchanged_prior_footprints": 231,
+      "assembly_examples_fitted_rows": {
+        "Coach_I2C": 170,
+        "Coach_UART": 167,
+        "Race_I2C": 190,
+        "Race_UART": 187
+      },
+      "bench_tested": false
+    },
+    "history_BME280": {
+      "ref": "U30",
+      "address": "0x76",
+      "sheet": 8,
+      "SDA": 39,
+      "SCL": 40,
+      "decoupling": [
+        "C88",
+        "C89"
+      ],
+      "preserved_pin_nodes": 721,
+      "pin_nodes": 733,
+      "unchanged_prior_footprints": 242,
+      "assembly_BOMs_checked": 4,
+      "hardware_validation_pending": true
+    },
+    "BMP581": {
+      "ref": "U30",
+      "address": "0x46",
+      "sheet": 8,
+      "SDA": 39,
+      "SCL": 40,
+      "decoupling": [
+        "C88",
+        "C89"
+      ],
+      "pins": {
+        "1": "+3V3",
+        "2": "UI_SCL",
+        "3": "GND",
+        "4": "UI_SDA",
+        "5": "GND",
+        "6": "+3V3",
+        "7": "GND",
+        "8": "GND",
+        "9": "GND",
+        "10": "+3V3"
+      },
+      "preserved_pin_nodes": 696,
+      "unchanged_prior_footprints": 229,
+      "assembly_BOMs_checked": 4,
+      "bench_tested": false
+    }
   },
   "nmea": {
     "footprints": 21,
@@ -19,10 +156,10 @@
     "unrouted": 26,
     "isolated_copper_warnings": 0
   },
-  "Coach_I2C": "C35 assembly retained except J17/J18 and U5 MPN; race omits complete NMEA board",
-  "Coach_UART": "C35 assembly retained except J17/J18 and U5 MPN; race omits complete NMEA board",
-  "Race_I2C": "C35 assembly retained except J17/J18 and U5 MPN; race omits complete NMEA board",
-  "Race_UART": "C35 assembly retained except J17/J18 and U5 MPN; race omits complete NMEA board",
+  "Coach_I2C": "C35 assembly retained except J17/J18 and U5 MPN; race omits complete NMEA board; main adds U30, C88 and C89. Removed Q1, Q2, R19, R20. C19 retained at 10nF. Charge input uses R82 as pull-up on both builds. Q8 is fitted only on Race. Removed Q7, R116, R22, R87-R90 and C75. R4 and R96 removed. C61 and C62 follow R76 and are left open in this example. D19 follows J6 and is fitted only on Race. U30 is BMP581, with C88 and C89.",
+  "Coach_UART": "C35 assembly retained except J17/J18 and U5 MPN; race omits complete NMEA board; main adds U30, C88 and C89. Removed Q1, Q2, R19, R20. C19 retained at 10nF. Charge input uses R82 as pull-up on both builds. Q8 is fitted only on Race. Removed Q7, R116, R22, R87-R90 and C75. R4 and R96 removed. C61 and C62 follow R76 and are left open in this example. D19 follows J6 and is fitted only on Race. U30 is BMP581, with C88 and C89.",
+  "Race_I2C": "C35 assembly retained except J17/J18 and U5 MPN; race omits complete NMEA board; main adds U30, C88 and C89. Removed Q1, Q2, R19, R20. C19 retained at 10nF. Charge input uses R82 as pull-up on both builds. Q8 is fitted only on Race. Removed Q7, R116, R22, R87-R90 and C75. R4 and R96 removed. C61 and C62 follow R76 and are left open in this example. D19 follows J6 and is fitted only on Race. U30 is BMP581, with C88 and C89.",
+  "Race_UART": "C35 assembly retained except J17/J18 and U5 MPN; race omits complete NMEA board; main adds U30, C88 and C89. Removed Q1, Q2, R19, R20. C19 retained at 10nF. Charge input uses R82 as pull-up on both builds. Q8 is fitted only on Race. Removed Q7, R116, R22, R87-R90 and C75. R4 and R96 removed. C61 and C62 follow R76 and are left open in this example. D19 follows J6 and is fitted only on Race. U30 is BMP581, with C88 and C89.",
   "U5": {
     "mpn": "MCP6042T-I/SN",
     "old": "MCP6002T-I/SN",

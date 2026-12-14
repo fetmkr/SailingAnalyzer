@@ -1,4 +1,4 @@
-%% C35 2026-12-14 local diagram; remote FigJam not updated
+%% C36 2026-12-14 local diagram; remote FigJam not updated
 flowchart LR
   GNSS["통합 GNSS<br/>SE868SY-D + 1.8V 변환<br/>GGBLA.125.A L1/L5 칩 안테나"] <-->|"UART43/44 · PPS41"| MCU["RAK3112-9-SM-NI<br/>ESP32-S3 · LoRa"]
   IMU["BNO086"] <-->|"기본 I²C17/18 또는 UART RX17 TX18 · INT14"| MCU
@@ -6,6 +6,7 @@ flowchart LR
   BTN["버튼2개"] -->|"GPIO2/21 직결 · 절전 깨우기"| MCU
   MCU <-->|"I²C39/40"| UI["TCA9535 · LED4<br/>HIGH=ON · INT 미사용"]
   MAIN --> QWIIC["J13 Qwiic<br/>LCD-23453 OLED"]
+  BUS <--> ENV["BMP581 · 0x46"]
   MCU <-->|"I²C39/40"| BUS["공유 SDA/SCL"] <--> QWIIC
   MCU -->|"PWM45"| BUZ["PAM8904E · EP13 GND · 기본 실장 · PT-2040PQ"]
   USB["J2 내부 USB 개발"] <-->|"19/20"| MCU

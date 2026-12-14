@@ -6,9 +6,17 @@
 
 경기정은 메인 한 장, 코치보트는 메인과 NMEA 두 장이다. 기존 W1과 마우스바이트를 없애고 J17과 J18을 JST GH 6핀으로 1대1 연결한다. Q6와 D13을 같이 장착하지 않는다. 두 보드 모두 배선 전이며 제작은 보류한다.
 
-경기정 U5는 MCP6042T-I/SN으로 변경했다. SOIC-8 패드와 주변 회로는 동일하다.
+경기정 [메인 5쪽](support/preview/main-circuits.pdf#page=5) J6에는 D9 앞에 양방향 TVS D19(Littelfuse SMAJ6.0CA)를 추가했다. 안정화된 5 V만 연결한다.
+
+경기정 [메인 7쪽](support/preview/main-circuits.pdf#page=7)은 VBAT을 R15·R16으로 상시 분압한다. C19는 10 nF이며 U5A(MCP6042T-I/SN)로 버퍼링한다. 전원 차단 시 입력과 재기동 동작은 실측 전이다.
+
+충전 입력 감지는 [7쪽 Q8·R82](support/preview/main-circuits.pdf#page=7)로 변경했다. 경기정은 U15 P05(CHG_IN_N)가 100 ms 동안 LOW일 때만 P04(CHRG_N)를 읽는다. 코치보트는 두 입력을 무시한다.
 
 [M2.5 고정홀 도면](support/docs/C36/mounting.pdf) · [중심 좌표 CSV](support/docs/C36/mounting.csv) · Ø2.9 mm 비도금, 메인 3곳과 NMEA 2곳.
+
+메인 8쪽 [U30 BMP581](support/docs/C36/README.md) · 온도와 기압, UI I²C GPIO39/40, 주소 0x46.
+
+[C36 간소화 근거](support/docs/circuit-evidence.md) · R4·R96 제거 후 U2.6과 U12.10은 GND에 직결한다. J12 전원을 쓸 때만 R76·C61·C62를 함께 실장한다.
 
 ## C35 이하 이력
 

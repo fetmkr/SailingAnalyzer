@@ -1,4 +1,4 @@
-%% C35 2026-12-14 local diagram; remote FigJam not updated
+%% C36 2026-12-14 local diagram; remote FigJam not updated
 flowchart LR
   MCU["RAK3112-9-SM-NI<br/>ESP32-S3 + 내부 SX1262 SPI3"]
   ANT["GNSS 안테나<br/>GGBLA.125.A L1/L5 칩 안테나"] --> GNSS["GNSS · Telit SE868SY-D<br/>표준 1.8V형"]
@@ -23,7 +23,7 @@ flowchart LR
   POWERNOTE["NMEA5V와 PC USB5V 직접 병렬 금지<br/>입력 선택·역류 차단 및 절연 유지<br/>GNSS 통합 한 PCB<br/>경기정/코치보트는 선택 실장<br/>세부 경로: power-flow.mmd"]
   NOTE["GPS UART43/44 · SD SPI2 변경 · LoRa SPI3 유지<br/>GPIO는 ESP32-S3 번호 · GPIO9 DONE · UI SDA39<br/>코어1 수집 → 최대1MiB PSRAM 버퍼 → 코어0 SD 기록<br/>잠든 동안 RAK/TCA9535 전원 유지; UI 풀업은 주 전원 3.3V<br/>펌웨어는 새 버튼/PPS 배정 포팅 필요"]
   ATHLETE -->|VBAT| ADC["측정 입력 차단 · 330k/100k<br/>MCP6042 A · 1k/100nF"] -->|"ADC1_CH0 · GPIO1 / RAK26"| MCU
-  CHGIN["VEXT_CHG"] --> SENSE["Q7·Q8"] --> COMP["MCP6042 B · CHG_IN_OK"] -->|"P05"| IO
+  CHGIN["VEXT_CHG"] --> SENSE["Q8 · TP2 · R82 10k 풀업"] -->|"P05 CHG_IN_N · LOW 입력 감지"| IO
   CHGSTAT["TP4054 CHRG_RAW_N"] --> BUF["U28 CHRG_N"] -->|"P04 입력전용"| IO
   classDef pending fill:#fff3cd,stroke:#c88700,stroke-dasharray:6 4,color:#533a00;
   classDef main fill:#e5efff,stroke:#3873c2,color:#14375b;
@@ -31,9 +31,11 @@ flowchart LR
 
 
 
-  MCU -->|"GPIO41 PPS 관측 / GPIO38·42 선택"| DISP["J12 표면 테스트 패드8개 · 2×4 / 2.54mm<br/>3V3/GND/PPS_MON/IO38/IO42/P12/P13/P14<br/>구멍·커넥터 없음 · R73–R76 기본 미실장<br/>SPI SCK 없음 · 이잉크 보류"]
+  MCU -->|"GPIO41 PPS 관측 / GPIO38·42 선택"| DISP["J12 표면 테스트 패드8개 · 2×4 / 2.54mm<br/>3V3/GND/PPS_MON/IO38/IO42/P12/P13/P14<br/>구멍·커넥터 없음 · R73–R76 기본 미실장<br/>J12 전원 사용 시 R76·C61·C62 함께 실장<br/>SPI SCK 없음 · 이잉크 보류"]
   MCU <-->|"UI SDA39/SCL40"| BUS["UI 버스 직결"] <--> GR["J13 Qwiic · 주 전원 3.3V"]
   GR <-->|"개발 디버그 OLED · 주소0x3D"| OLED["SparkFun LCD-23453<br/>1.3인치 128×64 Qwiic"]
+  BUS <--> ENV["U30 · BMP581 0x46<br/>온도·기압"]
+  MAIN --> ENV
 
   RFALT["J14 외장 GNSS · 보드 급전 시 R94 실장"] -.->|"R81 선택 · R43 제거"| GNSS
 

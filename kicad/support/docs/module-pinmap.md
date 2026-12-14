@@ -4,6 +4,8 @@
 
 C36 · 메인 A4 12장, NMEA A4 1장. 6장 U27 출력과 +3V3 사이에 7장 R117 20mΩ을 넣고 U29 INA190A2QDDFRQ1로 측정한다. GPIO10 ADC1_CH9, U15 P16 측정 활성화, SD SPI2 MISO13·MOSI11·CS12·SCK46이다. 기존 SD 설정으로 실행하지 않는다. GPIO9 DONE, GPIO39/40 UI, GPIO45 부저, GPIO2·21 기상은 유지한다. 펌웨어 적용 전 R114를 열어 둔다. J1 외부 UART 사용 전 R108·109를 분리한다. Q6와 D13은 동시에 실장하지 않는다.
 
+**U30 BMP581** · GPIO39 SDA, GPIO40 SCL, I²C 0x46. R48·R49 공유. U30.7 INT 접지, INT_CONFIG.bit3=0 유지. CHIP_ID(0x01) = 0x50. BNO086의 GPIO17/18은 별도 버스다.
+
 ## [코치보트 전용 내부 케이블](C36/README.md)
 
 메인 J17과 NMEA 보드 J18은 같은 번호끼리 잇는다. U16·U17·U20과 J8은 NMEA 보드에 있다. R71·R72와 D13은 메인에 있다. 양쪽 2·5번에 N2K_GND를 연결하지 않는다.
@@ -83,8 +85,8 @@ C36 · 메인 A4 12장, NMEA A4 1장. 6장 U27 출력과 +3V3 사이에 7장 R11
 | 36 | 9 (NC) | NC | — | 메모리 구성으로 사용 불가 | 패드에 GPIO 이름이 있어도 연결 금지 |
 | 37 | 10 (NC) | NC | — | 메모리 구성으로 사용 불가 | 패드에 GPIO 이름이 있어도 연결 금지 |
 | 38 | 11 | MCU_GPIO38 | 출력 | CAN TX 또는 화면 MOSI | R71=CAN / R73=화면. 둘 중 하나만 실장 |
-| 39 | 12 | UI_SDA | 양방향 OD | UI SDA | R48 · J13 및 U15 공유 |
-| 40 | 13 | UI_SCL | 양방향 OD | UI SCL | R49 · J13 및 U15 공유 |
+| 39 | 12 | UI_SDA | 양방향 OD | UI SDA | R48 · J13·U15·U30 공유 |
+| 40 | 13 | UI_SCL | 양방향 OD | UI SCL | R49 · J13·U15·U30 공유 |
 | 41 | 18 | HOST_PPS_3V3 | 입력 | GNSS PPS | U12.12 경유 · R75 미실장 |
 | 42 | 19 | MCU_GPIO42 | 선택 | CAN RX 입력 또는 화면 CS 출력 | R72=CAN / R74=화면. 둘 중 하나만 실장 |
 | 43 | 7 | MCU_TX | 출력 | GNSS 또는 J1 TX | R105 → J1.3 · R108 경유 U12.11 |
@@ -109,8 +111,8 @@ C36 · 메인 A4 12장, NMEA A4 1장. 6장 U27 출력과 +3V3 사이에 7장 R11
 | 9 | GPIO36 / NC | NC | 16MB 메모리 구성에서 사용 불가 |
 | 10 | GPIO37 / NC | NC | 16MB 메모리 구성에서 사용 불가 |
 | 11 | GPIO38 | MCU_GPIO38 | CAN 또는 화면 SPI 선택 · R71/R72와 R73/R74 동시 실장 금지 |
-| 12 | GPIO39 | UI_SDA | R48 · J13 및 U15 공유 |
-| 13 | GPIO40 | UI_SCL | R49 · J13 및 U15 공유 |
+| 12 | GPIO39 | UI_SDA | R48 · J13·U15·U30 공유 |
+| 13 | GPIO40 | UI_SCL | R49 · J13·U15·U30 공유 |
 | 14 | GND | GND | — |
 | 15 | RF_WIFI | WIFI_RF | R70 → 내장 또는 R93 → J15 |
 | 16 | GND | GND | — |
@@ -151,8 +153,8 @@ C36 · 메인 A4 12장, NMEA A4 1장. 6장 U27 출력과 +3V3 사이에 7장 R11
 | P01 | 5 | LED2_ON | 출력 | LED2 | 1=켜짐, 0=꺼짐 |
 | P02 | 6 | LED3_ON | 출력 | LED3 | 1=켜짐, 0=꺼짐 |
 | P03 | 7 | LED4_ON | 출력 | LED4 | 1=켜짐, 0=꺼짐 |
-| P04 | 8 | CHRG_N | 입력 전용 | TP4054 충전 중 LOW | 경기정 U28 출력 · 코치 R106 풀다운, 무시 |
-| P05 | 9 | CHG_IN_OK | 입력 | 충전 입력 유무 | 경기정 U5B · 코치 R82 풀다운, 무시 |
+| P04 | 8 | CHRG_N | 입력 전용 | 경기정 P05 LOW일 때만 유효. 충전 중 LOW | 경기정 U28 출력 · 코치 R106 풀다운, 무시 |
+| P05 | 9 | CHG_IN_N | 입력 전용 | 충전 입력 감지 LOW, 100 ms 디바운스 | Q8 · TP2 · R82 10 kΩ 풀업. 코치는 HIGH, 무시 |
 | P06 | 10 | BUZZ_EN1 | 출력 | 부저 EN1 | 초기 0 · R11 10kΩ 풀다운 |
 | P07 | 11 | BUZZ_EN2 | 출력 | 부저 EN2 | 초기 0 · R12 10kΩ 풀다운 |
 | P10 | 13 | HOST_RESET_HIGH | 출력 | GNSS reset 제어 | 초기0 · 기존 풀다운 |

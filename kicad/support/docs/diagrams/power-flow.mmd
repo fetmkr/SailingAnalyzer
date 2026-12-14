@@ -1,4 +1,4 @@
-%% C35 2026-12-14 local diagram; remote FigJam not updated
+%% C36 2026-12-14 local diagram; remote FigJam not updated
 flowchart LR
   USB["J2 내부 USB 5V"] --> DU["D8 쇼트키"]
   QI["J6 Qi / solar / 안정화 5V"] --> DQ["D9 쇼트키"]
@@ -7,6 +7,7 @@ flowchart LR
   ISO5 --> DN["D13 MBR140SF"] --> RAW["SYS_RAW · 시스템GND"]
   DU --> EXT["VEXT_CHG"]
   DQ --> EXT
+  EXT --> Q8["Q8 · R82 10k 풀업"] -->|"CHG_IN_N · LOW 감지"| P05["U15 P05 · 경기정"]
   EXT --> CHG["TP4054<br/>충전 온도 추가 보류"]
   CHG --> PACK["PCB 밖 보호18650<br/>J5.1=PACK+, J5.2=GND"]
   EXT --> DS["D10 쇼트키"] --> RAW
@@ -14,7 +15,7 @@ flowchart LR
   RAW --> BB["TPS63070 · 3V3_AON<br/>경기정 EN 330k/100k + C81 100nF · 코치 10k/개방"]
   MAIN --> MCU["RAK3112 / BNO086 / SD / UI"]
   MAIN --> GNSS["TPS7A2018 · 1.8V<br/>GNSS / 레벨 변환"]
-  PACK --> ADC["Q1/Q2 차단 · 분압<br/>MCP6042 버퍼"] --> MCU
+  PACK --> ADC["상시 분압 330k/100k · C19 10nF<br/>MCP6042 버퍼"] --> MCU
   SAFE --> BUS5["U17 MCP1792T-5002H/DB<br/>CAN측5V / 100mA LDO"]
   BUS5 --> CANBUS["ISO1044BD 버스측 · D7 24V<br/>N2K_GND"]
   MAIN --> CANLOGIC["ISO1044BD 논리측<br/>시스템 GND"]
@@ -26,4 +27,5 @@ flowchart LR
   WDT -->|"RST via R114"| SW["U27 TPS22918 · 3V3_SW"]
   BB -->|"3V3_AON"| SW
   SW --> SHUNT["R117 20mΩ"] --> MAIN["+3V3"]
+  MAIN --> ENV["U30 BMP581"]
   SHUNT -.-> ISENSE["U29 INA190A2QDDFRQ1 · P16 HIGH"] -->|"1V/A · GPIO10"| MCU
