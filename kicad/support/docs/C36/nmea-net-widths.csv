@@ -1,0 +1,14 @@
+﻿넷,KiCad 클래스,기본 폭 mm,간격 mm,설계 기준
+/N2K_NET_S,Power_Main,0.80,0.20,버스 측
+/N2K_FUSED,Power_Main,0.80,0.20,버스 측
+/N2K_VIN,Power_Main,0.80,0.20,버스 측
+NMEA_ISO_5V,Power_Main,0.80,0.20,시스템 측
++3V3,Power_Local,0.30,0.20,시스템 측
+/N2K_5V,Power_Local,0.30,0.20,버스 측
+GND,Ground,0.30,0.20,시스템 측
+/N2K_GND,Ground,0.30,0.20,버스 측
+/N2K_SHIELD,Ground,0.30,0.20,실드 시험점 전용
+CAN_TX,Default,0.15,0.20,시스템 측
+CAN_RX,Default,0.15,0.20,시스템 측
+/N2K_CANH,Default,0.15,0.20,버스 측
+/N2K_CANL,Default,0.15,0.20,버스 측

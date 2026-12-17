@@ -1,0 +1,450 @@
+{
+    "$schema": "https://schemas.kicad.org/drc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-12-16T19:51:20",
+    "ignored_checks": [
+        {
+            "description": "Footprint has no courtyard defined",
+            "key": "missing_courtyard"
+        },
+        {
+            "description": "Track endpoint not centered on via",
+            "key": "track_not_centered_on_via"
+        },
+        {
+            "description": "Tuning profile track geometries",
+            "key": "tuning_profile_track_geometries"
+        },
+        {
+            "description": "Footprint doesn't match symbol's footprint filters",
+            "key": "footprint_filters_mismatch"
+        },
+        {
+            "description": "Footprint component type doesn't match footprint pads",
+            "key": "footprint_type_mismatch"
+        }
+    ],
+    "included_severities": [
+        "error",
+        "warning"
+    ],
+    "kicad_version": "10.0.8",
+    "schematic_parity": [],
+    "source": "sailing_device_main.kicad_pcb",
+    "unconnected_items": [],
+    "violations": [
+        {
+            "description": "Text thickness out of range (board setup constraints silk text thickness min thickness 0.1500 mm; actual 0.1400 mm)",
+            "items": [
+                {
+                    "description": "PCB text '1' on F.Silkscreen",
+                    "pos": {
+                        "x": 104.8,
+                        "y": 170.65
+                    },
+                    "uuid": "a01cb72c-ba0a-5612-afd1-02ca2a37c261"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_thickness"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 1.0000 mm; actual 0.8500 mm)",
+            "items": [
+                {
+                    "description": "PCB text '1' on F.Silkscreen",
+                    "pos": {
+                        "x": 104.8,
+                        "y": 170.65
+                    },
+                    "uuid": "a01cb72c-ba0a-5612-afd1-02ca2a37c261"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text thickness out of range (board setup constraints silk text thickness min thickness 0.1500 mm; actual 0.1400 mm)",
+            "items": [
+                {
+                    "description": "PCB text 'J17  COACH' on F.Silkscreen",
+                    "pos": {
+                        "x": 110.0,
+                        "y": 169.7
+                    },
+                    "uuid": "5b7dd97c-25cd-5684-a174-c2fd594a3337"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_thickness"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 1.0000 mm; actual 0.8500 mm)",
+            "items": [
+                {
+                    "description": "PCB text 'J17  COACH' on F.Silkscreen",
+                    "pos": {
+                        "x": 110.0,
+                        "y": 169.7
+                    },
+                    "uuid": "5b7dd97c-25cd-5684-a174-c2fd594a3337"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text thickness out of range (board setup constraints silk text thickness min thickness 0.1500 mm; actual 0.1200 mm)",
+            "items": [
+                {
+                    "description": "Reference field of AE2",
+                    "pos": {
+                        "x": 103.0,
+                        "y": 104.8
+                    },
+                    "uuid": "8e919322-99ff-4141-8da7-064e2b4f6ac2"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_thickness"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 1.0000 mm; actual 0.8000 mm)",
+            "items": [
+                {
+                    "description": "Reference field of AE2",
+                    "pos": {
+                        "x": 103.0,
+                        "y": 104.8
+                    },
+                    "uuid": "8e919322-99ff-4141-8da7-064e2b4f6ac2"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text thickness out of range (board setup constraints silk text thickness min thickness 0.1500 mm; actual 0.1200 mm)",
+            "items": [
+                {
+                    "description": "Footprint text of J12 (3V3)",
+                    "pos": {
+                        "x": 154.19,
+                        "y": 149.0
+                    },
+                    "uuid": "c9873c61-7476-4a07-b7ac-ddad8fea9d23"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_thickness"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 1.0000 mm; actual 0.8000 mm)",
+            "items": [
+                {
+                    "description": "Footprint text of J12 (3V3)",
+                    "pos": {
+                        "x": 154.19,
+                        "y": 149.0
+                    },
+                    "uuid": "c9873c61-7476-4a07-b7ac-ddad8fea9d23"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text thickness out of range (board setup constraints silk text thickness min thickness 0.1500 mm; actual 0.1200 mm)",
+            "items": [
+                {
+                    "description": "Footprint text of J12 (GND)",
+                    "pos": {
+                        "x": 154.19,
+                        "y": 155.0
+                    },
+                    "uuid": "121c4609-9a33-4617-a2df-a6b19e4f7d9b"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_thickness"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 1.0000 mm; actual 0.8000 mm)",
+            "items": [
+                {
+                    "description": "Footprint text of J12 (GND)",
+                    "pos": {
+                        "x": 154.19,
+                        "y": 155.0
+                    },
+                    "uuid": "121c4609-9a33-4617-a2df-a6b19e4f7d9b"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text thickness out of range (board setup constraints silk text thickness min thickness 0.1500 mm; actual 0.1200 mm)",
+            "items": [
+                {
+                    "description": "Footprint text of J12 (IO41)",
+                    "pos": {
+                        "x": 156.73,
+                        "y": 149.0
+                    },
+                    "uuid": "e2b916cc-b170-4c3b-a659-fd2174dedf27"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_thickness"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 1.0000 mm; actual 0.8000 mm)",
+            "items": [
+                {
+                    "description": "Footprint text of J12 (IO41)",
+                    "pos": {
+                        "x": 156.73,
+                        "y": 149.0
+                    },
+                    "uuid": "e2b916cc-b170-4c3b-a659-fd2174dedf27"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text thickness out of range (board setup constraints silk text thickness min thickness 0.1500 mm; actual 0.1200 mm)",
+            "items": [
+                {
+                    "description": "Footprint text of J12 (IO38)",
+                    "pos": {
+                        "x": 156.73,
+                        "y": 155.0
+                    },
+                    "uuid": "9d81e856-e953-457c-b8e5-e9797373cc0d"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_thickness"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 1.0000 mm; actual 0.8000 mm)",
+            "items": [
+                {
+                    "description": "Footprint text of J12 (IO38)",
+                    "pos": {
+                        "x": 156.73,
+                        "y": 155.0
+                    },
+                    "uuid": "9d81e856-e953-457c-b8e5-e9797373cc0d"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text thickness out of range (board setup constraints silk text thickness min thickness 0.1500 mm; actual 0.1200 mm)",
+            "items": [
+                {
+                    "description": "Footprint text of J12 (IO42)",
+                    "pos": {
+                        "x": 159.27,
+                        "y": 149.0
+                    },
+                    "uuid": "2b7ca796-e380-4f0c-b9d2-639bd67f9e3f"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_thickness"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 1.0000 mm; actual 0.8000 mm)",
+            "items": [
+                {
+                    "description": "Footprint text of J12 (IO42)",
+                    "pos": {
+                        "x": 159.27,
+                        "y": 149.0
+                    },
+                    "uuid": "2b7ca796-e380-4f0c-b9d2-639bd67f9e3f"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text thickness out of range (board setup constraints silk text thickness min thickness 0.1500 mm; actual 0.1200 mm)",
+            "items": [
+                {
+                    "description": "Footprint text of J12 (P12)",
+                    "pos": {
+                        "x": 159.27,
+                        "y": 155.0
+                    },
+                    "uuid": "2460e080-55ac-4eb2-8afb-935afe2b840c"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_thickness"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 1.0000 mm; actual 0.8000 mm)",
+            "items": [
+                {
+                    "description": "Footprint text of J12 (P12)",
+                    "pos": {
+                        "x": 159.27,
+                        "y": 155.0
+                    },
+                    "uuid": "2460e080-55ac-4eb2-8afb-935afe2b840c"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text thickness out of range (board setup constraints silk text thickness min thickness 0.1500 mm; actual 0.1200 mm)",
+            "items": [
+                {
+                    "description": "Footprint text of J12 (P13)",
+                    "pos": {
+                        "x": 161.81,
+                        "y": 149.0
+                    },
+                    "uuid": "10015f47-1b6e-41ae-9745-0df9412fbec6"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_thickness"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 1.0000 mm; actual 0.8000 mm)",
+            "items": [
+                {
+                    "description": "Footprint text of J12 (P13)",
+                    "pos": {
+                        "x": 161.81,
+                        "y": 149.0
+                    },
+                    "uuid": "10015f47-1b6e-41ae-9745-0df9412fbec6"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text thickness out of range (board setup constraints silk text thickness min thickness 0.1500 mm; actual 0.1200 mm)",
+            "items": [
+                {
+                    "description": "Footprint text of J12 (P14)",
+                    "pos": {
+                        "x": 161.81,
+                        "y": 155.0
+                    },
+                    "uuid": "c3c8d8b3-ad7a-4853-9a11-eec231f8d07d"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_thickness"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 1.0000 mm; actual 0.8000 mm)",
+            "items": [
+                {
+                    "description": "Footprint text of J12 (P14)",
+                    "pos": {
+                        "x": 161.81,
+                        "y": 155.0
+                    },
+                    "uuid": "c3c8d8b3-ad7a-4853-9a11-eec231f8d07d"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text thickness out of range (board setup constraints silk text thickness min thickness 0.1500 mm; actual 0.1200 mm)",
+            "items": [
+                {
+                    "description": "Reference field of AE1",
+                    "pos": {
+                        "x": 148.0,
+                        "y": 106.0
+                    },
+                    "uuid": "885e8d82-5708-4b78-9143-09ee1a4ac2a0"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_thickness"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 1.0000 mm; actual 0.8000 mm)",
+            "items": [
+                {
+                    "description": "Reference field of AE1",
+                    "pos": {
+                        "x": 148.0,
+                        "y": 106.0
+                    },
+                    "uuid": "885e8d82-5708-4b78-9143-09ee1a4ac2a0"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text thickness out of range (board setup constraints silk text thickness min thickness 0.1500 mm; actual 0.1200 mm)",
+            "items": [
+                {
+                    "description": "Reference field of J15",
+                    "pos": {
+                        "x": 130.0,
+                        "y": 112.2
+                    },
+                    "uuid": "e2f197c4-0bb6-412c-999b-8d2f852f3b27"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_thickness"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 1.0000 mm; actual 0.8000 mm)",
+            "items": [
+                {
+                    "description": "Reference field of J15",
+                    "pos": {
+                        "x": 130.0,
+                        "y": 112.2
+                    },
+                    "uuid": "e2f197c4-0bb6-412c-999b-8d2f852f3b27"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.0200 mm)",
+            "items": [
+                {
+                    "description": "Footprint text of J12 (IO42)",
+                    "pos": {
+                        "x": 159.27,
+                        "y": 149.0
+                    },
+                    "uuid": "2b7ca796-e380-4f0c-b9d2-639bd67f9e3f"
+                },
+                {
+                    "description": "Footprint text of J12 (IO41)",
+                    "pos": {
+                        "x": 156.73,
+                        "y": 149.0
+                    },
+                    "uuid": "e2b916cc-b170-4c3b-a659-fd2174dedf27"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        }
+    ]
+}

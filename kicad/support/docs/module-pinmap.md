@@ -1,21 +1,21 @@
-# C36 모듈과 핀맵
+# C38 모듈과 핀맵
 
-2026-12-14 · [실장 기준](C36/README.md) · [C34 주문 당시 PL](C34/C34.xlsx)
+2026-12-16 · [메인 실장표와 배선 검토](C38/README.md) · [C34 주문 당시 PL](C34/C34.xlsx)
 
-C36 · 메인 A4 12장, NMEA A4 1장. 6장 U27 출력과 +3V3 사이에 7장 R117 20mΩ을 넣고 U29 INA190A2QDDFRQ1로 측정한다. GPIO10 ADC1_CH9, U15 P16 측정 활성화, SD SPI2 MISO13·MOSI11·CS12·SCK46이다. 기존 SD 설정으로 실행하지 않는다. GPIO9 DONE, GPIO39/40 UI, GPIO45 부저, GPIO2·21 기상은 유지한다. 펌웨어 적용 전 R114를 열어 둔다. J1 외부 UART 사용 전 R108·109를 분리한다. Q6와 D13은 동시에 실장하지 않는다.
+C38 · 메인 A4 13장, NMEA A4 1장. 6장 U27 출력과 +3V3 사이에 7장 R117 20mΩ을 넣고 U29 INA190A2QDDFRQ1로 측정한다. GPIO10 ADC1_CH9, U15 P16 측정 활성화, SD SPI2 MISO13·MOSI11·CS12·SCK46이다. 기존 SD 설정으로 실행하지 않는다. GPIO9 DONE, GPIO39/40 UI, GPIO45 부저, GPIO2·21 기상은 유지한다. 펌웨어 적용 전 R114를 열어 둔다. J1 외부 UART 사용 전 R108·109를 분리한다. Q6와 D13은 동시에 실장하지 않는다.
 
 **U30 BMP581** · GPIO39 SDA, GPIO40 SCL, I²C 0x46. R48·R49 공유. U30.7 INT 접지, INT_CONFIG.bit3=0 유지. CHIP_ID(0x01) = 0x50. BNO086의 GPIO17/18은 별도 버스다.
 
 ## [코치보트 전용 내부 케이블](C36/README.md)
 
-메인 J17과 NMEA 보드 J18은 같은 번호끼리 잇는다. U16·U17·U20과 J8은 NMEA 보드에 있다. R71·R72와 D13은 메인에 있다. 양쪽 2·5번에 N2K_GND를 연결하지 않는다.
+메인 1장 U1에서 8장 왼쪽 위 R71·R72를 거쳐 9장 J17으로 이어진다. 메인 J17과 별도 NMEA 보드 J18은 6핀 케이블로 같은 번호끼리 잇는다. U16·U17·U20과 J8은 NMEA 보드에 있다. R71·R72와 D13은 메인에 있다. 양쪽 2·5번에 N2K_GND를 연결하지 않는다. 경기정은 U5·R21·C17을 넣고 R71·R72·J17을 비운다. 코치보트는 R71·R72·J17을 넣고 U5·R21·C17을 비운다. 두 모델 모두 R121을 넣고 R73·R74를 비운다.
 
 | 번호 | 신호 | 방향 |
 |---|---|---|
 | 1 | NMEA_ISO_5V | U20 → 메인 D13 |
 | 2 | GND | 시스템 접지 |
-| 3 | CAN_TX | GPIO38 → R71 → U16.2 |
-| 4 | CAN_RX | U16.3 → R72 → GPIO42 |
+| 3 | CAN_TX | U1.11 GPIO38 → R71 → J17.3 → J18.3 → U16.2 TXD |
+| 4 | CAN_RX | U16.3 RXD → J18.4 → J17.4 → R72 → U1.26 GPIO1 |
 | 5 | GND | 시스템 접지 |
 | 6 | +3V3 | 메인 → U16.1 |
 
@@ -50,8 +50,8 @@ C36 · 메인 A4 12장, NMEA A4 1장. 6장 U27 출력과 +3V3 사이에 7장 R11
 
 | GPIO | RAK 패드 | 회로 net | 방향 | 현재 용도 | 제약 |
 |---|---|---|---|---|---|
-| 0 | 24 | MCU_BOOT_N | 입력 | 부트/다운로드 선택 | 10k 풀업 · 일반 사용자 버튼과 별개 |
-| 1 | 26 | VBAT_ADC | 입력 | 배터리 전압 측정 | MCP6042 A → ADC1_CH0 · 330k/100k, Vbat=4.3×Vadc · 경기정만 실장 |
+| 0 | 24 | MCU_BOOT_N | 입력 | BOOT 전용 | R2 10 kΩ 풀업 · J1.5 → R122 1 kΩ |
+| 1 | 26 | ADC_CAN_RX | 입력 | 경기정 ADC1_CH0 또는 코치 CAN RX | 경기정 U5.1 → R21, C17 실장 · 코치 J17.4 → R72 |
 | 2 | 27 | PANEL_BUTTON_N | 입력 | 버튼1 직접 인터럽트 / deep-sleep wake | R13 10k 풀업, R14 1k/C16 100nF · active-low |
 | 3 | — | 모듈 내부 | 입력 | SX1262 SPI3 MISO | 외부 배정 금지 · JTAG 소스 스트랩 겸용 |
 | 4 | 29 (NC) | 모듈 내부 | 출력 | SX1262 ANT_SW 전원 | 외부 배정 금지 · 외부29번 사용 금지 |
@@ -69,7 +69,7 @@ C36 · 메인 A4 12장, NMEA A4 1장. 6장 U27 출력과 +3V3 사이에 7장 R11
 | 16 | — | — | — | RAK3112 외부 미노출 | 사용 가능한 여유 핀으로 계산하지 않음 |
 | 17 | 40 | BNO_SDA | 양방향 / RX | BNO SDA 또는 ESP RX | I²C R9 2.2kΩ · UART U2.20 TX → ESP RX17 |
 | 18 | 39 | BNO_SCL | 양방향 / TX | BNO SCL 또는 ESP TX | I²C R8 2.2kΩ · UART ESP TX18 → U2.19 RX |
-| 19 | 2 | MCU_DM | 양방향 | USB D− | R103 → USB_DM · U21 및 J2 |
+| 19 | 2 | MCU_DN | 양방향 | USB D− | R103 → USB_DN · U21 및 J2 |
 | 20 | 3 | MCU_DP | 양방향 | USB D+ | R104 → USB_DP · U21 및 J2 |
 | 21 | 41 | PANEL_BUTTON2_N | 입력 | 버튼2 직접 인터럽트 / deep-sleep wake | R17 10k 풀업, R18 1k/C18 100nF · active-low |
 | 26 | — | 모듈 내부 | — | Flash/PSRAM SPI0/1 | SPICS1 · 외부 미노출 |
@@ -84,11 +84,11 @@ C36 · 메인 A4 12장, NMEA A4 1장. 6장 U27 출력과 +3V3 사이에 7장 R11
 | 35 | 8 (NC) | NC | — | 메모리 구성으로 사용 불가 | 패드에 GPIO 이름이 있어도 연결 금지 |
 | 36 | 9 (NC) | NC | — | 메모리 구성으로 사용 불가 | 패드에 GPIO 이름이 있어도 연결 금지 |
 | 37 | 10 (NC) | NC | — | 메모리 구성으로 사용 불가 | 패드에 GPIO 이름이 있어도 연결 금지 |
-| 38 | 11 | MCU_GPIO38 | 출력 | CAN TX 또는 화면 MOSI | R71=CAN / R73=화면. 둘 중 하나만 실장 |
+| 38 | 11 | MCU_CAN_TX | 출력 | CAN TX 또는 화면 MOSI | 코치 R71 → J17.3 CAN_TX · 화면 R73 → J12.4 · 경기정 기본 미사용 |
 | 39 | 12 | UI_SDA | 양방향 OD | UI SDA | R48 · J13·U15·U30 공유 |
 | 40 | 13 | UI_SCL | 양방향 OD | UI SCL | R49 · J13·U15·U30 공유 |
 | 41 | 18 | HOST_PPS_3V3 | 입력 | GNSS PPS | U12.12 경유 · R75 미실장 |
-| 42 | 19 | MCU_GPIO42 | 선택 | CAN RX 입력 또는 화면 CS 출력 | R72=CAN / R74=화면. 둘 중 하나만 실장 |
+| 42 | 19 | LED_GPIO42 | 출력 | 상태등 RMT 또는 시험용 CS | 공통 R121 → D1 · 시험 시 R121을 빼고 R74 → J12.5 |
 | 43 | 7 | MCU_TX | 출력 | GNSS 또는 J1 TX | R105 → J1.3 · R108 경유 U12.11 |
 | 44 | 6 | MCU_RX | 입력 | GNSS 또는 J1 RX | R110 → J1.4 · 외부 TX 전 R108·109 제거 |
 | 45 | 23 | BUZZ_PWM | 출력 | 부저 PWM | 부팅 LOW 유지 · R10 100kΩ |
@@ -101,7 +101,7 @@ C36 · 메인 A4 12장, NMEA A4 1장. 6장 U27 출력과 +3V3 사이에 7장 R11
 | 모듈 패드 | 제조사 신호 | 현재 연결 | 비고 |
 |---|---|---|---|
 | 1 | NC | NC | 연결 금지 |
-| 2 | USB_D− | MCU_DM | R103 → USB_DM |
+| 2 | USB_D− | MCU_DN | R103 → USB_DN |
 | 3 | USB_D+ | MCU_DP | R104 → USB_DP |
 | 4 | GPIO33 / NC | NC | 16MB 메모리 구성에서 사용 불가 |
 | 5 | GPIO34 / NC | NC | 16MB 메모리 구성에서 사용 불가 |
@@ -110,7 +110,7 @@ C36 · 메인 A4 12장, NMEA A4 1장. 6장 U27 출력과 +3V3 사이에 7장 R11
 | 8 | GPIO35 / NC | NC | 16MB 메모리 구성에서 사용 불가 |
 | 9 | GPIO36 / NC | NC | 16MB 메모리 구성에서 사용 불가 |
 | 10 | GPIO37 / NC | NC | 16MB 메모리 구성에서 사용 불가 |
-| 11 | GPIO38 | MCU_GPIO38 | CAN 또는 화면 SPI 선택 · R71/R72와 R73/R74 동시 실장 금지 |
+| 11 | GPIO38 | MCU_CAN_TX | R71 → J17.3 CAN_TX · 화면 선택 시 R73 → J12.4 MOSI |
 | 12 | GPIO39 | UI_SDA | R48 · J13·U15·U30 공유 |
 | 13 | GPIO40 | UI_SCL | R49 · J13·U15·U30 공유 |
 | 14 | GND | GND | — |
@@ -118,14 +118,14 @@ C36 · 메인 A4 12장, NMEA A4 1장. 6장 U27 출력과 +3V3 사이에 7장 R11
 | 16 | GND | GND | — |
 | 17 | RESET | MCU_RESET_N | MCU reset · J1 패드6 |
 | 18 | GPIO41 | HOST_PPS_3V3 | U12.12 경유 · R75 미실장 |
-| 19 | GPIO42 | MCU_GPIO42 | CAN 또는 화면 SPI 선택 · R71/R72와 R73/R74 동시 실장 금지 |
+| 19 | GPIO42 | LED_GPIO42 | R121 → D1~D4 · 시험용 R74 → J12.5 CS와 택일 |
 | 20 | VDD | +3V3 | 3.3V 시스템 전원 |
 | 21 | VDD | +3V3 | 3.3V 시스템 전원 |
 | 22 | GND | GND | — |
 | 23 | GPIO45 | BUZZ_PWM | 부팅 LOW 유지 · R10 100kΩ |
-| 24 | GPIO0 | MCU_BOOT_N | — |
+| 24 | GPIO0 | MCU_BOOT_N | 부트 전용 · J1.5 → R122, R2 풀업 |
 | 25 | GPIO46 | SD_SCK | 스트랩 · 기본 LOW |
-| 26 | GPIO1 | VBAT_ADC | MCP6042 A → GPIO1/ADC1_CH0 · 330k/100k, Vbat=4.3×Vadc · 경기정만 실장 |
+| 26 | GPIO1 | ADC_CAN_RX | 경기정 MCP6042 A → R21 → ADC1_CH0 (배터리 전압 ÷ 4.3) · 코치 J17.4 → R72 → CAN RX |
 | 27 | GPIO2 | PANEL_BUTTON_N | 버튼1 RTC 입력 |
 | 28 | GPIO9 | WDT_DONE | 정상 실행 또는 절전 ULP에서 상승 에지 |
 | 29 | GPIO4 / NC | NC | 내부 ANT_SW · 외부 사용 금지 |
@@ -145,14 +145,18 @@ C36 · 메인 A4 12장, NMEA A4 1장. 6장 U27 출력과 +3V3 사이에 7장 R11
 | 43 | NC | NC | 연결 금지 |
 | 44 | NC | NC | 연결 금지 |
 
+## 표시등
+
+GPIO42 RMT → R121 100Ω → D1 → D2 → D3 → D4 순서다. 각 LED는 GRB 24비트를 쓴다. D20은 +3V3 표시이고, 배터리형 D12 충전등은 TP4054가 직접 제어한다. [송신 및 부팅 주의사항](C38/README.md)
+
 ## 확장 IO
 
 | 포트 | IC 핀 | 회로 net | 방향 | 기능 | 동작 |
 |---|---|---|---|---|---|
-| P00 | 4 | LED1_ON | 출력 | LED1 | 1=켜짐, 0=꺼짐 |
-| P01 | 5 | LED2_ON | 출력 | LED2 | 1=켜짐, 0=꺼짐 |
-| P02 | 6 | LED3_ON | 출력 | LED3 | 1=켜짐, 0=꺼짐 |
-| P03 | 7 | LED4_ON | 출력 | LED4 | 1=켜짐, 0=꺼짐 |
+| P00 | 4 | UI_SPARE_P00 | 입력 | 예비 | R44 10kΩ 풀다운. 1번 패드에서 접근 |
+| P01 | 5 | UI_SPARE_P01 | 입력 | 예비 | R45 10kΩ 풀다운. 1번 패드에서 접근 |
+| P02 | 6 | UI_SPARE_P02 | 입력 | 예비 | R46 10kΩ 풀다운. 1번 패드에서 접근 |
+| P03 | 7 | UI_SPARE_P03 | 입력 | 예비 | R47 10kΩ 풀다운. 1번 패드에서 접근 |
 | P04 | 8 | CHRG_N | 입력 전용 | 경기정 P05 LOW일 때만 유효. 충전 중 LOW | 경기정 U28 출력 · 코치 R106 풀다운, 무시 |
 | P05 | 9 | CHG_IN_N | 입력 전용 | 충전 입력 감지 LOW, 100 ms 디바운스 | Q8 · TP2 · R82 10 kΩ 풀업. 코치는 HIGH, 무시 |
 | P06 | 10 | BUZZ_EN1 | 출력 | 부저 EN1 | 초기 0 · R11 10kΩ 풀다운 |
@@ -174,20 +178,20 @@ C36 · 메인 A4 12장, NMEA A4 1장. 6장 U27 출력과 +3V3 사이에 7장 R11
 | J1 | 2 | GND | 공통 접지 |
 | J1 | 3 | SVC_TX | 어댑터 RX · R105 |
 | J1 | 4 | SVC_RX | 어댑터 TX · R108·109 제거 후 |
-| J1 | 5 | /MCU_BOOT_N | 부트 선택 |
+| J1 | 5 | /SVC_BOOT_N | R122 1kΩ을 거쳐 부트 선택. 정상 부팅 시 해제 |
 | J1 | 6 | /MCU_RESET_N | 리셋 |
 | J2 | A1 | GND | GCT USB4105-GF-A-120 · USB 2.0 |
 | J2 | A4 | VBUS_5V | GCT USB4105-GF-A-120 · USB 2.0 |
 | J2 | A5 | Net-(J2-CC1) | GCT USB4105-GF-A-120 · USB 2.0 |
 | J2 | A6 | USB_DP | GCT USB4105-GF-A-120 · USB 2.0 |
-| J2 | A7 | USB_DM | GCT USB4105-GF-A-120 · USB 2.0 |
+| J2 | A7 | USB_DN | GCT USB4105-GF-A-120 · USB 2.0 |
 | J2 | A8 | NC | GCT USB4105-GF-A-120 · USB 2.0 |
 | J2 | A9 | VBUS_5V | GCT USB4105-GF-A-120 · USB 2.0 |
 | J2 | B1 | GND | GCT USB4105-GF-A-120 · USB 2.0 |
 | J2 | B4 | VBUS_5V | GCT USB4105-GF-A-120 · USB 2.0 |
 | J2 | B5 | Net-(J2-CC2) | GCT USB4105-GF-A-120 · USB 2.0 |
 | J2 | B6 | USB_DP | GCT USB4105-GF-A-120 · USB 2.0 |
-| J2 | B7 | USB_DM | GCT USB4105-GF-A-120 · USB 2.0 |
+| J2 | B7 | USB_DN | GCT USB4105-GF-A-120 · USB 2.0 |
 | J2 | B8 | NC | GCT USB4105-GF-A-120 · USB 2.0 |
 | J2 | B9 | VBUS_5V | GCT USB4105-GF-A-120 · USB 2.0 |
 | J2 | SH | GND | GCT USB4105-GF-A-120 · USB 2.0 |
@@ -222,8 +226,8 @@ C36 · 메인 A4 12장, NMEA A4 1장. 6장 U27 출력과 +3V3 사이에 7장 R11
 | J12 | 1 | DISP_3V3 | 테스트 패드 · R73~76 기본 미실장 |
 | J12 | 2 | GND | 테스트 패드 · R73~76 기본 미실장 |
 | J12 | 3 | PPS_MON | 테스트 패드 · R73~76 기본 미실장 |
-| J12 | 4 | DISP_MOSI | 테스트 패드 · R73~76 기본 미실장 |
-| J12 | 5 | DISP_CS | 테스트 패드 · R73~76 기본 미실장 |
+| J12 | 4 | DISP_MOSI | GPIO38 · 시험용 R73은 R71과 택일 |
+| J12 | 5 | DISP_CS | GPIO42 · 시험용 R74는 R121과 택일 |
 | J12 | 6 | DISP_DC | 테스트 패드 · R73~76 기본 미실장 |
 | J12 | 7 | DISP_RST_N | 테스트 패드 · R73~76 기본 미실장 |
 | J12 | 8 | DISP_BUSY | 테스트 패드 · R73~76 기본 미실장 |

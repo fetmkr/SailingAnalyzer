@@ -1,0 +1,5 @@
+hash 3266ee1f12f14409f017042dc3cee2a625b82eb59c94c5c10f2784bbf5185052
+main 237 236 {'BT1'} set() [('Coach_I2C', 218), ('Coach_UART', 218), ('Race_I2C', 218), ('Race_UART', 218)]
+BOM mismatch [('Coach_I2C', 19, ['C47', 'C48', 'R33']), ('Coach_UART', 19, ['C47', 'C48', 'R33']), ('Race_I2C', 19, ['C47', 'C48']), ('Race_UART', 19, ['C47', 'C48'])]
+nmea 21 21 set() set() [('Coach_I2C', 18), ('Coach_UART', 18)]
+BOM mismatch [('Coach_I2C', 3, ['R62']), ('Coach_UART', 3, ['R62'])]

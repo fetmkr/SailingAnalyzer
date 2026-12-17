@@ -1,0 +1,25 @@
+sailing_device_main.kicad_pcb BEFORE 3266ee1f12f14409f017042dc3cee2a625b82eb59c94c5c10f2784bbf5185052 AFTER c923087773d6d1d311050174cad375bb968930f9ce75193be02d77488b343933
+footprint 236 0 changed
+zone 44 0 changed
+gr_line 46 0 changed
+gr_arc 2 0 changed
+via 334 4 changed
+segment 1559 9 changed
+GND [161.6, 124.35] to [161.55, 124.5] nearest Cu [(0.229153, 'C35.2'), (0.252774, 'U11.2')]
+GND [109.5, 152.75] to [109.5, 152.05] nearest Cu [(0.287392, 'R100.2'), (0.568399, 'C81.2')]
+GND [130, 106.55] to [130, 106.35] nearest Cu [(0.5, 'J15.2'), (2.306028, 'J15.1')]
++3V3 [119.725, 166.2] to [119.9, 166.2] nearest Cu [(0.190685, 'C85.1'), (0.25, 'U28.5')]
+52/52 RF return vias unchanged
+CAD main 1559 334 gerber [('F', Counter({'trace': 867, 'pad': 785, 'zone': 29})), ('1', Counter({'pad': 340, 'zone': 1})), ('2', Counter({'pad': 340, 'zone': 6})), ('B', Counter({'trace': 692, 'pad': 633, 'zone': 31}))]
+graph 0 183 0 []
+different widths at common endpoint Counter({'pad/via': 14, 'trace': 12})
+sailing_device_nmea.kicad_pcb BEFORE 82f1f69f77d6c5cd0de6e5b08ad910177b2f223ba95d34db5263af4961b0c313 AFTER 82f1f69f77d6c5cd0de6e5b08ad910177b2f223ba95d34db5263af4961b0c313
+footprint 21 0 changed
+zone 10 0 changed
+gr_line 4 0 changed
+gr_arc 0 0 changed
+via 33 0 changed
+segment 76 0 changed
+CAD nmea 76 33 gerber [('F', Counter({'pad': 66, 'trace': 49, 'zone': 4})), ('1', Counter({'pad': 40, 'zone': 2})), ('2', Counter({'pad': 40, 'zone': 2})), ('B', Counter({'pad': 69, 'trace': 27, 'zone': 2}))]
+graph 0 16 0 []
+different widths at common endpoint Counter()

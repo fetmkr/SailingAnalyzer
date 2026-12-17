@@ -1,0 +1,21 @@
+Baseline SHA 3988ee14e921574a599a4ffb9d280c55410eac3ff22698ffd309db35a4e9dca6
+C38-10  sha256 3266ee1f12f14409f017042dc3cee2a625b82eb59c94c5c10f2784bbf5185052
+Footprints intact 236 Tracks 1559
+Four Gerber copper layers match refill and trial geometry
+KiCad 10.0.8 project DRC 0, unconnected 0, parity 0, ERC 0
+segment change by net [('+3V3', 1), ('/GNSS receiver/RF_IN', 1), ('/USB and RF options/LORA_RF_ANT', 9), ('GNSS_ANT_MATCHED', 6), ('GNSS_RF_EXTERNAL', 8), ('GNSS_RF_SELECTED', 14), ('LNA_EN_1V8', 3), ('LORA_RF', 2), ('Net-(AE1-RF)', 1), ('Net-(AE2-RF)', 1), ('Net-(C71-Pad2)', 4), ('Net-(C74-Pad2)', 6), ('Net-(J15-RF)', 1), ('WIFI_ONBOARD_RF', 2), ('WIFI_RF', 3)]
+via change by net [('+3V3', 1), ('GND', 52)]
+moved via [((46, 17.05), (46.55, 16.5))]
+Total vias 334 GND 176 Added {'WiFi': 23, 'GNSS': 22, 'LoRa': 7}
+All new GND vias inside L1 & L2 ground fill. L2 connected. Unreferenced RF trace area outside keepouts 0 mm2.
+Antenna keepout ground copper area 0 mm2 for F, In1, In2, B.
+.gbs all drills not exposed. New drill to mask opening >= 0.3831
+.gts all drills not exposed. New drill to mask opening >= 0.3684
+WiFi max nearest GND centre mm (5um sampling) 5.3141 1.4719
+W/g/g (mm) (12.5, 1.7) (15.8, 1.7) 0.3 0.2005 0.2005
+W/g/g (mm) (16.335, 1.7) (22.21, 7.575) 0.3 0.2005 0.2005
+W/g/g (mm) (43.6, 23.2) (43.6, 24.8) 0.3 0.2005 0.2005
+W/g/g (mm) (12.3, 40.55) (12.3, 42.3) 0.3 0.2005 0.2005
+CAD main 1559 334 gerber [('F', Counter({'trace': 867, 'pad': 785, 'zone': 29})), ('1', Counter({'pad': 340, 'zone': 1})), ('2', Counter({'pad': 340, 'zone': 6})), ('B', Counter({'trace': 692, 'pad': 633, 'zone': 31}))]
+graph 0 183 0 []
+Copper connectivity checked on nominal Gerber geometry, not measured on hardware.

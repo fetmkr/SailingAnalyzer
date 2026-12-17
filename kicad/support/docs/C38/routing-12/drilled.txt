@@ -1,0 +1,15 @@
+main 334 Counter({(('F.Cu', 'B.Cu'), 0.6, 0.3): 334})
+PTH via tool and coordinate match 334
+after subtracting drill and slots 183 nets checked, disconnected 0 340 plated features with 4 layer pad contact
+W/g/g (mm) (12.5, 1.7) (15.8, 1.7) 0.3 0.2005 0.2005
+W/g/g (mm) (16.335, 1.7) (22.21, 7.575) 0.3 0.2005 0.2005
+W/g/g (mm) (43.6, 23.2) (43.6, 24.8) 0.3 0.2005 0.2005
+W/g/g (mm) (12.3, 40.55) (12.3, 42.3) 0.3 0.2005 0.2005
+RF added 52
+GND zone intersects added via pad F 52
+GND zone intersects added via pad 1 52
+GND zone intersects added via pad 2 20
+GND zone intersects added via pad B 4
+nmea 33 Counter({(('F.Cu', 'B.Cu'), 0.6, 0.3): 33})
+PTH via tool and coordinate match 33
+after subtracting drill and slots 16 nets checked, disconnected 0 40 plated features with 4 layer pad contact

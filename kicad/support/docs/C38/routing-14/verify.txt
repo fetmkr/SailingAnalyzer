@@ -1,0 +1,27 @@
+F saved and replot match, non-USB tracks, pads unchanged
+1 saved and replot match, non-USB tracks, pads unchanged
+2 saved and replot match, non-USB tracks, pads unchanged
+B saved and replot match, non-USB tracks, pads unchanged
+11 Gerber and 2 Excellon files match staged data. Both drill files, mask, paste, silk and outline unchanged
+J2 SH at (mm) 137.18 149.22 PTH 0.7 1.7 4-layer GND land 1.1 2.1 ring 0.20 mm
+J2 SH at (mm) 137.18 153.4 PTH 0.7 1.6 4-layer GND land 1.1 2.0 ring 0.20 mm
+J2 SH at (mm) 145.82 149.22 PTH 0.7 1.7 4-layer GND land 1.1 2.1 ring 0.20 mm
+J2 SH at (mm) 145.82 153.4 PTH 0.7 1.6 4-layer GND land 1.1 2.0 ring 0.20 mm
+SD_SCK L4 length 64.3586 L3 +3V3 gap mm outside own via radius 0.55 mm 0.0
+CHG_IN_N L4 length 70.3393 L3 +3V3 gap mm outside own via radius 0.55 mm 0.0
+USB_DP F 14 traces at W = 0.300 mm match original PCB and X2 copper
+USB_DN F 13 traces at W = 0.300 mm match original PCB and X2 copper
+MCU_DP F 3 traces at W = 0.300 mm match original PCB and X2 copper
+MCU_DN F 3 traces at W = 0.300 mm match original PCB and X2 copper
+USB_DP B 2 traces at W = 0.300 mm match original PCB and X2 copper
+USB_DN B 3 traces at W = 0.300 mm match original PCB and X2 copper
+old H L1 W+ W- gap mm 0.2 0.2 0.25
+old 45 L1 W+ W- gap mm 0.2 0.2 0.2596194
+old V L1 W+ W- gap mm 0.2 0.2 0.25
+old USB_DP min to DISP_MOSI 0.213909
+new H L1 W+ W- gap mm 0.3 0.3 0.21
+new 45 L1 W+ W- gap mm 0.3 0.3 0.2100001
+new V L1 W+ W- gap mm 0.3 0.3 0.21
+new USB_DP min to DISP_MOSI 0.488295
+J2 pin exits minimum gap 0.2
+38/38 matched, min gap in coupled region 0.21 mm, DRC clean.

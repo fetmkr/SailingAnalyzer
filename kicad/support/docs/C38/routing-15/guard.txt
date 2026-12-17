@@ -1,0 +1,13 @@
+Refilled KiCad track-end teardrop 30001 VEXT_CHG
+Refilled KiCad track-end teardrop 30002 VEXT_CHG
+footprints 236 ['R65', 'R66', 'R67', 'R76']
+R65 [155.5, 145, -90] F.Cu [130.25, 140.5, 90] B.Cu
+R76 [147, 140] B.Cu [147, 140.35] B.Cu
+R67 [162.25, 136.25, -90] B.Cu [118.05, 134.85, 90] B.Cu
+R66 [157.25, 145, -90] F.Cu [117.9, 127.65, 180] B.Cu
+nets ['+3V3', '/MCU_BOOT_N', 'ADC_CAN_RX', 'BNO_INT_N', 'BNO_SDA', 'BUZZ_PWM', 'DISP_3V3', 'DISP_CS', 'GND', 'PANEL_BUTTON_N', 'PPS_MON', 'SD_CS_N', 'SD_MISO', 'SD_MOSI', 'SD_SCK', 'SVC_RX', 'UI_SDA']
+board Counter({'segment': 1561, 'via': 334})
+board Counter({'segment': 1538, 'via': 327})
+97e99a6fd266051f7226e997c1966c1682a1813338400b160a6016a372e726ed sailing_device_main.kicad_pro
+ecf9937340b38b5c20dc98a9c451543809124eb66850c63f825c0d1ddb5f00e5 sailing_device_main.kicad_dru
+e012a0ba998be98fad0b5f8eff9b4fcb2dc5ec5ae8855b69bd4beb443aa5fc35 sailing_device_main.kicad_pcb

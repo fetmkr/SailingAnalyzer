@@ -1,0 +1,22 @@
+total segments, vias, footprints 1556 282 236
+changed segments {'3V3_SW': 2, '3V3_AON': 2, 'GNSS_PPS_1V8': 2, 'VBUS_5V': 2}
+physical transitions 13 12 KiCad zone entries 13
+main length mm 3601.8952998294144
+3V3_AON [('F', 51.285, [0.15, 0.3, 0.35, 0.8]), ('B', 0, []), ('F', 51.31, [0.15, 0.3, 0.35, 0.8]), ('B', 0, [])]
+3V3_SW [('F', 23.83, [0.15, 0.3, 0.8]), ('B', 0, []), ('F', 23.875, [0.15, 0.3, 0.8]), ('B', 0, [])]
+GNSS_PPS_1V8 [('F', 1.923, [0.15]), ('B', 22.064, [0.15, 0.3]), ('F', 1.923, [0.15]), ('B', 22.064, [0.15])]
+VBUS_5V [('F', 10.516, [0.2, 0.3]), ('B', 13.792, [0.3, 0.5, 0.8]), ('F', 10.516, [0.2, 0.3]), ('B', 13.786, [0.3, 0.5, 0.8])]
+/3V3 and watchdog/DCDC_L1 F (16.0, 57.1) added local area 0.02966 1
+/3V3 and watchdog/DCDC_L2 F (16.0, 58.9) added local area 0.02966 1
+/Audio/PAM_CN1 B (84.3, 51.4) added local area 0.018693 1
+/Audio/PAM_CN2 B (87.4, 53.0) added local area 0.020642 1
+/Audio/PAM_CP1 B (86.95, 53.95) added local area 0.020241 1
+/Audio/PAM_CP2 B (84.85, 54.7) added local area 0.003717 1
+/Audio/PAM_VOUT B (85.75, 54.8) added local area 0.020642 1
+3V3_AON F (14.6, 59.95) added local area 0.0 2
+SYS_RAW F (14.6, 56.05) added local area 0.0 2
+VBUS_5V B (39.05, 50.95) added local area 0.054575 1
+VBUS_5V F (43.4, 50.0) added local area 0.008474 1
+VEXT_CHG B (28.1, 48.0) added local area 0.044033 2
+Footprints, vias, segment IDs, nets and layers preserved. All four copper layers match the reviewed Gerber geometry after refill.
+SHA256 3988ee14e921574a599a4ffb9d280c55410eac3ff22698ffd309db35a4e9dca6

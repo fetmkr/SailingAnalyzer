@@ -1,0 +1,4 @@
+masks/nmea/sailing_device_nmea-B_Mask.gbs 38 38 minimum 0.3499999999999943
+exposed vias []
+masks/nmea/sailing_device_nmea-F_Mask.gts 35 35 minimum 0.5598438323496537
+exposed vias []

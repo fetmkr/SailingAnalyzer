@@ -1,0 +1,21 @@
+NMEA F.Cu include_NC=False 3.5000 mm F.Cu NMEA bus GND / U17 tab / F.Cu isolated output GND
+NMEA F.Cu include_NC=True 3.3800 mm U20.3 / U20.5
+NMEA In1.Cu include_NC=False 3.5000 mm In1.Cu /N2K_GND / In1.Cu GND
+NMEA In1.Cu include_NC=True 3.3800 mm U20.3 / U20.5
+NMEA In2.Cu include_NC=False 3.5000 mm In2.Cu /N2K_VIN / In2.Cu NMEA_ISO_5V
+NMEA In2.Cu include_NC=True 3.3800 mm U20.3 / U20.5
+NMEA B.Cu include_NC=False 3.5000 mm B.Cu NMEA bus GND / U17 tab / B.Cu isolated output GND
+NMEA B.Cu include_NC=True 3.3800 mm U20.3 / U20.5
+L4 CHRG_RAW_N +3V3 -> SYS_RAW absolute_mm=(115.600, 159.603)
+L4 GNSS_TX_1V8 +1V8_GNSS -> +3V3 absolute_mm=(133.290, 123.240)
+L4 HOST_PPS_3V3 +1V8_GNSS -> +3V3 absolute_mm=(133.297, 130.553)
+L4 Net-(D12-K) +3V3 -> SYS_RAW absolute_mm=(107.897, 155.050)
+L4 Net-(U22-OUT) +3V3 -> +1V8_GNSS absolute_mm=(151.297, 118.897)
+L4 Net-(U22-OUT) +1V8_GNSS -> +3V3 absolute_mm=(151.853, 119.453)
+L4 VBAT SYS_RAW -> +3V3 absolute_mm=(113.950, 148.897)
+L4 VBAT SYS_RAW -> +3V3 absolute_mm=(122.853, 157.453)
+L4 VEXT_CHG +3V3 -> SYS_RAW absolute_mm=(107.897, 152.503)
+L4 VEXT_CHG SYS_RAW -> +3V3 absolute_mm=(120.147, 159.603)
+L4 VEXT_CHG +3V3 -> SYS_RAW absolute_mm=(119.203, 148.297)
+L4 VEXT_CHG +3V3 -> SYS_RAW absolute_mm=(120.800, 159.603)
+L4 total=12 nets=7

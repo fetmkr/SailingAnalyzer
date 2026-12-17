@@ -1,0 +1,31 @@
+339 holes incl. 328 vias
+slot POINT (137.18 149.22) 0.7 1.7 standard
+slot POINT (137.18 153.39999999999998) 0.7 1.6 standard
+slot POINT (145.82 149.22) 0.7 1.7 standard
+slot POINT (145.82 153.39999999999998) 0.7 1.6 standard
+min hole gap incl. slots 0.501561
+gts 451 draws / 437 openings
+BMP581 shared opening POINT (164.2375 129.75000000000003)
+BMP581 shared opening POINT (164.2375 130.25)
+BMP581 shared opening POINT (164.5 130.7625)
+BMP581 shared opening POINT (165.00000000000003 130.7625)
+BMP581 shared opening POINT (165.5 130.7625)
+BMP581 shared opening POINT (165.7625 130.25)
+BMP581 shared opening POINT (165.7625 129.75000000000003)
+BMP581 shared opening POINT (165.5 129.2375)
+BMP581 shared opening POINT (165.00000000000003 129.2375)
+BMP581 shared opening POINT (164.5 129.2375)
+duplicate aperture POINT (144.69999999999973 148.645)
+duplicate aperture POINT (143.89999999999986 148.6449999999999)
+duplicate aperture POINT (139.10000000000036 148.6449999999999)
+duplicate aperture POINT (138.30000000000007 148.645)
+  minimum dam 0.100000 at POINT (134.45000000000007 143.82499999999987) and POINT (134.44999999999987 143.175)
+  minimum drill edge to opening 0.173296 at (119.925, 166.2)
+gbs 308 draws / 308 openings
+  minimum dam 0.100000 at POINT (182.89999999999998 131.32499999999987) and POINT (182.90000000000023 130.67500000000013)
+  minimum drill edge to opening 0.180008 at (186.4, 152.3)
+gtp 427 draws / 423 openings
+  minimum drill edge to opening 0.173296 at (119.925, 166.2)
+gbp 287 draws / 287 openings
+  minimum drill edge to opening 0.180008 at (186.4, 152.3)
+0 violations

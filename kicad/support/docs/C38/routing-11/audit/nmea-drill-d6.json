@@ -1,0 +1,61 @@
+{
+    "$schema": "https://schemas.kicad.org/drc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-12-17T10:10:05",
+    "ignored_checks": [
+        {
+            "description": "Footprint has no courtyard defined",
+            "key": "missing_courtyard"
+        },
+        {
+            "description": "Track endpoint not centered on via",
+            "key": "track_not_centered_on_via"
+        },
+        {
+            "description": "Tuning profile track geometries",
+            "key": "tuning_profile_track_geometries"
+        },
+        {
+            "description": "Footprint doesn't match symbol's footprint filters",
+            "key": "footprint_filters_mismatch"
+        },
+        {
+            "description": "Footprint component type doesn't match footprint pads",
+            "key": "footprint_type_mismatch"
+        }
+    ],
+    "included_severities": [
+        "error",
+        "warning",
+        "exclusion"
+    ],
+    "kicad_version": "10.0.8",
+    "schematic_parity": [],
+    "source": "sailing_device_nmea.kicad_pcb",
+    "unconnected_items": [],
+    "violations": [
+        {
+            "description": "Hole clearance violation (rule 'Assembly via drill to surface pad 0.15 all nets' clearance 0.1500 mm; actual 0.0900 mm)",
+            "items": [
+                {
+                    "description": "Via [/N2K_FUSED] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 102.465,
+                        "y": 138.37
+                    },
+                    "uuid": "bd2f0fa0-119f-54d7-88c6-ce7e4c8eaf1a"
+                },
+                {
+                    "description": "Pad 2 [/N2K_FUSED] of D6 on F.Cu",
+                    "pos": {
+                        "x": 102.465,
+                        "y": 139.7
+                    },
+                    "uuid": "37eafd5d-9cfd-4ac2-89b9-46d81cf77515"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        }
+    ]
+}

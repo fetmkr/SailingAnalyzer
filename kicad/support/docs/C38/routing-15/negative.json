@@ -1,0 +1,12 @@
+{
+  "thin": [
+    "Track width (rule 'C38 SD SCK width 0.35 mm' min width 0.3500 mm; actual 0.1500 mm)"
+  ],
+  "wide": [
+    "Track width (rule 'C38 SD SCK width 0.35 mm' max width 0.3500 mm; actual 0.3600 mm)"
+  ],
+  "budget": [
+    "Track length out of range (rule 'C38 SD clock routing budget' max length 60.0000 mm; actual 67.9709 mm)",
+    "Too many vias on a connection (rule 'C38 SD clock routing budget' max count 0; actual 1)"
+  ]
+}

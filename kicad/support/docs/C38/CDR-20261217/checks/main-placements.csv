@@ -1,0 +1,237 @@
+﻿Reference,Value,Layer,X mm,Y mm,rotation,footprint,Coach_I2C,Coach_UART,Race_I2C,Race_UART,pad and net
+R115,100R,F,31.5,47.25,180,sailing_device_reference:R_0603_1608Metric,FIT,FIT,FIT,FIT,1=3V3_SW 2=Net-(U27-QOD)
+R54,10k,F,68.75,49.25,0,sailing_device_reference:R_0603_1608Metric,FIT,FIT,FIT,FIT,1=DISP_DC 2=GND
+R114,0R,F,26.5,42.75,0,sailing_device_reference:R_0603_1608Metric,FIT,FIT,FIT,FIT,1=WDT_RST_N 2=/3V3 and watchdog/SYS_ON
+R35,150k 1%,F,11.31,63.5,180,sailing_device_reference:R_0603_1608Metric,FIT,FIT,FIT,FIT,1=/3V3 and watchdog/DCDC_FB 2=GND
+R69,0R,F,13.75,37.6,-90,sailing_device_reference:R_0603_1608Metric,FIT,FIT,FIT,FIT,1=LORA_RF 2=/USB and RF options/LORA_RF_ANT
+C9,100nF,F,77.25,14.4,-90,sailing_device_reference:C_0603_1608Metric,FIT,FIT,FIT,FIT,1=/IMU/BNO_CAP 2=GND
+R70,0R,F,22.21,8.4,90,sailing_device_reference:R_0603_1608Metric,FIT,FIT,FIT,FIT,1=WIFI_RF 2=WIFI_ONBOARD_RF
+C48,RF tune,F,46.7,21.5,0,sailing_device_reference:C_0603_1608Metric,DNP,DNP,DNP,DNP,1=GNSS_RF_SELECTED 2=GND
+TP5,TP,F,37,19.85,0,sailing_device_reference:TestPoint_Pad_D1.0mm,-,-,-,-,1=GND
+C8,10uF,F,70,6.5,180,sailing_device_reference:C_0603_1608Metric,FIT,FIT,FIT,FIT,1=+3V3 2=GND
+R99,0R,F,83.25,10.5,0,sailing_device_reference:R_0603_1608Metric,FIT,DNP,FIT,DNP,1=BNO_SA0 2=GND
+TP13,RAW,F,35,46.5,0,sailing_device_reference:TestPoint_Pad_D1.0mm,-,-,-,-,1=Net-(U29-OUT)
+H1,M2.5,F,4,26,0,sailing_device_reference:MountingHole_M2.5_2.9mm_NPTH_Clear7,-,-,-,-,=-
+C28,10uF 25V X7S,F,19.5,53,90,sailing_device_reference:C_0805_2012Metric,FIT,FIT,FIT,FIT,1=SYS_RAW 2=GND
+C87,100nF,F,7.1,21.4,180,sailing_device_reference:C_0603_1608Metric,FIT,FIT,FIT,FIT,1=CURRENT_ADC 2=GND
+R103,0R,F,28.7,30.3,0,sailing_device_reference:R_0603_1608Metric,FIT,FIT,FIT,FIT,1=MCU_DN 2=USB_DN
+C89,100nF,F,62.15,29.75,180,sailing_device_reference:C_0603_1608Metric,FIT,FIT,FIT,FIT,1=+3V3 2=GND
+U2,BNO086,F,78,10,0,sailing_device_reference:CEVA_BNO086_LGA-28_5.2x3.8mm_P0.5mm,FIT,FIT,FIT,FIT,1=unconnected-(U2-RESV_NC-Pad1) 2=GND 3=+3V3 4=/IMU/BNO_BOOT_N 5=BNO_PS1 6=GND 7=unconnected-(U2-RESV_NC-Pad7) 8=unconnected-(U2-RESV_NC-Pad8) 9=/IMU/BNO_CAP 10=GND 11=BNO_RST_N 12=unconnected-(U2-RESV_NC-Pad12) 13=unconnected-(U2-RESV_NC-Pad13) 14=BNO_INT_N 15=/IMU/BNO_ENV_SCL 16=/IMU/BNO_ENV_SDA 17=BNO_SA0 18=GND 19=BNO_SCL 20=BNO_SDA 21=unconnected-(U2-RESV_NC-Pad21) 22=unconnected-(U2-RESV_NC-Pad22) 23=unconnected-(U2-RESV_NC-Pad23) 24=unconnected-(U2-RESV_NC-Pad24) 25=GND 26=/IMU/BNO_XOUT 27=/IMU/BNO_XIN 28=+3V3
+U27,TPS22918DBVR,F,27.5,46.25,0,sailing_device_reference:TI_DBV0006A_SOT-23-6_ManufacturerLand,FIT,FIT,FIT,FIT,1=3V3_AON 2=GND 3=/3V3 and watchdog/SYS_ON 4=Net-(U27-CT) 5=Net-(U27-QOD) 6=3V3_SW
+R108,0R,F,32.2,25.1,0,sailing_device_reference:R_0603_1608Metric,FIT,FIT,FIT,FIT,1=SVC_TX 2=HOST_TX_3V3
+R65,10k,F,55.5,45,-90,sailing_device_reference:R_0603_1608Metric,FIT,FIT,FIT,FIT,1=+3V3 2=SD_CS_N
+R109,1k,F,32.2,26.9,0,sailing_device_reference:R_0603_1608Metric,FIT,FIT,FIT,FIT,1=MCU_RX 2=HOST_RX_3V3
+C7,100nF,F,73.15,7.65,180,sailing_device_reference:C_0603_1608Metric,FIT,FIT,FIT,FIT,1=+3V3 2=GND
+C33,100nF,F,10.5,58.25,180,sailing_device_reference:C_0603_1608Metric,FIT,FIT,FIT,FIT,1=/3V3 and watchdog/VAUX 2=GND
+R8,2.2k,F,83.25,8.75,180,sailing_device_reference:R_0603_1608Metric,FIT,DNP,FIT,DNP,1=+3V3 2=BNO_SCL
+C88,100nF,F,65.275,27.85,0,sailing_device_reference:C_0603_1608Metric,FIT,FIT,FIT,FIT,1=+3V3 2=GND
+H3,M2.5,F,29,61,0,sailing_device_reference:MountingHole_M2.5_2.9mm_NPTH_Clear7,-,-,-,-,=-
+TP11,TP,F,56,35,0,sailing_device_reference:TestPoint_Pad_D1.0mm,-,-,-,-,1=GNSS_RTS_1V8
+AE2,2450AT18B0100001E,F,2.6,1.7,180,sailing_device_reference:Johanson_2450AT18B0100001E_3.2x1.6mm,FIT,FIT,FIT,FIT,1=Net-(AE2-RF) 2=unconnected-(AE2-NC-Pad2)
+R81,0R,F,45,16.4,90,sailing_device_reference:R_0603_1608Metric,DNP,DNP,DNP,DNP,1=GNSS_RF_SELECTED 2=GNSS_RF_EXTERNAL
+C49,27pF C0G,F,43.6,21.5,-90,sailing_device_reference:C_0603_1608Metric,FIT,FIT,FIT,FIT,1=GNSS_RF_SELECTED 2=/GNSS receiver/RF_IN
+J10,U.FL LoRa,F,15.275,42.3,0,sailing_device_reference:U.FL_Hirose_U.FL-R-SMT-1_ManufacturerPaste,FIT,FIT,FIT,FIT,1=/USB and RF options/LORA_RF_ANT 2=GND 2=GND
+J12,TEST_PADS_8,F,58,52,0,sailing_device_reference:TestPads_2x04_P2.54mm_D1.5mm,-,-,-,-,1=DISP_3V3 2=GND 3=PPS_MON 4=DISP_MOSI 5=DISP_CS 6=DISP_DC 7=DISP_RST_N 8=DISP_BUSY
+D1,WS2812B-2020-V6,F,93.4,3.05,0,sailing_device_reference:LED_Worldsemi_WS2812B-2020-V6_2.2x2.0mm,FIT,FIT,FIT,FIT,1=/Status indicators/RGB_1 2=GND 3=LED_DATA 4=+3V3
+C47,RF tune,F,52.6,17.925,0,sailing_device_reference:C_0603_1608Metric,DNP,DNP,DNP,DNP,1=GNSS_ANT_MATCHED 2=GND
+TP10,TP,F,56,37.25,0,sailing_device_reference:TestPoint_Pad_D1.0mm,-,-,-,-,1=GNSS_CTS_1V8
+R111,22k 1%,F,31.5,38.5,0,sailing_device_reference:R_0603_1608Metric,FIT,FIT,FIT,FIT,1=Net-(U26-DELAY) 2=GND
+D19,SMAJ6.0CA,F,25,68,0,sailing_device_reference:Littelfuse_SMAJ_DO-214AC_Bidirectional,DNP,DNP,FIT,FIT,1=SOLAR_5V 2=GND
+C31,22uF 16V X5R,F,20,62.75,-90,sailing_device_reference:C_0805_2012Metric,FIT,FIT,FIT,FIT,1=3V3_AON 2=GND
+R92,5.1k 1%,F,45.5,45,90,sailing_device_reference:R_0603_1608Metric,FIT,FIT,FIT,FIT,1=Net-(J2-CC2) 2=GND
+C71,3.9pF C0G,F,50,13.8,-90,sailing_device_reference:C_0603_1608Metric,FIT,FIT,FIT,FIT,1=Net-(AE1-RF) 2=Net-(C71-Pad2)
+R2,10k,F,6.5,15.5,180,sailing_device_reference:R_0603_1608Metric,FIT,FIT,FIT,FIT,1=+3V3 2=/MCU_BOOT_N
+L3,2.7nH,F,9.3,4,-90,sailing_device_reference:L_Coilcraft_0603DC_1608,FIT,FIT,FIT,FIT,1=Net-(C74-Pad2) 2=GND
+U1,RAK3112-9-SM-NI,F,18,23,180,sailing_device_reference:RAKwireless_RAK3112_RF_15x23mm,FIT,FIT,FIT,FIT,1=unconnected-(U1-NC-Pad1) 2=MCU_DN 3=MCU_DP 4=unconnected-(U1-GPIO33{slash}NC-Pad4) 5=unconnected-(U1-GPIO34{slash}NC-Pad5) 6=MCU_RX 7=MCU_TX 8=unconnected-(U1-GPIO35{slash}NC-Pad8) 9=unconnected-(U1-GPIO36{slash}NC-Pad9) 10=unconnected-(U1-GPIO37{slash}NC-Pad10) 11=MCU_CAN_TX 12=UI_SDA 13=UI_SCL 14=GND 15=WIFI_RF 16=GND 17=/MCU_RESET_N 18=HOST_PPS_3V3 19=LED_GPIO42 20=+3V3 21=+3V3 22=GND 23=BUZZ_PWM 24=/MCU_BOOT_N 25=SD_SCK 26=ADC_CAN_RX 27=PANEL_BUTTON_N 28=WDT_DONE 29=unconnected-(U1-NC_GPIO4{slash}NC-Pad29) 30=CURRENT_ADC 31=SD_MOSI 32=SD_CS_N 33=SD_MISO 34=BNO_INT_N 35=GND 36=GND 37=LORA_RF 38=GND 39=BNO_SCL 40=BNO_SDA 41=PANEL_BUTTON2_N 42=GND 43=unconnected-(U1-NC-Pad43) 44=unconnected-(U1-NC-Pad44)
+R42,100k,F,36,27.6,180,sailing_device_reference:R_0603_1608Metric,FIT,FIT,FIT,FIT,1=HOST_RESET_HIGH 2=GND
+R97,0R,F,73,15.75,180,sailing_device_reference:R_0603_1608Metric,FIT,DNP,FIT,DNP,1=BNO_PS1 2=GND
+C32,22uF 16V X5R,F,22.5,62.75,-90,sailing_device_reference:C_0805_2012Metric,FIT,FIT,FIT,FIT,1=3V3_AON 2=GND
+L4,3.3nH,F,7.7,1.7,180,sailing_device_reference:L_Coilcraft_0603DC_1608,FIT,FIT,FIT,FIT,1=Net-(C74-Pad2) 2=Net-(AE2-RF)
+D3,WS2812B-2020-V6,F,93.4,13.65,0,sailing_device_reference:LED_Worldsemi_WS2812B-2020-V6_2.2x2.0mm,FIT,FIT,FIT,FIT,1=/Status indicators/RGB_3 2=GND 3=/Status indicators/RGB_2 4=+3V3
+D4,WS2812B-2020-V6,F,93.4,18.95,0,sailing_device_reference:LED_Worldsemi_WS2812B-2020-V6_2.2x2.0mm,FIT,FIT,FIT,FIT,1=unconnected-(D4-DO-Pad1) 2=GND 3=/Status indicators/RGB_3 4=+3V3
+R3,10k,F,72.25,12.25,180,sailing_device_reference:R_0603_1608Metric,FIT,FIT,FIT,FIT,1=+3V3 2=/IMU/BNO_BOOT_N
+D2,WS2812B-2020-V6,F,93.4,8.35,0,sailing_device_reference:LED_Worldsemi_WS2812B-2020-V6_2.2x2.0mm,FIT,FIT,FIT,FIT,1=/Status indicators/RGB_2 2=GND 3=/Status indicators/RGB_1 4=+3V3
+C56,10uF,F,59.55,45.65,0,sailing_device_reference:C_0603_1608Metric,FIT,FIT,FIT,FIT,1=+3V3 2=GND
+TP1,TestPoint,F,69.5,12.25,0,sailing_device_reference:TestPoint_Pad_D1.0mm,-,-,-,-,1=/IMU/BNO_BOOT_N
+J16,LoRa wire,F,10.5,42.3,0,sailing_device_reference:WirePad_RF_1.6mm,-,-,-,-,1=/USB and RF options/LORA_RF_ANT
+D20,RED 0603,F,89.5,18.75,0,sailing_device_reference:LED_0603_1608Metric,FIT,FIT,FIT,FIT,1=GND 2=/Status indicators/PWR_LED_A
+R117,20mR 1%,F,39.5,43.5,90,sailing_device_reference:Panasonic_ERJ8CW_1206_18-50mOhm,FIT,FIT,FIT,FIT,1=3V3_SW 2=+3V3
+C4,1uF,F,18.6,9.4,0,sailing_device_reference:C_0603_1608Metric,FIT,FIT,FIT,FIT,1=/MCU_RESET_N 2=GND
+Y1,ABS07 32.768kHz,F,77,6.05,0,sailing_device_reference:Abracon_ABS07_ManufacturerLand,FIT,FIT,FIT,FIT,1=/IMU/BNO_XIN 2=/IMU/BNO_XOUT
+R102,0R,F,9.95,47.55,180,sailing_device_reference:R_0603_1608Metric,DNP,DNP,DNP,DNP,1=PS_MODE 2=GND
+R120,10k,F,89.5,20.75,0,sailing_device_reference:R_0603_1608Metric,FIT,FIT,FIT,FIT,1=+3V3 2=/Status indicators/PWR_LED_A
+C72,RF tune,F,52.6,14.575,0,sailing_device_reference:C_0603_1608Metric,DNP,DNP,DNP,DNP,1=Net-(C71-Pad2) 2=GND
+R93,0R,F,24.85,9,0,sailing_device_reference:R_0603_1608Metric,DNP,DNP,DNP,DNP,1=WIFI_RF 2=Net-(J15-RF)
+C36,2.2uF / 10V X7R,F,56.25,24.8,90,sailing_device_reference:C_0603_1608Metric,FIT,FIT,FIT,FIT,1=+1V8_GNSS 2=GND
+C82,100nF,F,31.5,40.5,0,sailing_device_reference:C_0603_1608Metric,FIT,FIT,FIT,FIT,1=3V3_AON 2=GND
+R55,10k,F,68.75,47.5,0,sailing_device_reference:R_0603_1608Metric,FIT,FIT,FIT,FIT,1=DISP_RST_N 2=GND
+U29,INA190A2QDDFRQ1,F,35.75,43.5,0,sailing_device_reference:TI_DDF0008A_SOT-23-THIN-8_INA190,FIT,FIT,FIT,FIT,1=3V3_SW 2=CURRENT_EN 3=GND 4=GND 5=Net-(U29-OUT) 6=unconnected-(U29-NC-Pad6) 7=3V3_SW 8=+3V3
+R33,330k,F,11,54.5,0,sailing_device_reference:R_0603_1608Metric,FIT,FIT,FIT,FIT,1=SYS_RAW 2=/3V3 and watchdog/DCDC_EN
+C26,10uF 25V,F,14.6,54.25,90,sailing_device_reference:C_0603_1608Metric,FIT,FIT,FIT,FIT,1=SYS_RAW 2=GND
+C93,100nF,F,93.4,16.3,0,sailing_device_reference:C_0603_1608Metric,FIT,FIT,FIT,FIT,1=+3V3 2=GND
+C29,10uF 25V,F,14.6,61.75,-90,sailing_device_reference:C_0603_1608Metric,FIT,FIT,FIT,FIT,1=3V3_AON 2=GND
+BZ1,PT-2040PQ,F,78.25,58,0,sailing_device_reference:Mallory_PT-2040PQ_D22mm_P10mm,FIT,FIT,FIT,FIT,1=/Audio/PIEZO_VO1 2=/Audio/PIEZO_VO2
+R34,470k 1%,F,11.31,61.8,0,sailing_device_reference:R_0603_1608Metric,FIT,FIT,FIT,FIT,1=3V3_AON 2=/3V3 and watchdog/DCDC_FB
+C6,10uF,F,69.5,9.75,180,sailing_device_reference:C_0603_1608Metric,FIT,FIT,FIT,FIT,1=+3V3 2=GND
+R85,0R,F,40.75,1.2,180,sailing_device_reference:R_0603_1608Metric,FIT,FIT,FIT,FIT,1=Net-(AE1-FTE2) 2=GND
+R112,100k 1%,F,23.5,38.5,180,sailing_device_reference:R_0603_1608Metric,FIT,FIT,FIT,FIT,1=WDT_DONE 2=GND
+R105,499R,F,28.7,25.1,0,sailing_device_reference:R_0603_1608Metric,FIT,FIT,FIT,FIT,1=MCU_TX 2=SVC_TX
+R6,2.2k,F,83.25,12.25,180,sailing_device_reference:R_0603_1608Metric,FIT,FIT,FIT,FIT,1=+3V3 2=/IMU/BNO_ENV_SDA
+C94,100nF,F,93.4,21.6,0,sailing_device_reference:C_0603_1608Metric,FIT,FIT,FIT,FIT,1=+3V3 2=GND
+C1,4.7uF,F,11.6,8.35,90,sailing_device_reference:C_0603_1608Metric,FIT,FIT,FIT,FIT,1=+3V3 2=GND
+R1,10k,F,18.6,7.6,0,sailing_device_reference:R_0603_1608Metric,FIT,FIT,FIT,FIT,1=+3V3 2=/MCU_RESET_N
+C63,1uF,F,23.5,45.25,180,sailing_device_reference:C_0603_1608Metric,FIT,FIT,FIT,FIT,1=3V3_AON 2=GND
+R7,2.2k,F,83.25,14,180,sailing_device_reference:R_0603_1608Metric,FIT,FIT,FIT,FIT,1=+3V3 2=/IMU/BNO_ENV_SCL
+AE1,GGBLA.125.A,F,50,1.95,0,sailing_device_reference:Taoglas_GGBLA.125.A_Centre_10x3.2mm,FIT,FIT,FIT,FIT,1=Net-(AE1-RF) 1=Net-(AE1-RF) 2=Net-(AE1-FTE2) 2=Net-(AE1-FTE2) 3=Net-(AE1-FTE3) 3=Net-(AE1-FTE3)
+R113,10k,F,23.5,47.25,0,sailing_device_reference:R_0603_1608Metric,FIT,FIT,FIT,FIT,1=3V3_AON 2=/3V3 and watchdog/SYS_ON
+R43,0R / tune,F,47.5,18.7,180,sailing_device_reference:R_0603_1608Metric,FIT,FIT,FIT,FIT,1=GNSS_ANT_MATCHED 2=GNSS_RF_SELECTED
+R86,0R,F,59.25,1.2,0,sailing_device_reference:R_0603_1608Metric,FIT,FIT,FIT,FIT,1=Net-(AE1-FTE3) 2=GND
+R104,0R,F,28.7,28.55,0,sailing_device_reference:R_0603_1608Metric,FIT,FIT,FIT,FIT,1=MCU_DP 2=USB_DP
+R119,0R,F,50,17.1,-90,sailing_device_reference:R_0603_1608Metric,FIT,FIT,FIT,FIT,1=Net-(C71-Pad2) 2=GNSS_ANT_MATCHED
+R101,10k,F,9.95,49.35,0,sailing_device_reference:R_0603_1608Metric,FIT,FIT,FIT,FIT,1=SYS_RAW 2=PS_MODE
+L5,56nH,F,44.7,12.85,0,sailing_device_reference:L_0603_1608Metric,FIT,FIT,FIT,FIT,1=Net-(U22-OUT) 2=GNSS_RF_EXTERNAL
+R118,499R,F,7.1,19.6,180,sailing_device_reference:R_0603_1608Metric,FIT,FIT,FIT,FIT,1=Net-(U29-OUT) 2=CURRENT_ADC
+C3,100nF,F,15.2,8.35,90,sailing_device_reference:C_0603_1608Metric,FIT,FIT,FIT,FIT,1=+3V3 2=GND
+C91,100nF,F,93.4,5.7,0,sailing_device_reference:C_0603_1608Metric,FIT,FIT,FIT,FIT,1=+3V3 2=GND
+C90,1.2pF C0G,F,50.775,11.35,0,sailing_device_reference:C_0603_1608Metric,FIT,FIT,FIT,FIT,1=Net-(AE1-RF) 2=GND
+U8,TPS63070RNM,F,14,58,0,sailing_device_reference:TI_RNM0015A_2.5x3mm_ManufacturerLand,FIT,FIT,FIT,FIT,1=PS_MODE 2=/3V3 and watchdog/DCDC_PG 3=/3V3 and watchdog/VAUX 4=GND 5=/3V3 and watchdog/DCDC_FB 6=unconnected-(U8-FB2-Pad6) 7=3V3_AON 8=3V3_AON 9=/3V3 and watchdog/DCDC_L2 10=GND 11=/3V3 and watchdog/DCDC_L1 12=SYS_RAW 13=SYS_RAW 14=/3V3 and watchdog/DCDC_EN 15=GND
+U10,SE868SY-D_Standard,F,47.1,30.8,-90,sailing_device_reference:Telit_SE868SY-D_LGA32_10.95x10.95mm_P1.0mm,FIT,FIT,FIT,FIT,1=GND 2=unconnected-(U10-RFU-Pad2) 3=unconnected-(U10-RFU-Pad3) 4=GND 5=unconnected-(U10-RFU-Pad5) 6=unconnected-(U10-RFU-Pad6) 7=GND 8=/GNSS receiver/RF_IN 9=GND 10=GNSS_TX_1V8 11=GNSS_RX_1V8 12=/GNSS receiver/GNSS_RESET_N 13=unconnected-(U10-NC-Pad13) 14=unconnected-(U10-RFU-Pad14) 15=unconnected-(U10-RFU-Pad15) 16=unconnected-(U10-RFU-Pad16) 17=unconnected-(U10-RFU-Pad17) 18=unconnected-(U10-RFU-Pad18) 19=unconnected-(U10-HOST_SEL_0-Pad19) 20=unconnected-(U10-HOST_SEL_1-Pad20) 21=GND 22=unconnected-(U10-RFU-Pad22) 23=GNSS_CTS_1V8 24=GNSS_RTS_1V8 25=+1V8_GNSS 26=LNA_EN_1V8 27=+1V8_GNSS 28=GNSS_PPS_1V8 29=unconnected-(U10-RFU-Pad29) 30=unconnected-(U10-RFU-Pad30) 31=GND 32=+1V8_GNSS
+R5,10k,F,79.25,15.25,90,sailing_device_reference:R_0603_1608Metric,FIT,FIT,FIT,FIT,1=+3V3 2=BNO_RST_N
+R66,10k,F,57.25,45,-90,sailing_device_reference:R_0603_1608Metric,FIT,FIT,FIT,FIT,1=+3V3 2=SD_MOSI
+J6,GH2 QI / SOLAR / 5V,F,25,74,0,sailing_device_reference:JST_GH_SM02B-GHS-TB_1x02-1MP_P1.25mm_Horizontal,DNP,DNP,FIT,FIT,1=SOLAR_5V 2=GND MP=- MP=-
+C86,100nF,F,35.75,40.5,0,sailing_device_reference:C_0603_1608Metric,FIT,FIT,FIT,FIT,1=3V3_SW 2=GND
+D12,RED 0603,F,6,54,0,sailing_device_reference:LED_0603_1608Metric,DNP,DNP,FIT,FIT,1=Net-(D12-K) 2=VEXT_CHG
+C85,100nF,F,20.55,66.05,90,sailing_device_reference:C_0603_1608Metric,DNP,DNP,FIT,FIT,1=+3V3 2=GND
+C55,100nF,F,59.15,47.35,0,sailing_device_reference:C_0603_1608Metric,FIT,FIT,FIT,FIT,1=+3V3 2=GND
+C35,2.2uF / 10V X7R,F,62.35,24.8,90,sailing_device_reference:C_0603_1608Metric,FIT,FIT,FIT,FIT,1=+3V3 2=GND
+R91,5.1k 1%,F,34.25,50,180,sailing_device_reference:R_0603_1608Metric,FIT,FIT,FIT,FIT,1=Net-(J2-CC1) 2=GND
+C84,1uF,F,31.5,45.25,0,sailing_device_reference:C_0603_1608Metric,FIT,FIT,FIT,FIT,1=3V3_SW 2=GND
+C92,100nF,F,93.4,11,0,sailing_device_reference:C_0603_1608Metric,FIT,FIT,FIT,FIT,1=+3V3 2=GND
+R36,100k,F,10.5,56.2,0,sailing_device_reference:R_0603_1608Metric,FIT,FIT,FIT,FIT,1=3V3_AON 2=/3V3 and watchdog/DCDC_PG
+U30,BMP581,F,65,30,0,sailing_device_reference:Bosch_BMP581_LGA-10_2x2mm_P0.5mm,FIT,FIT,FIT,FIT,1=+3V3 2=UI_SCL 3=GND 4=UI_SDA 5=GND 6=+3V3 7=GND 8=GND 9=GND 10=+3V3
+R100,100k,F,11,52.75,180,sailing_device_reference:R_0603_1608Metric,DNP,DNP,FIT,FIT,1=/3V3 and watchdog/DCDC_EN 2=GND
+U11,TPS7A2018PDBVR,F,59.3,24.8,180,sailing_device_reference:TI_DBV0005A_SOT-23-5_ManufacturerLand,FIT,FIT,FIT,FIT,1=+3V3 2=GND 3=+3V3 4=unconnected-(U11-NC-Pad4) 5=+1V8_GNSS
+R110,499R,F,28.7,26.9,0,sailing_device_reference:R_0603_1608Metric,FIT,FIT,FIT,FIT,1=MCU_RX 2=SVC_RX
+C11,22pF C0G,F,79.025,3.9,0,sailing_device_reference:C_0603_1608Metric,FIT,FIT,FIT,FIT,1=/IMU/BNO_XOUT 2=GND
+J14,U.FL GNSS,F,40,13.6,180,sailing_device_reference:U.FL_Hirose_U.FL-R-SMT-1_ManufacturerPaste,FIT,FIT,FIT,FIT,1=GNSS_RF_EXTERNAL 2=GND 2=GND
+C10,22pF C0G,F,74.975,3.9,180,sailing_device_reference:C_0603_1608Metric,FIT,FIT,FIT,FIT,1=/IMU/BNO_XIN 2=GND
+C2,100nF,F,13.4,8.35,90,sailing_device_reference:C_0603_1608Metric,FIT,FIT,FIT,FIT,1=+3V3 2=GND
+C81,100nF,F,11,51,180,sailing_device_reference:C_0603_1608Metric,DNP,DNP,FIT,FIT,1=/3V3 and watchdog/DCDC_EN 2=GND
+C5,100nF,F,73,9.75,180,sailing_device_reference:C_0603_1608Metric,FIT,FIT,FIT,FIT,1=+3V3 2=GND
+R107,100k,F,58.75,37.25,0,sailing_device_reference:R_0603_1608Metric,DNP,DNP,DNP,DNP,1=GNSS_CTS_1V8 2=GND
+C58,RF tune,F,11.1,38.55,180,sailing_device_reference:C_0603_1608Metric,-,-,-,-,1=/USB and RF options/LORA_RF_ANT 2=GND
+C27,10uF 25V X7S,F,17,53,90,sailing_device_reference:C_0805_2012Metric,FIT,FIT,FIT,FIT,1=SYS_RAW 2=GND
+H2,M2.5,F,96,26,0,sailing_device_reference:MountingHole_M2.5_2.9mm_NPTH_Clear7,-,-,-,-,=-
+Q5,2N7002-7-F,F,36,24.75,0,sailing_device_reference:Nexperia_SOT23_ADC_Reflow,FIT,FIT,FIT,FIT,1=HOST_RESET_HIGH 2=GND 3=/GNSS receiver/GNSS_RESET_N
+C57,RF tune,F,11.1,36.8,180,sailing_device_reference:C_0603_1608Metric,-,-,-,-,1=LORA_RF 2=GND
+C30,22uF 16V X5R,F,17.5,62.75,-90,sailing_device_reference:C_0805_2012Metric,FIT,FIT,FIT,FIT,1=3V3_AON 2=GND
+TP4,TP,F,37,17.5,0,sailing_device_reference:TestPoint_Pad_D1.0mm,-,-,-,-,1=+1V8_GNSS
+U26,TPL5010DDCR,F,27.5,39.5,180,sailing_device_reference:TI_DDC0006A_SOT-23-6_ManufacturerLand,FIT,FIT,FIT,FIT,1=3V3_AON 2=GND 3=Net-(U26-DELAY) 4=WDT_DONE 5=unconnected-(U26-WAKE-Pad5) 6=WDT_RST_N
+J17,SM06B-GHS-TB,F,10,74,0,sailing_device_reference:JST_GH_SM06B-GHS-TB_1x06-1MP_P1.25mm_Horizontal,FIT,FIT,DNP,DNP,1=NMEA_ISO_5V 2=GND 3=CAN_TX 4=CAN_RX 5=GND 6=+3V3 MP=- MP=-
+J2,USB4105-GF-A-120,F,41.5,52.325,0,sailing_device_reference:USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal,FIT,FIT,FIT,FIT,=- =- A1=GND A4=VBUS_5V A5=Net-(J2-CC1) A6=USB_DP A7=USB_DN A8=unconnected-(J2-SBU1-PadA8) A9=VBUS_5V A12=GND B1=GND B4=VBUS_5V B5=Net-(J2-CC2) B6=USB_DP B7=USB_DN B8=unconnected-(J2-SBU2-PadB8) B9=VBUS_5V B12=GND SH=GND SH=GND SH=GND SH=GND
+R9,2.2k,F,83.25,7,180,sailing_device_reference:R_0603_1608Metric,FIT,DNP,FIT,DNP,1=+3V3 2=BNO_SDA
+R56,10k,F,68.75,51,0,sailing_device_reference:R_0603_1608Metric,FIT,FIT,FIT,FIT,1=DISP_BUSY 2=GND
+R98,0R,F,73,17.5,180,sailing_device_reference:R_0603_1608Metric,DNP,FIT,DNP,FIT,1=BNO_PS1 2=+3V3
+L1,1.5uH 74438356015,F,18.3,58,-90,sailing_device_reference:L_Wuerth_WE-MAPI_4020_74438356015,FIT,FIT,FIT,FIT,1=/3V3 and watchdog/DCDC_L1 2=/3V3 and watchdog/DCDC_L2
+J15,U.FL WiFi option,F,30,9,0,sailing_device_reference:U.FL_Hirose_U.FL-R-SMT-1_ManufacturerPaste,FIT,FIT,FIT,FIT,1=Net-(J15-RF) 2=GND 2=GND
+C74,1.2pF C0G,F,10.9,1.7,180,sailing_device_reference:C_0603_1608Metric,FIT,FIT,FIT,FIT,1=WIFI_ONBOARD_RF 2=Net-(C74-Pad2)
+C83,1nF,F,28.75,49.25,0,sailing_device_reference:C_0603_1608Metric,FIT,FIT,FIT,FIT,1=Net-(U27-CT) 2=GND
+U28,SN74LVC1G34DBVR,F,17.65,67.15,0,sailing_device_reference:TI_DBV0005A_SOT-23-5_ManufacturerLand,DNP,DNP,FIT,FIT,1=unconnected-(U28-NC-Pad1) 2=CHRG_RAW_N 3=GND 4=CHRG_N 5=+3V3
+TP6,TP,F,36,29.75,0,sailing_device_reference:TestPoint_Pad_D1.0mm,-,-,-,-,1=/GNSS receiver/GNSS_RESET_N
+C18,100nF,B,97,65.5,0,sailing_device_reference:C_0603_1608Metric,FIT,FIT,FIT,FIT,1=PANEL_BUTTON2_N 2=GND
+R82,10k,B,69.475,44.5,0,sailing_device_reference:R_0603_1608Metric,FIT,FIT,FIT,FIT,1=+3V3 2=CHG_IN_N
+C14,1uF 25V,B,89.75,53.95,90,sailing_device_reference:C_0805_2012Metric,FIT,FIT,FIT,FIT,1=/Audio/PAM_CP2 2=/Audio/PAM_CN2
+U23,SN74LVC1G34DBVR,B,49,18.3,0,sailing_device_reference:TI_DBV0005A_SOT-23-5_ManufacturerLand,FIT,FIT,FIT,FIT,1=unconnected-(U23-NC-Pad1) 2=LNA_EN_1V8 3=GND 4=Net-(U23-Y) 5=+1V8_GNSS
+TP2,CHG_IN_N,B,70.3,42.25,0,sailing_device_reference:TestPoint_Pad_D1.0mm,-,-,-,-,1=CHG_IN_N
+C16,100nF,B,78,69.75,180,sailing_device_reference:C_0603_1608Metric,FIT,FIT,FIT,FIT,1=PANEL_BUTTON_N 2=GND
+R76,0R,B,47,40,0,sailing_device_reference:R_0603_1608Metric,DNP,DNP,DNP,DNP,1=+3V3 2=DISP_3V3
+C13,1uF 25V,B,87.7,53,90,sailing_device_reference:C_0805_2012Metric,FIT,FIT,FIT,FIT,1=/Audio/PAM_CP1 2=/Audio/PAM_CN1
+C25,100nF / 50V,B,19.25,54.3,90,sailing_device_reference:C_0805_2012Metric,FIT,FIT,FIT,FIT,1=SYS_RAW 2=GND
+R28,1k,B,7.35,55.95,0,sailing_device_reference:R_0603_1608Metric,DNP,DNP,FIT,FIT,1=Net-(D12-K) 2=CHRG_RAW_N
+R12,10k,B,77.9,53.95,180,sailing_device_reference:R_0603_1608Metric,FIT,FIT,FIT,FIT,1=BUZZ_EN2 2=GND
+C70,100nF 50V X7R,B,45.1,46.85,180,sailing_device_reference:C_0603_1608Metric,FIT,FIT,FIT,FIT,1=VBUS_5V 2=GND
+U12,SN74AXC4T245PWR,B,39,22.25,0,sailing_device_reference:TI_PW0016A_TSSOP16_ManufacturerLand,FIT,FIT,FIT,FIT,1=+1V8_GNSS 2=+1V8_GNSS 3=GND 4=GNSS_TX_1V8 5=GNSS_PPS_1V8 6=GNSS_RX_1V8 7=unconnected-(U12-2A2-Pad7) 8=GND 9=GND 10=GND 11=HOST_TX_3V3 12=HOST_PPS_3V3 13=HOST_RX_3V3 14=GND 15=GND 16=+3V3
+U22,TPS22948DCKR,B,54,17.3,0,sailing_device_reference:TI_DCK0006A_SC-70-6_ManufacturerLand,FIT,FIT,FIT,FIT,1=+3V3 2=GND 3=Net-(U22-ON) 4=unconnected-(U22-NC-Pad4) 5=unconnected-(U22-~{FLT}-Pad5) 6=Net-(U22-OUT)
+TP8,TP,B,44.25,20.5,0,sailing_device_reference:TestPoint_Pad_D1.0mm,-,-,-,-,1=GNSS_RX_1V8
+C37,10uF 16V X7R,B,56.75,33.75,180,sailing_device_reference:C_0805_2012Metric,FIT,FIT,FIT,FIT,1=+1V8_GNSS 2=GND
+TP7,TP,B,32.55,22.5,0,sailing_device_reference:TestPoint_Pad_D1.0mm,-,-,-,-,1=GNSS_TX_1V8
+C15,2.2uF 25V,B,86,56.5,-90,sailing_device_reference:C_0805_2012Metric,FIT,FIT,FIT,FIT,1=/Audio/PAM_VOUT 2=GND
+U15,TCA9535PWR,B,80,31,180,sailing_device_reference:TI_PW0024A_TSSOP24_ManufacturerLand,FIT,FIT,FIT,FIT,1=unconnected-(U15-~{INT}-Pad1) 2=GND 3=GND 4=/Buttons and LEDs/UI_SPARE_P00 5=/Buttons and LEDs/UI_SPARE_P01 6=/Buttons and LEDs/UI_SPARE_P02 7=/Buttons and LEDs/UI_SPARE_P03 8=CHRG_N 9=CHG_IN_N 10=BUZZ_EN1 11=BUZZ_EN2 12=GND 13=HOST_RESET_HIGH 14=BNO_RST_N 15=DISP_DC 16=DISP_RST_N 17=DISP_BUSY 18=UI_SPARE_P15 19=CURRENT_EN 20=UI_SPARE_P17 21=GND 22=UI_SCL 23=UI_SDA 24=+3V3
+U25,USBLC6-2SC6,B,73.9,67.95,90,sailing_device_reference:ST_SOT23-6L_USBLC6_ManufacturerLand,DNP,DNP,DNP,DNP,1=UI_SDA 2=GND 3=UI_SCL 4=UI_SCL 5=+3V3 6=UI_SDA
+R84,10k,B,74,29.5,180,sailing_device_reference:R_0603_1608Metric,FIT,FIT,FIT,FIT,1=UI_SPARE_P17 2=GND
+C19,10nF,B,14,13.4,180,sailing_device_reference:C_0603_1608Metric,DNP,DNP,FIT,FIT,1=/Power monitor/BAT_DIV 2=GND
+R46,10k,B,88,29.75,0,sailing_device_reference:R_0603_1608Metric,FIT,FIT,FIT,FIT,1=/Buttons and LEDs/UI_SPARE_P02 2=GND
+R71,0R,B,26.75,23.75,180,sailing_device_reference:R_0603_1608Metric,FIT,FIT,DNP,DNP,1=MCU_CAN_TX 2=CAN_TX
+Q8,2N7002-7-F,B,27.25,43.25,0,sailing_device_reference:Nexperia_SOT23_ADC_Reflow,DNP,DNP,FIT,FIT,1=VEXT_CHG 2=GND 3=CHG_IN_N
+R47,10k,B,88,31.5,0,sailing_device_reference:R_0603_1608Metric,FIT,FIT,FIT,FIT,1=/Buttons and LEDs/UI_SPARE_P03 2=GND
+R94,0R / ENABLE,B,51.5,13.8,0,sailing_device_reference:R_0603_1608Metric,DNP,DNP,DNP,DNP,1=Net-(U23-Y) 2=Net-(U22-ON)
+D9,MBR140SFT1G,B,23,62,0,sailing_device_reference:MBR140SF_SOD-123FL_ManufacturerLand,DNP,DNP,FIT,FIT,1=VEXT_CHG 2=SOLAR_5V
+R67,10k,B,62.25,36.25,-90,sailing_device_reference:R_0603_1608Metric,FIT,FIT,FIT,FIT,1=+3V3 2=SD_MISO
+C17,100nF,B,10.5,17.9,180,sailing_device_reference:C_0603_1608Metric,DNP,DNP,FIT,FIT,1=ADC_CAN_RX 2=GND
+C77,1uF,B,54.5,14.3,0,sailing_device_reference:C_0603_1608Metric,FIT,FIT,FIT,FIT,1=+3V3 2=GND
+J3,SM02B-GHS-TB,B,81.625,74,180,sailing_device_reference:JST_GH_SM02B-GHS-TB_1x02-1MP_P1.25mm_Horizontal,FIT,FIT,FIT,FIT,1=/Buttons and LEDs/BUTTON_CABLE 2=GND MP=- MP=-
+R27,3.3k 1%,B,17.2,55.55,-90,sailing_device_reference:R_0603_1608Metric,DNP,DNP,FIT,FIT,1=Net-(U7-PROG) 2=GND
+R64,10k,B,49.75,43.25,-90,sailing_device_reference:R_0603_1608Metric,FIT,FIT,FIT,FIT,1=+3V3 2=SD_DAT2
+C76,100nF,B,49,21.25,180,sailing_device_reference:C_0603_1608Metric,FIT,FIT,FIT,FIT,1=+1V8_GNSS 2=GND
+C24,10uF 16V,B,11.6,50.5,180,sailing_device_reference:C_0805_2012Metric,DNP,DNP,FIT,FIT,1=VBAT 2=GND
+R57,10k,B,74,33,180,sailing_device_reference:R_0603_1608Metric,FIT,FIT,FIT,FIT,1=UI_SPARE_P15 2=GND
+Q6,AO3401A,B,23.55,58.8,0,sailing_device_reference:AOS_AO3401A_SOT-23_ManufacturerLand,DNP,DNP,FIT,FIT,1=VEXT_CHG 2=SYS_RAW 3=VBAT
+R15,330k 0.1%,B,14,15.15,0,sailing_device_reference:R_0603_1608Metric,DNP,DNP,FIT,FIT,1=VBAT 2=/Power monitor/BAT_DIV
+C41,100nF,B,35.75,26.25,0,sailing_device_reference:C_0603_1608Metric,FIT,FIT,FIT,FIT,1=+1V8_GNSS 2=GND
+R11,10k,B,79.35,55.85,180,sailing_device_reference:R_0603_1608Metric,FIT,FIT,FIT,FIT,1=BUZZ_EN1 2=GND
+R48,4.7k,B,74,26,0,sailing_device_reference:R_0603_1608Metric,FIT,FIT,FIT,FIT,1=+3V3 2=UI_SDA
+R95,100k,B,57.25,14.5,-90,sailing_device_reference:R_0603_1608Metric,FIT,FIT,FIT,FIT,1=Net-(U22-ON) 2=GND
+C64,1uF,B,71.75,64.75,180,sailing_device_reference:C_0603_1608Metric,FIT,FIT,FIT,FIT,1=+3V3 2=GND
+R49,4.7k,B,74,27.75,0,sailing_device_reference:R_0603_1608Metric,FIT,FIT,FIT,FIT,1=+3V3 2=UI_SCL
+R75,33R,B,30.675,22.95,-90,sailing_device_reference:R_0603_1608Metric,DNP,DNP,DNP,DNP,1=HOST_PPS_3V3 2=PPS_MON
+C23,10uF 16V X7R,B,16.15,49.45,180,sailing_device_reference:C_0805_2012Metric,FIT,FIT,FIT,FIT,1=VEXT_CHG 2=GND
+U21,USBLC6-2SC6,B,41.5,47.5,0,sailing_device_reference:ST_SOT23-6L_USBLC6_ManufacturerLand,FIT,FIT,FIT,FIT,1=USB_DN 2=GND 3=USB_DP 4=USB_DP 5=VBUS_5V 6=USB_DN
+R39,5.1k,B,44.75,22.25,180,sailing_device_reference:R_0603_1608Metric,FIT,FIT,FIT,FIT,1=+3V3 2=HOST_TX_3V3
+R72,0R,B,12.15,20.5,-90,sailing_device_reference:R_0603_1608Metric,FIT,FIT,DNP,DNP,1=ADC_CAN_RX 2=CAN_RX
+J13,Qwiic 3V3,B,74,74,180,sailing_device_reference:JST_SH_SM04B-SRSS-TB_1x04-1MP_P1.00mm_Horizontal,FIT,FIT,FIT,FIT,1=GND 2=+3V3 3=UI_SDA 4=UI_SCL MP=- MP=-
+J9,DM3D-SF,B,58,45.5,180,sailing_device_reference:microSD_HC_Hirose_DM3D-SF,FIT,FIT,FIT,FIT,1=SD_DAT2 2=SD_CS_N 3=SD_MOSI 4=+3V3 5=SD_SCK 6=GND 7=SD_MISO 8=SD_DAT1 9=unconnected-(J9-CD_A-Pad9) 10=unconnected-(J9-CD_B-Pad10) SH=GND SH=GND SH=GND SH=GND
+R13,10k,B,78,68,0,sailing_device_reference:R_0603_1608Metric,FIT,FIT,FIT,FIT,1=+3V3 2=PANEL_BUTTON_N
+R68,10k,B,66.75,46.25,180,sailing_device_reference:R_0603_1608Metric,FIT,FIT,FIT,FIT,1=+3V3 2=SD_DAT1
+R121,100R,B,16.5,20.25,0,sailing_device_reference:R_0603_1608Metric,FIT,FIT,FIT,FIT,1=LED_GPIO42 2=LED_DATA
+R21,1k,B,14,17.9,180,sailing_device_reference:R_0603_1608Metric,DNP,DNP,FIT,FIT,1=/Power monitor/VBAT_BUF 2=ADC_CAN_RX
+C12,2.2uF 25V,B,82.75,55.85,180,sailing_device_reference:C_0805_2012Metric,FIT,FIT,FIT,FIT,1=+3V3 2=GND
+R17,10k,B,97,67.25,180,sailing_device_reference:R_0603_1608Metric,FIT,FIT,FIT,FIT,1=+3V3 2=PANEL_BUTTON2_N
+R74,0R,B,15.75,25,-90,sailing_device_reference:R_0603_1608Metric,DNP,DNP,DNP,DNP,1=LED_GPIO42 2=DISP_CS
+C50,100nF,B,77,25.25,90,sailing_device_reference:C_0603_1608Metric,FIT,FIT,FIT,FIT,1=+3V3 2=GND
+J5,S2B-PH-SM4-TB,B,17,72.5,180,sailing_device_reference:JST_PH_S2B-PH-SM4-TB_1x02-1MP_P2.00mm_Horizontal,DNP,DNP,FIT,FIT,1=VBAT 2=GND MP=- MP=-
+C66,100nF,B,75,64.75,0,sailing_device_reference:C_0603_1608Metric,FIT,FIT,FIT,FIT,1=+3V3 2=GND
+R122,1k,B,15.6,22.5,0,sailing_device_reference:R_0603_1608Metric,FIT,FIT,FIT,FIT,1=/MCU_BOOT_N 2=/SVC_BOOT_N
+C62,100nF,B,47,44,0,sailing_device_reference:C_0603_1608Metric,DNP,DNP,DNP,DNP,1=DISP_3V3 2=GND
+R40,5.1k,B,34.35,23,90,sailing_device_reference:R_0603_1608Metric,FIT,FIT,FIT,FIT,1=+1V8_GNSS 2=GNSS_TX_1V8
+R60,10k,B,15,61,0,sailing_device_reference:R_0603_1608Metric,DNP,DNP,FIT,FIT,1=CHRG_RAW_N 2=VEXT_CHG
+J4,SM02B-GHS-TB,B,88.75,74,180,sailing_device_reference:JST_GH_SM02B-GHS-TB_1x02-1MP_P1.25mm_Horizontal,FIT,FIT,FIT,FIT,1=/Buttons and LEDs/BUTTON2_CABLE 2=GND MP=- MP=-
+TP9,TP,B,48,28,0,sailing_device_reference:TestPoint_Pad_D1.0mm,-,-,-,-,1=GNSS_PPS_1V8
+D13,MBR140SFT1G,B,10,66,180,sailing_device_reference:MBR140SF_SOD-123FL_ManufacturerLand,FIT,FIT,DNP,DNP,1=SYS_RAW 2=NMEA_ISO_5V
+U7,TP4054 UMW,B,15.5,52.3,0,sailing_device_reference:TP4054_SOT-23-5_Normal,DNP,DNP,FIT,FIT,1=CHRG_RAW_N 2=GND 3=VBAT 4=VEXT_CHG 5=Net-(U7-PROG)
+R10,100k,B,81.15,52.1,180,sailing_device_reference:R_0603_1608Metric,FIT,FIT,FIT,FIT,1=BUZZ_PWM 2=GND
+R14,1k,B,82.5,67.75,180,sailing_device_reference:R_0603_1608Metric,FIT,FIT,FIT,FIT,1=/Buttons and LEDs/BUTTON_CABLE 2=PANEL_BUTTON_N
+C39,100nF,B,52.6,31.35,0,sailing_device_reference:C_0603_1608Metric,FIT,FIT,FIT,FIT,1=+1V8_GNSS 2=GND
+R45,10k,B,88,28,0,sailing_device_reference:R_0603_1608Metric,FIT,FIT,FIT,FIT,1=/Buttons and LEDs/UI_SPARE_P01 2=GND
+U4,USBLC6-2SC6,B,87.5,68.5,-90,sailing_device_reference:ST_SOT23-6L_USBLC6_ManufacturerLand,FIT,FIT,FIT,FIT,1=/Buttons and LEDs/BUTTON_CABLE 2=GND 3=/Buttons and LEDs/BUTTON2_CABLE 4=/Buttons and LEDs/BUTTON2_CABLE 5=+3V3 6=/Buttons and LEDs/BUTTON_CABLE
+R73,0R,B,29,28,0,sailing_device_reference:R_0603_1608Metric,DNP,DNP,DNP,DNP,1=MCU_CAN_TX 2=DISP_MOSI
+D11,BZT52B5V6,B,23,66,0,sailing_device_reference:LBZT52B_SOD-123_ManufacturerLand,FIT,FIT,FIT,FIT,1=VEXT_CHG 2=GND
+R29,4.7k,B,18,61,180,sailing_device_reference:R_0603_1608Metric,FIT,FIT,FIT,FIT,1=VEXT_CHG 2=GND
+D8,MBR140SFT1G,B,33,48,0,sailing_device_reference:MBR140SF_SOD-123FL_ManufacturerLand,FIT,FIT,FIT,FIT,1=VEXT_CHG 2=VBUS_5V
+R44,10k,B,88,26.25,0,sailing_device_reference:R_0603_1608Metric,FIT,FIT,FIT,FIT,1=/Buttons and LEDs/UI_SPARE_P00 2=GND
+U5,MCP6042T-I/SN,B,19.75,16.4,0,sailing_device_reference:Microchip_SOIC-8_SN_ManufacturerLand,DNP,DNP,FIT,FIT,1=/Power monitor/VBAT_BUF 2=/Power monitor/VBAT_BUF 3=/Power monitor/BAT_DIV 4=GND 5=/Power monitor/VBAT_BUF 6=Net-(U5B--) 7=Net-(U5B--) 8=+3V3
+C78,27pF C0G,B,57.5,18.05,0,sailing_device_reference:C_0603_1608Metric,FIT,FIT,FIT,FIT,1=Net-(U22-OUT) 2=GND
+C61,1uF,B,47,42,0,sailing_device_reference:C_0603_1608Metric,DNP,DNP,DNP,DNP,1=DISP_3V3 2=GND
+R106,10k,B,71,31.25,0,sailing_device_reference:R_0603_1608Metric,FIT,FIT,DNP,DNP,1=CHRG_N 2=GND
+C21,1uF,B,25.75,19.65,0,sailing_device_reference:C_0603_1608Metric,DNP,DNP,FIT,FIT,1=+3V3 2=GND
+J1,SERVICE_PADS_6,B,20.75,24,180,sailing_device_reference:ServicePads_2x03_P2.54mm_D1.5mm,-,-,-,-,1=+3V3 2=GND 3=SVC_TX 4=SVC_RX 5=/SVC_BOOT_N 6=/MCU_RESET_N
+C40,100nF,B,52.6,27.9,0,sailing_device_reference:C_0603_1608Metric,FIT,FIT,FIT,FIT,1=+1V8_GNSS 2=GND
+R83,100k 1%,B,74,31.25,180,sailing_device_reference:R_0603_1608Metric,FIT,FIT,FIT,FIT,1=CURRENT_EN 2=GND
+D10,MBR140SFT1G,B,19,47,0,sailing_device_reference:MBR140SF_SOD-123FL_ManufacturerLand,FIT,FIT,FIT,FIT,1=SYS_RAW 2=VEXT_CHG
+U3,PAM8904EGPR,B,85,53,0,sailing_device_reference:Diodes_W-QFN2020-12_Type-US_2x2mm_P0.4mm,FIT,FIT,FIT,FIT,1=BUZZ_EN1 2=BUZZ_EN2 3=BUZZ_PWM 4=/Audio/PAM_CN1 5=GND 6=/Audio/PIEZO_VO2 7=/Audio/PIEZO_VO1 8=/Audio/PAM_CN2 9=/Audio/PAM_CP1 10=/Audio/PAM_VOUT 11=/Audio/PAM_CP2 12=+3V3 13=GND
+C79,18nF,B,57.5,20.55,0,sailing_device_reference:C_0603_1608Metric,FIT,FIT,FIT,FIT,1=Net-(U22-OUT) 2=GND
+R18,1k,B,93.5,67.75,0,sailing_device_reference:R_0603_1608Metric,FIT,FIT,FIT,FIT,1=/Buttons and LEDs/BUTTON2_CABLE 2=PANEL_BUTTON2_N
+C20,100nF,B,25.75,17.65,0,sailing_device_reference:C_0603_1608Metric,DNP,DNP,FIT,FIT,1=+3V3 2=GND
+C42,100nF,B,42,26.25,180,sailing_device_reference:C_0603_1608Metric,FIT,FIT,FIT,FIT,1=+3V3 2=GND
+C38,100nF,B,52.6,33.4,0,sailing_device_reference:C_0603_1608Metric,FIT,FIT,FIT,FIT,1=+1V8_GNSS 2=GND
+R41,100k,B,33.75,19.75,90,sailing_device_reference:R_0603_1608Metric,FIT,FIT,FIT,FIT,1=GNSS_PPS_1V8 2=GND
+R16,100k 0.1%,B,14,11.65,180,sailing_device_reference:R_0603_1608Metric,DNP,DNP,FIT,FIT,1=/Power monitor/BAT_DIV 2=GND

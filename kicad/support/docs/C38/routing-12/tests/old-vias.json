@@ -1,0 +1,155 @@
+{
+    "$schema": "https://schemas.kicad.org/drc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-12-17T10:13:55",
+    "ignored_checks": [],
+    "included_severities": [
+        "error",
+        "warning",
+        "exclusion"
+    ],
+    "kicad_version": "10.0.8",
+    "schematic_parity": [],
+    "source": "sailing_device_main.kicad_pcb",
+    "unconnected_items": [],
+    "violations": [
+        {
+            "description": "Copper connection too narrow (board setup constraints minimum connection width 0.1500 mm; actual 0.0790 mm) (In2.Cu)",
+            "items": [
+                {
+                    "description": "Via [GND] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 130.0,
+                        "y": 106.55
+                    },
+                    "uuid": "be217153-7fda-4e1c-8783-6f62c06bc779"
+                },
+                {
+                    "description": "Zone 'L3 residual SYSTEM GND' [GND] on In2.Cu, priority 0",
+                    "pos": {
+                        "x": 100.5,
+                        "y": 100.5
+                    },
+                    "uuid": "96c18e79-5693-4b05-b79e-7368d8d711e3"
+                }
+            ],
+            "severity": "error",
+            "type": "connection_width"
+        },
+        {
+            "description": "Hole clearance violation (rule 'Assembly via drill to surface pad 0.15 all nets' clearance 0.1500 mm; actual 0.1349 mm)",
+            "items": [
+                {
+                    "description": "Via [GND] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 161.6,
+                        "y": 124.35
+                    },
+                    "uuid": "717e5876-37cd-47b3-a947-6f7a3f204389"
+                },
+                {
+                    "description": "Pad 2 [GND] of C35 on F.Cu",
+                    "pos": {
+                        "x": 162.35,
+                        "y": 124.025
+                    },
+                    "uuid": "0a9892ee-5c5b-49d4-bed8-50f9e0b4b427"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Hole clearance violation (rule 'Assembly via drill to surface pad 0.15 all nets' clearance 0.1500 mm; actual 0.1250 mm)",
+            "items": [
+                {
+                    "description": "Via [GND] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 109.5,
+                        "y": 152.75
+                    },
+                    "uuid": "a0c5ede6-7221-4568-acfd-437afd7c6ab0"
+                },
+                {
+                    "description": "Pad 2 [GND] of R100 on F.Cu",
+                    "pos": {
+                        "x": 110.175,
+                        "y": 152.75
+                    },
+                    "uuid": "dc49a7ae-0544-48de-84fd-be501d9378ad"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Hole clearance violation (rule 'Assembly via drill to surface pad 0.15 all nets' clearance 0.1500 mm; actual 0.0750 mm)",
+            "items": [
+                {
+                    "description": "Via [+3V3] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 119.725,
+                        "y": 166.2
+                    },
+                    "uuid": "ab4a1ff4-a487-59f9-93ad-aba385ab70a9"
+                },
+                {
+                    "description": "Pad 5 [+3V3] of U28 on F.Cu",
+                    "pos": {
+                        "x": 118.95,
+                        "y": 166.2
+                    },
+                    "uuid": "e4fda3ae-7941-590d-8dce-f603f5f2d964"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Track endpoint not centered on via",
+            "items": [
+                {
+                    "description": "Track [+3V3] on F.Cu, length 0.9750 mm",
+                    "pos": {
+                        "x": 118.95,
+                        "y": 166.2
+                    },
+                    "uuid": "41cdb737-c464-5e04-8533-d5773b6f5716"
+                },
+                {
+                    "description": "Via [+3V3] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 119.725,
+                        "y": 166.2
+                    },
+                    "uuid": "ab4a1ff4-a487-59f9-93ad-aba385ab70a9"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_not_centered_on_via"
+        },
+        {
+            "description": "Track endpoint not centered on via",
+            "items": [
+                {
+                    "description": "Track [+3V3] on F.Cu, length 0.8839 mm",
+                    "pos": {
+                        "x": 119.925,
+                        "y": 166.2
+                    },
+                    "uuid": "cfcd4dce-dfdb-52ed-ad06-829d1b895045"
+                },
+                {
+                    "description": "Via [+3V3] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 119.725,
+                        "y": 166.2
+                    },
+                    "uuid": "ab4a1ff4-a487-59f9-93ad-aba385ab70a9"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_not_centered_on_via"
+        }
+    ]
+}

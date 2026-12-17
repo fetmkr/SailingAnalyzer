@@ -1,0 +1,12 @@
+﻿기판,시트,검사,x mm,y mm,접점 배선 수,라벨 또는 전원 심볼,추가 대조한 핀
+main,sailing_device_main.kicad_sch,four_way_junction,57.15,154.94,4,GND,
+main,sailing_device_main.kicad_sch,single_global_label,163.83,54.61,,SD_DAT2,J9.1 R64.2
+main,sailing_device_main.kicad_sch,single_global_label,219.71,72.39,,SD_DAT1,J9.8 R68.2
+main,main_battery.kicad_sch,four_way_junction,119.38,40.64,3,PWR_FLAG VEXT_CHG,
+main,main_battery.kicad_sch,four_way_junction,228.6,106.68,4,VBAT,
+main,main_battery.kicad_sch,four_way_junction,260.35,40.64,3,PWR_FLAG SYS_RAW,
+main,main_gnss.kicad_sch,four_way_junction,81.28,62.23,4,GNSS_RF_SELECTED,
+main,main_gnss.kicad_sch,four_way_junction,154.94,44.45,4,+1V8_GNSS,
+main,main_power_adc.kicad_sch,four_way_junction,35.56,90.17,4,/3V3 and watchdog/DCDC_EN,C81.1 R100.1 R33.2 U8.14
+main,main_battery.kicad_sch,single_global_label,58.42,119.38,,SOLAR_5V,D19.1 D9.2 J6.1
+nmea,sailing_device_nmea.kicad_sch,four_way_junction,224.79,99.06,3,+3V3 PWR_FLAG,

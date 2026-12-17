@@ -1,0 +1,26 @@
+11 Gerbers and 2 drill files match verified trial apart from timestamps
+Board outline, top silk, top solder mask and top paste unchanged
+GND via to plane confirmed (19.6, 28.075) 1 distance to SCK 1.2552 mm
++3V3 via to plane confirmed (19.6, 27.25) 2 distance to SCK 0.9014 mm
+U5.8 C20.1 1.825 mm
+U5.8 C21.1 11.0893 mm
+RF/USB reference check
+SD_SCK F 3 matched
+SD_SCK B 13 matched
+SD_MISO F 2 matched
+SD_MISO B 12 matched
+SD_MOSI F 2 matched
+SD_MOSI B 17 matched
+SD_CS_N F 2 matched
+SD_CS_N B 15 matched
+USB_DP F 14 matched
+USB_DP B 2 matched
+USB_DN F 13 matched
+USB_DN B 3 matched
+MCU_DP F 3 matched
+MCU_DP B 0 matched
+MCU_DN F 3 matched
+MCU_DN B 0 matched
+PDF pages with changes compared to incoming source [7]
+Main PDF 13 pages validated against re-export
+Bottom silk moved with the three footprints and no others

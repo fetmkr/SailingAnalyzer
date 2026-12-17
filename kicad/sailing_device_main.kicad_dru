@@ -1,4 +1,56 @@
 (version 1)
+
+# HSDGT, order/information.html sections 1, 5. 4-layer, <=1 oz base copper.
+# Keep this block BEFORE board-specific rules (KiCad uses last match).
+(rule "HSDGT plated component annulus 0.20"
+ (condition "A.Type == 'Pad' && A.Pad_Type == 'Through-hole'")
+ (constraint annular_width (min 0.20mm)))
+(rule "HSDGT round drill range, project minimum 0.30"
+ (condition "A.Type == 'Via' || (A.Type == 'Pad' && A.Hole_Size_X == A.Hole_Size_Y)")
+ (constraint hole_size (min 0.30mm) (max 6mm)))
+(rule "HSDGT standard slot width 0.70"
+ (condition "A.Type == 'Pad' && A.Hole_Size_X != A.Hole_Size_Y")
+ (constraint hole_size (min 0.70mm)))
+(rule "HSDGT slot length at least twice tool plus 0.20"
+ (condition "A.Type == 'Pad' && A.Hole_Size_X != A.Hole_Size_Y")
+ (constraint assertion "A.Hole_Size_X >= 2 * A.Hole_Size_Y + 0.20mm || A.Hole_Size_Y >= 2 * A.Hole_Size_X + 0.20mm"))
+# Extra project limits. Hole edge to copper, not to a CAM-expanded mask.
+(rule "Assembly via drill to surface pad 0.15 all nets"
+ (condition "A.Type == 'Via' && B.Type == 'Pad' && (B.Pad_Type == 'SMD' || B.Pad_Type == 'Connector')")
+ (constraint physical_hole_clearance (min 0.15mm)))
+(rule "Standard mechanical through vias only"
+ (constraint disallow blind_via buried_via micro_via))
+(rule "Assembly via to pads with mask expansion over 0.05"
+ (condition "A.Type == 'Via' && B.Type == 'Pad' && (B.Pad_Type == 'SMD' || B.Pad_Type == 'Connector') && B.Soldermask_Margin_Override > 0.05mm")
+ (constraint physical_hole_clearance (min 0.20mm)))
+
+# Green / red / yellow / blue mask, no immersion tin. Proxy for the 0.10 dam.
+# KiCad checks pad copper. Add both positive margins, rounded UP to 0.05/0.10.
+# Board margin = 0. Check actual apertures too (including graphic openings).
+(rule "HSDGT dam pad gap 0.10"
+ (condition "A.Type == 'Pad' && B.Type == 'Pad' && ((A.existsOnLayer('F.Mask') && B.existsOnLayer('F.Mask')) || (A.existsOnLayer('B.Mask') && B.existsOnLayer('B.Mask')))")
+ (constraint physical_clearance (min 0.10mm)))
+(rule "HSDGT dam pad gap 0.15"
+ (condition "A.Type == 'Pad' && B.Type == 'Pad' && ((A.existsOnLayer('F.Mask') && B.existsOnLayer('F.Mask')) || (A.existsOnLayer('B.Mask') && B.existsOnLayer('B.Mask'))) && (A.Soldermask_Margin_Override > 0mm || B.Soldermask_Margin_Override > 0mm)")
+ (constraint physical_clearance (min 0.15mm)))
+(rule "HSDGT dam pad gap 0.20"
+ (condition "A.Type == 'Pad' && B.Type == 'Pad' && ((A.existsOnLayer('F.Mask') && B.existsOnLayer('F.Mask')) || (A.existsOnLayer('B.Mask') && B.existsOnLayer('B.Mask'))) && ((A.Soldermask_Margin_Override > 0mm && B.Soldermask_Margin_Override > 0mm) || A.Soldermask_Margin_Override > 0.05mm || B.Soldermask_Margin_Override > 0.05mm)")
+ (constraint physical_clearance (min 0.20mm)))
+(rule "HSDGT dam pad gap 0.25"
+ (condition "A.Type == 'Pad' && B.Type == 'Pad' && ((A.existsOnLayer('F.Mask') && B.existsOnLayer('F.Mask')) || (A.existsOnLayer('B.Mask') && B.existsOnLayer('B.Mask'))) && A.Soldermask_Margin_Override > 0mm && B.Soldermask_Margin_Override > 0mm && (A.Soldermask_Margin_Override > 0.05mm || B.Soldermask_Margin_Override > 0.05mm)")
+ (constraint physical_clearance (min 0.25mm)))
+(rule "HSDGT dam pad gap 0.30"
+ (condition "A.Type == 'Pad' && B.Type == 'Pad' && ((A.existsOnLayer('F.Mask') && B.existsOnLayer('F.Mask')) || (A.existsOnLayer('B.Mask') && B.existsOnLayer('B.Mask'))) && A.Soldermask_Margin_Override > 0.05mm && B.Soldermask_Margin_Override > 0.05mm")
+ (constraint physical_clearance (min 0.30mm)))
+(rule "Review mask margin outside project range"
+ (condition "A.Type == 'Pad' && A.Soldermask_Margin_Override != null")
+ (constraint assertion "A.Soldermask_Margin_Override <= 0.10mm"))
+# GCT represents four shared terminals twice in the symbol and footprint.
+# Allow only coincident J2 SMD lands on the SAME net. Electrical clearance remains active.
+(rule "GCT J2 coincident shared terminals"
+ (condition "A.Type == 'Pad' && B.Type == 'Pad' && A.memberOfFootprint('J2') && B.memberOfFootprint('J2') && A.Pad_Type == 'SMD' && B.Pad_Type == 'SMD' && A.NetName == B.NetName && A.Position_X == B.Position_X && A.Position_Y == B.Position_Y")
+ (constraint physical_clearance (min 0mm)))
+
 # C14: manufacturer lands, unchanged copper geometry. Default remains 0.20mm.
 # PAM8904EGPR DS41667 Rev4-2 p9: 0.4mm pitch, 0.25mm pad width.
 (rule "PAM8904E internal pads 0.15mm"
@@ -9,12 +61,85 @@
   (condition "A.Type == 'Pad' && B.Type == 'Pad' && A.memberOfFootprint('U8') && B.memberOfFootprint('U8')")
   (constraint clearance (min 0.15mm)))
 
-(rule "USB4105 manufacturer internal land to peg hole"
- (condition "A.Type == 'Pad' && B.Type == 'Pad' && A.memberOfFootprint('J2') && B.memberOfFootprint('J2')")
- (constraint hole_clearance (min 0.19mm)))
+# NPTH to its own front-side pads only. Keep the inner layers at 0.30 mm.
+(rule "USB4105 front peg clearance review"
+ (layer F.Cu)
+ (condition "A.Type == 'Pad' && B.Type == 'Pad' && A.Pad_Type == 'NPTH, mechanical' && B.Pad_Type == 'SMD' && A.memberOfFootprint('J2') && B.memberOfFootprint('J2')")
+ (constraint hole_clearance (min 0.20mm)))
 
 # C33: 0.40 pitch minus 0.125 half pad and 0.10 half trace = 0.175 mm.
 # Only U3 pad-to-track fanout. Other tracks and vias retain 0.20 mm.
 (rule "PAM8904E adjacent pad to escape track 0.175mm"
  (condition "A.Type == 'Pad' && A.memberOfFootprint('U3') && B.Type == 'Track'")
  (constraint clearance (min 0.175mm)))
+
+# C38 routing 08. Layout targets for this board, not IPC or IEC thresholds.
+# The length budget includes KiCad's via contribution per project settings.
+(rule "GNSS input to host RX guard"
+ (severity error)
+ (condition "A.NetName == '/GNSS receiver/RF_IN' && B.NetName == 'HOST_RX_3V3'")
+ (constraint clearance (min 0.5mm)))
+(rule "Keep unrelated control and clock routes out of U10"
+ (severity warning)
+ (condition "A.intersectsCourtyard('U10') && (A.NetName == 'UI_SDA' || A.NetName == 'BNO_SDA' || A.NetName == 'BNO_INT_N' || A.NetName == 'BUZZ_PWM' || A.NetName == 'CHRG_RAW_N' || A.NetName == 'SD_SCK' || A.NetName == 'LED_DATA' || A.NetName == 'CHG_IN_N' || A.NetName == 'PANEL_BUTTON_N')")
+ (constraint disallow track via))
+# SD SPI. Hansem sample L1/L4 outer microstrip, nominal 50 ohms.
+(rule "C38 SD SCK width 0.35 mm"
+ (condition "A.NetName == 'SD_SCK'")
+ (constraint track_width (min 0.35mm) (opt 0.35mm) (max 0.35mm)))
+(rule "C38 SD clock routing budget"
+ (condition "A.NetName == 'SD_SCK'")
+ (constraint via_count (max 1))
+ (constraint length (max 70mm)))
+(rule "SD clock away from LoRa wire pad"
+ (severity warning)
+ (condition "A.NetName == 'SD_SCK' && A.intersectsCourtyard('J16')")
+ (constraint disallow track via))
+(rule "RF feed and matching on front"
+ (severity error)
+ (condition "(A.NetClass == 'RF_50R_TBD' || A.NetClass == 'RF_Match_TBD') && A.Layer != 'F.Cu'")
+ (constraint disallow track))
+(rule "RF feed and matching no signal vias"
+ (severity error)
+ (condition "A.NetClass == 'RF_50R_TBD' || A.NetClass == 'RF_Match_TBD'")
+ (constraint disallow via))
+(rule "Keep charge detect away from barometer"
+ (severity warning)
+ (condition "A.NetName == 'CHG_IN_N' && A.intersectsCourtyard('U30')")
+ (constraint disallow track via))
+(rule "BNO086 sensitive area"
+ (severity warning)
+ (condition "A.intersectsCourtyard('U2') && (A.NetName == 'BUZZ_PWM' || A.NetName == 'LED_DATA' || A.NetName == 'SD_SCK' || A.NetName == 'CHRG_RAW_N' || A.NetName == 'PANEL_BUTTON_N')")
+ (constraint disallow track via))
+(rule "TPS63070 switching area front"
+ (severity warning)
+ (layer F.Cu)
+ (condition "A.intersectsCourtyard('U8') && (A.NetName == 'CHRG_RAW_N' || A.NetName == 'CHG_IN_N' || A.NetName == 'BUZZ_PWM' || A.NetName == 'SD_SCK' || A.NetName == 'LED_DATA')")
+ (constraint disallow track via))
+
+# C38. Width checks for the current four-layer layout.
+# Later FTE rule takes priority over the RF matching class.
+# USB width is a geometry guard. Recalculate with the fabricator before release.
+(rule "C38 RF feed and matching 0.30 mm"
+ (condition "A.NetClass == 'RF_50R_TBD' || A.NetClass == 'RF_Match_TBD'")
+ (constraint track_width (min 0.30mm) (max 0.30mm)))
+(rule "C38 AE1 FTE2 and FTE3 0.40 mm"
+ (condition "A.NetName == 'Net-(AE1-FTE2)' || A.NetName == 'Net-(AE1-FTE3)'")
+ (constraint track_width (min 0.40mm) (max 0.40mm)))
+(rule "C38 USB pair tracks 0.30 mm"
+ (condition "A.NetClass == 'USB_90R_TBD'")
+ (constraint track_width (min 0.30mm) (opt 0.30mm) (max 0.30mm)))
+(rule "C38 USB pair gap 0.21 mm"
+ (condition "A.NetName == 'USB_DP' || A.NetName == 'USB_DN'")
+ (constraint diff_pair_gap (min 0.21mm) (opt 0.21mm) (max 0.21mm)))
+
+# R103/104 pad centres are 1.75 mm apart. The 0.30 mm traces converge on the trunk.
+# Match both tracks during pair evaluation so the main route keeps its own gap check.
+(rule "C38 USB at series resistor lands"
+ (condition "A.NetName == 'USB_DP' && B.NetName == 'USB_DN' && (A.intersectsCourtyard('R104') || B.intersectsCourtyard('R103'))")
+ (constraint diff_pair_gap (min 0.21mm) (opt 0.21mm) (max 1.45mm)))
+# C38 J2 escape begins past Y=145.40 mm. Recheck this boundary if J2 or U21 moves.
+# J2 pitch 0.50 mm and U21 pitch 0.95 mm with 0.30 mm tracks.
+(rule "C38 USB connector and ESD breakout"
+ (condition "A.NetName == 'USB_DP' && B.NetName == 'USB_DN' && (A.Start_Y >= 145.40mm || A.End_Y >= 145.40mm || B.Start_Y >= 145.40mm || B.End_Y >= 145.40mm)")
+ (constraint diff_pair_gap (min 0.20mm) (opt 0.21mm) (max 0.65mm)))

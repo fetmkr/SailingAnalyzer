@@ -1,0 +1,995 @@
+{
+    "$schema": "https://schemas.kicad.org/drc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-12-16T21:01:47",
+    "ignored_checks": [
+        {
+            "description": "Footprint has no courtyard defined",
+            "key": "missing_courtyard"
+        },
+        {
+            "description": "Track endpoint not centered on via",
+            "key": "track_not_centered_on_via"
+        },
+        {
+            "description": "Tuning profile track geometries",
+            "key": "tuning_profile_track_geometries"
+        },
+        {
+            "description": "Footprint doesn't match symbol's footprint filters",
+            "key": "footprint_filters_mismatch"
+        },
+        {
+            "description": "Footprint component type doesn't match footprint pads",
+            "key": "footprint_type_mismatch"
+        }
+    ],
+    "included_severities": [
+        "error",
+        "warning",
+        "exclusion"
+    ],
+    "kicad_version": "10.0.8",
+    "schematic_parity": [],
+    "source": "sailing_device_main.kicad_pcb",
+    "unconnected_items": [],
+    "violations": [
+        {
+            "description": "Clearance violation (rule 'GNSS input to host RX guard' clearance 0.5000 mm; actual 0.2500 mm)",
+            "items": [
+                {
+                    "description": "Via [HOST_RX_3V3] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 144.25,
+                        "y": 123.85
+                    },
+                    "uuid": "74d33f99-73ce-4f93-b610-a1b0a38e0c12"
+                },
+                {
+                    "description": "Track [/GNSS receiver/RF_IN] on F.Cu, length 3.8000 mm",
+                    "pos": {
+                        "x": 143.6,
+                        "y": 122.3
+                    },
+                    "uuid": "a0dc82dc-14c6-4acc-a85c-4134cc2b14ef"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation (rule 'GNSS input to host RX guard' clearance 0.5000 mm; actual 0.3250 mm)",
+            "items": [
+                {
+                    "description": "Track [HOST_RX_3V3] on F.Cu, length 0.2121 mm",
+                    "pos": {
+                        "x": 144.1,
+                        "y": 124.0
+                    },
+                    "uuid": "944de0d7-f5d8-4446-bd88-3a16d71be8c1"
+                },
+                {
+                    "description": "Track [/GNSS receiver/RF_IN] on F.Cu, length 3.8000 mm",
+                    "pos": {
+                        "x": 143.6,
+                        "y": 122.3
+                    },
+                    "uuid": "a0dc82dc-14c6-4acc-a85c-4134cc2b14ef"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation (rule 'GNSS input to host RX guard' clearance 0.5000 mm; actual 0.2255 mm)",
+            "items": [
+                {
+                    "description": "Track [HOST_RX_3V3] on F.Cu, length 0.2121 mm",
+                    "pos": {
+                        "x": 143.95,
+                        "y": 126.9
+                    },
+                    "uuid": "a290a1f1-c8a2-40c7-9120-a94b1ea36b52"
+                },
+                {
+                    "description": "Pad 8 [/GNSS receiver/RF_IN] of U10 on F.Cu",
+                    "pos": {
+                        "x": 143.6,
+                        "y": 126.1
+                    },
+                    "uuid": "c50b0b27-2fb8-4b2c-a91b-92c166aed994"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation (rule 'GNSS input to host RX guard' clearance 0.5000 mm; actual 0.3250 mm)",
+            "items": [
+                {
+                    "description": "Track [HOST_RX_3V3] on F.Cu, length 2.7500 mm",
+                    "pos": {
+                        "x": 144.1,
+                        "y": 126.75
+                    },
+                    "uuid": "6aec5ab2-c934-4cc9-a306-326a1d9b58bb"
+                },
+                {
+                    "description": "Track [/GNSS receiver/RF_IN] on F.Cu, length 3.8000 mm",
+                    "pos": {
+                        "x": 143.6,
+                        "y": 122.3
+                    },
+                    "uuid": "a0dc82dc-14c6-4acc-a85c-4134cc2b14ef"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation (rule 'GNSS input to host RX guard' clearance 0.5000 mm; actual 0.2250 mm)",
+            "items": [
+                {
+                    "description": "Track [HOST_RX_3V3] on F.Cu, length 0.8000 mm",
+                    "pos": {
+                        "x": 143.15,
+                        "y": 126.9
+                    },
+                    "uuid": "045cf97b-b4d9-4ec4-bc6a-f380bf2b177c"
+                },
+                {
+                    "description": "Pad 8 [/GNSS receiver/RF_IN] of U10 on F.Cu",
+                    "pos": {
+                        "x": 143.6,
+                        "y": 126.1
+                    },
+                    "uuid": "c50b0b27-2fb8-4b2c-a91b-92c166aed994"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation (rule 'GNSS input to host RX guard' clearance 0.5000 mm; actual 0.2000 mm)",
+            "items": [
+                {
+                    "description": "Track [HOST_RX_3V3] on F.Cu, length 2.7500 mm",
+                    "pos": {
+                        "x": 144.1,
+                        "y": 126.75
+                    },
+                    "uuid": "6aec5ab2-c934-4cc9-a306-326a1d9b58bb"
+                },
+                {
+                    "description": "Pad 8 [/GNSS receiver/RF_IN] of U10 on F.Cu",
+                    "pos": {
+                        "x": 143.6,
+                        "y": 126.1
+                    },
+                    "uuid": "c50b0b27-2fb8-4b2c-a91b-92c166aed994"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation (rule 'GNSS input to host RX guard' clearance 0.5000 mm; actual 0.3066 mm)",
+            "items": [
+                {
+                    "description": "Track [HOST_RX_3V3] on F.Cu, length 1.2000 mm",
+                    "pos": {
+                        "x": 141.85,
+                        "y": 126.8
+                    },
+                    "uuid": "69dd8515-b05a-4a2d-ae82-9bdf556f74d4"
+                },
+                {
+                    "description": "Pad 8 [/GNSS receiver/RF_IN] of U10 on F.Cu",
+                    "pos": {
+                        "x": 143.6,
+                        "y": 126.1
+                    },
+                    "uuid": "c50b0b27-2fb8-4b2c-a91b-92c166aed994"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation (rule 'GNSS input to host RX guard' clearance 0.5000 mm; actual 0.2962 mm)",
+            "items": [
+                {
+                    "description": "Track [HOST_RX_3V3] on F.Cu, length 0.1414 mm",
+                    "pos": {
+                        "x": 143.05,
+                        "y": 126.8
+                    },
+                    "uuid": "097a3537-ced2-4402-9d46-cea060ca202c"
+                },
+                {
+                    "description": "Pad 8 [/GNSS receiver/RF_IN] of U10 on F.Cu",
+                    "pos": {
+                        "x": 143.6,
+                        "y": 126.1
+                    },
+                    "uuid": "c50b0b27-2fb8-4b2c-a91b-92c166aed994"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Items not allowed (rule 'Keep unrelated control and clock routes out of U10')",
+            "items": [
+                {
+                    "description": "Track [BNO_INT_N] on B.Cu, length 2.7000 mm",
+                    "pos": {
+                        "x": 152.25,
+                        "y": 129.05
+                    },
+                    "uuid": "4b0bf745-774e-4337-aaff-a14581ce07bd"
+                }
+            ],
+            "severity": "warning",
+            "type": "items_not_allowed"
+        },
+        {
+            "description": "Items not allowed (rule 'Keep unrelated control and clock routes out of U10')",
+            "items": [
+                {
+                    "description": "Track [BNO_INT_N] on B.Cu, length 15.5000 mm",
+                    "pos": {
+                        "x": 149.7,
+                        "y": 132.0
+                    },
+                    "uuid": "6d3681c8-adf9-4cfa-a0f9-54b38ca2cb8e"
+                }
+            ],
+            "severity": "warning",
+            "type": "items_not_allowed"
+        },
+        {
+            "description": "Items not allowed (rule 'Keep unrelated control and clock routes out of U10')",
+            "items": [
+                {
+                    "description": "Track [BNO_INT_N] on B.Cu, length 0.5000 mm",
+                    "pos": {
+                        "x": 151.1,
+                        "y": 132.9
+                    },
+                    "uuid": "97f9fd23-ab2d-428b-a623-1e0520cf29eb"
+                }
+            ],
+            "severity": "warning",
+            "type": "items_not_allowed"
+        },
+        {
+            "description": "Items not allowed (rule 'Keep unrelated control and clock routes out of U10')",
+            "items": [
+                {
+                    "description": "Track [BNO_INT_N] on B.Cu, length 15.8392 mm",
+                    "pos": {
+                        "x": 163.45,
+                        "y": 117.85
+                    },
+                    "uuid": "9a42b7fd-ddfe-4057-aab3-6892efd20c4e"
+                }
+            ],
+            "severity": "warning",
+            "type": "items_not_allowed"
+        },
+        {
+            "description": "Items not allowed (rule 'Keep unrelated control and clock routes out of U10')",
+            "items": [
+                {
+                    "description": "Track [BNO_INT_N] on B.Cu, length 1.2728 mm",
+                    "pos": {
+                        "x": 150.6,
+                        "y": 132.9
+                    },
+                    "uuid": "a8af0fbe-275c-4c6c-891e-7c01bd611324"
+                }
+            ],
+            "severity": "warning",
+            "type": "items_not_allowed"
+        },
+        {
+            "description": "Items not allowed (rule 'Keep unrelated control and clock routes out of U10')",
+            "items": [
+                {
+                    "description": "Track [BNO_INT_N] on B.Cu, length 1.6263 mm",
+                    "pos": {
+                        "x": 152.25,
+                        "y": 131.75
+                    },
+                    "uuid": "e4039544-4d9f-4831-a194-bd73ec75fb76"
+                }
+            ],
+            "severity": "warning",
+            "type": "items_not_allowed"
+        },
+        {
+            "description": "Items not allowed (rule 'Keep unrelated control and clock routes out of U10')",
+            "items": [
+                {
+                    "description": "Track [BNO_SDA] on B.Cu, length 1.1000 mm",
+                    "pos": {
+                        "x": 152.75,
+                        "y": 124.9
+                    },
+                    "uuid": "1accb338-8680-46b7-ad1c-c4783fab33dc"
+                }
+            ],
+            "severity": "warning",
+            "type": "items_not_allowed"
+        },
+        {
+            "description": "Items not allowed (rule 'Keep unrelated control and clock routes out of U10')",
+            "items": [
+                {
+                    "description": "Track [BNO_SDA] on B.Cu, length 0.7071 mm",
+                    "pos": {
+                        "x": 151.0,
+                        "y": 126.6
+                    },
+                    "uuid": "2ffedfe7-b1c3-417f-af61-81bea6645445"
+                }
+            ],
+            "severity": "warning",
+            "type": "items_not_allowed"
+        },
+        {
+            "description": "Items not allowed (rule 'Keep unrelated control and clock routes out of U10')",
+            "items": [
+                {
+                    "description": "Track [BNO_SDA] on B.Cu, length 0.4950 mm",
+                    "pos": {
+                        "x": 151.5,
+                        "y": 131.15
+                    },
+                    "uuid": "58c42a33-6ae0-46f1-b6c2-ae6634fc2097"
+                }
+            ],
+            "severity": "warning",
+            "type": "items_not_allowed"
+        },
+        {
+            "description": "Items not allowed (rule 'Keep unrelated control and clock routes out of U10')",
+            "items": [
+                {
+                    "description": "Track [BNO_SDA] on B.Cu, length 20.4000 mm",
+                    "pos": {
+                        "x": 151.15,
+                        "y": 131.5
+                    },
+                    "uuid": "8177cc51-d77a-43c7-886c-75bd5a0ab9bc"
+                }
+            ],
+            "severity": "warning",
+            "type": "items_not_allowed"
+        },
+        {
+            "description": "Items not allowed (rule 'Keep unrelated control and clock routes out of U10')",
+            "items": [
+                {
+                    "description": "Track [BNO_SDA] on B.Cu, length 0.3536 mm",
+                    "pos": {
+                        "x": 150.7,
+                        "y": 126.35
+                    },
+                    "uuid": "8bd25c9e-c257-4fbc-a0a7-2df97eb8852c"
+                }
+            ],
+            "severity": "warning",
+            "type": "items_not_allowed"
+        },
+        {
+            "description": "Items not allowed (rule 'Keep unrelated control and clock routes out of U10')",
+            "items": [
+                {
+                    "description": "Track [BNO_SDA] on B.Cu, length 0.0500 mm",
+                    "pos": {
+                        "x": 150.95,
+                        "y": 126.6
+                    },
+                    "uuid": "c7647c24-88c5-4dc8-b4df-4cbab49f3b1e"
+                }
+            ],
+            "severity": "warning",
+            "type": "items_not_allowed"
+        },
+        {
+            "description": "Items not allowed (rule 'Keep unrelated control and clock routes out of U10')",
+            "items": [
+                {
+                    "description": "Track [BNO_SDA] on B.Cu, length 4.0500 mm",
+                    "pos": {
+                        "x": 151.5,
+                        "y": 127.1
+                    },
+                    "uuid": "d5c74bb0-1f33-4713-bd57-00e4487d0b69"
+                }
+            ],
+            "severity": "warning",
+            "type": "items_not_allowed"
+        },
+        {
+            "description": "Items not allowed (rule 'Keep unrelated control and clock routes out of U10')",
+            "items": [
+                {
+                    "description": "Track [BNO_SDA] on B.Cu, length 1.3435 mm",
+                    "pos": {
+                        "x": 151.65,
+                        "y": 124.9
+                    },
+                    "uuid": "e00c2480-1df2-4af3-8589-3e47335231d8"
+                }
+            ],
+            "severity": "warning",
+            "type": "items_not_allowed"
+        },
+        {
+            "description": "Items not allowed (rule 'Keep unrelated control and clock routes out of U10')",
+            "items": [
+                {
+                    "description": "Track [BNO_SDA] on B.Cu, length 4.5962 mm",
+                    "pos": {
+                        "x": 156.0,
+                        "y": 121.65
+                    },
+                    "uuid": "e9fa5fa3-6f21-4a98-9626-a615b90bf8d0"
+                }
+            ],
+            "severity": "warning",
+            "type": "items_not_allowed"
+        },
+        {
+            "description": "Items not allowed (rule 'Keep unrelated control and clock routes out of U10')",
+            "items": [
+                {
+                    "description": "Track [BNO_SDA] on B.Cu, length 0.5000 mm",
+                    "pos": {
+                        "x": 150.7,
+                        "y": 125.85
+                    },
+                    "uuid": "fbaa01bf-ea24-45cc-83b9-dcceea87b2a1"
+                }
+            ],
+            "severity": "warning",
+            "type": "items_not_allowed"
+        },
+        {
+            "description": "Items not allowed (rule 'Keep unrelated control and clock routes out of U10')",
+            "items": [
+                {
+                    "description": "Track [UI_SDA] on F.Cu, length 1.2728 mm",
+                    "pos": {
+                        "x": 144.45,
+                        "y": 128.9
+                    },
+                    "uuid": "6834155a-f917-400e-8bb0-036940059a0f"
+                }
+            ],
+            "severity": "warning",
+            "type": "items_not_allowed"
+        },
+        {
+            "description": "Items not allowed (rule 'Keep unrelated control and clock routes out of U10')",
+            "items": [
+                {
+                    "description": "Track [UI_SDA] on F.Cu, length 1.8000 mm",
+                    "pos": {
+                        "x": 143.55,
+                        "y": 129.8
+                    },
+                    "uuid": "6ff5777a-0a08-4685-b3d7-639731ab75ef"
+                }
+            ],
+            "severity": "warning",
+            "type": "items_not_allowed"
+        },
+        {
+            "description": "Items not allowed (rule 'Keep unrelated control and clock routes out of U10')",
+            "items": [
+                {
+                    "description": "Track [UI_SDA] on F.Cu, length 0.1414 mm",
+                    "pos": {
+                        "x": 151.15,
+                        "y": 128.8
+                    },
+                    "uuid": "7c9f7be2-b80e-41de-9a58-a884548af22d"
+                }
+            ],
+            "severity": "warning",
+            "type": "items_not_allowed"
+        },
+        {
+            "description": "Items not allowed (rule 'Keep unrelated control and clock routes out of U10')",
+            "items": [
+                {
+                    "description": "Track [UI_SDA] on F.Cu, length 4.6000 mm",
+                    "pos": {
+                        "x": 155.75,
+                        "y": 128.8
+                    },
+                    "uuid": "b1d8e113-f2f8-4be4-95a8-ff0c843229b9"
+                }
+            ],
+            "severity": "warning",
+            "type": "items_not_allowed"
+        },
+        {
+            "description": "Items not allowed (rule 'Keep unrelated control and clock routes out of U10')",
+            "items": [
+                {
+                    "description": "Track [UI_SDA] on F.Cu, length 6.6000 mm",
+                    "pos": {
+                        "x": 151.05,
+                        "y": 128.9
+                    },
+                    "uuid": "b54a3674-f85a-49b7-990f-7da66716e62c"
+                }
+            ],
+            "severity": "warning",
+            "type": "items_not_allowed"
+        },
+        {
+            "description": "Items not allowed (rule 'Keep unrelated control and clock routes out of U10')",
+            "items": [
+                {
+                    "description": "Track [UI_SDA] on F.Cu, length 5.0912 mm",
+                    "pos": {
+                        "x": 141.75,
+                        "y": 129.8
+                    },
+                    "uuid": "c705b024-97e8-4652-83ee-4251169b1bd0"
+                }
+            ],
+            "severity": "warning",
+            "type": "items_not_allowed"
+        },
+        {
+            "description": "Items not allowed (rule 'Keep unrelated control and clock routes out of U10')",
+            "items": [
+                {
+                    "description": "Track [BUZZ_PWM] on B.Cu, length 6.6468 mm",
+                    "pos": {
+                        "x": 147.85,
+                        "y": 137.05
+                    },
+                    "uuid": "0218782c-917f-457f-8fef-cb473194596a"
+                }
+            ],
+            "severity": "warning",
+            "type": "items_not_allowed"
+        },
+        {
+            "description": "Items not allowed (rule 'Keep unrelated control and clock routes out of U10')",
+            "items": [
+                {
+                    "description": "Track [BUZZ_PWM] on B.Cu, length 3.7477 mm",
+                    "pos": {
+                        "x": 156.8,
+                        "y": 134.4
+                    },
+                    "uuid": "58c55975-919e-42c3-9fe5-6f0135ed8246"
+                }
+            ],
+            "severity": "warning",
+            "type": "items_not_allowed"
+        },
+        {
+            "description": "Items not allowed (rule 'Keep unrelated control and clock routes out of U10')",
+            "items": [
+                {
+                    "description": "Track [BUZZ_PWM] on B.Cu, length 7.7000 mm",
+                    "pos": {
+                        "x": 143.15,
+                        "y": 132.35
+                    },
+                    "uuid": "73d664bf-36f4-40f9-83a6-fbd73c47a0c9"
+                }
+            ],
+            "severity": "warning",
+            "type": "items_not_allowed"
+        },
+        {
+            "description": "Items not allowed (rule 'Keep unrelated control and clock routes out of U10')",
+            "items": [
+                {
+                    "description": "Track [BUZZ_PWM] on B.Cu, length 6.3000 mm",
+                    "pos": {
+                        "x": 154.15,
+                        "y": 137.05
+                    },
+                    "uuid": "78b3b1a6-583e-448e-af6b-13b6a03b2f78"
+                }
+            ],
+            "severity": "warning",
+            "type": "items_not_allowed"
+        },
+        {
+            "description": "Items not allowed (rule 'SD clock away from LoRa wire pad')",
+            "items": [
+                {
+                    "description": "Track [SD_SCK] on B.Cu, length 8.1000 mm",
+                    "pos": {
+                        "x": 110.65,
+                        "y": 136.45
+                    },
+                    "uuid": "aadc88d6-43be-4a4c-a2e1-eb3704580264"
+                }
+            ],
+            "severity": "warning",
+            "type": "items_not_allowed"
+        },
+        {
+            "description": "Items not allowed (rule 'Keep unrelated control and clock routes out of U10')",
+            "items": [
+                {
+                    "description": "Track [PANEL_BUTTON_N] on F.Cu, length 6.6468 mm",
+                    "pos": {
+                        "x": 149.7,
+                        "y": 129.8
+                    },
+                    "uuid": "2aab48f2-881b-46f2-9cc4-624f0d517fbe"
+                }
+            ],
+            "severity": "warning",
+            "type": "items_not_allowed"
+        },
+        {
+            "description": "Items not allowed (rule 'Keep unrelated control and clock routes out of U10')",
+            "items": [
+                {
+                    "description": "Track [PANEL_BUTTON_N] on F.Cu, length 1.1000 mm",
+                    "pos": {
+                        "x": 145.0,
+                        "y": 134.5
+                    },
+                    "uuid": "8a2cc66e-88ac-4027-9476-9b9f9d5d438f"
+                }
+            ],
+            "severity": "warning",
+            "type": "items_not_allowed"
+        },
+        {
+            "description": "Items not allowed (rule 'Keep unrelated control and clock routes out of U10')",
+            "items": [
+                {
+                    "description": "Track [PANEL_BUTTON_N] on F.Cu, length 10.4000 mm",
+                    "pos": {
+                        "x": 160.1,
+                        "y": 129.8
+                    },
+                    "uuid": "e22e1d6d-b764-43d9-9071-e97e1810ee2f"
+                }
+            ],
+            "severity": "warning",
+            "type": "items_not_allowed"
+        },
+        {
+            "description": "Items not allowed (rule 'Keep unrelated control and clock routes out of U10')",
+            "items": [
+                {
+                    "description": "Via [PANEL_BUTTON_N] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 143.9,
+                        "y": 134.5
+                    },
+                    "uuid": "68a660e1-9b83-485e-9915-a89371f4f873"
+                }
+            ],
+            "severity": "warning",
+            "type": "items_not_allowed"
+        },
+        {
+            "description": "Items not allowed (rule 'Keep unrelated control and clock routes out of U10')",
+            "items": [
+                {
+                    "description": "Track [PANEL_BUTTON_N] on B.Cu, length 8.7000 mm",
+                    "pos": {
+                        "x": 140.15,
+                        "y": 137.05
+                    },
+                    "uuid": "40303333-8ba9-466a-9253-d0da9d4ea9cd"
+                }
+            ],
+            "severity": "warning",
+            "type": "items_not_allowed"
+        },
+        {
+            "description": "Items not allowed (rule 'Keep unrelated control and clock routes out of U10')",
+            "items": [
+                {
+                    "description": "Track [PANEL_BUTTON_N] on B.Cu, length 1.2000 mm",
+                    "pos": {
+                        "x": 143.9,
+                        "y": 134.5
+                    },
+                    "uuid": "edac99f6-834d-426f-9001-855409814600"
+                }
+            ],
+            "severity": "warning",
+            "type": "items_not_allowed"
+        },
+        {
+            "description": "Items not allowed (rule 'Keep unrelated control and clock routes out of U10')",
+            "items": [
+                {
+                    "description": "Track [PANEL_BUTTON_N] on B.Cu, length 3.6062 mm",
+                    "pos": {
+                        "x": 142.7,
+                        "y": 134.5
+                    },
+                    "uuid": "edfd2c2c-7bde-4990-ae98-6f5793b9dbe8"
+                }
+            ],
+            "severity": "warning",
+            "type": "items_not_allowed"
+        },
+        {
+            "description": "Items not allowed (rule 'Keep unrelated control and clock routes out of U10')",
+            "items": [
+                {
+                    "description": "Track [CHRG_RAW_N] on F.Cu, length 1.2000 mm",
+                    "pos": {
+                        "x": 146.9,
+                        "y": 136.45
+                    },
+                    "uuid": "2ad1b5f4-e5be-4b5e-936d-cda450af2d75"
+                }
+            ],
+            "severity": "warning",
+            "type": "items_not_allowed"
+        },
+        {
+            "description": "Items not allowed (rule 'Keep unrelated control and clock routes out of U10')",
+            "items": [
+                {
+                    "description": "Track [CHRG_RAW_N] on F.Cu, length 4.5962 mm",
+                    "pos": {
+                        "x": 143.65,
+                        "y": 139.7
+                    },
+                    "uuid": "5b872462-6323-400a-a0f6-742aecf9eb56"
+                }
+            ],
+            "severity": "warning",
+            "type": "items_not_allowed"
+        },
+        {
+            "description": "Items not allowed (rule 'Keep unrelated control and clock routes out of U10')",
+            "items": [
+                {
+                    "description": "Via [CHRG_RAW_N] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 148.1,
+                        "y": 136.45
+                    },
+                    "uuid": "1634d65e-4dfc-4dc1-a9fd-9f20078cd985"
+                }
+            ],
+            "severity": "warning",
+            "type": "items_not_allowed"
+        },
+        {
+            "description": "Items not allowed (rule 'Keep unrelated control and clock routes out of U10')",
+            "items": [
+                {
+                    "description": "Track [CHRG_RAW_N] on B.Cu, length 2.4000 mm",
+                    "pos": {
+                        "x": 152.6,
+                        "y": 131.95
+                    },
+                    "uuid": "381e605f-65a1-4db9-bf2c-f33ed3a638e0"
+                }
+            ],
+            "severity": "warning",
+            "type": "items_not_allowed"
+        },
+        {
+            "description": "Items not allowed (rule 'Keep unrelated control and clock routes out of U10')",
+            "items": [
+                {
+                    "description": "Track [CHRG_RAW_N] on B.Cu, length 6.3640 mm",
+                    "pos": {
+                        "x": 148.1,
+                        "y": 136.45
+                    },
+                    "uuid": "7c5f0c4b-73e4-4d82-8a2b-aa1c152f7280"
+                }
+            ],
+            "severity": "warning",
+            "type": "items_not_allowed"
+        },
+        {
+            "description": "Items not allowed (rule 'Keep unrelated control and clock routes out of U10')",
+            "items": [
+                {
+                    "description": "Track [CHRG_RAW_N] on B.Cu, length 10.8187 mm",
+                    "pos": {
+                        "x": 152.6,
+                        "y": 129.55
+                    },
+                    "uuid": "c5d38b4e-6659-449c-a05e-1d781c25a50f"
+                }
+            ],
+            "severity": "warning",
+            "type": "items_not_allowed"
+        },
+        {
+            "description": "Items not allowed (rule 'Keep unrelated control and clock routes out of U10')",
+            "items": [
+                {
+                    "description": "Track [CHG_IN_N] on F.Cu, length 1.3000 mm",
+                    "pos": {
+                        "x": 146.1,
+                        "y": 134.85
+                    },
+                    "uuid": "050e47ec-2443-405b-ba43-a56d3a72d814"
+                }
+            ],
+            "severity": "warning",
+            "type": "items_not_allowed"
+        },
+        {
+            "description": "Items not allowed (rule 'Keep unrelated control and clock routes out of U10')",
+            "items": [
+                {
+                    "description": "Track [CHG_IN_N] on F.Cu, length 9.4500 mm",
+                    "pos": {
+                        "x": 156.6,
+                        "y": 133.8
+                    },
+                    "uuid": "3f06998a-02b1-487c-adf8-bdd31a6f06fa"
+                }
+            ],
+            "severity": "warning",
+            "type": "items_not_allowed"
+        },
+        {
+            "description": "Items not allowed (rule 'Keep unrelated control and clock routes out of U10')",
+            "items": [
+                {
+                    "description": "Track [CHG_IN_N] on F.Cu, length 1.4849 mm",
+                    "pos": {
+                        "x": 147.15,
+                        "y": 133.8
+                    },
+                    "uuid": "59eeeecb-7047-4981-9846-6255af7c24e3"
+                }
+            ],
+            "severity": "warning",
+            "type": "items_not_allowed"
+        },
+        {
+            "description": "Items not allowed (rule 'Keep unrelated control and clock routes out of U10')",
+            "items": [
+                {
+                    "description": "Track [CHG_IN_N] on F.Cu, length 2.6163 mm",
+                    "pos": {
+                        "x": 146.1,
+                        "y": 136.15
+                    },
+                    "uuid": "8ff5e691-2b1d-477d-8fd2-d09b1c7c3076"
+                }
+            ],
+            "severity": "warning",
+            "type": "items_not_allowed"
+        },
+        {
+            "description": "Items not allowed (rule 'Keep unrelated control and clock routes out of U10')",
+            "items": [
+                {
+                    "description": "Via [CHG_IN_N] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 144.25,
+                        "y": 138.0
+                    },
+                    "uuid": "b0c70690-6fb5-438f-960a-8fedc8a67f5a"
+                }
+            ],
+            "severity": "warning",
+            "type": "items_not_allowed"
+        },
+        {
+            "description": "Items not allowed (rule 'Keep unrelated control and clock routes out of U10')",
+            "items": [
+                {
+                    "description": "Track [CHG_IN_N] on B.Cu, length 0.4950 mm",
+                    "pos": {
+                        "x": 144.25,
+                        "y": 138.0
+                    },
+                    "uuid": "26a7f63b-97d2-4fa0-bfe7-4b9d0ad65fba"
+                }
+            ],
+            "severity": "warning",
+            "type": "items_not_allowed"
+        },
+        {
+            "description": "Items not allowed (rule 'Keep charge detect away from barometer')",
+            "items": [
+                {
+                    "description": "Track [CHG_IN_N] on B.Cu, length 4.3000 mm",
+                    "pos": {
+                        "x": 165.25,
+                        "y": 129.45
+                    },
+                    "uuid": "bc06c89a-3d91-48b1-a87a-6009214e947d"
+                }
+            ],
+            "severity": "warning",
+            "type": "items_not_allowed"
+        },
+        {
+            "description": "Items not allowed (rule 'Keep charge detect away from barometer')",
+            "items": [
+                {
+                    "description": "Track [CHG_IN_N] on B.Cu, length 4.8790 mm",
+                    "pos": {
+                        "x": 168.7,
+                        "y": 126.0
+                    },
+                    "uuid": "dfae28e1-43a7-4961-8f42-ec077ff0133e"
+                }
+            ],
+            "severity": "warning",
+            "type": "items_not_allowed"
+        },
+        {
+            "description": "Items not allowed (rule 'Keep unrelated control and clock routes out of U10')",
+            "items": [
+                {
+                    "description": "Track [CHG_IN_N] on B.Cu, length 5.2000 mm",
+                    "pos": {
+                        "x": 143.9,
+                        "y": 138.35
+                    },
+                    "uuid": "ed695f25-fba4-422c-9eba-b4bc64b3bdfb"
+                }
+            ],
+            "severity": "warning",
+            "type": "items_not_allowed"
+        },
+        {
+            "description": "Track length out of range (rule 'SD clock routing budget' max length 80.0000 mm; actual 91.9310 mm)",
+            "items": [
+                {
+                    "description": "Pad 25 [SD_SCK] of U1 on F.Cu",
+                    "pos": {
+                        "x": 110.63,
+                        "y": 116.7
+                    },
+                    "uuid": "43e42d98-72a2-4c8a-84fa-3c37cec046c9"
+                },
+                {
+                    "description": "Pad 5 [SD_SCK] of J9 on B.Cu",
+                    "pos": {
+                        "x": 159.225,
+                        "y": 150.85
+                    },
+                    "uuid": "70be40a0-e32f-45cc-a7f3-33f4f1d6d940"
+                }
+            ],
+            "severity": "warning",
+            "type": "length_out_of_range"
+        },
+        {
+            "description": "Too many vias on a connection (rule 'SD clock routing budget' max count 3; actual 5)",
+            "items": [
+                {
+                    "description": "Via [SD_SCK] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 123.65,
+                        "y": 151.05
+                    },
+                    "uuid": "bfd89c27-2263-414e-a9da-a29084f04813"
+                }
+            ],
+            "severity": "warning",
+            "type": "too_many_vias"
+        }
+    ]
+}

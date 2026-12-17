@@ -1,0 +1,115 @@
+--- a/kicad/sailing_device_main.kicad_pro
++++ b/kicad/sailing_device_main.kicad_pro
+@@ -43,11 +43,11 @@
+           "height": 1.27,
+           "width": 1.27
+         },
+-        "silk_line_width": 0.1,
++        "silk_line_width": 0.15,
+         "silk_text_italic": false,
+         "silk_text_size_h": 1.0,
+         "silk_text_size_v": 1.0,
+-        "silk_text_thickness": 0.1,
++        "silk_text_thickness": 0.15,
+         "silk_text_upright": false,
+         "zones": {
+           "border_display_style": 2,
+@@ -93,7 +93,7 @@
+         "footprint_symbol_mismatch": "warning",
+         "footprint_type_mismatch": "ignore",
+         "hole_clearance": "error",
+-        "hole_to_hole": "warning",
++        "hole_to_hole": "error",
+         "holes_co_located": "warning",
+         "invalid_outline": "error",
+         "isolated_copper": "warning",
+@@ -140,23 +140,23 @@
+       },
+       "rules": {
+         "max_error": 0.005,
+-        "min_clearance": 0.0,
++        "min_clearance": 0.15,
+         "min_connection": 0.0,
+         "min_copper_edge_clearance": 0.5,
+         "min_groove_width": 0.0,
+-        "min_hole_clearance": 0.25,
+-        "min_hole_to_hole": 0.25,
++        "min_hole_clearance": 0.3,
++        "min_hole_to_hole": 0.45,
+         "min_microvia_diameter": 0.2,
+         "min_microvia_drill": 0.1,
+         "min_resolved_spokes": 2,
+-        "min_silk_clearance": 0.0,
+-        "min_text_height": 0.8,
+-        "min_text_thickness": 0.08,
++        "min_silk_clearance": 0.15,
++        "min_text_height": 1,
++        "min_text_thickness": 0.15,
+         "min_through_hole_diameter": 0.3,
+-        "min_track_width": 0.2,
+-        "min_via_annular_width": 0.1,
+-        "min_via_diameter": 0.5,
+-        "solder_mask_to_copper_clearance": 0.0,
++        "min_track_width": 0.15,
++        "min_via_annular_width": 0.15,
++        "min_via_diameter": 0.6,
++        "solder_mask_to_copper_clearance": 0.09,
+         "use_height_for_length_calcs": true
+       },
+       "teardrop_options": [
+@@ -206,7 +206,16 @@
+           "td_width_to_size_filter_ratio": 0.9
+         }
+       ],
+-      "track_widths": [],
++      "track_widths": [
++        0,
++        0.15,
++        0.2,
++        0.25,
++        0.3,
++        0.5,
++        0.8,
++        1
++      ],
+       "tuning_pattern_settings": {
+         "diff_pair_defaults": {
+           "corner_radius_percentage": 80,
+@@ -233,7 +242,20 @@
+           "spacing": 0.6
+         }
+       },
+-      "via_dimensions": [],
++      "via_dimensions": [
++        {
++          "diameter": 0,
++          "drill": 0
++        },
++        {
++          "diameter": 0.6,
++          "drill": 0.3
++        },
++        {
++          "diameter": 0.8,
++          "drill": 0.4
++        }
++      ],
+       "zones_allow_external_fillets": false
+     },
+     "ipc2581": {
+--- a/kicad/sailing_device_main.kicad_dru
++++ b/kicad/sailing_device_main.kicad_dru
+@@ -9,9 +9,11 @@
+   (condition "A.Type == 'Pad' && B.Type == 'Pad' && A.memberOfFootprint('U8') && B.memberOfFootprint('U8')")
+   (constraint clearance (min 0.15mm)))
+ 
+-(rule "USB4105 manufacturer internal land to peg hole"
++# NPTH to its own front-side pads only. Keep the inner layers at 0.30 mm.
++(rule "USB4105 front peg clearance review"
++ (layer F.Cu)
+  (condition "A.Type == 'Pad' && B.Type == 'Pad' && A.memberOfFootprint('J2') && B.memberOfFootprint('J2')")
+- (constraint hole_clearance (min 0.19mm)))
++ (constraint hole_clearance (min 0.20mm)))
+ 
+ # C33: 0.40 pitch minus 0.125 half pad and 0.10 half trace = 0.175 mm.
+ # Only U3 pad-to-track fanout. Other tracks and vias retain 0.20 mm.

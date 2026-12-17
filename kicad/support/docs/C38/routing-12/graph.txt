@@ -1,0 +1,6 @@
+CAD main 1559 334 gerber [('F', Counter({'trace': 867, 'pad': 785, 'zone': 29})), ('1', Counter({'pad': 340, 'zone': 1})), ('2', Counter({'pad': 340, 'zone': 6})), ('B', Counter({'trace': 692, 'pad': 633, 'zone': 31}))]
+graph 0 183 0 []
+different widths at common endpoint Counter({'pad/via': 14, 'trace': 12})
+CAD nmea 76 33 gerber [('F', Counter({'pad': 66, 'trace': 49, 'zone': 4})), ('1', Counter({'pad': 40, 'zone': 2})), ('2', Counter({'pad': 40, 'zone': 2})), ('B', Counter({'pad': 69, 'trace': 27, 'zone': 2}))]
+graph 0 16 0 []
+different widths at common endpoint Counter()

@@ -1,0 +1,22 @@
+﻿Reference,Value,Layer,X mm,Y mm,rotation,footprint,Coach_I2C,Coach_UART,pad and net
+C69,100nF,F,28.95,16.65,0,sailing_device_reference:C_0603_1608Metric,FIT,FIT,1=NMEA_ISO_5V 2=GND
+U16,ISO1044BD,F,22,12.8,180,sailing_device_reference:TI_ISO1044_D0008B_HV,FIT,FIT,1=+3V3 2=CAN_TX 3=CAN_RX 4=GND 5=/N2K_CANL 6=/N2K_CANH 7=/N2K_GND 8=/N2K_5V
+U20,TMR 6-2411WI,F,11.8,22,0,sailing_device_reference:TRACO_TMR6WI_SIP8_Normal,FIT,FIT,1=/N2K_GND 2=/N2K_VIN 3=unconnected-(U20-REMOTE-Pad3) 5=unconnected-(U20-NC-Pad5) 6=NMEA_ISO_5V 7=GND 8=unconnected-(U20-NC-Pad8)
+C51,100nF,F,27.55,14.55,0,sailing_device_reference:C_0603_1608Metric,FIT,FIT,1=+3V3 2=GND
+D6,SMBJ26CA,F,4.4,7.7,180,sailing_device_reference:Vishay_SMB_SMBJ_ManufacturerLand,FIT,FIT,1=/N2K_GND 2=/N2K_FUSED
+C67,10uF 50V X7R,F,14.36,16.1,180,sailing_device_reference:C_1210_3225Metric,FIT,FIT,1=/N2K_VIN 2=/N2K_GND
+C68,10uF 25V,F,25.75,16.65,0,sailing_device_reference:C_0603_1608Metric,FIT,FIT,1=NMEA_ISO_5V 2=GND
+C52,100nF,F,17.44,13.9,90,sailing_device_reference:C_0603_1608Metric,FIT,FIT,1=/N2K_5V 2=/N2K_GND
+R61,10k,F,27.55,12.65,180,sailing_device_reference:R_0603_1608Metric,FIT,FIT,1=+3V3 2=CAN_TX
+F1,T1.6A / 125V,F,6,12.45,180,sailing_device_reference:Fuse_Schurter_UMT250,FIT,FIT,1=/N2K_NET_S 2=/N2K_FUSED
+H4,M2.5,F,4,19,0,sailing_device_reference:MountingHole_M2.5_2.9mm_NPTH_Clear7,-,-,=-
+H5,M2.5,F,36,12,0,sailing_device_reference:MountingHole_M2.5_2.9mm_NPTH_Clear7,-,-,=-
+R62,120R,F,15.25,11.53,90,sailing_device_reference:R_0603_1608Metric,DNP,DNP,1=/N2K_CANH 2=/N2K_CANL
+J8,SM05B-GHS-TB,B,7,26,180,sailing_device_reference:JST_GH_SM05B-GHS-TB_1x05-1MP_P1.25mm_Horizontal,FIT,FIT,1=/N2K_SHIELD 2=/N2K_NET_S 3=/N2K_GND 4=/N2K_CANH 5=/N2K_CANL MP=- MP=-
+C53,10uF 50V X7R,B,13.075,2.4,180,sailing_device_reference:C_1210_3225Metric,FIT,FIT,1=/N2K_VIN 2=/N2K_GND
+U17,MCP1792T-5002H/DB,B,11.5,7.75,180,sailing_device_reference:Microchip_SOT223_DB_MCP1792_ManufacturerLand,FIT,FIT,1=/N2K_VIN 2=/N2K_GND 3=/N2K_5V 4=/N2K_GND
+C54,10uF 25V X7R,B,12.8,12.75,180,sailing_device_reference:C_1206_3216Metric,FIT,FIT,1=/N2K_5V 2=/N2K_GND
+D5,STPS2H100A,B,4,4.5,180,sailing_device_reference:ST_SMA_STPS2H100A_ManufacturerLand,FIT,FIT,1=/N2K_VIN 2=/N2K_FUSED
+J18,SM06B-GHS-TB,B,31,4,0,sailing_device_reference:JST_GH_SM06B-GHS-TB_1x06-1MP_P1.25mm_Horizontal,FIT,FIT,1=NMEA_ISO_5V 2=GND 3=CAN_TX 4=CAN_RX 5=GND 6=+3V3 MP=- MP=-
+TP12,SHIELD,B,14,25.4,0,sailing_device_reference:TestPoint_Pad_D1.0mm,-,-,1=/N2K_SHIELD
+D7,ESD2CANFD24DBZR,B,9.82,19.1,90,sailing_device_reference:TI_DBZ0003A_ESD2CANFD24_SOT-23,FIT,FIT,1=/N2K_CANH 2=/N2K_CANL 3=/N2K_GND

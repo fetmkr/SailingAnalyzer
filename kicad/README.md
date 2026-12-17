@@ -1,6 +1,38 @@
-# C36 · 메인과 NMEA 2000 독립 PCB
+# C38 · 경기정과 코치보트 공용 메인 PCB
+
+[메인 프로젝트](sailing_device_main.kicad_pro) · [회로도 13장](support/preview/main-circuits.pdf) · [모델별 실장표와 검증](support/docs/C38/README.md) · [핀맵](support/docs/module-pinmap.md) · [NMEA 보드](sailing_device_nmea.kicad_pro)
+
+두 모델 모두 GPIO42로 상태등을 구동하고 GPIO0은 부트 전용으로 쓴다. 경기정은 GPIO1에 배터리 측정 회로를 연결하고 코치보트는 R72를 통해 CAN RX를 연결한다. CAN TX는 GPIO38이다. Q6와 D13은 함께 실장하지 않는다. C36 NMEA 보드는 4층으로 전환하고 메인과 별도로 배선했다.
+
+[양산 전 체크리스트](support/docs/production-checklist.md) · [메인 SD 클록 귀환 경로 및 최신 검증](support/docs/C38/routing-16/README.md) · [C21 전후 비교](support/docs/C38/routing-16/C21.png) · [최신 거버와 드릴](support/docs/C38/routing-16/main-SD-return-review.zip)
+
+[이전 SD 클록 50 Ω 설계](support/docs/C38/routing-15/README.md) · [SD 배선 전후 비교](support/docs/C38/routing-15/SD.png)
+
+[이전 USB 배선 검증](support/docs/C38/routing-14/README.md) · [USB 거버 비교](support/docs/C38/routing-14/USB.png)
+
+[이전 J2 장공 변경](support/docs/C38/routing-13/README.md) · [J2 확대](support/docs/C38/routing-13/J2.png) · [메인 검토용 거버·드릴](support/docs/C38/routing-13/main-J2-070-review.zip)
+
+[이전 메인과 현재 NMEA 검토](support/docs/C38/routing-12/README.md) · [리턴패스](support/docs/C38/routing-12/return.png) · 일반 관통 비아만 사용했다. USB 평행 구간의 차동 임피던스 추정값은 90.3 Ω이며 실측은 남아 있다.
+
+[이전 제조 규칙과 비아 수정](support/docs/C38/routing-11/README.md) · [거버 전후 비교](support/docs/C38/routing-11/changes.png) · 최소 0.10 mm 마스크 댐 조건은 유지한다.
+
+[직전 메인 RF 배선과 검증](support/docs/C38/routing-10/README.md) · [RF 확대](support/docs/C38/routing-10/rf-gcpw.png) · [메인 4층](support/docs/C38/routing-10/main-all.png)
+
+[이전 메인 배선과 현재 NMEA 배선](support/docs/C38/routing-09/README.md) · [전후 그림](support/docs/C38/routing-09/routing.png) · [134개 넷 증감](support/docs/C38/routing-09/main-delta.csv)
+
+메인과 NMEA 모두 4층이다. KiCad 10.0.8에서 두 보드의 DRC 오류·경고, 미연결, 회로도 불일치와 ERC 오류는 모두 0건이다. 모든 검사를 켠 뒤 ERC 경고는 메인 10건, NMEA 1건이다. 경기정과 코치보트 모두 SCK 비아 옆 C21을 실장한다. 메인에 관통 비아 328개, NMEA에 33개가 있다. 한샘디지텍 4층 1.6T 기본 적층으로 RF 급전선을 계산했다. 실제 적층과 50 Ω 임피던스 확인, 기구 및 실물 RF·EMC 시험 전이므로 제작은 보류한다.
+
+## C37 이력 · 메인 표시등과 배선 검토
+
+[이전 검토와 배선도](support/docs/C37/README.md). 이 버전의 GPIO0 상태등과 GPIO42 CAN 수신 배정은 C38에서 변경했다.
+
+## C36 이력 · 메인과 NMEA 2000 독립 PCB
 
 [공통 메인](sailing_device_main.kicad_pro) · [코치보트 NMEA 2000](sailing_device_nmea.kicad_pro) · [6핀 케이블, 회로도, 배치와 검증](support/docs/C36/README.md)
+
+[메인 선폭](support/docs/C36/main-net-widths.csv) · [NMEA 선폭](support/docs/C36/nmea-net-widths.csv) · [메인 앞면](support/docs/C36/main-top.png) · [메인 뒷면](support/docs/C36/main-bottom.png)
+
+2026-12-15 배선 전 배치에서는 GNSS를 상단 중앙, BNO086을 우상단으로 이동했다. 중앙 정합의 초기값과 USB 차동쌍 이름을 갱신했다. 두 프로젝트에 0.15 / 0.30 / 0.80 mm 규칙을 적용했다. RF와 USB는 적층 확정 후 선폭을 정한다. 최신 배치의 DRC는 보류했다.
 
 [NMEA 회로도](sailing_device_nmea.kicad_sch) · [NMEA PCB](sailing_device_nmea.kicad_pcb)
 

@@ -1,0 +1,21 @@
+Root for 50 ohms (mm, step=.003) 0.301607
+nominal                      Z= 50.128 ohm, C=113.3351 pF/m, C0=39.0694 pF/m, effective Dk=2.9009
+coarser                      Z= 50.099 ohm, C=113.4025 pF/m, C0=39.0905 pF/m, effective Dk=2.9010
+finer                        Z= 50.142 ohm, C=113.3005 pF/m, C0=39.0586 pF/m, effective Dk=2.9008
+open boundary                Z= 50.103 ohm, C=113.3620 pF/m, C0=39.0985 pF/m, effective Dk=2.8994
+Dk 3.90                      Z= 51.376 ohm, C=107.8929 pF/m, C0=39.0694 pF/m, effective Dk=2.7616
+Dk 4.60                      Z= 48.096 ohm, C=123.1151 pF/m, C0=39.0694 pF/m, effective Dk=3.1512
+Dk 4.00                      Z= 50.866 ohm, C=110.0706 pF/m, C0=39.0694 pF/m, effective Dk=2.8173
+Dk 4.40                      Z= 48.967 ohm, C=118.7708 pF/m, C0=39.0694 pF/m, effective Dk=3.0400
+gap mask .020                Z= 49.715 ohm, C=115.2239 pF/m, C0=39.0698 pF/m, effective Dk=2.9492
+gap mask .030                Z= 49.235 ohm, C=117.4839 pF/m, C0=39.0696 pF/m, effective Dk=3.0070
+no mask                      Z= 51.555 ohm, C=107.1468 pF/m, C0=39.0694 pF/m, effective Dk=2.7425
+infinite side                Z= 50.121 ohm, C=113.3392 pF/m, C0=39.0792 pF/m, effective Dk=2.9002
+narrow side                  Z= 50.169 ohm, C=113.3099 pF/m, C0=39.0146 pF/m, effective Dk=2.9043
+thinner dielectric           Z= 47.818 ohm, C=119.7023 pF/m, C0=40.6508 pF/m, effective Dk=2.9446
+thicker dielectric           Z= 52.147 ohm, C=108.2362 pF/m, C0=37.8028 pF/m, effective Dk=2.8632
+narrow track fixed ground    Z= 52.144 ohm, C=108.8221 pF/m, C0=37.6032 pF/m, effective Dk=2.8940
+wide track fixed ground      Z= 48.228 ohm, C=117.9215 pF/m, C0=40.5667 pF/m, effective Dk=2.9069
+gap .18                      Z= 49.329 ohm, C=114.7500 pF/m, C0=39.8483 pF/m, effective Dk=2.8797
+gap .22                      Z= 50.778 ohm, C=112.2553 pF/m, C0=38.4413 pF/m, effective Dk=2.9202
+no mask & wide gaps          Z= 55.566 ohm, C=103.5686 pF/m, C0=34.7943 pF/m, effective Dk=2.9766

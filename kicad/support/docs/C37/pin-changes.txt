@@ -1,0 +1,53 @@
+C91.1 None +3V3
+C91.2 None GND
+C92.1 None +3V3
+C92.2 None GND
+C93.1 None +3V3
+C93.2 None GND
+C94.1 None +3V3
+C94.2 None GND
+D1.1 GND /Status indicators/RGB_1
+D1.2 Net-(D1-A) GND
+D1.3 None LED_DATA
+D1.4 None +3V3
+D14.1 GND None
+D14.2 Net-(D1-A) None
+D15.1 GND None
+D15.2 Net-(D15-A) None
+D16.1 GND None
+D16.2 Net-(D16-A) None
+D17.1 GND None
+D17.2 Net-(D17-A) None
+D2.1 GND /Status indicators/RGB_2
+D2.2 Net-(D15-A) GND
+D2.3 None /Status indicators/RGB_1
+D2.4 None +3V3
+D20.1 None GND
+D20.2 None /Status indicators/PWR_LED_A
+D3.1 GND /Status indicators/RGB_3
+D3.2 Net-(D16-A) GND
+D3.3 None /Status indicators/RGB_2
+D3.4 None +3V3
+D4.1 GND unconnected-(D4-DO-Pad1)
+D4.2 Net-(D17-A) GND
+D4.3 None /Status indicators/RGB_3
+D4.4 None +3V3
+J1.5 /MCU_BOOT_N /SVC_BOOT_N
+R120.1 None +3V3
+R120.2 None /Status indicators/PWR_LED_A
+R121.1 None /MCU_BOOT_N
+R121.2 None LED_DATA
+R122.1 None /MCU_BOOT_N
+R122.2 None /SVC_BOOT_N
+R44.1 /Buttons and LEDs/LED1_ON /Buttons and LEDs/UI_SPARE_P00
+R44.2 Net-(D1-A) GND
+R45.1 /Buttons and LEDs/LED2_ON /Buttons and LEDs/UI_SPARE_P01
+R45.2 Net-(D15-A) GND
+R46.1 /Buttons and LEDs/LED3_ON /Buttons and LEDs/UI_SPARE_P02
+R46.2 Net-(D16-A) GND
+R47.1 /Buttons and LEDs/LED4_ON /Buttons and LEDs/UI_SPARE_P03
+R47.2 Net-(D17-A) GND
+U15.4 /Buttons and LEDs/LED1_ON /Buttons and LEDs/UI_SPARE_P00
+U15.5 /Buttons and LEDs/LED2_ON /Buttons and LEDs/UI_SPARE_P01
+U15.6 /Buttons and LEDs/LED3_ON /Buttons and LEDs/UI_SPARE_P02
+U15.7 /Buttons and LEDs/LED4_ON /Buttons and LEDs/UI_SPARE_P03

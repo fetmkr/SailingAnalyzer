@@ -1,0 +1,11 @@
+F saved and replot match, D+/D- unchanged
+1 saved and replot match, D+/D- unchanged
+2 saved and replot match, D+/D- unchanged
+B saved and replot match, D+/D- unchanged
+11 Gerber and 2 Excellon files match staged data. NPTH, silkscreen and outline unchanged
+J2 SH at (mm) 137.18 149.22 PTH 0.7 1.7 4-layer GND land 1.1 2.1 ring 0.20 mm
+J2 SH at (mm) 137.18 153.4 PTH 0.7 1.6 4-layer GND land 1.1 2.0 ring 0.20 mm
+J2 SH at (mm) 145.82 149.22 PTH 0.7 1.7 4-layer GND land 1.1 2.1 ring 0.20 mm
+J2 SH at (mm) 145.82 153.4 PTH 0.7 1.6 4-layer GND land 1.1 2.0 ring 0.20 mm
+SD_SCK L4 length 64.3586 L3 +3V3 gap mm outside own via radius 0.55 mm 0.0
+CHG_IN_N L4 length 70.3393 L3 +3V3 gap mm outside own via radius 0.55 mm 0.0

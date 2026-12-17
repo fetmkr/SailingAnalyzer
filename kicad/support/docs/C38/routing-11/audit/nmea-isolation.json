@@ -1,0 +1,160 @@
+{
+    "$schema": "https://schemas.kicad.org/drc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-12-17T10:10:07",
+    "ignored_checks": [
+        {
+            "description": "Footprint has no courtyard defined",
+            "key": "missing_courtyard"
+        },
+        {
+            "description": "Track endpoint not centered on via",
+            "key": "track_not_centered_on_via"
+        },
+        {
+            "description": "Tuning profile track geometries",
+            "key": "tuning_profile_track_geometries"
+        },
+        {
+            "description": "Footprint doesn't match symbol's footprint filters",
+            "key": "footprint_filters_mismatch"
+        },
+        {
+            "description": "Footprint component type doesn't match footprint pads",
+            "key": "footprint_type_mismatch"
+        }
+    ],
+    "included_severities": [
+        "error",
+        "warning",
+        "exclusion"
+    ],
+    "kicad_version": "10.0.8",
+    "schematic_parity": [],
+    "source": "sailing_device_nmea.kicad_pcb",
+    "unconnected_items": [],
+    "violations": [
+        {
+            "description": "Items not allowed",
+            "items": [
+                {
+                    "description": "Track [/N2K_CANH] on F.Cu, length 2.4000 mm",
+                    "pos": {
+                        "x": 119.25,
+                        "y": 144.165
+                    },
+                    "uuid": "30437e2f-f516-42d5-8966-e36d81ec2f02"
+                }
+            ],
+            "severity": "error",
+            "type": "items_not_allowed"
+        },
+        {
+            "description": "Clearance violation (rule 'NMEA bus to logic 3 mm layout reserve' clearance 3.0000 mm; actual 2.5288 mm)",
+            "items": [
+                {
+                    "description": "Track [/N2K_CANH] on F.Cu, length 2.4000 mm",
+                    "pos": {
+                        "x": 119.25,
+                        "y": 144.165
+                    },
+                    "uuid": "30437e2f-f516-42d5-8966-e36d81ec2f02"
+                },
+                {
+                    "description": "Pad 4 [GND] of U16 on F.Cu",
+                    "pos": {
+                        "x": 124.75,
+                        "y": 142.895
+                    },
+                    "uuid": "b99025da-954f-4e99-80eb-9b7bcc54a0d6"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation (rule 'NMEA bus to logic 3 mm layout reserve' clearance 3.0000 mm; actual 2.9500 mm)",
+            "items": [
+                {
+                    "description": "Track [/N2K_CANH] on F.Cu, length 2.4000 mm",
+                    "pos": {
+                        "x": 119.25,
+                        "y": 144.165
+                    },
+                    "uuid": "30437e2f-f516-42d5-8966-e36d81ec2f02"
+                },
+                {
+                    "description": "Track [CAN_RX] on F.Cu, length 0.8500 mm",
+                    "pos": {
+                        "x": 124.75,
+                        "y": 144.165
+                    },
+                    "uuid": "d9efe576-95b0-56b4-92a3-755a6c530e5a"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation (rule 'NMEA bus to logic 3 mm layout reserve' clearance 3.0000 mm; actual 2.3250 mm)",
+            "items": [
+                {
+                    "description": "Track [/N2K_CANH] on F.Cu, length 2.4000 mm",
+                    "pos": {
+                        "x": 119.25,
+                        "y": 144.165
+                    },
+                    "uuid": "30437e2f-f516-42d5-8966-e36d81ec2f02"
+                },
+                {
+                    "description": "Pad 3 [CAN_RX] of U16 on F.Cu",
+                    "pos": {
+                        "x": 124.75,
+                        "y": 144.165
+                    },
+                    "uuid": "80f671a1-08d2-44c8-9824-8c8118c1cc3a"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation (rule 'NMEA bus to logic 3 mm layout reserve' clearance 3.0000 mm; actual 2.5288 mm)",
+            "items": [
+                {
+                    "description": "Pad 2 [CAN_TX] of U16 on F.Cu",
+                    "pos": {
+                        "x": 124.75,
+                        "y": 145.435
+                    },
+                    "uuid": "2f3e9994-6640-48d2-a8a0-fd1cf4d6d321"
+                },
+                {
+                    "description": "Track [/N2K_CANH] on F.Cu, length 2.4000 mm",
+                    "pos": {
+                        "x": 119.25,
+                        "y": 144.165
+                    },
+                    "uuid": "30437e2f-f516-42d5-8966-e36d81ec2f02"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [/N2K_CANH] on F.Cu, length 2.4000 mm",
+                    "pos": {
+                        "x": 119.25,
+                        "y": 144.165
+                    },
+                    "uuid": "30437e2f-f516-42d5-8966-e36d81ec2f02"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        }
+    ]
+}

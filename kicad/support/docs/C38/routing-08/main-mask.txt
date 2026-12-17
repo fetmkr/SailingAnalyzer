@@ -1,0 +1,7 @@
+masks/main/sailing_device_main-B_Mask.gbs 304 304 minimum 0.0999999999999801
+exposed vias []
+masks/main/sailing_device_main-F_Mask.gts 455 441 minimum 0.0999999999999801
+J10 4 [0.15, 0.15, 0.15]
+J14 4 [0.15, 0.15, 0.15]
+J15 4 [0.15, 0.15, 0.15]
+exposed vias []

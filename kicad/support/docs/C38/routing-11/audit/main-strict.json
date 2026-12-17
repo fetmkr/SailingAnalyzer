@@ -1,0 +1,79 @@
+{
+    "$schema": "https://schemas.kicad.org/drc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-12-17T10:08:59",
+    "ignored_checks": [],
+    "included_severities": [
+        "error",
+        "warning",
+        "exclusion"
+    ],
+    "kicad_version": "10.0.8",
+    "schematic_parity": [
+        {
+            "description": "sailing_device_reference:Taoglas_GGBLA.125.A_Centre_10x3.2mm doesn't match symbol's footprint filters (Taoglas?GGBLA?125?A?Corner?10x3?2mm*)",
+            "items": [
+                {
+                    "description": "Footprint AE1",
+                    "pos": {
+                        "x": 150.0,
+                        "y": 101.95
+                    },
+                    "uuid": "a010b881-ff53-4708-b195-cd701c78a843"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_filters_mismatch"
+        }
+    ],
+    "source": "sailing_device_main.kicad_pcb",
+    "unconnected_items": [],
+    "violations": [
+        {
+            "description": "Track endpoint not centered on via",
+            "items": [
+                {
+                    "description": "Track [+3V3] on F.Cu, length 0.9750 mm",
+                    "pos": {
+                        "x": 118.95,
+                        "y": 166.2
+                    },
+                    "uuid": "41cdb737-c464-5e04-8533-d5773b6f5716"
+                },
+                {
+                    "description": "Via [+3V3] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 119.9,
+                        "y": 166.2
+                    },
+                    "uuid": "ab4a1ff4-a487-59f9-93ad-aba385ab70a9"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_not_centered_on_via"
+        },
+        {
+            "description": "Track endpoint not centered on via",
+            "items": [
+                {
+                    "description": "Track [+3V3] on F.Cu, length 0.8839 mm",
+                    "pos": {
+                        "x": 119.925,
+                        "y": 166.2
+                    },
+                    "uuid": "cfcd4dce-dfdb-52ed-ad06-829d1b895045"
+                },
+                {
+                    "description": "Via [+3V3] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 119.9,
+                        "y": 166.2
+                    },
+                    "uuid": "ab4a1ff4-a487-59f9-93ad-aba385ab70a9"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_not_centered_on_via"
+        }
+    ]
+}

@@ -1,0 +1,115 @@
+{
+    "$schema": "https://schemas.kicad.org/drc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-12-17T10:10:04",
+    "ignored_checks": [
+        {
+            "description": "Footprint has no courtyard defined",
+            "key": "missing_courtyard"
+        },
+        {
+            "description": "Track endpoint not centered on via",
+            "key": "track_not_centered_on_via"
+        },
+        {
+            "description": "Tuning profile track geometries",
+            "key": "tuning_profile_track_geometries"
+        },
+        {
+            "description": "Footprint doesn't match symbol's footprint filters",
+            "key": "footprint_filters_mismatch"
+        },
+        {
+            "description": "Footprint component type doesn't match footprint pads",
+            "key": "footprint_type_mismatch"
+        }
+    ],
+    "included_severities": [
+        "error",
+        "warning",
+        "exclusion"
+    ],
+    "kicad_version": "10.0.8",
+    "schematic_parity": [],
+    "source": "sailing_device_main.kicad_pcb",
+    "unconnected_items": [
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 15 [WIFI_RF] of U1 on F.Cu",
+                    "pos": {
+                        "x": 122.21,
+                        "y": 111.63
+                    },
+                    "uuid": "d887c175-d2e3-48ad-8871-6d7e9bc2b4bd"
+                },
+                {
+                    "description": "Track [WIFI_RF] on B.Cu, length 1.0000 mm",
+                    "pos": {
+                        "x": 130.0,
+                        "y": 130.0
+                    },
+                    "uuid": "30437e2f-f516-42d5-8966-e36d81ec2f01"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        }
+    ],
+    "violations": [
+        {
+            "description": "Items not allowed (rule 'RF feed and matching on front')",
+            "items": [
+                {
+                    "description": "Track [WIFI_RF] on B.Cu, length 1.0000 mm",
+                    "pos": {
+                        "x": 130.0,
+                        "y": 130.0
+                    },
+                    "uuid": "30437e2f-f516-42d5-8966-e36d81ec2f01"
+                }
+            ],
+            "severity": "error",
+            "type": "items_not_allowed"
+        },
+        {
+            "description": "Clearance violation (netclass 'RF_50R_TBD' clearance 0.2000 mm; actual 0.0932 mm)",
+            "items": [
+                {
+                    "description": "Track [WIFI_RF] on B.Cu, length 1.0000 mm",
+                    "pos": {
+                        "x": 130.0,
+                        "y": 130.0
+                    },
+                    "uuid": "30437e2f-f516-42d5-8966-e36d81ec2f01"
+                },
+                {
+                    "description": "Track [PPS_MON] on B.Cu, length 3.1820 mm",
+                    "pos": {
+                        "x": 132.7,
+                        "y": 128.75
+                    },
+                    "uuid": "c27eae3f-6a9b-531c-91cb-bf1868a9c269"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [WIFI_RF] on B.Cu, length 1.0000 mm",
+                    "pos": {
+                        "x": 130.0,
+                        "y": 130.0
+                    },
+                    "uuid": "30437e2f-f516-42d5-8966-e36d81ec2f01"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        }
+    ]
+}

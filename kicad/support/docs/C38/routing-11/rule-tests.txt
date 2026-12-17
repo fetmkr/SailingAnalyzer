@@ -1,0 +1,12 @@
+KiCad 10.0.8 | fault injection on a separate scratch copy only | NOT live findings
+Deliberately reduced ring/slot size, enlarged holes and mask openings, shifted via.
+Annular width (rule 'HSDGT plated component annulus 0.20' min annular width 0.2000 mm; actual 0.1750 mm) - PTH pad 1 [/Audio/PIEZO_VO1] of BZ1
+Hole clearance violation (rule 'Assembly via to pads with mask expansion over 0.05' clearance 0.2000 mm; actual 0.1750 mm) - Via [+3V3] on F.Cu - B.Cu, Pad 5 [+3V3] of U28 on F.Cu
+Clearance violation (rule 'HSDGT dam pad gap 0.25' clearance 0.2500 mm; actual 0.2000 mm) - Pad 6 [unconnected-(U29-NC-Pad6)] of U29 on F.Cu, Pad 5 [Net-(U29-OUT)] of U29 on F.Cu
+Clearance violation (rule 'HSDGT dam pad gap 0.25' clearance 0.2500 mm; actual 0.2400 mm) - Pad 4 [GND] of U8 on F.Cu, Pad 5 [/3V3 and watchdog/DCDC_FB] of U8 on F.Cu
+Clearance violation (rule 'HSDGT dam pad gap 0.25' clearance 0.2500 mm; actual 0.2000 mm) - Pad 5 [/Buttons and LEDs/UI_SPARE_P01] of U15 on B.Cu, Pad 4 [/Buttons and LEDs/UI_SPARE_P00] of U15 on B.Cu
+Clearance violation (rule 'HSDGT dam pad gap 0.25' clearance 0.2500 mm; actual 0.2000 mm) - Pad 5 [/Buttons and LEDs/UI_SPARE_P01] of U15 on B.Cu, Pad 6 [/Buttons and LEDs/UI_SPARE_P02] of U15 on B.Cu
+Hole size out of range (rule 'HSDGT round drill range, project minimum 0.30' max hole 6.0000 mm; actual 6.1000 mm) - NPTH pad of H1
+Hole size out of range (rule 'HSDGT standard slot width 0.70' min hole 0.7000 mm; actual 0.6000 mm) - PTH pad 2 [/Audio/PIEZO_VO2] of BZ1
+Hole size out of range (rule 'HSDGT special J2 shield slots 0.60' min hole 0.6000 mm; actual 0.5000 mm) - PTH pad SH [GND] of J2
+Assertion failure (rule 'HSDGT slot length at least twice tool plus 0.20') - PTH pad SH [GND] of J2

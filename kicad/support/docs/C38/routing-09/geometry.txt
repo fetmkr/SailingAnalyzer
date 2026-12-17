@@ -1,0 +1,17 @@
+Identical segment/via geometry 15 ['/GNSS receiver/RF_IN', '/USB and RF options/LORA_RF_ANT', 'GNSS_ANT_MATCHED', 'GNSS_RF_EXTERNAL', 'GNSS_RF_SELECTED', 'LORA_RF', 'Net-(AE1-FTE2)', 'Net-(AE1-FTE3)', 'Net-(AE1-RF)', 'Net-(AE2-RF)', 'Net-(C71-Pad2)', 'Net-(C74-Pad2)', 'Net-(J15-RF)', 'WIFI_ONBOARD_RF', 'WIFI_RF']
+Identical segment/via geometry 4 ['MCU_DN', 'MCU_DP', 'USB_DN', 'USB_DP']
+Identical segment/via geometry 6 ['SD_CS_N', 'SD_DAT1', 'SD_DAT2', 'SD_MISO', 'SD_MOSI', 'SD_SCK']
+Identical segment/via geometry 2 ['/3V3 and watchdog/DCDC_L1', '/3V3 and watchdog/DCDC_L2']
+L2 GND Polygon L3 [('+3V3', 'Polygon'), ('SYS_RAW', 'Polygon'), ('+1V8_GNSS', 'Polygon'), ('GND', 'MultiPolygon')]
+08 U8 B (12.25, 56.0, 15.75, 60.0) ['CHRG_RAW_N', 'Net-(D12-K)']
+09 U8 B (12.25, 56.0, 15.75, 60.0) []
+08 U10 FB (41.625, 25.325, 52.575, 36.275) ['+1V8_GNSS', '+3V3', '/GNSS receiver/GNSS_RESET_N', '/GNSS receiver/RF_IN', 'GND', 'GNSS_CTS_1V8', 'GNSS_PPS_1V8', 'GNSS_RTS_1V8', 'GNSS_RX_1V8', 'GNSS_TX_1V8', 'HOST_RESET_HIGH', 'LNA_EN_1V8']
+09 U10 FB (41.625, 25.325, 52.575, 36.275) ['+1V8_GNSS', '+3V3', '/GNSS receiver/GNSS_RESET_N', '/GNSS receiver/RF_IN', 'GND', 'GNSS_CTS_1V8', 'GNSS_PPS_1V8', 'GNSS_RTS_1V8', 'GNSS_RX_1V8', 'GNSS_TX_1V8', 'HOST_RESET_HIGH', 'LNA_EN_1V8']
+08 U29 FB (34.25, 42.0, 37.25, 45.0) ['+3V3', '3V3_SW', 'BUZZ_PWM', 'CURRENT_EN', 'GND', 'Net-(U29-OUT)']
+09 U29 FB (34.25, 42.0, 37.25, 45.0) ['+3V3', '3V3_SW', 'CURRENT_EN', 'GND', 'Net-(U29-OUT)']
+08 RAK FB (10.5, 11.5, 25.5, 34.5) ['+3V3', '/MCU_BOOT_N', '/MCU_RESET_N', '/Power monitor/BAT_DIV', '/Power monitor/VBAT_BUF', '/SVC_BOOT_N', 'ADC_CAN_RX', 'BNO_INT_N', 'BNO_SCL', 'BNO_SDA', 'BUZZ_PWM', 'CAN_RX', 'CAN_TX', 'CURRENT_ADC', 'DISP_CS', 'GND', 'HOST_PPS_3V3', 'LED_DATA', 'LED_GPIO42', 'LORA_RF', 'MCU_CAN_TX', 'MCU_DN', 'MCU_DP', 'MCU_RX', 'MCU_TX', 'Net-(U29-OUT)', 'Net-(U5B--)', 'PANEL_BUTTON2_N', 'PANEL_BUTTON_N', 'SD_CS_N', 'SD_MISO', 'SD_MOSI', 'SD_SCK', 'SVC_RX', 'SVC_TX', 'UI_SCL', 'UI_SDA', 'VBAT', 'WDT_DONE', 'WIFI_RF']
+09 RAK FB (10.5, 11.5, 25.5, 34.5) ['+3V3', '/MCU_BOOT_N', '/MCU_RESET_N', '/Power monitor/BAT_DIV', '/Power monitor/VBAT_BUF', '/SVC_BOOT_N', 'ADC_CAN_RX', 'BNO_INT_N', 'BNO_SCL', 'BNO_SDA', 'BUZZ_PWM', 'CAN_RX', 'CAN_TX', 'CURRENT_ADC', 'DISP_CS', 'GND', 'HOST_PPS_3V3', 'LED_DATA', 'LED_GPIO42', 'LORA_RF', 'MCU_CAN_TX', 'MCU_DN', 'MCU_DP', 'MCU_RX', 'MCU_TX', 'Net-(U29-OUT)', 'Net-(U5B--)', 'PANEL_BUTTON2_N', 'PANEL_BUTTON_N', 'SD_CS_N', 'SD_MISO', 'SD_MOSI', 'SD_SCK', 'SVC_RX', 'SVC_TX', 'UI_SCL', 'UI_SDA', 'VBAT', 'WDT_DONE', 'WIFI_RF']
+main 13 sheets, DRC, ERC, opens & parity clean
+existing ignored checks ['missing_courtyard', 'track_not_centered_on_via', 'tuning_profile_track_geometries', 'footprint_filters_mismatch', 'footprint_type_mismatch']
+nmea 1 sheets, DRC, ERC, opens & parity clean
+existing ignored checks ['missing_courtyard', 'track_not_centered_on_via', 'tuning_profile_track_geometries', 'footprint_filters_mismatch', 'footprint_type_mismatch']

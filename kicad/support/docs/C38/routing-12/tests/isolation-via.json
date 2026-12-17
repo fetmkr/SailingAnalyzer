@@ -1,0 +1,208 @@
+{
+    "$schema": "https://schemas.kicad.org/drc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-12-17T10:13:56",
+    "ignored_checks": [],
+    "included_severities": [
+        "error",
+        "warning",
+        "exclusion"
+    ],
+    "kicad_version": "10.0.8",
+    "schematic_parity": [],
+    "source": "sailing_device_nmea.kicad_pcb",
+    "unconnected_items": [],
+    "violations": [
+        {
+            "description": "Items not allowed",
+            "items": [
+                {
+                    "description": "Track [/N2K_CANH] on F.Cu, length 2.4000 mm",
+                    "pos": {
+                        "x": 119.25,
+                        "y": 144.165
+                    },
+                    "uuid": "30437e2f-f516-42d5-8966-e36d81ec2f02"
+                }
+            ],
+            "severity": "error",
+            "type": "items_not_allowed"
+        },
+        {
+            "description": "Clearance violation (rule 'NMEA bus to logic 3 mm layout reserve' clearance 3.0000 mm; actual 2.5288 mm)",
+            "items": [
+                {
+                    "description": "Track [/N2K_CANH] on F.Cu, length 2.4000 mm",
+                    "pos": {
+                        "x": 119.25,
+                        "y": 144.165
+                    },
+                    "uuid": "30437e2f-f516-42d5-8966-e36d81ec2f02"
+                },
+                {
+                    "description": "Pad 4 [GND] of U16 on F.Cu",
+                    "pos": {
+                        "x": 124.75,
+                        "y": 142.895
+                    },
+                    "uuid": "b99025da-954f-4e99-80eb-9b7bcc54a0d6"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation (rule 'NMEA bus to logic 3 mm layout reserve' clearance 3.0000 mm; actual 2.9500 mm)",
+            "items": [
+                {
+                    "description": "Track [/N2K_CANH] on F.Cu, length 2.4000 mm",
+                    "pos": {
+                        "x": 119.25,
+                        "y": 144.165
+                    },
+                    "uuid": "30437e2f-f516-42d5-8966-e36d81ec2f02"
+                },
+                {
+                    "description": "Track [CAN_RX] on F.Cu, length 0.8500 mm",
+                    "pos": {
+                        "x": 124.75,
+                        "y": 144.165
+                    },
+                    "uuid": "d9efe576-95b0-56b4-92a3-755a6c530e5a"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation (rule 'NMEA bus to logic 3 mm layout reserve' clearance 3.0000 mm; actual 2.3250 mm)",
+            "items": [
+                {
+                    "description": "Track [/N2K_CANH] on F.Cu, length 2.4000 mm",
+                    "pos": {
+                        "x": 119.25,
+                        "y": 144.165
+                    },
+                    "uuid": "30437e2f-f516-42d5-8966-e36d81ec2f02"
+                },
+                {
+                    "description": "Pad 3 [CAN_RX] of U16 on F.Cu",
+                    "pos": {
+                        "x": 124.75,
+                        "y": 144.165
+                    },
+                    "uuid": "80f671a1-08d2-44c8-9824-8c8118c1cc3a"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation (rule 'NMEA bus to logic 3 mm layout reserve' clearance 3.0000 mm; actual 2.5288 mm)",
+            "items": [
+                {
+                    "description": "Pad 2 [CAN_TX] of U16 on F.Cu",
+                    "pos": {
+                        "x": 124.75,
+                        "y": 145.435
+                    },
+                    "uuid": "2f3e9994-6640-48d2-a8a0-fd1cf4d6d321"
+                },
+                {
+                    "description": "Track [/N2K_CANH] on F.Cu, length 2.4000 mm",
+                    "pos": {
+                        "x": 119.25,
+                        "y": 144.165
+                    },
+                    "uuid": "30437e2f-f516-42d5-8966-e36d81ec2f02"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Hole clearance violation (rule 'Assembly via drill to surface pad 0.15 all nets' clearance 0.1500 mm; actual 0.0900 mm)",
+            "items": [
+                {
+                    "description": "Via [/N2K_FUSED] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 102.465,
+                        "y": 138.37
+                    },
+                    "uuid": "bd2f0fa0-119f-54d7-88c6-ce7e4c8eaf1a"
+                },
+                {
+                    "description": "Pad 2 [/N2K_FUSED] of D6 on F.Cu",
+                    "pos": {
+                        "x": 102.465,
+                        "y": 139.7
+                    },
+                    "uuid": "37eafd5d-9cfd-4ac2-89b9-46d81cf77515"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [/N2K_CANH] on F.Cu, length 2.4000 mm",
+                    "pos": {
+                        "x": 119.25,
+                        "y": 144.165
+                    },
+                    "uuid": "30437e2f-f516-42d5-8966-e36d81ec2f02"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track endpoint not centered on via",
+            "items": [
+                {
+                    "description": "Track [/N2K_FUSED] on F.Cu, length 1.4500 mm",
+                    "pos": {
+                        "x": 102.465,
+                        "y": 139.7
+                    },
+                    "uuid": "4c8e6483-9fe4-5d05-99c5-249f4f1b98cf"
+                },
+                {
+                    "description": "Via [/N2K_FUSED] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 102.465,
+                        "y": 138.37
+                    },
+                    "uuid": "bd2f0fa0-119f-54d7-88c6-ce7e4c8eaf1a"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_not_centered_on_via"
+        },
+        {
+            "description": "Track endpoint not centered on via",
+            "items": [
+                {
+                    "description": "Track [/N2K_FUSED] on B.Cu, length 0.6788 mm",
+                    "pos": {
+                        "x": 102.465,
+                        "y": 138.25
+                    },
+                    "uuid": "cdfe07d4-8b89-573e-97d6-d53e8406c268"
+                },
+                {
+                    "description": "Via [/N2K_FUSED] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 102.465,
+                        "y": 138.37
+                    },
+                    "uuid": "bd2f0fa0-119f-54d7-88c6-ce7e4c8eaf1a"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_not_centered_on_via"
+        }
+    ]
+}

@@ -1,0 +1,31 @@
+main DRC Counter({'error': 41, 'warning': 21})
+footprint_filters_mismatch ignore -> warning
+footprint_type_mismatch ignore -> warning
+missing_courtyard ignore -> warning
+track_not_centered_on_via ignore -> warning
+tuning_profile_track_geometries ignore -> warning
+main ERC Counter({'warning': 27, 'error': 20})
+footprint_filter ignore -> warning
+four_way_junction ignore -> warning
+simulation_model_issue ignore -> warning
+single_global_label ignore -> warning
+nmea DRC Counter({'error': 41, 'warning': 21})
+footprint_filters_mismatch ignore -> warning
+footprint_type_mismatch ignore -> warning
+missing_courtyard ignore -> warning
+track_not_centered_on_via ignore -> warning
+tuning_profile_track_geometries ignore -> warning
+nmea ERC Counter({'warning': 27, 'error': 20})
+footprint_filter ignore -> warning
+four_way_junction ignore -> warning
+simulation_model_issue ignore -> warning
+single_global_label ignore -> warning
+wide Counter({'track_width': 19})
+narrow Counter({'track_width': 19})
+old-vias Counter({'hole_clearance': 3, 'track_not_centered_on_via': 2, 'connection_width': 1})
+isolation-via Counter({'clearance': 4, 'track_not_centered_on_via': 2, 'items_not_allowed': 1, 'hole_clearance': 1, 'track_dangling': 1})
+main nets, nodes unchanged 183 722
+main geometry matches intended edits
+nmea nets, nodes unchanged 16 58
+nmea geometry matches intended edits
+

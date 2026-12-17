@@ -1,0 +1,41 @@
+main L3 net transitions of B tracks
+('VBAT', 1, 'SYS_RAW', '+3V3', 13.95, 48.897, 0.206)
+('VEXT_CHG', 4, '+3V3', 'SYS_RAW', 19.5, 49.097, 0.206)
+('VEXT_CHG', 7, 'SYS_RAW', '+3V3', 21.35, 63.353, 0.206)
+path USB-DN/DP L1 excluding links
+MCU_DN [2.6292640687119277]
+MCU_DP [2.608553390593273]
+USB_DN [26.519217151748087, 27.019217151748087]
+USB_DP [29.74318684794478, 27.127795795510767]
+GND at L2 components 1
+USB_DP F length/excl plane/excl plane and own via .55 29.743 1.001 0.0
+USB_DP B length/excl plane/excl plane and own via .55 2.3 1.001 0.0
+USB_DN F length/excl plane/excl plane and own via .55 28.273 1.538 0.0
+USB_DN B length/excl plane/excl plane and own via .55 3.25 0.501 0.0
+MCU_DP F length/excl plane/excl plane and own via .55 2.609 0.0 0.0
+MCU_DN F length/excl plane/excl plane and own via .55 2.629 0.0 0.0
+SD_SCK F length/excl plane/excl plane and own via .55 8.029 1.501 0.0
+SD_SCK B length/excl plane/excl plane and own via .55 64.359 1.504 0.0
+SD_MISO F length/excl plane/excl plane and own via .55 22.25 1.538 0.0
+SD_MISO B length/excl plane/excl plane and own via .55 51.91 2.002 0.0
+SD_MOSI F length/excl plane/excl plane and own via .55 73.381 1.639 0.0
+SD_MOSI B length/excl plane/excl plane and own via .55 6.699 1.569 0.0
+SD_CS_N F length/excl plane/excl plane and own via .55 40.698 1.538 0.0
+SD_CS_N B length/excl plane/excl plane and own via .55 28.43 1.549 0.0
+DCDC_L1 F length/excl plane/excl plane and own via .55 3.809 0.0 0.0
+DCDC_L2 F length/excl plane/excl plane and own via .55 3.809 0.0 0.0
+BNO_XIN F length/excl plane/excl plane and own via .55 4.952 0.0 0.0
+BNO_XOUT F length/excl plane/excl plane and own via .55 4.952 0.0 0.0
+LED_DATA F length/excl plane/excl plane and own via .55 69.242 1.502 0.0
+LED_DATA B length/excl plane/excl plane and own via .55 26.69 1.535 0.0
+UI_SCL F length/excl plane/excl plane and own via .55 40.963 3.003 0.0
+UI_SCL B length/excl plane/excl plane and own via .55 82.632 2.002 0.0
+UI_SDA F length/excl plane/excl plane and own via .55 39.895 4.018 0.0
+UI_SDA B length/excl plane/excl plane and own via .55 82.177 4.046 0.0
+Net-(U29-OUT) F length/excl plane/excl plane and own via .55 12.615 2.045 0.0
+Net-(U29-OUT) B length/excl plane/excl plane and own via .55 29.51 2.004 0.0
+F via drill to mask opening mm min 6 [0.025, 0.125, 0.1349, 0.225, 0.225, 0.2425]
+B via drill to mask opening mm min 6 [0.18, 0.2221, 0.225, 0.245, 0.25, 0.25]
+nmea L3 net transitions of B tracks
+F via drill to mask opening mm min 6 [0.16, 0.2788, 0.3, 0.3, 0.325, 0.41]
+B via drill to mask opening mm min 6 [0.3, 0.4, 0.4, 0.4088, 0.425, 0.425]

@@ -1,0 +1,23 @@
+Footprints 236 changes ['C20', 'C21', 'R66']
+C20 B.Cu [125.75, 117.65] to [125.05, 118.3]
+C21 B.Cu [125.75, 119.65] to [119.5, 128.75]
+R66 B.Cu [117.9, 127.65, 180] to [117.9, 127.25, 180]
+nets modified ['+3V3', 'GND', 'SD_MOSI', 'SVC_TX']
+Board Counter({'segment': 1538, 'via': 327})
+SD_SCK 66.38691 1
+SD_MOSI 61.32534 1
+SD_CS_N 59.60727 1
+SD_MISO 65.62448 1
+SVC_TX 21.75097 1
+Board Counter({'segment': 1538, 'via': 328})
+SD_SCK 66.38691 1
+SD_MOSI 61.72534 1
+SD_CS_N 59.60727 1
+SD_MISO 65.62448 1
+SVC_TX 21.31163 1
+schematic 183 net names and pad memberships unchanged
+main-Coach_I2C.csv C21 fitted and other population unchanged
+main-Coach_UART.csv C21 fitted and other population unchanged
+main-Race_I2C.csv C21 fitted and other population unchanged
+main-Race_UART.csv C21 fitted and other population unchanged
+SHA256 7a57408cae5ac0080c39e6ed90ad3c53481ed83417d46999b2fef100f742631a 17f1dd39864be7ae8d07f113ab004b46959a2f2a1f8caabfa8a290c18bbdb024

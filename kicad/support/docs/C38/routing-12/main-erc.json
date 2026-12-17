@@ -1,0 +1,288 @@
+{
+    "$schema": "https://schemas.kicad.org/erc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-12-17T10:13:23",
+    "ignored_checks": [],
+    "included_severities": [
+        "error",
+        "warning",
+        "exclusion"
+    ],
+    "kicad_version": "10.0.8",
+    "sheets": [
+        {
+            "path": "/",
+            "uuid_path": "/a729c322-5241-53ff-80d6-d15cfefef77e",
+            "violations": [
+                {
+                    "description": "Four items connected at 571500, 1549400",
+                    "items": [
+                        {
+                            "description": "Vertical Wire, length 3.81 mm",
+                            "pos": {
+                                "x": 57.15,
+                                "y": 154.94
+                            },
+                            "uuid": "308eafc7-f2f4-461a-bf3f-7a7338e55554"
+                        },
+                        {
+                            "description": "Horizontal Wire, length 2.54 mm",
+                            "pos": {
+                                "x": 57.15,
+                                "y": 154.94
+                            },
+                            "uuid": "abd78982-bf28-4b0e-98e4-3298733769c0"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "four_way_junction"
+                },
+                {
+                    "description": "Global label only appears once in the schematic",
+                    "items": [
+                        {
+                            "description": "Global Label 'SD_DAT2'",
+                            "pos": {
+                                "x": 163.83,
+                                "y": 54.61
+                            },
+                            "uuid": "df07147d-9bc7-49a4-8693-45d247e6c5f4"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "single_global_label"
+                },
+                {
+                    "description": "Global label only appears once in the schematic",
+                    "items": [
+                        {
+                            "description": "Global Label 'SD_DAT1'",
+                            "pos": {
+                                "x": 219.71,
+                                "y": 72.39
+                            },
+                            "uuid": "65677545-b88f-4fd1-bfec-71cf452371ba"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "single_global_label"
+                },
+                {
+                    "description": "Four items connected at 1193800, 406400",
+                    "items": [
+                        {
+                            "description": "Symbol #FLG505 Pin 1 [pwr, Power output, Line]",
+                            "pos": {
+                                "x": 119.38,
+                                "y": 40.64
+                            },
+                            "uuid": "d128f9ce-3b27-529a-bd35-c3da4f772381"
+                        },
+                        {
+                            "description": "Horizontal Wire, length 24.13 mm",
+                            "pos": {
+                                "x": 119.38,
+                                "y": 40.64
+                            },
+                            "uuid": "09de5a21-18dd-46ae-938e-208a328dc7a3"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "four_way_junction"
+                },
+                {
+                    "description": "Four items connected at 2286000, 1066800",
+                    "items": [
+                        {
+                            "description": "Vertical Wire, length 30.48 mm",
+                            "pos": {
+                                "x": 228.6,
+                                "y": 106.68
+                            },
+                            "uuid": "6f731940-40e0-4e2a-8f3a-bd62d73703a2"
+                        },
+                        {
+                            "description": "Vertical Wire, length 15.24 mm",
+                            "pos": {
+                                "x": 228.6,
+                                "y": 121.92
+                            },
+                            "uuid": "5476fc03-3b28-4ba8-bb2d-df76ad302a47"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "four_way_junction"
+                },
+                {
+                    "description": "Four items connected at 2603500, 406400",
+                    "items": [
+                        {
+                            "description": "Symbol #FLG504 Pin 1 [pwr, Power output, Line]",
+                            "pos": {
+                                "x": 260.35,
+                                "y": 40.64
+                            },
+                            "uuid": "30ab0629-12cf-58cc-9d2a-f54a55668171"
+                        },
+                        {
+                            "description": "Horizontal Wire, length 10.16 mm",
+                            "pos": {
+                                "x": 260.35,
+                                "y": 40.64
+                            },
+                            "uuid": "21f13f8b-947a-4df4-8cd4-1228923b5ada"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "four_way_junction"
+                },
+                {
+                    "description": "Four items connected at 812800, 622300",
+                    "items": [
+                        {
+                            "description": "Horizontal Wire, length 25.40 mm",
+                            "pos": {
+                                "x": 55.88,
+                                "y": 62.23
+                            },
+                            "uuid": "002f51a6-8c58-437f-90b2-226970f7bb53"
+                        },
+                        {
+                            "description": "Vertical Wire, length 7.62 mm",
+                            "pos": {
+                                "x": 81.28,
+                                "y": 62.23
+                            },
+                            "uuid": "14e779a7-acd5-4bbe-a855-c47d5bec87a2"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "four_way_junction"
+                },
+                {
+                    "description": "Four items connected at 1549400, 444500",
+                    "items": [
+                        {
+                            "description": "Horizontal Wire, length 7.62 mm",
+                            "pos": {
+                                "x": 147.32,
+                                "y": 44.45
+                            },
+                            "uuid": "02215d7f-71e0-414f-81c7-04d0cee51c66"
+                        },
+                        {
+                            "description": "Horizontal Wire, length 7.62 mm",
+                            "pos": {
+                                "x": 154.94,
+                                "y": 44.45
+                            },
+                            "uuid": "cdaf9403-f0c2-491f-a383-0eab49ebd229"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "four_way_junction"
+                },
+                {
+                    "description": "Four items connected at 355600, 901700",
+                    "items": [
+                        {
+                            "description": "Vertical Wire, length 7.62 mm",
+                            "pos": {
+                                "x": 35.56,
+                                "y": 82.55
+                            },
+                            "uuid": "42013409-549d-5fee-b0b5-34fbfb143a84"
+                        },
+                        {
+                            "description": "Horizontal Wire, length 11.43 mm",
+                            "pos": {
+                                "x": 35.56,
+                                "y": 90.17
+                            },
+                            "uuid": "4c98c0d7-695b-5082-836e-9c5fdf5976f3"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "four_way_junction"
+                }
+            ]
+        },
+        {
+            "path": "/IMU/",
+            "uuid_path": "/a729c322-5241-53ff-80d6-d15cfefef77e/ee05139f-9262-5a0a-8767-8aac292acec5",
+            "violations": []
+        },
+        {
+            "path": "/Buttons and LEDs/",
+            "uuid_path": "/a729c322-5241-53ff-80d6-d15cfefef77e/3c1a2d71-61d6-547c-a4b0-a9eddc12347c",
+            "violations": []
+        },
+        {
+            "path": "/Audio/",
+            "uuid_path": "/a729c322-5241-53ff-80d6-d15cfefef77e/10fe92bd-bd5a-5691-a5c4-b6f6fc4bfde9",
+            "violations": []
+        },
+        {
+            "path": "/Battery and charging/",
+            "uuid_path": "/a729c322-5241-53ff-80d6-d15cfefef77e/e8c0bb6f-580c-5e93-8551-c940c560bf03",
+            "violations": [
+                {
+                    "description": "Global label only appears once in the schematic",
+                    "items": [
+                        {
+                            "description": "Global Label 'SOLAR_5V'",
+                            "pos": {
+                                "x": 58.42,
+                                "y": 119.38
+                            },
+                            "uuid": "7a10e333-e1b9-4ac3-9aa0-f4b5f3220a43"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "single_global_label"
+                }
+            ]
+        },
+        {
+            "path": "/3V3 and watchdog/",
+            "uuid_path": "/a729c322-5241-53ff-80d6-d15cfefef77e/7b46934a-7be7-58a6-95ca-e13156d5fddf",
+            "violations": []
+        },
+        {
+            "path": "/Power monitor/",
+            "uuid_path": "/a729c322-5241-53ff-80d6-d15cfefef77e/03f8d76f-3163-537e-84aa-5b9d5ed008a0",
+            "violations": []
+        },
+        {
+            "path": "/Display and Qwiic/",
+            "uuid_path": "/a729c322-5241-53ff-80d6-d15cfefef77e/7e429810-6781-5c62-8070-7509dc18cb98",
+            "violations": []
+        },
+        {
+            "path": "/Coach link J17/",
+            "uuid_path": "/a729c322-5241-53ff-80d6-d15cfefef77e/55e16511-8e26-5eaf-bc2b-7106c31f9893",
+            "violations": []
+        },
+        {
+            "path": "/USB and RF options/",
+            "uuid_path": "/a729c322-5241-53ff-80d6-d15cfefef77e/aad08cf2-4585-5cbf-899f-ff0621f4d4c0",
+            "violations": []
+        },
+        {
+            "path": "/GNSS receiver/",
+            "uuid_path": "/a729c322-5241-53ff-80d6-d15cfefef77e/8115381e-37b1-5c48-8434-4f57ace7b035",
+            "violations": []
+        },
+        {
+            "path": "/GNSS IO 1.8V/",
+            "uuid_path": "/a729c322-5241-53ff-80d6-d15cfefef77e/cecb93d3-d627-5afe-837a-e2d78480abba",
+            "violations": []
+        },
+        {
+            "path": "/Status indicators/",
+            "uuid_path": "/a729c322-5241-53ff-80d6-d15cfefef77e/0f3f7580-2714-5875-9dd1-66762631fcc5",
+            "violations": []
+        }
+    ],
+    "source": "sailing_device_main.kicad_sch"
+}

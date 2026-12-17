@@ -1,0 +1,32 @@
+F copper replot identical, USB and RF unchanged
+1 copper replot identical, USB and RF unchanged
+2 copper replot identical, USB and RF unchanged
+B copper replot identical, USB and RF unchanged
+11 Gerber and 2 drill files identical to proof except dates, contour unchanged
+J2 SH at (mm) 137.18 149.22 PTH 0.7 1.7 4-layer GND land 1.1 2.1 ring 0.20 mm
+J2 SH at (mm) 137.18 153.4 PTH 0.7 1.6 4-layer GND land 1.1 2.0 ring 0.20 mm
+J2 SH at (mm) 145.82 149.22 PTH 0.7 1.7 4-layer GND land 1.1 2.1 ring 0.20 mm
+J2 SH at (mm) 145.82 153.4 PTH 0.7 1.6 4-layer GND land 1.1 2.0 ring 0.20 mm
+SD_SCK L4 length 51.3476 L3 +3V3 gap mm outside own via radius 0.55 mm 0.0
+CHG_IN_N L4 length 70.3393 L3 +3V3 gap mm outside own via radius 0.55 mm 0.0
+USB_DP F 14 traces at W = 0.300 mm match original PCB and X2 copper
+USB_DN F 13 traces at W = 0.300 mm match original PCB and X2 copper
+MCU_DP F 3 traces at W = 0.300 mm match original PCB and X2 copper
+MCU_DN F 3 traces at W = 0.300 mm match original PCB and X2 copper
+USB_DP B 2 traces at W = 0.300 mm match original PCB and X2 copper
+USB_DN B 3 traces at W = 0.300 mm match original PCB and X2 copper
+new H L1 W+ W- gap mm 0.3 0.3 0.21
+new 45 L1 W+ W- gap mm 0.3 0.3 0.2100001
+new V L1 W+ W- gap mm 0.3 0.3 0.21
+new USB_DP min to DISP_MOSI 0.488295
+J2 pin exits minimum gap 0.2
+38/38 matched, min gap in coupled region 0.21 mm, DRC clean.
+SD_SCK F 3 traces 0.35 15.0393 mm matched
+SD_SCK B 13 traces 0.35 51.3476 mm matched
+SD_MISO F 2 traces 0.15 6.4112 mm matched
+SD_MISO B 12 traces 0.15 59.2133 mm matched
+SD_MOSI F 2 traces 0.15 6.7711 mm matched
+SD_MOSI B 17 traces 0.15 54.5542 mm matched
+SD_CS_N F 2 traces 0.15 5.1816 mm matched
+SD_CS_N B 15 traces 0.15 54.4257 mm matched
+SD matched 66 total mm [295.7545, 252.94399692442877] reduction % 14.48

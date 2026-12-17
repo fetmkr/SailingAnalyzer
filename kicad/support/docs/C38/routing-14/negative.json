@@ -1,0 +1,20 @@
+{
+  "wide": [
+    "Differential pair gap out of range (C38 USB pair gap 0.21 mm maximum gap 0.2100 mm; actual 0.2300 mm)",
+    "Differential pair gap out of range (C38 USB pair gap 0.21 mm maximum gap 0.2100 mm; actual 0.2300 mm)",
+    "Differential pair gap out of range (C38 USB pair gap 0.21 mm maximum gap 0.2100 mm; actual 0.2300 mm)",
+    "Differential pair gap out of range (C38 USB pair gap 0.21 mm maximum gap 0.2100 mm; actual 0.2374 mm)"
+  ],
+  "narrow": [
+    "Differential pair gap out of range (C38 USB pair gap 0.21 mm minimum gap 0.2100 mm; actual 0.2000 mm)",
+    "Differential pair gap out of range (C38 USB pair gap 0.21 mm minimum gap 0.2100 mm; actual 0.2000 mm)",
+    "Differential pair gap out of range (C38 USB pair gap 0.21 mm minimum gap 0.2100 mm; actual 0.2000 mm)",
+    "Differential pair gap out of range (C38 USB pair gap 0.21 mm minimum gap 0.2100 mm; actual 0.2000 mm)"
+  ],
+  "width": [
+    "Track width (rule 'C38 USB pair tracks 0.30 mm' min width 0.3000 mm; actual 0.2000 mm)",
+    "Track width (rule 'C38 USB pair tracks 0.30 mm' min width 0.3000 mm; actual 0.2000 mm)",
+    "Track width (rule 'C38 USB pair tracks 0.30 mm' min width 0.3000 mm; actual 0.2000 mm)",
+    "Track width (rule 'C38 USB pair tracks 0.30 mm' min width 0.3000 mm; actual 0.2000 mm)"
+  ]
+}

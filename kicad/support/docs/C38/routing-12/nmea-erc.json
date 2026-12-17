@@ -1,0 +1,44 @@
+{
+    "$schema": "https://schemas.kicad.org/erc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-12-17T10:13:26",
+    "ignored_checks": [],
+    "included_severities": [
+        "error",
+        "warning",
+        "exclusion"
+    ],
+    "kicad_version": "10.0.8",
+    "sheets": [
+        {
+            "path": "/",
+            "uuid_path": "/31323470-46b0-5fe7-a2fd-eae916b37976",
+            "violations": [
+                {
+                    "description": "Four items connected at 2247900, 990600",
+                    "items": [
+                        {
+                            "description": "Symbol #FLG1103 Pin 1 [pwr, Power output, Line]",
+                            "pos": {
+                                "x": 224.79,
+                                "y": 99.06
+                            },
+                            "uuid": "f0063092-9db1-5904-ba31-9448ad842439"
+                        },
+                        {
+                            "description": "Horizontal Wire, length 38.10 mm",
+                            "pos": {
+                                "x": 186.69,
+                                "y": 99.06
+                            },
+                            "uuid": "11f1a0de-d745-4ee2-8f9c-d18251cdde3d"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "four_way_junction"
+                }
+            ]
+        }
+    ],
+    "source": "sailing_device_nmea.kicad_sch"
+}

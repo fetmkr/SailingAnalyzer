@@ -1,0 +1,3 @@
+(rule "CDR test only via to SMD physical 0.15"
+ (condition "A.Type == 'Via' && B.Type == 'Pad' && B.Pad_Type == 'SMD'")
+ (constraint physical_hole_clearance (min 0.15mm)))
