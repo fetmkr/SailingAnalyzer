@@ -28,7 +28,9 @@ SailingAnalyzer/
 
 ## 현재 설계
 
-[C36 회로도와 배치](kicad/support/docs/C36/README.md) · 메인과 NMEA 2000은 같은 폴더에 있는 독립 프로젝트입니다. 두 보드 모두 배선 전입니다.
+[C38 회로도와 실장표](kicad/support/docs/C38/README.md) · [메인과 NMEA 2000 배선 검증](kicad/support/docs/C38/routing-17/README.md)
+
+두 보드는 같은 폴더에 있는 독립 4층 프로젝트입니다. 배선과 DRC 검사를 마쳤으며 시제품 시험과 제조 조건 확인이 남아 있습니다.
 
 ## C35 이하 이력
 

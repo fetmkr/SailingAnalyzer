@@ -727,3 +727,10 @@ R64 이동안은 주변 비아 간격 때문에 철회했다. R66 위치를 유�
 - **근거** 바로 위 Microchip DS20001669E 15쪽 §4.6, TI SLLA284G 16~17쪽 그림 4-14, SBAA405B 25~26쪽의 같은 조건을 재사용했다.
 - **최종 배치** 뒷면 C21 (19.50,28.75)과 R66 (17.90,27.25)의 3.3 V 패드를 일렬로 놓았다. SCK 비아에서 C21 중심 1.84 mm, 전원 비아 0.90 mm, GND 비아 1.26 mm다. 두 면의 비아를 X 19.60 mm에 정렬해 0.825 mm 간격으로 배치했다. C20 (25.05,18.30)과 U5.8의 전원 패드 중심 간격은 1.825 mm다. SCK 배선은 유지하고 MOSI 풀업 가지선은 0.40 mm 늘렸다. SVC_TX는 0.44 mm 짧아졌다.
 - **검증** ERC 오류 0건 및 기존 경고 10건, DRC·CAM 위반 0건, 원본 도통 검사 183개 넷 단선 0건. J9.5 파형과 연속 쓰기는 실측 전이다.
+
+## 2026-12-17 · C38 · R123, C85, U29 및 NMEA 2000 배선
+
+- **원문** [TI SCES877B 19쪽 §7.3.9](https://www.ti.com/lit/ds/symlink/sn74axc4t245.pdf#page=19)에서 U12 내부 풀다운 71 kΩ 전형값과 외부 풀업 권장 상한 7 kΩ을 확인했다. [ESP32-S3 데이터시트 17쪽](https://documentation.espressif.com/esp32-s3_datasheet_en.pdf#page=17) 및 [ESP-IDF GPIO](https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/api-reference/peripherals/gpio.html)를 대조했다. [Worldsemi V1.4 3~5쪽](../sources/worldsemi/WS2812B-2020-V6_V1.4_EN.pdf#page=3)의 전기 특성은 5 V 조건이다.
+- **적용 사례와 정정** C38의 R105는 499 Ω이다. GPIO43 LOW일 때 R39의 전류는 약 590 µA로 계산된다. HIGH로 유지해도 내부 풀다운 경로는 남는다. 원래 C85.1과 비아 링은 둥근 모서리를 반영하면 0.023 mm 떨어져 있었다. 이동 후 0.131 mm다. [두 보드의 전후 비교와 검증](C38/routing-17/README.md).
+- **설계 판단** D1 입력 R123 100 kΩ을 공통으로 추가했다. GPIO43 HIGH와 GPIO42 LOW 유지 코드는 ESP-IDF v6.1 컴파일 예제다. 운항 펌웨어 적용과 실측은 남아 있다. U29 출력과 SD_MISO 사이 평행 배선 간격을 늘렸다. NMEA는 F1을 J8 반대면에 배치하고 U20을 우측으로 2.75 mm 이동했다. CAN 귀환 경로에 3층 버스 접지면을 배치했다.
+- **사용자 결정** 검토한 변경안을 커밋하고 푸시한다. D20과 R120 실장 조건은 기존대로 유지했다. 경기정의 D20 생략은 제안 단계다.

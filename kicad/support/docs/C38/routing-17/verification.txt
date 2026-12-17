@@ -1,0 +1,20 @@
+All 722 existing pin-to-net assignments identical. Only R123.1 LED_DATA / R123.2 GND added.
+main changed placement ['C85', 'R123']
+routing delta ['+3V3', 'CHRG_N', 'GND', 'LED_DATA', 'Net-(U29-OUT)']
+before parallel B.Cu edge gap 0.203553 length 7.495 mm
+after parallel B.Cu edge gap 0.398008 length 7.69 mm
+before C85.1 ring to land gap X2 0.023413 drill to land 0.173413
+after C85.1 ring to land gap X2 0.131261 drill to land 0.281261
+sailing_device_main-F_Cu.gtl order differs. X2 copper polygons equal by net and type.
+sailing_device_main-B_Cu.gbl order differs. X2 copper polygons equal by net and type.
+DRC and DRC after refill, schematic parity, ignored checks and CAM violations 0. All 11 Gerber layer geometries identical with zone refill.
+nmea changed placement ['F1', 'U20']
+routing delta ['/N2K_FUSED', '/N2K_NET_S', '/N2K_VIN', 'GND', 'NMEA_ISO_5V']
+rev7/old /N2K_CANH VIN overlap % 93.4332
+rev7/old /N2K_CANL VIN overlap % 93.131
+rev7/out /N2K_CANH VIN overlap % 0.0
+rev7/out /N2K_CANL VIN overlap % 0.0
+DRC and DRC after refill, schematic parity, ignored checks and CAM violations 0. All 11 Gerber layer geometries identical with zone refill.
+Four BOMs checked. R123 is the only addition. D20 unchanged, no forced DNP.
+erc.json Counter({'warning': 10})
+nmea-erc.json Counter({'warning': 1})

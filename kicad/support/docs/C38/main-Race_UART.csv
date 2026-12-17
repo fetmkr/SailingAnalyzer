@@ -196,6 +196,7 @@
 "R120","10k","ERJ-PA3F1002V","sailing_device_reference:R_0603_1608Metric",""
 "R121","100R","ERJ-3EKF1000V","sailing_device_reference:R_0603_1608Metric",""
 "R122","1k","ERJ-3EKF1001V","sailing_device_reference:R_0603_1608Metric",""
+"R123","100k","ERJ-PC3B1003V","sailing_device_reference:R_0603_1608Metric",""
 "U1","RAK3112-9-SM-NI","RAK3112-9-SM-NI","sailing_device_reference:RAKwireless_RAK3112_RF_15x23mm",""
 "U2","BNO086","BNO086","sailing_device_reference:CEVA_BNO086_LGA-28_5.2x3.8mm_P0.5mm",""
 "U3","PAM8904EGPR","PAM8904EGPR","sailing_device_reference:Diodes_W-QFN2020-12_Type-US_2x2mm_P0.4mm",""

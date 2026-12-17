@@ -12,7 +12,7 @@
 | R72 0 Ω · J17.4 수신 | 비움 | 실장 |
 | GPIO38 · U1.11 | R71 비움 | R71 0 Ω 실장 후 J17.3 송신 |
 | J17 및 전원 | Q6 실장, D13과 J17 비움 | D13과 J17 실장, Q6·배터리·충전부 비움 |
-| GPIO42 · U1.19 | R121 100 Ω → D1~D4 | 동일 |
+| GPIO42 · U1.19 | R121 100 Ω → D1~D4, D1 입력에 R123 100 kΩ 풀다운 | 동일 |
 | GPIO0 · U1.24 | R2 풀업과 R122 → J1.5 부트 입력 | 동일 |
 
 **동시 실장 금지** Q6와 D13을 함께 넣으면 배터리로 우회 전류가 흐를 수 있다. R72를 쓸 때는 U5와 R21을 빼서 두 출력이 연결되지 않게 하고 C17도 빼서 수신 신호에 100 nF가 걸리지 않게 한다. 위 표는 선택부 요약이다. 전체 조립은 아래 모델별 목록을 기준으로 한다.
@@ -36,7 +36,9 @@ DNP가 적힌 행은 해당 예시에서 비운다. 기본 공유 회로도는 �
 
 ## 배선과 검증
 
-- [메인 SD 클록 귀환 경로 및 최신 검증](routing-16/README.md) · [C21 전후 비교](routing-16/C21.png) · [최신 거버와 드릴](routing-16/main-SD-return-review.zip)
+- [C38 회로와 두 보드 변경 검증](routing-17/README.md) · [최신 검토용 거버와 드릴](routing-17/CAM-review-only.zip)
+
+- [이전 메인 SD 클록 귀환 경로](routing-16/README.md) · [C21 전후 비교](routing-16/C21.png) · [C21 검토 당시 거버와 드릴](routing-16/main-SD-return-review.zip)
 - [이전 SD 클록 50 Ω 설계](routing-15/README.md) · [SD 배선 전후 비교](routing-15/SD.png)
 - [이전 USB 배선 검증](routing-14/README.md) · [USB 거버 비교](routing-14/USB.png)
 - [이전 J2 장공 변경](routing-13/README.md) · [J2 확대](routing-13/J2.png) · [검토용 거버·드릴](routing-13/main-J2-070-review.zip)
@@ -45,6 +47,6 @@ DNP가 적힌 행은 해당 예시에서 비운다. 기본 공유 회로도는 �
 - [두 프로젝트의 제조 규칙과 비아 수정](routing-11/README.md) · [거버 전후 비교](routing-11/changes.png) · 최소 0.10 mm 마스크 댐 조건은 유지한다.
 - [직전 메인 RF 배선과 검증](routing-10/README.md) · [전후 비교](routing-10/compare.png) · [메인 4층](routing-10/main-all.png) · [선폭과 길이](routing-10/main-lengths.csv)
 - [이전 메인 배선과 현재 NMEA 배선](routing-09/README.md) · [전후 그림](routing-09/routing.png) · [메인 134개 넷의 증감](routing-09/main-delta.csv) · [09 전원면 경계](routing-09/ref-splits.csv)
-- KiCad 10.0.8에서 메인과 NMEA 모두 ERC 오류, DRC 오류·경고, 미연결, 회로도 불일치 각 0건이다. [ERC 경고](routing-12/erc-review.csv)는 메인 10건, NMEA 1건이다. 메인은 부품 자리 236개, 트랙 1,538개, 비아 328개다. NMEA는 4층으로 전환했고 부품 자리 21개, 트랙 76개, 비아 33개다. 코치보트 실장표에는 C21을 추가했다. 핀맵은 유지했다.
+- KiCad 10.0.8에서 메인과 NMEA 모두 ERC 오류, DRC 오류·경고, 미연결, 회로도 불일치 각 0건이다. [ERC 경고](routing-12/erc-review.csv)는 메인 10건, NMEA 1건이다. 메인은 부품 자리 237개, 트랙 1,541개, 비아 328개다. NMEA는 4층으로 전환했고 부품 자리 21개, 트랙 76개, 비아 34개다. 네 실장표 모두 D1 입력 풀다운 R123 100 kΩ을 추가했다. D20과 R120은 기존 실장 상태를 유지했다. 핀맵은 유지했다.
 - 펌웨어와 실물 검증이 남아 있다. 전원 투입 시 GPIO1과 U16 RXD 파형, 배터리 ADC, CAN 수신을 확인한다. 상태등과 SD 기록, IMU 동시 동작을 시험한다. GPIO42를 쓰는 외부 JTAG는 상태등 구동과 병행하지 않는다.
 - 변경 전 자료는 [실크 경고 27건](silk-before.drc.json), [초기 배선 검토](routing-review.md), [IPC·IEC 검토와 시험 계획](standards-review.md)에 남겼다.

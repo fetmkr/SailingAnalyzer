@@ -4,7 +4,9 @@
 
 두 모델 모두 GPIO42로 상태등을 구동하고 GPIO0은 부트 전용으로 쓴다. 경기정은 GPIO1에 배터리 측정 회로를 연결하고 코치보트는 R72를 통해 CAN RX를 연결한다. CAN TX는 GPIO38이다. Q6와 D13은 함께 실장하지 않는다. C36 NMEA 보드는 4층으로 전환하고 메인과 별도로 배선했다.
 
-[양산 전 체크리스트](support/docs/production-checklist.md) · [메인 SD 클록 귀환 경로 및 최신 검증](support/docs/C38/routing-16/README.md) · [C21 전후 비교](support/docs/C38/routing-16/C21.png) · [최신 거버와 드릴](support/docs/C38/routing-16/main-SD-return-review.zip)
+[양산 전 체크리스트](support/docs/production-checklist.md) · [C38 회로와 두 보드 변경 검증](support/docs/C38/routing-17/README.md) · [최신 검토용 거버와 드릴](support/docs/C38/routing-17/CAM-review-only.zip)
+
+[이전 메인 SD 클록 귀환 경로](support/docs/C38/routing-16/README.md) · [C21 전후 비교](support/docs/C38/routing-16/C21.png) · [C21 검토 당시 거버와 드릴](support/docs/C38/routing-16/main-SD-return-review.zip)
 
 [이전 SD 클록 50 Ω 설계](support/docs/C38/routing-15/README.md) · [SD 배선 전후 비교](support/docs/C38/routing-15/SD.png)
 
@@ -20,7 +22,7 @@
 
 [이전 메인 배선과 현재 NMEA 배선](support/docs/C38/routing-09/README.md) · [전후 그림](support/docs/C38/routing-09/routing.png) · [134개 넷 증감](support/docs/C38/routing-09/main-delta.csv)
 
-메인과 NMEA 모두 4층이다. KiCad 10.0.8에서 두 보드의 DRC 오류·경고, 미연결, 회로도 불일치와 ERC 오류는 모두 0건이다. 모든 검사를 켠 뒤 ERC 경고는 메인 10건, NMEA 1건이다. 경기정과 코치보트 모두 SCK 비아 옆 C21을 실장한다. 메인에 관통 비아 328개, NMEA에 33개가 있다. 한샘디지텍 4층 1.6T 기본 적층으로 RF 급전선을 계산했다. 실제 적층과 50 Ω 임피던스 확인, 기구 및 실물 RF·EMC 시험 전이므로 제작은 보류한다.
+메인과 NMEA 모두 4층이다. KiCad 10.0.8에서 두 보드의 DRC 오류·경고, 미연결, 회로도 불일치와 ERC 오류는 모두 0건이다. 모든 검사를 켠 뒤 ERC 경고는 메인 10건, NMEA 1건이다. 경기정과 코치보트 모두 SCK 비아 옆 C21을 실장한다. 메인에 관통 비아 328개, NMEA에 34개가 있다. 한샘디지텍 4층 1.6T 기본 적층으로 RF 급전선을 계산했다. 실제 적층과 50 Ω 임피던스 확인, 기구 및 실물 RF·EMC 시험 전이므로 제작은 보류한다.
 
 ## C37 이력 · 메인 표시등과 배선 검토
 

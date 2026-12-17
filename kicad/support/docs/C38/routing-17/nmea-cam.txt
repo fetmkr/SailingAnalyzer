@@ -1,0 +1,13 @@
+43 holes incl. 34 vias
+min hole gap incl. slots 0.854437
+gts 35 draws / 35 openings
+  minimum dam 0.559844 at POINT (115.83499999999997 148.09999999999994) and POINT (117.44000000000001 146.67499999999998)
+  minimum drill edge to opening 0.160000 at (102.465, 138.25)
+gbs 38 draws / 38 openings
+  minimum dam 0.650000 at POINT (129.12499999999974 137.84999999999982) and POINT (127.875 137.84999999999988)
+  minimum drill edge to opening 0.300000 at (115.95, 139.75)
+gtp 26 draws / 26 openings
+  minimum drill edge to opening 0.210000 at (102.465, 138.25)
+gbp 28 draws / 28 openings
+  minimum drill edge to opening 0.300000 at (115.95, 139.75)
+0 violations
