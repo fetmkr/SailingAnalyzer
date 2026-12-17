@@ -734,3 +734,188 @@ R64 이동안은 주변 비아 간격 때문에 철회했다. R66 위치를 유�
 - **적용 사례와 정정** C38의 R105는 499 Ω이다. GPIO43 LOW일 때 R39의 전류는 약 590 µA로 계산된다. HIGH로 유지해도 내부 풀다운 경로는 남는다. 원래 C85.1과 비아 링은 둥근 모서리를 반영하면 0.023 mm 떨어져 있었다. 이동 후 0.131 mm다. [두 보드의 전후 비교와 검증](C38/routing-17/README.md).
 - **설계 판단** D1 입력 R123 100 kΩ을 공통으로 추가했다. GPIO43 HIGH와 GPIO42 LOW 유지 코드는 ESP-IDF v6.1 컴파일 예제다. 운항 펌웨어 적용과 실측은 남아 있다. U29 출력과 SD_MISO 사이 평행 배선 간격을 늘렸다. NMEA는 F1을 J8 반대면에 배치하고 U20을 우측으로 2.75 mm 이동했다. CAN 귀환 경로에 3층 버스 접지면을 배치했다.
 - **사용자 결정** 검토한 변경안을 커밋하고 푸시한다. D20과 R120 실장 조건은 기존대로 유지했다. 경기정의 D20 생략은 제안 단계다.
+
+## 2026-12-17 · C38 e916421 · RF 심층 검토와 J16 납땜 패드 비교
+
+- **원문** [RAK3112 Pin Definition·RF](https://docs.rakwireless.com/product-categories/wisduo/rak3112-module/datasheet/) 웹판, [Johanson Rev.5 2–3쪽](../sources/antenna-c16/Johanson_2450AT18B0100001E_Rev5.pdf#page=3), [Taoglas Rev.N §7](../sources/antenna-c16/Taoglas_GGBLA.125.A_RevN.pdf#page=23), [Hirose U.FL 2025년 8월 12쪽](../sources/expansion-selection-20261208/hirose-ufl.pdf#page=12), [Telit Rev.5 25쪽](../sources/usb-bias-sense-c22/Telit_r5_p25_active_reference.jpg), [TI SLVSEZ7A 4–5·9쪽](../sources/usb-bias-sense-c22/tps22948.pdf#page=9)을 대조했다.
+- **적용 사례** [TI SWRA046A 14·28–29쪽](https://www.ti.com/lit/an/swra046a/swra046a.pdf#page=14) 915 MHz 모노폴 절단 시험, [TI SWRA726 14–26쪽](https://www.ti.com/lit/an/swra726/swra726.pdf#page=14) VNA 보정, [Quectel LC26G-TAA V1.0 PDF 31쪽](https://www.quectel.com/content/uploads/2024/05/Quectel_LC26G-TAA_Hardware_Design_V1.0.pdf#page=31) 초크와 바이패스 배치 원칙을 참고했다. 다른 수신기의 부품값을 Telit에 적용하지 않았다.
+- **실측 전 설계 검토와 정정** [거버 확대도와 검토서](C38/rf-review-e916421/README.md) · [RF 15개 넷 41개 핀](C38/rf-review-e916421/rf-nets.csv). 과거 문서의 LoRa 3.25 mm는 두 신호 패드 중심 간 거리다. 분기점에서 J10까지 1.45 mm, J16까지 1.80 mm다. C57·58은 4종 BOM에서 빠져 있으나 기본 SMD 좌표와 페이스트에는 남는다. 실제 조립 좌표는 실장표와 대조한다.
+- **설계 판단** J16 원본 1.6 × 1.6 mm를 포함한 [7개 복사본](C38/rf-review-e916421/J16.csv)의 DRC·미연결·회로도 불일치는 0건. 중심 유지 2.4 × 1.4 mm를 제안한다. 기존 대비 CAN_RX 간격 1.175 → 0.775 mm, GND 드릴 간격은 둥근 모서리 포함 0.378 → 0.450 mm다. 외장 GNSS 바이어스용 L5.1–C78.1 배선 합계는 17.78 mm로 C78 근접 배치를 제안한다. VNA·방사·동시 송수신 성능은 미측정이다.
+- **사용자 요청** LoRa를 포함한 RF 검토, 선 납땜 패드 길이와 주변 부품 배치 검토. 원본 CAD·구매표·실장 구성은 변경하지 않았다.
+
+## 2026-12-17 · C38 · U.FL 직결 안테나 시험 후보
+
+- **원문** [Taoglas FXP890 SPE-23-8-181-A 1·3–4쪽](https://www.taoglas.com/datasheets/FXP890.07.0100C.pdf), [FXP74 SPE-12-8-137/F/OH 1·4쪽](https://www.taoglas.com/datasheets/FXP74.07.0100A.pdf), [TE Linx L000518-01 제품 사양](https://www.te.com/en/product-L000518-01.html) 및 [SHL15 데이터시트 A 1–2쪽](https://www.mouser.com/datasheet/2/418/9/ENG_DS_dnd_ds_GNSS_FPC_25x25_1123_A-3402539.pdf). [Taoglas AGVLB.25B SPE-23-8-223-C 1·5쪽](https://www.taoglas.com/datasheets/AGVLB.25B.07.0060A.pdf)은 1.8–5.5 V, 18 mA, LNA L1/L5 28.3/30.3 dB. [Telit SE868SY-D 예비판 Rev.1 PDF 22쪽](https://atoma.spb.ru/sites/default/files/documents/telit_se868syd_hardware_design_guide_r1.pdf#page=22)은 외부 이득 33 dB까지 기재하지만 EMI 측면에서는 0–8 dB를 권장한다. 최신판 확정 조건으로 간주하지 않는다.
+- **적용 사례** [C38 RF 경로](C38/rf-review-e916421/README.md)의 J10·15·14 모두 Hirose U.FL-R-SMT-1(80)이다. 각각 [FXP890.07.0100C](https://www.digikey.kr/ko/products/detail/taoglas-limited/FXP890-07-0100C/21704199), [FXP74.07.0100A](https://www.digikey.kr/en/products/detail/taoglas-limited/FXP74-07-0100A/3877416), [ANT-GNFPC-SHL15100UF](https://www.digikey.kr/ko/products/detail/te-connectivity-linx/ANT-GNFPC-SHL15100UF/22481914)는 100 mm 케이블과 U.FL 호환 플러그를 가진 내장형 비교 후보다.
+- **판단** 플라스틱 케이스 안에서 각 포트의 비교 시험에 쓰는 후보로, GNSS는 우선 패시브에 R94 개방을 권한다. 액티브는 바이어스와 수신기 입력 이득 및 동시 송신 시 감도 확인 후 결정한다.
+- **사용자 요청** 직결 제품 유무 조사. 선정·구매·CAD 및 실장표 변경 없음.
+
+## 2026-12-17 · C38 · 코치보트 외장 안테나와 방수 패널 선정안
+
+- **원문과 호환 범위** [I-PEX TR-1029, 2쪽](https://www.gradconn.com/Files/Specs/GradConn-MHF-HRS-UFL-Compatibility-Report.pdf#page=2)은 MHF와 Hirose U.FL의 교차 체결 시험이다. 당시 시험 리셉터클은 U.FL-R-SMT(10)으로, 현 U.FL-R-SMT-1(80) 개별 조합의 인증으로 확대하지 않는다. [C38 실장표](C38/main-Coach_I2C.csv)와 [회로 경로](C38/rf-review-e916421/README.md)를 대조했다. 내부는 50 Ω MHF I 플러그형 100 mm 피그테일을 가정하며 MHF4는 제외한다.
+- **패널 원문** GCT 제조사 웹 규격과 부품별 1쪽 도면 링크. [N 잭](https://gct.co/connector/n-sp-rm-s-j-o-wp) · [RFCT-N006-F78](https://gct.co/files/drawings/rfct-n006-f78.pdf), [RP-SMA 잭](https://gct.co/connector/sma-rp-rm-s-j-o-wp) · [RFCT-SMA008-F78](https://gct.co/files/drawings/rfct-sma008-f78.pdf), [SMA 잭](https://gct.co/connector/sma-sp-fm-s-j-o-wp) · [RFCT-SMA003-F78](https://gct.co/files/drawings/rfct-sma003-f78.pdf). 각 잭의 O링 및 미체결 IP67/IP68 표기 확인. 가공 치수와 허용 판 두께는 미확인이다. 외부 접점, 체결부 내염성 및 완제품의 방수는 별도 검증한다.
+- **LoRa 적용 사례** J10 → [GCT CABLE 329 RF-100-A](https://www.digikey.com/en/products/detail/gct/CABLE-329-RF-100-A/9859837) → [RAK 926016](https://store.rakwireless.com/products/5dbi-fiber-glass-antenna-supports-902-928mhz). 제원은 902–928 MHz, 수직 편파, 5 dBi, 길이 480 mm, N 수, IP67. RAK7240·7249·7289 게이트웨이 외함에 직접 부착하는 사례다. 보트에서는 [RAK9732 1.5 m N 수–수](https://store.rakwireless.com/products/pulsar-cable-lmr400-for-12dbi-directional-antenna)와 [910175 전용 브래킷의 N 암 커플러](https://store.rakwireless.com/products/angle-mounting-plate)를 사이에 넣어 난간에 고정하는 안을 우선한다. RAK 표의 902–930 MHz 0.45 dB 이하는 연장선만의 손실이다. J16 선 없이 R69 유지. 선체와 브래킷을 통한 접지 우회와 송신 EIRP를 확인한다.
+- **Wi-Fi/BLE 판단** J15 → [GCT CABLE 138 RF-0100-A-2](https://www.digikey.com/en/products/detail/gct/CABLE-138-RF-0100-A-2/9859849) → [Taoglas GW.52.A153 SPE-23-8-272-B, 1·4쪽](https://www.taoglas.com/datasheets/GW.52.A153.pdf#page=4). RP-SMA 플러그, IP67, 203 mm. 2.4 GHz 피크는 자유공간 2.93 dBi, 시험 접지판 15×9 cm와 9×15 cm에서 각각 5.16 및 5.44 dBi. 실장값은 측정 전이다. R70 개방, R93 연결.
+- **GNSS 원문 보완** J14 → [GCT CABLE 162 RF-100-A-1](https://www.digikey.kr/ko/products/detail/gct/CABLE-162-RF-100-A-1/9859846) → [u-blox ANN-MB5-00, UBX-22038811 R03, 5–7·9쪽](https://content.u-blox.com/sites/default/files/documents/ANN-MB5_Datasheet_UBX-22038811.pdf#page=5). SMA 플러그, IPX7, 3 m, 3.0–5.0 V. 5 V 측정 전형값은 17 mA, 케이블 포함 증폭 이득 L1/L5 11.4/12.7 dB이다. [Telit 1VV0301705 Rev.5, 21쪽 표 17·24–27쪽](https://www.manualzz.com/doc/77923850/telit-wireless-solutions-se868sy-d-hw-design-manual)에서도 외부 이득 추정 범위 0–33 dB, EMI 권장 0–8 dB를 확인했다. 앞서 인용한 예비판을 보완한다. R43 개방, R81·R94 연결, LNA_EN과 부하 시 3.3 V 급전, C78 위치, 송신 전후 위성별 C/N₀와 픽스를 확인한다. 자석 베이스는 BNO086에서 멀리 두고 별도 고정한다.
+- **사용자 요청과 한계** 코치보트의 방수 패널과 외장 안테나 조합 조사 및 추천. 케이스 치수, 배선 경로, 동시 송신 시 간섭, 염수·진동·누수 시험 전이다. 채택·발주 미확정이며 CAD와 실장표는 변경하지 않았다.
+
+## 2026-12-17 · C38 · 코치보트 외함 SMA 통일 대안
+
+- **원문** [GCT CABLE 162 RF-100-A-1](https://www.digikey.kr/ko/products/detail/gct/CABLE-162-RF-100-A-1/9859846)과 [GCT 표준 SMA 잭](https://gct.co/connector/sma-sp-fm-s-j-o-wp) 사양은 표준 SMA 암, 50 Ω, RG178 100 mm, MHF I, 조립품 3 GHz, 미체결 시에도 패널 IP67/IP68이다. [Pulse W5097 Issue 1619 1–3쪽](https://yageogroup.com/content/datasheet/asset/file/DATASHEET_W5097)은 표준 SMA 수, 90도 가동, IP67, 2.4 GHz 피크 2.2 dBi와 5 GHz대 3.5 dBi로 구분한다. [판매처](https://www.digikey.kr/ko/products/detail/pulse-electronics/W5097/6618517) 대표 이득 3.5 dBi를 2.4 GHz에 쓰지 않는다. 길이는 PDF 3쪽(3.92인치)과 판매처(150.4 mm)가 달라 기구 설계 전 실물·외형도를 확인한다.
+- **적용 사례와 판단** 외함 J10·J15·J14에 위 GCT를 각 하나씩 적용할 수 있다. LoRa는 [국내 RG-58 SMA 수–N 수 50 Ω DC~1 GHz](https://www.rfmart.co.kr/goods/rg-58/sma-m-n-m-rg-58) → [RAK 910175의 N 암 커플러](https://store.rakwireless.com/products/angle-mounting-plate) → RAK 926016으로 연결한다. 앞의 N 수–수 RAK9732는 이 구성에 맞지 않는다. J15는 기존 RP-SMA GW.52.A153 대신 W5097, J14는 ANN-MB5-00과 위 외장 급전 설정을 유지한다. 케이블의 실외 방수·내염 등급 및 완제품 방수는 미확인이다. GNSS 급전 포트는 간격·색상·각인으로 구분하고 케이블도 양끝에 표시한다.
+- **사용자 요청** 패널 규격 통일 가능성 검토. 부품 확정·발주·회로·PCB·실장표 변경 없음.
+
+## 2026-12-17 · C38 · 코치보트 패널의 암수와 장비별 관행
+
+- **원문** [IEC 61169-15:2021](https://webstore.iec.ch/en/publication/62310) 공개 범위는 50 Ω SMA 체결면과 검사 조건이다. 이 규격에서 응용별 커넥터 배정을 추론하지 않는다. [TE AN-00600, 2023-08, 1쪽](https://www.te.com/content/dam/te-com/documents/appliances/global/an-00600%20-%20Standard%20vs.%20Reverse%20Polarity%20%28RP%29%20SMA%20Connectors-0823.pdf#page=1) 표에서 일반 SMA 잭은 바깥나사와 중앙 소켓, 플러그는 안쪽나사와 중앙 핀이다. RP-SMA는 나사가 같고 중앙 접점만 반대다.
+- **장비 사례** LoRaWAN용 [Milesight UC300](https://www.milesight.com/iot/product/iot-controller/uc300)은 50 Ω SMA 암, [TEKTELIC KONA Micro Gen 2 v1.4, 5쪽](https://tektelic.com/wp-content/uploads/TEKTELIC_Kona-Micro-UG_1.4.pdf#page=5)은 RP-SMA 암, [Milesight UG67 2쪽](https://resource.milesight.com/milesight/iot/document/ug67-datasheet-en.pdf#page=2)은 N 암이다. [RUTX11 QSG](https://wiki.teltonika-networks.com/view/QSG_RUTX11)는 Wi-Fi·BT 안테나 RP-SMA 수, GNSS 안테나 SMA 수이다. [Peplink BR1 Pro 5G 4쪽](https://download.peplink.com/resources/br1_pro_5g_datasheet.pdf#page=4)도 Wi-Fi에 RP-SMA와 GPS에 SMA를 쓴다. [em-trak B900 35쪽](https://em-trak.com/wp-content/uploads/2024/07/B900-Series-manual_EN.pdf#page=35)은 외부 GPS에 TNC를 쓴다.
+- **설계 판단과 사용자 요청** 외함에 표준 SMA 암 3개를 쓰면 각 상대측은 SMA 수다. J10은 난간용 연장선의 장비 쪽, J15는 W5097, J14는 ANN-MB5-00 케이블 끝에 해당한다. 3.3 V 바이어스가 가능한 J14를 물리적으로 떨어뜨리고 양쪽에 이름을 표시한다. 사용자는 사례와 암수 확인을 요청했으며 실제 변경이나 발주 결정은 없다.
+
+## 2026-12-17 · C38 · SMA와 RP-SMA 및 N형 용도 비교
+
+- **제조사 근거** [Amphenol RF RP-SMA](https://www.amphenolrf.com/en-us/products/rf-connectors/rp-sma-connectors/)와 [TE AN-00600 1쪽](https://www.te.com/content/dam/te-com/documents/appliances/global/an-00600%20-%20Standard%20vs.%20Reverse%20Polarity%20%28RP%29%20SMA%20Connectors-0823.pdf#page=1)은 안테나 임의 교체를 제한하려던 RP 형식의 배경을 설명한다. [미국 FCC DA 00-1087 1쪽](https://docs.fcc.gov/public/attachments/DA-00-1087A1.pdf#page=1)은 과거 사례다. RP 단독으로 인증 충족을 의미하지 않는다. [Amphenol RF N형](https://www.amphenolrf.com/en-us/products/rf-connectors/n-type-connectors/)은 견고한 옥외 접속용이다. [GCT 장착 표](https://gct.co/connector/n-sp-rm-s-j-o-wp)에서 SMA 체결 나사 호칭 1/4인치, N형 5/8인치는 가공 구멍이나 허용 굽힘 하중 수치가 아니다.
+- **적용과 판단** 앞의 RAK 480 mm 직접 체결 예시에서는 N형과 별도 지지를 검토한다. 난간이 안테나 하중을 받으면 본체 표준 SMA 3개 통일과 50 Ω SMA 수–N 수 케이블이 가능하다. 두 방식 모두 동축을 케이스 근처에서 고정한다. N형 자체를 수신 거리나 이득 향상으로 계산하지 않는다.
+- **사용자 요청** 사용 관행과 장단점 비교. 구성 확정·구매·CAD 변경 없음.
+
+## 2026-12-17 · C38 · 코치보트 플라스틱 외함 직접 고정 조건
+
+- **사용자 정정** 해먼드와 유사한 플라스틱 박스에 안테나를 직접 고정하는 조건이다. 앞서 가정한 금속 외함과 난간 연장 방식은 이 조건에서 제외한다. 구체 모델과 안테나 구성은 미확정이다.
+- **근거·적용 사례** [Hammond 1554 제품 사양](https://www.hammfg.com/electronics/small-case/plastic/1554)의 PC형은 옥외용 UV 안정화와 IP66/67/68 시험을 명시한다. 이는 가공 전 외함 기준이다. [RAK 926016](https://store.rakwireless.com/products/5dbi-fiber-glass-antenna-supports-902-928mhz)은 게이트웨이 외함 직접 체결 사례가 있다. [Taoglas A.85.A.101111 SPE-22-8-112-C 1·5·6쪽](https://www.taoglas.com/datasheets/A.85.A.101111.pdf)은 나사 고정형 L1/L5 예시로, 지름 94.3 mm, 1 m RG-174, SMA 수, 1.8–5.5 V 조건이며 현재 외함에 맞는지 미확인이다.
+- **판단** J10은 N 암과 480 mm 안테나 체결부 하중 분산 및 회전 방지 검토. 내부 보강판과 O링을 쓸 경우 유효 나사 길이, 내부 안테나·IMU와 간섭 및 진동 후 누수 검증이 필요하다. W5097 직결은 표준 SMA 암이다. 비전도성 플라스틱에서는 C38 기본 내장 Wi-Fi/BLE와 GNSS도 시험할 수 있다. 변경·구매 지시 없음.
+
+## 2026-12-17 · C38 · 경기정 링크와 코치보트 태블릿 연결 구분
+
+- **근거** [RAK3112 NO-IPEX 제조사 핀표](https://docs.rakwireless.com/product-categories/wisduo/rak3112-module/datasheet/)에서 15번 RF_WiFi와 37번 RF_LoRa가 분리돼 있다. [C38 RF 검토 2·3·5절](C38/rf-review-e916421/README.md)과 코치 실장 예시를 대조했다. 앱 프로젝트 specs/README.md 998–1006행은 선수 LoRa 수신 후 BLE로 코치 태블릿에 전송하는 설계다. specs/sailing-device-functional-spec-v2.md 75행의 수면 위 3 m는 코치 LoRa 안테나 설치 기준이며 3 km는 검증 목표다.
+- **시험기 사례** lora-range-test/firmware-idf/main/lora.cpp 176행은 922.55 MHz, netsrv.cpp 364·373·976행은 Wi-Fi 구간 BLE 정지·재시작 및 파일 목록 조회다. 양산 펌웨어 구현을 의미하지 않는다.
+- **판단** 코치보트의 J15 외장화는 2.4 GHz 구간에 영향을 준다. LoRa 경기정 수신 개선과 구분한다. 플라스틱 외함의 J10 외장·AE1 내장 조건에서 R70 연결과 R93 연결 중 하나만 선택하여 태블릿 통신과 파일 전송을 비교할 수 있다.
+- **사용자 요청** 외장 BLE/Wi-Fi 효과 문의, GNSS 내장 검토. 실장 변경·선정·발주 없음.
+
+## 2026-12-17 · C38 · 코치보트 플라스틱 외함 직결 구매 검토
+
+- **품번 대조** [GCT N 잭 제조사 표, RFCT-N006-F78 항목](https://gct.co/connector/n-sp-rm-s-j-o-wp)은 CABLE 329 RF를 O링이 있는 후면 삽입식 N 잭으로 지정한다. [DigiKey 9859837](https://www.digikey.com/en/products/detail/gct/CABLE-329-RF-100-A/9859837)의 상세 설명 일부는 RP-SMA로 표시되나 같은 표의 1차·2차 단자는 N 암과 MHF I 플러그다. 제조사 표 및 한국 유통 목록의 N형 표기와 일치한다. 웹 자료는 고정 쪽수 없음.
+- **적용·판단** J10 → CABLE 329 RF-100-A → [RAK 926016](https://store.rakwireless.com/products/5dbi-fiber-glass-antenna-supports-902-928mhz) 외함 직결은 코치 5대에 각 5개. 독립 패널 잭이나 연장선은 추가하지 않는다. [디지키 한국 목록](https://www.digikey.kr/en/products/filter/coaxial-cables-rf/456?s=N4IgjCBcoLQCxVAYygMwIYBsDOBTANCAG4B2aWehA9lANrhwCsAnAMwAcIAuoQA4AuUECAC+YoA) 한 달 전 색인에서 100 mm 166개·31,398원, RAK 공식몰은 개당 USD 35 장바구니 가능, 5개 즉시 출하 수량 미공개. 실시간 재고 확정이나 견적이 아니다.
+- **요청** 구매목록 안내. 보강부 두께, 100 mm 도달 여부와 누수·진동은 첫 세트로 검증 권장. 발주·회로·실장표 변경 없음.
+
+## 2026-12-17 · C38 · 코치보트 BLE/Wi-Fi 외장 비교용 구매 목록
+
+- **근거** 위 SMA 통일 검토의 Pulse W5097 Issue 1619 1–3쪽과 GCT 표준 SMA 잭 사양을 적용한다. 디지키 한국의 한 달 전 웹 색인에서 [W5097](https://www.digikey.kr/ko/products/detail/pulse-electronics/W5097/6618517)은 26,423원·55개, [CABLE 162 RF-100-A-1](https://www.digikey.kr/ko/products/detail/gct/CABLE-162-RF-100-A-1/9859846)은 16,248원·722개로 표시됐다. 실시간 가격과 재고는 미확인이다.
+- **적용·판단** J15에 외장 시험 시 R70의 0 Ω을 R93으로 옮긴다. 기본 내장 사용 시 위 두 품목은 추가 구매하지 않는다. 시험 1세트 42,671원, 코치 5대 모두 외장 선택 시 213,355원, 배송비와 세금 별도.
+- **요청** 구매목록 안내. 외장 채택, 실장 변경 및 발주 결정 없음.
+
+## 2026-12-17 · C38 · 코치 BLE/Wi-Fi 안테나 품절 및 대체품
+
+- **정정·요청** 사용자가 W5097 품절을 확인하고 다른 안테나를 요청했다. 앞의 검색 색인 55개는 현재 발주 근거에서 제외한다. 캡처와 디지키 한국 판매 화면에서 GCT 005·010 수량 및 단가를 대조했다. 아래 수량은 해당 시점 표시이며 재고 확보를 뜻하지 않는다.
+- **원문** [Pulse W1095X Issue 1843 1~4쪽](https://yageogroup.com/download/datasheet/W1095) 기본 W1095는 2.4~2.5 GHz, 1 dBi, SMA 수 직선형, 길이 50.69 ± 1 mm, 자외선 보호, 추가 접지판 없는 자유공간 시험. 디지키 속성의 IP67을 정정하며 제조사 원문 1·2쪽은 IP65다. [GCT RFA-100-005 제품표와 IPX5 시험 보고서 목록](https://gct.co/connector/rfa-100-005)은 1710~2690 MHz 포함, SMA 수, 196.5 mm, IPX5. [RFA-100-010 제조사 표](https://gct.co/connector/rfa-100-010)는 2.4~2.5 GHz, SMA 수, 108 mm, 2 dBi, IP 등급 미기재.
+- **적용 사례 및 판단** [W1095](https://www.digikey.kr/en/products/detail/pulse-electronics/W1095/9838679) 797개·USD 5.07, [005](https://www.digikey.kr/en/products/detail/gct/RFA-100-005/21690547) 815개·USD 4.37, [010](https://www.digikey.kr/en/products/detail/gct/RFA-100-010/21690614) 358개·USD 2.60. [기존 GCT CABLE 162 RF-100-A-1](https://www.digikey.kr/en/products/detail/gct/CABLE-162-RF-100-A-1/9859846) 1,205개·USD 12.22. 외함 상면 J15 비교 시험에 짧은 고정식 W1095 우선, 꺾임 필요 시 005. IP67 침수·염수 성능이나 실장 후 링크 개선은 확인되지 않았다. 회로 및 발주 변경 없음.
+
+## 2026-12-17 · C38 · 코치보트 BLE/Wi-Fi 외장용 침수 등급 정정
+
+- **사용자 조건과 정정** 일시 침수 보호를 충족해야 한다. [IEC IP 안내 16쪽](https://www.iec.ch/system/files/2024-05/2024_iec_new_age_mobility_a4_en_lr.pdf#page=16)에 따라 물 분사 보호와 일시 침수 보호를 구분한다. 직전 W1095(IP65), RFA-100-005(IPX5) 구매 권고는 철회한다. RFA-100-010도 등급 미확인으로 제외한다.
+- **원문** [Taoglas GW.49.A153 SPE-23-8-273-B 1·3·4쪽](https://www.taoglas.com/datasheets/GW.49.A153.pdf) IP67, RP-SMA(M), 123.7 mm, 2.4 GHz 자유공간 피크 2.58 dBi. [GCT RFCT-SMA008-F78 제조사 웹 표](https://gct.co/connector/sma-rp-rm-s-j-o-wp) CABLE 138 RF용 RP-SMA 잭은 O링이 있고 패널 측 미체결 시에도 IP67/IP68이다.
+- **적용·판단** 디지키 한국 실제 판매 화면에서 [GW.49.A153](https://www.digikey.kr/en/products/detail/taoglas-limited/GW-49-A153/21777718) 재고 140개·개당 USD 15.25와 [CABLE 138 RF-0100-A-2](https://www.digikey.kr/en/products/detail/gct/CABLE-138-RF-0100-A-2/9859849) 2,021개·개당 USD 12.24 및 두 품목 모두 장바구니 버튼을 확인했다. J15에 100 mm 50 Ω MHF I 플러그를 연결하고 케이스에는 RP-SMA 암을 쓴다. 표준 SMA CABLE 162와 직접 호환되지 않는다. 개별 등급만 확인했으며 두 부품의 체결면·가공한 외함 전체 침수와 염수 성능은 미검증이다. 실장·발주 확정 아님.
+
+## 2026-12-17 · C38 · 코치보트 2.4 GHz RP-SMA 교체형 IP67 안테나 비교
+
+- **원문** [Siretta Delta 45 Rev 2.0, 1·2·8·12쪽](https://www.mouser.com/datasheet/2/1161/Delta_45_Datasheet_2_0-3579340.pdf) 및 [제조사](https://www.siretta.com/products/antennas/delta-45/)에서 DELTA45/X/SMAM/RP/S/35는 RP-SMA 수, O링, IP67(수심 최대 1 m, 30분), 접지판 불필요, 길이 30 mm·지름 27 mm. 디지키의 다른 안테나 PDF 링크와 대표 이득은 사용하지 않는다. [Pulse W5098 A (05/21) 1~2쪽](https://www.yageogroup.com/content/datasheet/asset/file/DATASHEET_W5098)은 RP-SMA, IP67, 150.4 mm, 해양 적용 예시다. [Taoglas GW.23.A151 SPE-24-8-013-A, 1·3·4쪽](https://www.taoglas.com/datasheets/GW.23.A151.pdf)은 21 mm, IP67, RP-SMA 수, 자유공간 효율 23.2%, 15×9 cm 접지판에서 65.1%. 앞의 GW.49.A153 원문 4쪽은 2.4 GHz 자유공간 효율 93%다.
+- **판매 화면** 디지키 한국에서 [Delta 45](https://www.digikey.kr/en/products/detail/siretta-ltd/DELTA45-X-SMAM-RP-S-35/25318014) 17개 USD 38.61, [W5098](https://www.digikey.kr/en/products/detail/pulse-electronics/W5098/6618518) 71개 USD 21.52, [GW.23](https://www.digikey.kr/en/products/detail/taoglas-limited/GW-23-A151/22470055) 384개 USD 10.52, [GW.49](https://www.digikey.kr/en/products/detail/taoglas-limited/GW-49-A153/21777718) 140개 USD 15.25와 각각 장바구니 버튼 확인. 1개 단가, 재고 확보 전.
+- **판단·요청** 플라스틱 외함의 기존 J15·CABLE 138 RF-0100-A-2에는 GW.49를 우선하고 낮은 돌출이 중요하면 Delta 45를 검토한다. RP-SMA 체결 규격과 실제 O링 밀착은 별개다. 너트·나사 돌출 및 조립 후 침수·염수 내구는 확인 전이다. 사용자 요청은 IP67 제품 조사이고 구매·설계 변경 없음.
+
+## 2026-12-17 · C38 · 코치보트 J15 관절 없는 2.4 GHz 안테나
+
+- **사용자 요청** 휘지 않는 형태를 조사했다. 제품 확정과 발주는 보류한다.
+- **제조사 원문** [Taoglas WCM.01.0151 SPE-16-8-24/B/WY 1~4쪽](https://www.taoglas.com/datasheets/WCM.01.0151.pdf)은 ABS 버튼형 19.8 × 14.3 × 16.4 mm, RP-SMA 수, IP67이다. 2.45 GHz에서 자유공간 효율 30.36%, 피크 0.40 dBi이며 10 × 10 cm 접지판 중앙의 효율은 71.44%다. 판매처의 5.4 dBi는 20 × 20 cm 접지판 가장자리 실측 조건이다. [GW.22.5151 SPE-19-8-001 1~3쪽](https://www.taoglas.com/datasheets/GW.22.5151.pdf)은 약 235 mm, RP-SMA 수 직선형, IP67, IK07, 피크 4.64 dBi, 2.45 GHz 효율 70.87%이며 몸체가 유연한 TPEE다.
+- **판매 화면** 디지키 한국의 [WCM.01.0151](https://www.digikey.kr/ko/products/detail/taoglas-limited/WCM-01-0151/7035226) 923개·USD 10.30, [GW.22.5151](https://www.digikey.kr/ko/products/detail/taoglas-limited/GW-22-5151/9972807) 155개·USD 14.89, 각 1개 가격과 장바구니 버튼 확인.
+- **적용과 판단** 코치보트 플라스틱 외함에 GCT CABLE 138 RF-0100-A-2를 쓸 때, 단단하고 돌출이 적은 구조는 WCM.01, 관절 없는 장거리 통신 시험은 GW.22가 후보다. 두 안테나의 실장 후 통신 거리와 조립체 방수는 검증 전이다.
+
+## 2026-12-17 · C38 · 코치보트 J15의 RP-SMA 체결 시 방수 범위
+
+- **원문** [GCT RFCT-SMA008-F78 제품표](https://gct.co/connector/sma-rp-rm-s-j-o-wp)는 CABLE 138 RF의 후면 장착 RP-SMA 잭에 O링을 쓰며 안테나 미체결 시에도 IP67/IP68을 명시한다. [제조사 제공 시험성적서 DH1510130042A, Version A, 2015-10-20, 본문 2~4쪽](https://gct.co/files/info/gradconn%20nautilus%20dekra%20-moisture%20ipx7-dust-ip6x%20test%20report.pdf#page=3)에는 해당 잭 1개가 포함됐다. 비동작 상태, 수온 25 °C, 시료 최하단 수심 1 m, 30분 후 육안상 내부 침수 없음. [Taoglas GW.22.5151 SPE-19-8-001 3·11쪽, 도면 D02](https://www.taoglas.com/datasheets/GW.22.5151.pdf#page=11)는 제품 IP67 및 부품 ① 방수형 RP-SMA 수 플러그를 명시한다.
+- **적용과 판단** CABLE 138 RF-0100-A-2와 GW.22.5151의 조합을 명시한 시험은 확인하지 못했다. 패널 관통부의 내부 유입 방지와 노출된 두 부품 사이의 접점 보호는 구분한다. 실제 플라스틱 패널에서 O링을 도면대로 장착하고 전자부품 없이 조립한 시료로 침수 후 케이스 내부와 분리한 접점의 물기를 따로 확인한다. 간이 확인과 염수 내구, 완제품 IP 등급 시험은 각각 별개다.
+- **사용자 요청** 체결 상태의 방수 근거 확인. 구매 및 설계 변경 없음.
+
+## 2026-12-17 · C38 · GW.22.5151과 CABLE 138 RF의 중앙 접점 둘레 실링
+
+- **사용자 질문** 안테나를 조인 상태에서 외부 물이 중앙 접점까지 들어가는지와 그 자리에 별도 오링이 있는지 확인했다.
+- **원문** [GradConn CABLE 138 RF Rev 2.0, 1쪽 분해도 및 Detail A](https://media.ic-find.com/datasheets/6c2906ec90f78967f88d7ad97e475b01.pdf)는 RFCT-SMA008-F78의 패널 장착용 오링을 표시한다. 잭의 안테나 맞닿는 면에 두 번째 오링 표기는 없다. [Taoglas SPE-19-8-001 11쪽 도면 D02](https://www.taoglas.com/datasheets/GW.22.5151.pdf#page=11)의 부품 ①은 방수형 플러그 21021BC010000A다. 플러그 안쪽의 접점 둘레 오링 또는 가스켓 상세는 공개 도면에서 식별되지 않는다. [GCT Nautilus 보호캡 안내](https://www.digikey.com/en/product-highlight/g/gradconn/connector-caps)도 내부 실링과 노출된 접속면의 수분을 구분한다.
+- **판단** 이 조합에서 접점 둘레의 별도 밀봉 유무는 미확인이다. 도면에 표시가 없다는 이유로 플러그 내부에 실링이 없다고 단정하지 않는다. 중앙 접점의 건조 유지가 필요한 해수 환경에서는 그 조건을 충족했다고 보고 발주하지 않는다. 구매·회로 변경 없음.
+
+## 2026-12-17 · C38 · 코치보트 5대 외장 안테나 구매 후보와 재고 대조
+
+- **사용자 요청** 기존 플라스틱 박스 직결 구성을 기준으로 재고가 있는 안테나 세트를 정리한다. 주문·대체 확정과 실장표 변경은 하지 않았다.
+- **원문과 후보** [Nearson SG1019NM-915 제조사 사양표](https://www.nearson.com/antennas/sg1019nm-915-base-station-antenna-902-928-mhz-5-dbi-gain)에서 902~928 MHz, 5 dBi, 수직 편파, 무지향성, N 수, 528 mm, 128 g, IP67을 확인했다. [GCT RFCT-N006-F78](https://gct.co/connector/n-sp-rm-s-j-o-wp)의 CABLE 329 RF는 N 암이다. 두 웹 사양표는 판본과 쪽수 미표시. 기존 [RAK 926016](https://store.rakwireless.com/products/5dbi-fiber-glass-antenna-supports-902-928mhz)은 공식몰에서 35달러, 판매 가능으로 표시된다. 5개 입력 가능하지만 실제 가용 수량 미공개로 수량 확인 합계에서는 제외했다.
+- **판매 화면** 디지키 한국에서 제품별 수량과 1~5개 구간 개당 USD 가격을 확인했다. [730-1069-ND](https://www.digikey.kr/ko/products/detail/nearson-inc/SG1019NM-915/7402746) 77개 53.30, [2073-CABLE329RF-100-A-ND](https://www.digikey.kr/ko/products/detail/gct/CABLE-329-RF-100-A/9859837) 415개 22.53, [931-1544-ND](https://www.digikey.kr/ko/products/detail/taoglas-limited/GW-22-5151/9972807) 155개 14.89, [2073-CABLE138RF-0100-A-2-ND](https://www.digikey.kr/en/products/detail/gct/CABLE-138-RF-0100-A-2/9859849) 2,021개 12.24. 각 1개 102.96, 각 5개 514.80이며 세금·운임·방수 소모품 제외. 재고 예약 전이다.
+- **적용 사례와 판단** J10은 R69 유지·J16 선 없음, J15는 R70을 R93으로 옮길 때 외장, GNSS는 AE1 내장 유지다. [RAK 옥외 필터 설치 지침](https://docs.rakwireless.com/product-categories/accessories/cavity-band-pass-filter/installation-guide/)은 노출된 RF 접속부에 PVC와 자기융착 테이프를 적용한 사례다. 선택한 N 및 RP-SMA 양쪽 접점의 침수 등급을 입증하지 않는다. 양산 전에 1세트로 100 mm 케이블 도달, 패널 강성, 체결면 침수와 내염을 확인한다.
+
+## 2026-12-17 · C38 · J10 내장형 LoRa 접착식 FPC 비교
+
+- **사용자 요청** U.FL로 연결할 LoRa FPC 안테나 추천. 구매 확정 및 회로·실장표 변경 없음.
+- **원문** [Molex PS-2111400100 Rev A, 2·4–5쪽](https://www.molex.com/content/dam/molex/molex-dot-com/products/automated/en-us/productspecificationpdf/211/211140/2111400100-001.pdf) 및 [AS-2111400100 Rev A, 3·6·13–19쪽](https://www.molex.com/content/dam/molex/molex-dot-com/products/automated/en-us/applicationspecificationspdf/211/211140/2111400100-000.pdf)은 2111400100의 38×10×0.1 mm 필름, U.FL 호환 100 mm 케이블 및 3M 9077 점착층을 명시한다. 1.5 mm PC/ABS 시험편에 부착한 902–928 MHz 대역 평균 총효율은 60% 초과, 최대 이득은 1 dBi다. 제조사는 접지면에서 5 mm 이상 띄우고 동축을 되꺾어 필름과 겹치지 않게 하도록 권한다. [Taoglas FXP890.07.0100C SPE-23-8-181-A, 1·3–4·11쪽](https://www.taoglas.com/datasheets/FXP890.07.0100C.pdf)은 62.2×20×1.6 mm, MHF I 호환 100 mm, 902–928 MHz 효율 59.2%, 최대 이득 −0.06 dBi다. 완제품에서의 성능은 미측정이다.
+- **판매 화면** 디지키 한국 상세 페이지에서 [WM25681-ND](https://www.digikey.kr/ko/products/detail/molex/2111400100/9953925)는 1,847개, 1개 USD 2.61, 25개 이상 구간 USD 2.12920, [931-FXP890.07.0100C-ND](https://www.digikey.kr/ko/products/detail/taoglas-limited/FXP890-07-0100C/21704199)는 171개, 1개 USD 4.88을 확인했다. 조회 시점 표시값이며 재고 예약 전이다.
+- **적용 사례와 판단** [C38 실장표](C38/main-Race_I2C.csv)와 [RF 분기](C38/rf-review-e916421/README.md) 기준 J10 U.FL에 직접 체결하며 J16 선 안테나는 연결하지 않는다. 초기 R69 0 Ω, C57·C58 개방. 경기정 플라스틱 케이스에는 폭과 가격 면에서 Molex를 우선 시험한다. 18650 및 PCB 접지면을 피해 임시 고정하고 케이스를 닫아 시험기 922.55 MHz에서 선 안테나와 수신 세기·패킷 손실률을 비교한다.
+
+## 2026-12-17 · C38 · 경기정 LoRa 직선과 FPC 시험 근거 및 코치보트 2세트 비교
+
+- **사용자 요청** 2026-12-17T065351.csv의 5종 각 2개 기준으로 LoRa 선 안테나 대비 FPC 성능 사례와 다른 4종의 절감안을 비교한다. 주문, 조립 방식 확정, CAD 및 구매 파일 수정 없음.
+- **실험과 한계** [Mark Zachmann, Testing LoRa Antennas at 915MHz, 2018-08-08, Addendum](https://medium.com/home-wireless/testing-lora-antennas-at-915mhz-6d6b41ac8f1d)은 저자가 Molex 205261로 표기한 FPC와 U.FL 동축 실드를 벗겨 만든 3.2인치 직선을 비교했다. 양쪽 VSWR 양호, 이 두 안테나 간 RSSI·거리 표는 없다. 본문 수신 레벨 표는 다른 안테나들이다. [Electronic Clinic Ra-02 433 MHz, Out of Sight 및 Line of Sight](https://www.electroniclinic.com/arduino-lora-ra-02-range-test-using-different-types-of-antennas/)에서는 양단 FPC와 양단 시판 휩의 장애물 구간이 각각 243 m와 91 m, 가시거리 955 m 지점에서 모두 수신됐다. 직접 납땜한 직선과 다르다. [Makerfabs Nomad Terminal, Outdoor LoRa Field Test](https://www.makerfabs.com/blog/post/exploring-nomad-terminal-from-ceramic-to-fpc-lora-sub-ghz-antenna-optimization)는 868 MHz, SF10, BW125 kHz, 17 dBm에서 동축 FPC판 1.7 km, 포고 FPC판 3 km까지 확인했다. 시험판이 다르고 최종 3 km에서 장소 제약으로 중단했다. 웹 원문 고정 쪽수 없음. 2111400100과 J16의 922.55 MHz 수상 비교 실측은 미확인이다.
+- **적용 판단** [기존 ¼파장 계산과 시험 시작 길이](C38/rf-review-e916421/README.md)대로 J16 선의 납땜점부터 끝까지 길이를 관리한다. J10에 Molex 안테나 사용 시 J16 선은 완전히 제거한다. 수신기는 동일한 외장 LoRa 한 세트로 두고 송신 설정·장착 높이·위치·방향을 맞춰 케이스와 배터리가 장착된 경기정 송신측만 교체한다. 방위별 동일 송신 개수 대비 수신율과 SNR을 비교한 후 양산을 결정한다.
+- **원문과 판매 화면** [RAK 926016](https://store.rakwireless.com/products/5dbi-fiber-glass-antenna-supports-902-928mhz)은 5 dBi·N 수·IP67·USD 35, 공식몰 판매 중이나 재고 수 미공개. [Taoglas TD.95.6H31 제품표](https://www.taoglas.com/product/868-915mhz-omnidirectional-dipole-terminal/)는 860–928 MHz, N형, IP67, 228 mm. [SPE-20-8-072-B 4쪽](https://www.taoglas.com/datasheets/TD.95.6H31.pdf#page=4)은 915 MHz 자유공간 1.54 dBi, 58.9%로 웹 요약의 최대값과 구분한다. [디지키 한국](https://www.digikey.kr/ko/products/detail/taoglas-limited/TD-95-6H31/13534304) USD 17.11, 355개. [AC66001-NPW 사양서 1–3쪽](https://www.antennacompany.com/wp-content/uploads/datasheet/AC66001-NPW-ds.pdf) N 수, IP67, 표의 2.3 dBi는 300×300 mm 접지판 기준, [디지키](https://www.digikey.kr/ko/products/detail/the-antenna-company/AC66001-NPW/26699896) USD 25.25, 168개. [Joymax GHX-1017NX2W](https://www.joymax.com.tw/en/product_1577690.html) 4.5 dBi, N 수, IP67, [디지키](https://www.digikey.kr/en/products/detail/joymax-electronics/GHX-1017NX2W/22156071) USD 48.87, 164개.
+- **마운트 변경안** [Seeed 100052125](https://www.seeedstudio.com/3dBi-860-930MHz-Fiberglass-Antenna-p-6910.html) 키트, [제조사 3dBi 860–930MHz 자료, 판본 미표기 2·3·5쪽](https://files.seeedstudio.com/wiki/SenseCAP/LoRaWAN_Gateway/3dBi_860-930MHz_Fiberglass_Antenna_360mm.pdf#page=5). 유리섬유 외피 IP67, 안테나 단독 920/925 MHz 이득 2.77/2.70 dBi. 동봉 N 암 → RP-SMA 수 300 mm RG316 케이블을 쓰면 J10과 J15 양쪽에서 GCT 138을 쓸 수 있다. 안테나 별도 지지와 두 접속부 밀봉이 필요하며 동봉선·체결부 침수 등급은 미확인이다. [디지키](https://www.digikey.kr/en/products/detail/seeed-technology-co-ltd/100052125/29810720) USD 27, 65개. [Quectel YEBT001W1AM V1.2 PDF 2·4–5쪽](https://www.quectel.com/content/uploads/2024/10/Quectel_Antenna_YEBT001W1AM_Datasheet_V1.2.pdf?wpId=125069)은 관절형이며 [판매 화면](https://www.digikey.kr/en/products/detail/quectel/YEBT001W1AM/26236141) USD 5.94, 0개. [GW.48.A151W SPE-18-8-121-B 1·3–4쪽](https://www.taoglas.com/datasheets/GW.48.A151W.pdf)은 유통사 IP67과 달리 IP65로 제외한다. 위 WCM.01.0151과 GW.22.5151의 2.45 GHz 자유공간 효율 차이를 고려해 외장 Wi-Fi는 GW.22를 유지하는 안을 우선한다.
+- **산출** 세금·배송·보강 및 방수비 제외. 원본 USD 211.14 중 코치 LoRa 2세트 USD 151.66. 다른 조건 유지 시 외장 LoRa 2개를 RAK로 변경하면 USD 174.54, TD.95면 USD 138.76이다. Seeed 2개와 GCT 138 총 4개, GW.22 2개, Molex 2개면 USD 137.96이다. 비교 시험에서 외장 세트를 1개로 줄이고 Molex 2개 유지 시 원래 Nearson으로 USD 108.18, RAK로 USD 89.88이다. USD 35 RAK를 별도 주문할 시 합산 배송비 차이도 계산한다.
+
+## 2026-12-17 · C38 · 코치보트 RAK 926016 / RAKARG19 검증 범위
+
+- **원문** [공식몰 926016](https://store.rakwireless.com/products/5dbi-fiber-glass-antenna-supports-902-928mhz) USD 35. [RAKARG19 데이터시트](https://docs.rakwireless.com/product-categories/accessories/rakarg19/datasheet/) 웹 판본과 쪽수 미표시. Specifications 및 Peak Gain & Efficiency 표에 902–928 MHz, KR920, 수직편파, N 수, 길이 480 mm, IP67, VSWR ≤ 2.0. 제조사 피크 이득과 효율은 922 MHz 5.1 dBi·84%, 924 MHz 5.0 dBi·84%. 시험 주파수 922.55 MHz에서의 직접 측정값과 수상 통신거리는 미확인.
+- **적용 사례** [TÜV Rheinland CN22ZW0R 001, 2022-07-21, 1·8·25쪽](https://fcc.report/FCC-ID/2AF6B-RAK5147/6023182.pdf#page=8)에서 RAK5147의 FCC/IC 시험 안테나로 1번과 3번(RAKARG19)을 선정했다. [RAK7240V2 CN25ANHW 002, 9쪽 §3.2](https://fccid.io/m/25d76895ca67ddcdf060598271a84e4d2e2b7d616c2bb246b9912915b79ea731.pdf#page=9)에도 LoRa 옵션으로 등재됐다. 5.1 dBi는 신청자 신고값이다. 두 자료로 안테나 이득의 독립 검증이나 해수 내구성을 입증할 수 없다.
+- **판단** [C38 코치 실장표](C38/main-Coach_I2C.csv)의 J10과 [GCT CABLE 329 RF-100-A의 N형 잭](https://gct.co/connector/n-sp-rm-s-j-o-wp)을 사용한다면 RAK 1개를 우선 시험할 만하다. 해당 조합의 체결부 침수·염수 부식·진동 내구성은 미확인이다. 플라스틱 패널을 보강하고 실제 운항 중 기울기와 방위에 따른 패킷 수신율, 운항 후 접점 수분을 확인한다.
+- **사용자 요청** 신뢰성 비교 단계다. 부품 확정, 발주 및 설계 변경은 하지 않았다.
+
+## 2026-12-17 · C38 메인 / C36 NMEA · 시제품 제품화 검토 (e916421)
+
+- **검토 대상과 결과** KiCad 10.0.8 저장본의 메인 13장과 NMEA 1장, PCB 237·21개 자리, 넷리스트 노드 724·58개, 4+2종 실장표를 대조했다. 구리 재채움, 전체 심각도, 회로도 대조에서 두 보드 DRC 위반과 미연결, 불일치, 비활성 검사 모두 0건이다. ERC 오류 0건, 경고 10+1건은 [기존 네 갈래 접점과 단일 라벨](C38/routing-12/erc-review.csv)이다. 앞·뒷면 등 11개 거버와 두 드릴을 기판별로 다시 출력해 [직전 자료](C38/routing-17/README.md)와 비교했다. 24개는 생성 시각 제외 동일, 메인 외층 2개는 다각형 블록 순서만 다르다. 로컬 작업 폴더 `reviews/C38-product-e916421/`에 검토 도면과 시험표(`index.html`), 전체 위치 대조표(`assembly-review.csv`)를 보관했다.
+- **조립 파일 검증** 모델을 지정한 sch export bom --exclude-dnp 결과와 실장표가 일치했다. pcb export pos --variant 모델명 --exclude-dnp --format csv --units mm 결과는 경기정 I²C·UART에서 C72가 추가되고, 코치보트 I²C·UART에서 C72·C85·Q8·U28이 추가되며 D20이 누락된다. 메인 PCB의 D20은 두 코치 모델에 dnp yes가 남아 있고 나머지 네 곳은 해당 제외 설정이 없다. NMEA 두 종은 일치한다. X2 페이스트 속성 기준 공용판의 미실장 인쇄 자리는 경기정 I²C 23, UART 26, 코치 I²C 41, UART 44, NMEA 각 1개다. R114는 현 4종 실장표에 모두 포함된다. 첫 기동에서 비우면 각 메인 수에 1개 추가된다.
+- **원문과 적용 사례** [Bosch BST-BMP5xy-HS000-00 14~17쪽 그림 10·15·16](https://www.bosch-sensortec.com/media/boschsensortec/downloads/handling_soldering_mounting_instructions/bst-bmp5xy-hs000.pdf#page=14)의 수지 접촉 방지와 방수 기기 공기실 축소 사례, [BMP581 DS004-13 46쪽](https://www.bosch-sensortec.com/media/boschsensortec/downloads/datasheets/bst-bmp581-ds004.pdf#page=46)의 미사용 INT 접지 조건, [TI TPL5010 Rev.A 6·9·14쪽](https://www.ti.com/lit/ds/symlink/tpl5010.pdf#page=14)의 22.02 kΩ·1분 예와 320 ms 리셋, [USB 2.0 §7.2.4.1 PDF 205쪽](https://e2e.ti.com/cfs-file/__key/communityserver-discussions-components-files/138/usb_5F00_20.pdf#page=205)의 접속 기준 부하 및 [UMW TP4054 2025.05 10~12쪽](https://www.umw-ic.com/static/pdf/eb3610588054f57e6e6a0d4a4c0d470b.pdf#page=10)의 충전 전류와 칩 열 제한을 참조했다.
+- **설계 판단** U30.7은 GND 직결이라 INT_CONFIG.int_en=0 유지. U30과 C88의 Fab 간격 0.75 mm, C88 랜드부터 U30 몸체까지 0.675 mm다. 첫 코팅에서 C88·89와 U30을 묶어 보호하고 응답과 오프셋을 비교하는 안이다. 메인 뒷면 문자 실크 0건. J3·4와 J6은 같은 GH 2핀이라 버튼과 5 V 오접속을 막을 표시와 하네스 길이를 권한다. J2 VBUS가 D8·D10을 거쳐 충전하는 C70·23·25~28 명목 합 40.2 µF다. USB 등가 입력은 파형으로 확인해야 한다. 두 전원의 접지가 연결된 상태에서 역방향 포고 양극이 시스템 GND에 닿는 경우 D9를 우회할 수 있으므로 무전원으로 먼저 검사한다. [C38 실장 가이드](C38/README.md)에 따라 GPIO9 DONE 확인 전 R114 개방, 코치 외장 Wi-Fi 선택 시 R70 개방·R93 실장으로 별도 관리하는 안이다.
+- **사용자 결정** 이번 요청은 제작 전 검토다. 실장 변경과 코팅 범위, 기구·안테나 조합을 새로 확정하지 않았다. 회로도·보드·라이브러리와 기존 조립·구매 파일은 변경하지 않았다. 실물 조립·충전·RF·방수·EMC·펌웨어 검증 전이다.
+
+## 2026-12-17 · FETM 로고 10 × 10 mm
+
+- **원본과 결정** 사용자가 제공한 fetm_logo_600.png (600 × 600 px, SHA256 326be0d8b908a6dc3bdaf88e3e2c678d0720a301c5aa44f41698c3417db4ad0f)를 기준으로 흰 여백을 제외한 글자 외곽을 10 × 10 mm로 만들었다. 글자만 납이 묻을 수 있게 개방했다. 원본 로고 권리는 제공자 측에 있다.
+- **근거와 적용** [한샘디지텍 표면처리 표](https://new.hsdgt.com/order/information.html)와 [KiCad 10 PCB Editor의 Solder mask/paste 항목](https://docs.kicad.org/10.0/en/pcbnew/pcbnew.html)은 웹 문서로 쪽수 표기가 없다. [ExposedCu](../../libs/sailing_device_reference.pretty/Logo_FETM_10x10mm_ExposedCu.kicad_mod)는 F.Cu와 F.Mask에 동일한 벡터 윤곽을 사용한다. 은색 무연 HASL이나 손납땜에 적합하다. [SolderPaste](../../libs/sailing_device_reference.pretty/Logo_FETM_10x10mm_SolderPaste.kicad_mod)는 추가 납 인쇄용으로 F.Paste를 가장자리에서 0.20 mm 줄인 별도 선택안이다. 인쇄 면적은 노출 면적의 약 57.6%다. 표면 광택과 리플로 결과는 실물 확인 전이다.
+- **검증** 원점은 중앙이며 최소 글자 간격 0.243902 mm, 여유 영역 외곽선 중심 기준 10.50 × 10.50 mm다. 기판 전용 독립 그래픽으로 패드·핀·회로 심볼·STEP·가시 실크가 없고 BOM과 좌표 파일에서 제외했다. KiCad 10.0.8의 별도 시험 기판에서 메인·NMEA 규칙으로 검증했다. 양면 전환, 접지면 채움, 동박과 마스크 거버 일치, 페이스트 범위, 실크와 실장 좌표 제외를 확인했고 두 DRC 위반은 0건이다. 원본 PCB와 회로도에는 배치하지 않았다. RF 금지영역과 절연 경계를 피해 배치한 뒤 실제 보드 검사를 다시 한다.
+
+## 2026-12-17 · 메인 C38과 NMEA C36 양면 실크 및 J9 감지 접점
+
+- **기준과 사용자 결정** 양면 표기는 [KiCad KLC G1.11](https://klc.kicad.org/general/g1/g1.11/)과 [F5.1](https://klc.kicad.org/footprint/f5/f5.1/) 웹판의 기본 벡터 글꼴과 참조번호 권장 치수를 따른다. 안내문도 가로·세로 1 mm, 획 0.15 mm로 통일했다. 실장 구성은 그대로 두었다.
+- **보드 적용** 메인 앞 78개·뒤 60개, NMEA 앞 18개·뒤 25개 텍스트를 확인했다. J1·J12 핀 순서, J5·J6 극성, J17·J18 양쪽의 메인 기준 TX/RX와 J8 버스 순서를 실제 패드와 대조했다. 밀집된 수동소자의 번호는 Fab에 보존했다. NMEA의 새 실크 글자 획과 선 기본값을 메인과 같은 0.15 mm로 맞췄다.
+- **검증** KiCad 10.0.8에서 저장본과 구리 재채움 모두 양쪽 DRC 위반·미연결·회로도 불일치 0건이다. e916421과 비교한 두 보드의 거버·드릴 총 26개 중 양면 실크 4개가 바뀌었고 나머지 22개는 생성 시각을 제외하고 동일했다.
+- **J9 검토 근거** [Hirose DM3D-SF 도면 3쪽 주 2](../sources/connectors-2026-12-08/Hirose_DM3D-SF.pdf#page=3)는 카드 삽입 시 접점이 닫히는 구조다. [TI TCA9535 SCPS201F 4·6·7쪽](../sources/ui-can-2026-12-06/TCA9535.pdf#page=4)에서 U15 PW의 P15는 18번이며 초기 입력이고 포트 누설 규격은 전원 레일에서 최대 1 µA다. 현 회로에서 J9.9·10과 U15.1 INT는 NC이고 P15는 R57 10 kΩ을 통해 GND에 연결된다.
+- **설계 제안, 미반영** J9.9를 P15에, J9.10을 GND에 연결하고 R57을 +3V3 쪽 100 kΩ 풀업으로 바꾸면 P15 입력 LOW가 카드 삽입을 뜻한다. 삽입 시 풀업 전류는 3.3 V에서 약 33 µA다. 동작 중 주기적으로 읽고 접점 떨림을 걸러낸다. 저장 가능 여부는 별도 마운트 결과로 판단한다.
+
+## 2026-12-17 · C38 메인 FETM 로고 배치와 거버 글자 검증
+
+- **원문** [Ucamco Gerber Layer Format Specification 2026.05, §5.7, 168쪽](https://www.ucamco.com/files/downloads/file_en/554/gerber-layer-format-specification-revision-2026-05_en.pdf#page=168)은 글자를 이미지 도형으로 표현한다. 제조 시 원본 글꼴을 설치할 필요가 없다.
+- **사용자 결정 및 적용** 앞서 만든 10 × 10 mm 로고를 메인에 추가했다. 이번에는 LOGO1에 ExposedCu를 적용해 글자만 동박과 마스크를 열고 페이스트는 기존대로 유지했다. 보드 왼쪽 위 기준 중심 (92, 39) mm, 우측 테두리까지 3 mm다. 앞면 보드명과 구분선을 로고 왼쪽에 맞췄다. 은색은 무연 HASL 기준의 예시이며 실제 색상과 광택은 표면처리 공정에 따라 달라진다.
+- **배치 판단** C36 NMEA는 양면에서 기존 부품 여유 영역, 체결부와 절연 경계를 유지하고 축에 맞춰 10.5 × 10.5 mm 자리를 확보할 수 없어 그대로 두었다.
+- **실제 출력** KiCad 10.0.8의 양쪽 양면 글자 181개에서 0.15 mm 획 6,337개를 SVG와 거버 좌표로 대조해 누락 0건이다. LOGO1은 메인 앞면 동박과 마스크 모두 네 다각형이 일치하며 좌표 파일에 없다. 실크 정리 직후 대비 메인 F.Cu·F.Mask·F.Silkscreen 3개만 변경됐고 나머지 거버와 드릴 23개는 생성 시각을 제외하고 동일했다. 기존 237개 풋프린트, 배선과 접지면을 유지한다. 두 보드 모두 저장본 및 구리 재채움에서 DRC 위반·미연결·회로도 불일치가 0건이다.
+
+## 2026-12-17 · C38 U30 BMP581 패드·벤트·열 검토
+
+- **제조사 원문** Bosch [BST-BMP581-DS004-13](https://www.bosch-sensortec.com/media/boschsensortec/downloads/datasheets/bst-bmp581-ds004.pdf#page=69) 18쪽 §4.4.1은 기압 온도 보상에 온도 측정을 사용한다. 68~69쪽 §8.2 그림 32는 부품 밑면 기준이다. 패드 간 최소 0.20 mm, 센서 아래 마스크·비아·배선 회피 권장이다. Bosch [BST-BMP5xy-HS000-00](https://www.bosch-sensortec.com/media/boschsensortec/downloads/handling_soldering_mounting_instructions/bst-bmp5xy-hs000.pdf#page=11) 10~11·13~14·16~17쪽은 직접광·급격한 발열·기판 응력·수지 접촉을 피하고 통기막 유량, 개구 면적과 내부 공기 부피를 검토하도록 한다. 외기온 설명의 14쪽 예시는 BMP580이며 BMP581에 열차단 슬롯을 지정한 조항은 찾지 못했다.
+- **적용 및 정정** C38 메인 U30 위치 (65, 30) mm. 실제 거버의 패드와 페이스트는 각각 0.300 × 0.325 mm 10개, 피치 0.50 mm, 최소 패드 간격 0.20 mm다. 하나로 열린 부분은 2.20 × 2.20 mm 솔더마스크다. 이전 앞면 미리보기에서 개구부 전체를 금속으로 표시한 오류를 바로잡았다. 작업 폴더 reviews/C38-FETM에 U30-CAM.png, U30-check.json과 원문 2건을 보존했다. 센서 중심 아래 관통 비아 없음. 뒷면 UI_SDA 동박 가장자리가 공칭 몸체 투영 안으로 0.025 mm 들어와 차기 배선 정리 때 바깥으로 이동 권장.
+- **설계 판단** BZ1 몸체 중심까지 33.42 mm, U11 GNSS LDO 중심까지 7.72 mm다. U30 밑 2층 GND·3층 +3V3 및 인접 I²C 경로를 유지한다. 기상 기압 측정은 부저 쪽 벤트와 같은 공기실을 공유하면 현 위치 유지, 절삭 보류를 권한다. 분리된 음향실이라면 통기 경로를 재검토한다. 투명창 직사광과 코팅을 피한다. 조립 후 통신·충전 및 부저 동작 전후 기압과 온도 변화를 비교한다. 외기온 오차와 응답은 미실측이다.
+- **사용자 요청** 패턴과 벤트 위치, 열 차단 필요성 검토. 센서 이동이나 PCB 변경은 결정하지 않았다.
+
+<a id="c38-variant-led"></a>
+## 2026-12-17 · C38 공용 메인 모델 표시와 상태등 전원 검토
+
+- **사용자 결정** 실장 후 경기정과 코치보트를 구분할 수 있게 한다. D1~D4는 미확정이다. 상태등 부품과 회로, 펌웨어, 실장표는 변경하지 않았다.
+- **제조사 원문** [Worldsemi WS2812B-2020-V6 V1.4, 3~4쪽](../sources/worldsemi/WS2812B-2020-V6_V1.4_EN.pdf#page=3)의 절대최대정격 표는 VDD 3.3~5.3 V, 전기·광학 특성은 5 V 기준이다. 단색 12 mA와 백색 36 mA는 광학 시험 조건이다. [TI TPS63070 SLVSC58B 6~7쪽](../sources/support-circuits-2026-12-06/TPS63070.pdf#page=7)은 VFB 전형 0.8 V, [TPS22918 SLVSD76C 1·5쪽](https://www.ti.com/lit/ds/symlink/tps22918.pdf#page=5)은 3.3 V, 25 °C, 200 mA에서 전형 53 mΩ이다.
+- **적용 사례** [C38 실장 가이드](C38/README.md)의 I²C·UART 네 예시에서 경기정은 Q6 실장, D13·J17 비움이다. 코치보트는 반대다. D1~D4 전원은 모두 +3V3이고 GPIO42는 R121을 통해 데이터만 보낸다. 메인 앞면 FETM 왼쪽에 RACE와 COACH 및 2.5 mm 정사각형 흰 실크 두 개를 넣었다. 원점은 보드 왼쪽 위이고 각 칸 좌상단은 (69.25, 41.50), (77.65, 41.50) mm다. 기존 1 mm 벡터 글자와 0.15 mm 획을 유지한다.
+- **설계 판단** 시험 조건 합산은 단색 48 mA, 백색 144 mA로 전원 용량 부족을 단정할 근거가 되지 않는다. U8 R34·R35로 설정한 명목 출력은 0.8 × (1 + 470/150) = 3.3067 V다. U27과 R117 합계 73 mΩ으로 근사하면 전체 부하 0.30 A 가정에서 +3V3은 3.285 V다. 배선과 온도, 부품 공차, 과도응답은 제외한 계산이다. LED 전원 하한보다 낮아질 수 있으므로 저전압과 복합 부하에서 확인한 뒤 선정한다. 기동 실패나 색 오류가 있으면 3.3 V 조건이 명시된 부품을 우선 검토한다.
+- **검증** KiCad 10.0.8 저장본과 구리 재채움에서 두 보드 모두 DRC 위반·미연결·회로도 불일치 0건이다. 직전 FETM 판과 비교해 거버·드릴 26개 중 메인 앞면 실크 한 개만 달라졌다. 거버에서 두 칸의 면 채움과 좌표를 확인했고 양쪽 보드 실크 문자 183개, 0.15 mm 글자 획 6,422개를 SVG와 대조해 누락이 없었다.
+
+## 2026-12-17 · 메인 양면 실크와 FETM 오른쪽 배치 확정
+
+- **사용자 결정** 메인 보드 앞뒤에서 MAIN / C38 인쇄를 빼고 fetm.kr과 2027을 표기한다. 앞면 FETM은 오른쪽에 유지한다. 프로젝트 리비전 C38에는 변경이 없다.
+- **배치와 근거** 직전 양면 실크와 같은 KiCad 벡터 글꼴, 1 mm 글자, 0.15 mm 획을 사용했다. 제품명, 도메인과 연도, 모델 표시의 외곽을 글자 획 기준으로 맞췄다. 기존 2.5 mm 표시 칸의 좌상단은 RACE (69.400, 41.500), COACH (77.804, 41.500) mm로 갱신했다. 칸과 글자 간격은 둘 다 약 0.807 mm다. 왼쪽으로 옮겨 본 복사본에서는 LOGO1 동박과 DISP_DC 비아 등의 충돌이 있어 그 안은 적용하지 않았다.
+- **검증** KiCad 10.0.8에서 메인과 NMEA 저장본 및 구리 재채움 검사 결과 DRC 위반, 미연결, 회로도 불일치 0건이다. 실크 글자 186개, 글자 획 6,460개를 대조해 누락 0건이다. 직전판 대비 거버·드릴 26개에서 메인 앞뒤 실크만 바뀌었고 실장 좌표는 같다.

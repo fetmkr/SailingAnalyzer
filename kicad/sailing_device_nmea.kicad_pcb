@@ -252,6 +252,17 @@
 				)
 			)
 		)
+		(fp_text user "${REFERENCE}"
+			(at 3.45 0.1 0)
+			(layer "F.SilkS")
+			(uuid "48ab6407-2fb4-519c-bdaa-72dfd464a4a9")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(pad "1" smd roundrect
 			(at -0.775 0)
 			(size 0.9 0.95)
@@ -587,6 +598,17 @@
 				)
 			)
 		)
+		(fp_text user "${REFERENCE} CAN"
+			(at -1 4.1 0)
+			(layer "F.SilkS")
+			(uuid "960bab23-5758-5d5c-aa9d-567a1821a8f5")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(pad "1" smd roundrect
 			(at -2.75 -1.905 180)
 			(size 1.4 0.6)
@@ -670,7 +692,7 @@
 		(at 114.55 154)
 		(descr "TRACO TMR6WI drawing Feb7 2024 p4; bottom-view converted to top-view. Body21.8x9.1x11.2, row3.5 from edge, pin1 offset2.0. Normal project land1.7/drill0.9; manufacturer specifies pin0.5x0.25 +/-0.1, not land.")
 		(property "Reference" "U20"
-			(at 0 2 0)
+			(at 3.75 6.75 0)
 			(layer "F.SilkS")
 			(uuid "cfa1d36b-a005-412e-b17e-ed87ae4f7d88")
 			(effects
@@ -1029,6 +1051,17 @@
 				)
 			)
 		)
+		(fp_text user "${REFERENCE}"
+			(at 2.95 -0.05 0)
+			(layer "F.SilkS")
+			(uuid "1502ea7a-5d8e-5fe4-8f92-221b94cb6ad1")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(pad "1" smd roundrect
 			(at -0.775 0)
 			(size 0.9 0.95)
@@ -1261,6 +1294,17 @@
 				)
 			)
 		)
+		(fp_text user "${REFERENCE}"
+			(at -5.05 0.05 0)
+			(layer "F.SilkS")
+			(uuid "45b0124a-482b-5318-94e3-c99a7c64646c")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(pad "1" smd rect
 			(at -1.935 0 180)
 			(size 1.72 2.18)
@@ -1442,6 +1486,17 @@
 				(font
 					(size 0.8 0.8)
 					(thickness 0.12)
+				)
+			)
+		)
+		(fp_text user "${REFERENCE}"
+			(at 4.36 -0.25 0)
+			(layer "F.SilkS")
+			(uuid "3e8d66e0-151d-5a38-a462-88883c0a7fa8")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -1633,6 +1688,17 @@
 				)
 			)
 		)
+		(fp_text user "${REFERENCE}"
+			(at -2.7 0.3 0)
+			(layer "F.SilkS")
+			(uuid "10529f52-e606-567a-b773-67b71b106ed4")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(pad "1" smd roundrect
 			(at -0.775 0)
 			(size 0.9 0.95)
@@ -1803,6 +1869,17 @@
 				(font
 					(size 0.4 0.4)
 					(thickness 0.06)
+				)
+			)
+		)
+		(fp_text user "${REFERENCE}"
+			(at 5.2 -0.44 0)
+			(layer "F.SilkS")
+			(uuid "53ca32f8-015e-5841-a425-d0ee925c4fda")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -1979,6 +2056,17 @@
 				)
 			)
 		)
+		(fp_text user "${REFERENCE}"
+			(at -2.95 0.1 0)
+			(layer "F.SilkS")
+			(uuid "9c4a8dc4-7b2d-5373-904f-640fb7f2d830")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(pad "1" smd roundrect
 			(at -0.825 0 180)
 			(size 0.8 0.95)
@@ -2015,7 +2103,7 @@
 		(descr "Surface Mount Fuse, 3 x 10.1 mm, Time-Lag T, 250 VAC, 125 VDC (https://us.schurter.com/bundles/snceschurter/epim/_ProdPool_/newDS/en/typ_UMT_250.pdf)")
 		(tags "Schurter fuse smd")
 		(property "Reference" "F1"
-			(at 0 0 180)
+			(at 2.65 -3.05 0)
 			(layer "F.SilkS")
 			(uuid "3955df29-f13e-4176-8d11-0bfb33e15bc6")
 			(effects
@@ -2797,6 +2885,17 @@
 				)
 			)
 		)
+		(fp_text user "${REFERENCE}"
+			(at 0.13 -3.5 0)
+			(layer "F.SilkS")
+			(uuid "e814c2a2-c0d2-5134-9335-a0a2047b166b")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(pad "1" smd roundrect
 			(at -0.825 0 90)
 			(size 0.8 0.95)
@@ -3252,6 +3351,18 @@
 				(justify mirror)
 			)
 		)
+		(fp_text user "${REFERENCE}"
+			(at -0.75 4 0)
+			(layer "B.SilkS")
+			(uuid "511db7ee-0b61-5308-9805-92053d86bc6a")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(pad "1" smd roundrect
 			(at -2.5 1.85 180)
 			(size 0.6 1.7)
@@ -3483,6 +3594,18 @@
 				(justify mirror)
 			)
 		)
+		(fp_text user "${REFERENCE}"
+			(at -4.275 -0.05 0)
+			(layer "B.SilkS")
+			(uuid "ed2b6089-6c5d-5159-acaf-bf1e7f1be1ff")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(pad "1" smd roundrect
 			(at -1.475 0 180)
 			(size 1.15 2.7)
@@ -3678,6 +3801,18 @@
 			(at 0 0 90)
 			(layer "B.Fab")
 			(uuid "dcc183cb-ebae-48ef-820c-a950579b8620")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(fp_text user "${REFERENCE}"
+			(at 7.4 -0.35 0)
+			(layer "B.SilkS")
+			(uuid "6e1b6219-72a7-5ebf-b426-c818fe178ebc")
 			(effects
 				(font
 					(size 1 1)
@@ -3891,6 +4026,18 @@
 				(font
 					(size 0.8 0.8)
 					(thickness 0.12)
+				)
+				(justify mirror)
+			)
+		)
+		(fp_text user "${REFERENCE}"
+			(at -4.1 0.1 0)
+			(layer "B.SilkS")
+			(uuid "d166e13e-1ec6-58d6-801b-1c766a06c0f5")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
 				)
 				(justify mirror)
 			)
@@ -4535,6 +4682,18 @@
 				(justify mirror)
 			)
 		)
+		(fp_text user "${REFERENCE}"
+			(at 0 3.95 0)
+			(layer "B.SilkS")
+			(uuid "9ee9a7b0-d831-5c78-9a18-6b2a1cfbd4c4")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(pad "1" smd roundrect
 			(at -3.125 1.85)
 			(size 0.6 1.7)
@@ -4734,6 +4893,18 @@
 			(at 0 1.45 180)
 			(layer "B.Fab")
 			(uuid "962464c9-8e7a-409f-9ec7-17e3906eeb03")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(fp_text user "${REFERENCE}"
+			(at 3.1 0.05 0)
+			(layer "B.SilkS")
+			(uuid "f0c9a5e8-4bd7-5f75-be91-46e62a13e9e9")
 			(effects
 				(font
 					(size 1 1)
@@ -5127,6 +5298,18 @@
 				(justify mirror)
 			)
 		)
+		(fp_text user "${REFERENCE}"
+			(at -0.1 4.08 0)
+			(layer "B.SilkS")
+			(uuid "1f7d1d8e-0fbd-5a38-bb08-a44bbb14aae9")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(pad "1" smd roundrect
 			(at -1.05 0.95 90)
 			(size 1.3 0.6)
@@ -5162,6 +5345,294 @@
 			(rotate
 				(xyz 0 0 0)
 			)
+		)
+	)
+	(gr_text "NMEA 2000   C36"
+		(at 109.75 134.25 0)
+		(layer "F.SilkS")
+		(uuid "0ba7ba79-4a45-515e-b320-5ca5f62a10b0")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "J18   MAIN"
+		(at 131.35 134.25 0)
+		(layer "F.SilkS")
+		(uuid "46726216-d56e-58b2-843f-a905d66413be")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "1:1 TO J17"
+		(at 131.35 136.25 0)
+		(layer "F.SilkS")
+		(uuid "60df0b83-f514-58d0-9d99-5a347216fa11")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "J8  /  BUS"
+		(at 109.75 136.25 0)
+		(layer "F.SilkS")
+		(uuid "fa519c0f-4ff5-5b1c-ad79-edc84ac58a38")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "TERM"
+		(at 111.75 145.2 0)
+		(layer "F.SilkS")
+		(uuid "c6fb7c75-5cc0-5d07-a19d-399bfef0dba9")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "1.6A"
+		(at 107.75 160.75 0)
+		(layer "F.SilkS")
+		(uuid "0514bb79-3b36-5315-9766-29a6851ccdc6")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "ISO 5V"
+		(at 125.85 160.75 0)
+		(layer "F.SilkS")
+		(uuid "ace1c5f0-479e-5072-8b6f-b923fb73b8ea")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "1"
+		(at 127.875 139.95 0)
+		(layer "B.SilkS")
+		(uuid "ec0e9b19-3ce6-536e-9b1e-0f268c4736ea")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+			(justify mirror)
+		)
+	)
+	(gr_text "6"
+		(at 134.125 139.95 0)
+		(layer "B.SilkS")
+		(uuid "998d6ddb-df60-5139-b97f-28f5e6e040f1")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+			(justify mirror)
+		)
+	)
+	(gr_text "1"
+		(at 131 142.4 0)
+		(layer "B.SilkS")
+		(uuid "32a9fa29-3709-52ec-9ba7-fc945774a595")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+			(justify mirror)
+		)
+	)
+	(gr_text "5V"
+		(at 128 142.4 0)
+		(layer "B.SilkS")
+		(uuid "74ede7f6-2516-5aa4-a082-75f036bc2c05")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+			(justify mirror)
+		)
+	)
+	(gr_text "4"
+		(at 123.5 142.4 0)
+		(layer "B.SilkS")
+		(uuid "49592443-acb7-5708-b4e6-8c6923f8a45a")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+			(justify mirror)
+		)
+	)
+	(gr_text "RX"
+		(at 120.5 142.4 0)
+		(layer "B.SilkS")
+		(uuid "bddb1122-d638-5b62-8f33-311b01550496")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+			(justify mirror)
+		)
+	)
+	(gr_text "2"
+		(at 131 144.4 0)
+		(layer "B.SilkS")
+		(uuid "37e82268-1a06-5bec-8543-61e5e58dff17")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+			(justify mirror)
+		)
+	)
+	(gr_text "GND"
+		(at 128 144.4 0)
+		(layer "B.SilkS")
+		(uuid "9ca8ecde-b38c-5826-b540-b7220333cdc9")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+			(justify mirror)
+		)
+	)
+	(gr_text "5"
+		(at 123.5 144.4 0)
+		(layer "B.SilkS")
+		(uuid "1d0e4d75-6f8b-552e-ad45-fbf637cecdec")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+			(justify mirror)
+		)
+	)
+	(gr_text "GND"
+		(at 120.5 144.4 0)
+		(layer "B.SilkS")
+		(uuid "d954c23d-7405-56eb-bc6f-dc4565896453")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+			(justify mirror)
+		)
+	)
+	(gr_text "3"
+		(at 131 146.4 0)
+		(layer "B.SilkS")
+		(uuid "a222442c-013b-5067-8d5f-dab6c3b20469")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+			(justify mirror)
+		)
+	)
+	(gr_text "TX"
+		(at 128 146.4 0)
+		(layer "B.SilkS")
+		(uuid "daad906a-66ec-56b1-9c08-db39528e92fd")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+			(justify mirror)
+		)
+	)
+	(gr_text "6"
+		(at 123.5 146.4 0)
+		(layer "B.SilkS")
+		(uuid "3359c1c9-f0c3-5f95-8aad-a27e5a2290e4")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+			(justify mirror)
+		)
+	)
+	(gr_text "3V3"
+		(at 120.5 146.4 0)
+		(layer "B.SilkS")
+		(uuid "1c1d2eab-d421-5f13-a507-9b68260044d7")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+			(justify mirror)
+		)
+	)
+	(gr_text "1"
+		(at 110.05 154 0)
+		(layer "B.SilkS")
+		(uuid "9f52c5d8-a848-585a-a017-de32c6f9457a")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+			(justify mirror)
+		)
+	)
+	(gr_text "NMEA 2000   C36"
+		(at 129.4 156.6 0)
+		(layer "B.SilkS")
+		(uuid "c7084558-3003-562c-8ba7-52afd90e57c2")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+			(justify mirror)
+		)
+	)
+	(gr_line
+		(start 137.55 157.9)
+		(end 121.25 157.9)
+		(stroke (width 0.15) (type solid))
+		(layer "B.SilkS")
+		(uuid "a9482b96-c699-5bda-bba7-950c09303bae")
+	)
+	(gr_text "J8 SHLD + - H L"
+		(at 129.4 159.3 0)
+		(layer "B.SilkS")
+		(uuid "045dee66-b151-5e9f-8599-5c90b9a09da5")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+			(justify mirror)
 		)
 	)
 	(gr_line
@@ -5203,63 +5674,6 @@
 		)
 		(layer "Edge.Cuts")
 		(uuid "f5b8c043-65ae-53b1-b17c-c69127fc738a")
-	)
-	(gr_text "NMEA 2000"
-		(at 105.75 134.5 0)
-		(layer "F.SilkS")
-		(uuid "8b4f7c22-a2b8-5f8b-911b-79b929b4d4ca")
-		(effects
-			(font
-				(size 1 1)
-				(thickness 0.15)
-			)
-		)
-	)
-	(gr_text "J8  BUS"
-		(at 105.75 136.1 0)
-		(layer "F.SilkS")
-		(uuid "a6645414-78d7-5ab9-9211-9153ed0add37")
-		(effects
-			(font
-				(size 1 1)
-				(thickness 0.15)
-			)
-		)
-	)
-	(gr_text "J18  MAIN"
-		(at 132 134.5 0)
-		(layer "F.SilkS")
-		(uuid "d66d2330-7749-5346-8674-6f8259673998")
-		(effects
-			(font
-				(size 1 1)
-				(thickness 0.15)
-			)
-		)
-	)
-	(gr_text "1"
-		(at 125.8 139.5 0)
-		(layer "B.SilkS")
-		(uuid "5516fbd1-836d-596a-ac3b-0a4e0189bdee")
-		(effects
-			(font
-				(size 1 1)
-				(thickness 0.15)
-			)
-			(justify mirror)
-		)
-	)
-	(gr_text "J18  MAIN"
-		(at 131 140.3 0)
-		(layer "B.SilkS")
-		(uuid "874d1506-842c-5759-961d-3a47ccd13e24")
-		(effects
-			(font
-				(size 1 1)
-				(thickness 0.15)
-			)
-			(justify mirror)
-		)
 	)
 	(gr_text "C36    /    COACH    /    1:1 TO MAIN J17    /    NO BATTERY"
 		(at 120 176 0)
