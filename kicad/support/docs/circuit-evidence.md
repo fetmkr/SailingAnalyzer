@@ -1182,3 +1182,38 @@ R64 이동안은 주변 비아 간격 때문에 철회했다. R66 위치를 유�
 - **판단** 229개 중 217개는 설치본과 같은 KiCad STEP이다. 기타 12개는 프로젝트 모델이다. 3D 연결 누락 62곳을 복구했다. 회로도와 4개 조립 예시 CSV의 실장 항목이 일치한다. 모델은 실장 지시가 아니다.
 - **검증** 기존 PCB의 위치 파일은 9개 부품에서 구성별 실장표와 달랐다. R127~R130 네 개 동시 실장은 단락이다. PCB에 저장된 구성별 실장 속성은 이번 3D 작업 범위 밖이므로 유지했다. **PCB 자동 실장 좌표는 사용 보류**. 아래 차이를 먼저 해결한다. **실장 주의**　코치보트용 PCB 좌표 목록에 R127~R130이 동시에 들어간다. 목록을 실장 발주에 사용하지 않는다. 네 실장표 모두 R127·R130만 사용하며 R128·R129는 비운다. 두 쌍 중 하나라도 상하 0Ω을 함께 실장하면 3.3V와 GND가 단락된다. 현재 보드 9457184d의 거버·분리 드릴 등 14개는 생성 시각 외 기존 ZIP과 같다.
 - **사용자 결정** 금속 덮개를 은색으로 표시한다. U1·U10 각 STEP의 색상 값 두 개만 바꿨다. 원래 형상과 기판 파일은 유지했다. [게시용 렌더와 뷰어 표시 차이](C42/3d/README.md)
+
+### C42 · 3.40 V 시험용 R34·R35 구매 안내 정정
+
+- **사용자 결정** 저항을 추천할 때 Panasonic ERJ를 사용한다. 앞서 제시한 YAGEO 저항 두 품번은 이 조건에 맞지 않아 추천을 철회했다. 출력 전압이나 저항값 변경은 확정되지 않았다.
+- **원문** [Panasonic ERJ PC 데이터시트 ast-ind-394031 1쪽](https://industrial.panasonic.com/cdbs/www-data/pdf/RDM0000/ast-ind-394031.pdf#page=1)에서 ERJ-PC3의 0603, ±0.1%, ±25 ppm/°C 사양과 [TI TPS63070 SLVSC58B 17쪽 식 6](../sources/support-circuits-2026-12-06/TPS63070.pdf#page=17)을 확인했다.
+- **적용 사례** C42 전원 시트와 네 가지 실장표는 R34 ERJ-3EKF4703V 470 kΩ, R35 ERJ-3EKF1503V 150 kΩ이다. 기존 3.40 V 시험안의 [182 kΩ ERJ-PC3B1823V](https://www.mouser.ie/en/ProductDetail/Panasonic-Industry/ERJ-PC3B1823V?qs=G4MbTVxgV4FWrumLjQCmIA%3D%3D)는 마우저 조회 자료에서 비재고로 표시된다. [마우저 ERJ-PC3 목록](https://www.mouser.com/en/c/passive-components/resistors/smd-resistors-chip-resistors/?series=ERJ-PC3)에 91 kΩ과 28 kΩ은 컷 테이프 재고 표시가 있다. 한국 주문 시점의 재고는 미확인이다.
+- **설계 판단** 3.40 V 대체 시험안은 R34 ERJ-PC3B9102V 91 kΩ과 R35 ERJ-PC3B2802V 28 kΩ을 한 쌍으로 사용한다. 0.8 × (1 + 91/28) = 3.400 V 명목이다. 분압기 전류는 28.57 µA로 182 kΩ·56 kΩ 시험안보다 14.29 µA 증가한다. J13에 SparkFun LCD-23453을 직결하는 구성은 기존 3.3 V 설정을 유지한다. 회로와 실장표는 그대로다.
+
+#### C42 · 디지키 소량 구매 조건
+
+- **사용자 요청** 디지키에서 Panasonic ERJ로 찾는다. 마우저의 재고는 디지키에 적용하지 않는다.
+- **판매처 자료** 디지키 [ERJ-PC3B2802V](https://www.digikey.hk/en/products/detail/panasonic-industry/ERJ-PC3B2802V/28884026)는 비재고, 릴 5,000개부터 표시된다. [ERJ-PB3B9102V](https://www.digikey.com/en/products/detail/panasonic-electronic-components/ERJ-PB3B9102V/6212979)와 [ERJ-3EKF2802V](https://www.digikey.kr/en/products/detail/panasonic-industry/ERJ-3EKF2802V/196257)는 컷 테이프 판매 및 재고 표시를 확인했다. 모두 웹 조회 자료이며 실시간 재고는 미확인이다.
+- **적용과 판단** 0603 시험용 대안은 R34 91 kΩ ±0.1% 50 ppm/°C와 R35 28 kΩ ±1% 100 ppm/°C다. [TI SLVSC58B 7·17쪽](../sources/support-circuits-2026-12-06/TPS63070.pdf#page=17)의 식 6, PS/SYNC High, VIN ≥ 3 V에서 기준 오차 −1/+3%, FB 누설 ±100 nA를 적용하면 명목 3.400 V, 정적 약 3.329~3.541 V다. 온도 변화와 과도응답은 제외했다. 공차 변경은 미확정이며 회로와 실장표는 유지한다.
+
+### C42 · J9 microSD 삽입 방향과 인출 공간
+
+- **원문** [Hirose DM3D-SF EDC3-156814 Rev.3 PDF 3쪽](../sources/connectors-2026-12-08/Hirose_DM3D-SF.pdf#page=3)에서 소켓 깊이 11.45 mm, 카드 길이 15 mm, 삽입 시 전체 길이 15.8 mm를 확인했다. [DM3 카탈로그 D49662_en 9쪽](https://www.hirose.com/product/document?clcode=CL0609-0033-6-00&documentid=D49662_en&documenttype=Catalog&lang=en&productname=DM3AT-SF-PEJ2M5&series=DM3#page=9) 기준 DM3D는 직접 밀고 당기는 표준형이다.
+- **적용** PCB 9457184d의 J9는 B.Cu, (158, 145.5) mm, 180°다. [뒷면 보기](C42/3d/C42-all-back.jpg)에서 하단 커넥터 쪽부터 J9 MICROSD 글씨를 향해 위로 삽입한다. 기판 좌상단 기준 Y는 입구 약 51.2 mm, 삽입한 카드 끝 약 55.6 mm, 기판 하단 78 mm이다.
+- **판단** 기판 뒷면이 노출된 상태에서 카드 전체가 소켓을 막 벗어날 때 끝은 Y 약 66.2 mm다. [모델](C42/3d/models.csv)과 실장 좌표 기준 U21 상단 Y 68.05 mm까지 약 1.8 mm 남는다. 기판 하단부터의 직선 경로는 U21과 일부 겹친다. 손가락 공간과 케이스 조립 후 접근성은 실물에서 확인해야 한다.
+- **사용자 요청** 삽입 방향 확인이며 부품 위치와 보드는 유지했다.
+
+#### C42 · 디지키 182 kΩ 재고 안내 정정
+
+- **판매처 근거** 디지키 웹 상품표에서 [Panasonic ERJ-3EKF1823V](https://www.digikey.com/en/products/detail/panasonic-electronic-components/ERJ-3EKF1823V/P182KHCT-ND/198208)는 182 kΩ 0603 ±1%이며 컷 테이프 P182KHCT-ND 소량 판매와 재고가 표시된다. ±0.1% ERJ-PC3B1823V의 디지키 소량 재고는 확인되지 않았다. [ERJ-PC3B5602V](https://www.digikey.com/en/products/detail/panasonic-industry/ERJ-PC3B5602V/28883649)는 56 kΩ 0603 ±0.1% 컷 테이프 판매가 확인된다. 재고 표시는 검색 자료 기준이다.
+- **적용과 판단** R34 182 kΩ과 R35 56 kΩ은 3.40 V 시험용 후보이다. R34 ±1%에는 앞서 두 개 모두 ±0.1%로 산정한 오차 범위를 적용하지 않는다. 사용자는 182 kΩ 재고를 재확인했다. 공차와 실장값 변경은 확정되지 않았다.
+
+#### C42 · R35 56 kΩ ±1% 구매 후보
+
+- **사용자 요청과 판매처** R35도 Panasonic ERJ 0603 ±1%로 조회했다. [디지키 한국 ERJ-3EKF5602V](https://www.digikey.kr/ko/products/detail/panasonic-industry/ERJ-3EKF5602V/1746436)는 0.1 W, 컷 테이프 P56.0KHCT-ND이며 조회 자료에 10개 571원으로 표시됐다. 주문 시점 가격과 재고는 변동될 수 있다.
+- **적용과 판단** R34 ERJ-3EKF1823V와 R35 ERJ-3EKF5602V를 한 쌍으로 시험할 때 [TI SLVSC58B 7·17쪽 식 6](../sources/support-circuits-2026-12-06/TPS63070.pdf#page=17) 기준 명목 3.400 V다. PS/SYNC High, VIN ≥ 3 V에서 기준 −1/+3%, 두 저항 ±1%, FB 누설 ±100 nA로 계산한 정적 범위는 약 3.297~3.574 V다. 온도 변화와 과도응답은 제외했다. 구매 후보 조회이며 CAD와 실장표는 유지했다.
+
+#### C42 · 6장 U8 출력 전압 선택 주석
+
+- **사용자 결정** 기본 3.3 V의 R34 470 kΩ과 R35 150 kΩ을 유지한다. 3.4 V를 시험할 때는 R34 182 kΩ과 R35 56 kΩ을 모두 1%로 함께 교체한다.
+- **적용과 검증** [전원 시트](../../sheets/main_power_adc.kicad_sch)와 [공유 PDF 6장](../preview/main-circuits.pdf#page=6)에 주석을 추가했다. 전압 계산 근거는 위 TI SLVSC58B 17쪽 식 6을 따른다. 전후 넷리스트는 생성 시각 외 동일하며 191개 넷, 249개 부품이다. ERC 오류 0건, 기존 경고 10건으로 변화가 없다. 보드와 실장표는 유지했다.
