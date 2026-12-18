@@ -1,3 +1,5 @@
+> **이력 문서** · 현재 J12는 [C41의 U15 디지털 확장 패드](C41/README.md)다. 아래 표시기와 GPIO 겸용 연결은 폐기했다.
+
 **2026-12-14 · C35 회로 및 PCB 배치 초안**　[실장표와 검증](C35/README.md) · [핀맵](module-pinmap.md)
 
 C35 · A4 12장. 6장 U27 출력과 +3V3 사이에 7장 R117 20mΩ을 넣고 U29 INA190A2QDDFRQ1로 측정한다. GPIO10 ADC1_CH9, U15 P16 측정 활성화, SD SPI2 MISO13·MOSI11·CS12·SCK46이다. 기존 SD 설정으로 실행하지 않는다. GPIO9 DONE, GPIO39/40 UI, GPIO45 부저, GPIO2·21 기상은 유지한다. 펌웨어 적용 전 R114를 열어 둔다. J1 외부 UART 사용 전 R108·109를 분리한다. Q6와 D13은 동시에 실장하지 않는다.

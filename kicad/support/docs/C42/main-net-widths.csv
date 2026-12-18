@@ -1,0 +1,141 @@
+﻿넷,KiCad 클래스,기본 폭 mm,간격 mm,설계 기준
++1V8_GNSS,Power_Local,0.30,0.20,개별 전원·차지펌프
++3V3,Power_Local,0.30,0.20,"L3 주 전원면에서 개별 분기, R117.2에서 U29.8 켈빈 인출"
+/3V3 and watchdog/DCDC_EN,Default,0.15,0.20,일반 신호
+/3V3 and watchdog/DCDC_FB,Default,0.15,0.20,일반 신호
+/3V3 and watchdog/DCDC_L1,Power_SW,0.80,0.20,"L1 인덕터 양끝, 짧고 국부적으로"
+/3V3 and watchdog/DCDC_L2,Power_SW,0.80,0.20,"L1 인덕터 양끝, 짧고 국부적으로"
+/3V3 and watchdog/DCDC_PG,Default,0.15,0.20,일반 신호
+/3V3 and watchdog/SYS_ON,Default,0.15,0.20,일반 신호
+/3V3 and watchdog/VAUX,Power_Local,0.30,0.20,개별 전원·차지펌프
+/Audio/PAM_CN1,Power_Local,0.30,0.20,개별 전원·차지펌프
+/Audio/PAM_CN2,Power_Local,0.30,0.20,개별 전원·차지펌프
+/Audio/PAM_CP1,Power_Local,0.30,0.20,개별 전원·차지펌프
+/Audio/PAM_CP2,Power_Local,0.30,0.20,개별 전원·차지펌프
+/Audio/PAM_EN1,Default,0.15,0.20,부저 승압 선택
+/Audio/PAM_EN2,Default,0.15,0.20,부저 승압 선택
+/Audio/PAM_VOUT,Power_Local,0.30,0.20,개별 전원·차지펌프
+/Audio/PIEZO_VO1,Default,0.15,0.20,일반 신호
+/Audio/PIEZO_VO2,Default,0.15,0.20,일반 신호
+/Buttons and LEDs/BLE_ON,Default,0.15,0.20,U15 P02 → R46
+/Buttons and LEDs/BUTTON2_CABLE,Default,0.15,0.20,일반 신호
+/Buttons and LEDs/BUTTON_CABLE,Default,0.15,0.20,일반 신호
+/Buttons and LEDs/GPS_ON,Default,0.15,0.20,U15 P00 → R44
+/Buttons and LEDs/LORA_ON,Default,0.15,0.20,U15 P01 → R45
+/Buttons and LEDs/UI_SPARE_P06,Default,0.15,0.20,U15 예비 입력
+/Buttons and LEDs/UI_SPARE_P07,Default,0.15,0.20,U15 예비 입력
+/GNSS receiver/GNSS_RESET_N,Default,0.15,0.20,일반 신호
+/GNSS receiver/RF_IN,RF_50R_TBD,0.30,0.20,GCPW 직선부 목표 50 Ω · L2 GND · 안테나와 정합 패드는 별도 검증
+/IMU/BNO_BOOT_N,Default,0.15,0.20,일반 신호
+/IMU/BNO_CAP,Default,0.15,0.20,일반 신호
+/IMU/BNO_ENV_SCL,Default,0.15,0.20,일반 신호
+/IMU/BNO_ENV_SDA,Default,0.15,0.20,일반 신호
+/IMU/BNO_XIN,Default,0.15,0.20,일반 신호
+/IMU/BNO_XOUT,Default,0.15,0.20,일반 신호
+/MCU_BOOT_N,Default,0.15,0.20,일반 신호
+/MCU_RESET_N,Default,0.15,0.20,일반 신호
+/Power monitor/BAT_DIV,Default,0.15,0.20,일반 신호
+/Power monitor/VBAT_BUF,Default,0.15,0.20,일반 신호
+/SVC_BOOT_N,Default,0.15,0.20,LED 및 서비스 신호
+/Status indicators/PWR_LED_A,Default,0.15,0.20,LED 및 서비스 신호
+/USB and RF options/LORA_RF_ANT,RF_50R_TBD,0.30,0.20,GCPW 직선부 목표 50 Ω · L2 GND · 안테나와 정합 패드는 별도 검증
+3V3_AON,Power_Main,0.80,0.20,"주 전원, 필요 구간 국부 구리면"
+3V3_SW,Power_Main,0.80,0.20,"U27 → R117.1, R117.1에서 U29.7 켈빈 인출"
+ADC_CAN_RX,Default,0.15,0.20,경기정 배터리 ADC 또는 코치 CAN 수신
+BNO_INT_N,Default,0.15,0.20,일반 신호
+BNO_PS1,Default,0.15,0.20,일반 신호
+BNO_RST_N,Default,0.15,0.20,일반 신호
+BNO_SA0,Default,0.15,0.20,일반 신호
+BNO_SCL,Default,0.15,0.20,일반 신호
+BNO_SDA,Default,0.15,0.20,일반 신호
+BUZZ_PWM,Default,0.15,0.20,일반 신호
+CAN_RX,Default,0.15,0.20,일반 신호
+CAN_TX,Default,0.15,0.20,일반 신호
+CHG_IN_N,Default,0.15,0.20,일반 신호
+CHRG_N,Default,0.15,0.20,일반 신호
+CHRG_RAW_N,Default,0.15,0.20,일반 신호
+CURRENT_ADC,Default,0.15,0.20,일반 신호
+CURRENT_EN,Default,0.15,0.20,일반 신호
+GND,Ground,0.30,0.20,L2 GND와 짧게 연결
+GNSS_ANT_MATCHED,RF_50R_TBD,0.30,0.20,GCPW 직선부 목표 50 Ω · L2 GND · 안테나와 정합 패드는 별도 검증
+GNSS_CTS_1V8,Default,0.15,0.20,일반 신호
+GNSS_PPS_1V8,Default,0.15,0.20,일반 신호
+GNSS_RF_EXTERNAL,RF_50R_TBD,0.30,0.20,GCPW 직선부 목표 50 Ω · L2 GND · 안테나와 정합 패드는 별도 검증
+GNSS_RF_SELECTED,RF_50R_TBD,0.30,0.20,GCPW 직선부 목표 50 Ω · L2 GND · 안테나와 정합 패드는 별도 검증
+GNSS_RTS_1V8,Default,0.15,0.20,일반 신호
+GNSS_RX_1V8,Default,0.15,0.20,일반 신호
+GNSS_TX_1V8,Default,0.15,0.20,일반 신호
+HOST_PPS_3V3,Default,0.15,0.20,일반 신호
+HOST_RESET_HIGH,Default,0.15,0.20,일반 신호
+HOST_RX_3V3,Default,0.15,0.20,일반 신호
+HOST_TX_3V3,Default,0.15,0.20,일반 신호
+J12_P03,Default,0.15,0.20,J12 확장
+J12_P12,Default,0.15,0.20,J12 확장
+J12_P13,Default,0.15,0.20,J12 확장
+J12_P14,Default,0.15,0.20,J12 확장
+J12_P15,Default,0.15,0.20,J12 확장
+J12_P17,Default,0.15,0.20,J12 확장
+LED_BLE_A,Default,0.15,0.20,D4 BLE 양극
+LED_GPIO42,Default,0.15,0.20,R121 → D1 REC
+LED_GPS_A,Default,0.15,0.20,D2 GPS 양극
+LED_LORA_A,Default,0.15,0.20,D3 LORA 양극
+LED_REC_A,Default,0.15,0.20,D1 REC 양극
+LNA_EN_1V8,Default,0.15,0.20,일반 신호
+LORA_RF,RF_50R_TBD,0.30,0.20,GCPW 직선부 목표 50 Ω · L2 GND · 안테나와 정합 패드는 별도 검증
+MCU_CAN_TX,Default,0.15,0.20,일반 신호
+MCU_DN,USB_90R_TBD,0.30,0.20,"일반 이격 0.20 mm, USB_DP/DN 평행부 간격 0.21 mm, 차동 90 Ω 목표"
+MCU_DP,USB_90R_TBD,0.30,0.20,"일반 이격 0.20 mm, USB_DP/DN 평행부 간격 0.21 mm, 차동 90 Ω 목표"
+MCU_RX,Default,0.15,0.20,일반 신호
+MCU_TX,Default,0.15,0.20,일반 신호
+NMEA_ISO_5V,Power_Main,0.80,0.20,"주 전원, 필요 구간 국부 구리면"
+Net-(AE1-FTE2),RF_Match_TBD,0.30,0.20,GNSS FTE 정합 분기 실배선 0.40 mm 유지
+Net-(AE1-FTE3),RF_Match_TBD,0.30,0.20,GNSS FTE 정합 분기 실배선 0.40 mm 유지
+Net-(AE1-RF),RF_Match_TBD,0.30,0.20,GCPW 직선부 목표 50 Ω · L2 GND · 안테나와 정합 패드는 별도 검증
+Net-(AE2-RF),RF_Match_TBD,0.30,0.20,GCPW 직선부 목표 50 Ω · L2 GND · 안테나와 정합 패드는 별도 검증
+Net-(C71-Pad2),RF_Match_TBD,0.30,0.20,GCPW 직선부 목표 50 Ω · L2 GND · 안테나와 정합 패드는 별도 검증
+Net-(C74-Pad2),RF_Match_TBD,0.30,0.20,GCPW 직선부 목표 50 Ω · L2 GND · 안테나와 정합 패드는 별도 검증
+Net-(D12-K),Default,0.15,0.20,일반 신호
+Net-(J15-RF),RF_50R_TBD,0.30,0.20,GCPW 직선부 목표 50 Ω · L2 GND · 안테나와 정합 패드는 별도 검증
+Net-(J2-CC1),Default,0.15,0.20,일반 신호
+Net-(J2-CC2),Default,0.15,0.20,일반 신호
+Net-(U22-ON),Default,0.15,0.20,일반 신호
+Net-(U22-OUT),Power_Local,0.30,0.20,개별 전원·차지펌프
+Net-(U23-Y),Default,0.15,0.20,일반 신호
+Net-(U26-DELAY),Default,0.15,0.20,일반 신호
+Net-(U27-CT),Default,0.15,0.20,일반 신호
+Net-(U27-QOD),Default,0.15,0.20,일반 신호
+Net-(U29-OUT),Default,0.15,0.20,일반 신호
+Net-(U5B--),Default,0.15,0.20,일반 신호
+Net-(U7-PROG),Default,0.15,0.20,일반 신호
+PANEL_BUTTON2_N,Default,0.15,0.20,일반 신호
+PANEL_BUTTON_N,Default,0.15,0.20,일반 신호
+PS_MODE,Default,0.15,0.20,일반 신호
+SD_CS_N,Default,0.15,0.20,일반 신호
+SD_DAT1,Default,0.15,0.20,일반 신호
+SD_DAT2,Default,0.15,0.20,일반 신호
+SD_MISO,Default,0.15,0.20,일반 신호
+SD_MOSI,Default,0.15,0.20,일반 신호
+SD_SCK,SD_50R,0.35,0.20,SD SPI 클록 단일 종단 50 Ω 목표
+SOLAR_5V,Power_Main,0.80,0.20,"주 전원, 필요 구간 국부 구리면"
+SVC_RX,Default,0.15,0.20,일반 신호
+SVC_TX,Default,0.15,0.20,일반 신호
+SYS_RAW,Power_Main,0.80,0.20,"주 전원, 필요 구간 국부 구리면"
+UI_SCL,Default,0.15,0.20,일반 신호
+UI_SDA,Default,0.15,0.20,일반 신호
+USB_DN,USB_90R_TBD,0.30,0.20,"일반 이격 0.20 mm, USB_DP/DN 평행부 간격 0.21 mm, 차동 90 Ω 목표"
+USB_DP,USB_90R_TBD,0.30,0.20,"일반 이격 0.20 mm, USB_DP/DN 평행부 간격 0.21 mm, 차동 90 Ω 목표"
+VBAT,Power_Main,0.80,0.20,"주 전원, 필요 구간 국부 구리면"
+VBUS_5V,Power_Main,0.80,0.20,"주 전원, 필요 구간 국부 구리면"
+VEXT_CHG,Power_Main,0.80,0.20,"주 전원, 필요 구간 국부 구리면"
+WDT_DONE,Default,0.15,0.20,일반 신호
+WDT_RST_N,Default,0.15,0.20,일반 신호
+WIFI_ONBOARD_RF,RF_50R_TBD,0.30,0.20,GCPW 직선부 목표 50 Ω · L2 GND · 안테나와 정합 패드는 별도 검증
+WIFI_RF,RF_50R_TBD,0.30,0.20,GCPW 직선부 목표 50 Ω · L2 GND · 안테나와 정합 패드는 별도 검증
+/NMEA2000/N2K_NET_S,Power_Main,0.80,0.20,버스 측
+/NMEA2000/N2K_FUSED,Power_Main,0.80,0.20,버스 측
+/NMEA2000/N2K_VIN,Power_Main,0.80,0.20,버스 측
+/NMEA2000/N2K_5V,Power_Local,0.30,0.20,버스 측
+/NMEA2000/N2K_GND,Ground,0.30,0.20,버스 측
+/NMEA2000/N2K_SHIELD,Ground,0.30,0.20,실드 시험점 전용
+/NMEA2000/N2K_CANH,Default,0.15,0.20,버스 측
+/NMEA2000/N2K_CANL,Default,0.15,0.20,버스 측

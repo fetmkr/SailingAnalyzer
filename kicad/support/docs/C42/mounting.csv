@@ -1,0 +1,5 @@
+Reference,X_mm_from_left_front,Y_mm_from_top_front,Drill_diameter_mm,Type,Screw,Seat_diameter_mm_both_faces
+H1,4,26,2.90,NPTH,M2.5,7.00
+H2,96,26,2.90,NPTH,M2.5,7.00
+H3,17,74,2.90,NPTH,M2.5,7.00
+H4,96,74,2.90,NPTH,M2.5,7.00

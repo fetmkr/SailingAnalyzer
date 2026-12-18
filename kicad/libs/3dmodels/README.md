@@ -1,6 +1,8 @@
 # 프로젝트 3D 모델
 
-현재 STEP 22개는 `sailing_device_reference.3dshapes/` 하나에 있다. `source/`의 기존 생성기와 그룹별 검증 근거를 보존했다. 아래 그룹 이름은 통합 전 출처 이력이다.
+C42가 참조하는 STEP 50개는 `sailing_device_reference.3dshapes/` 하나에 있다. `source/`의 기존 생성기와 그룹별 검증 근거를 보존했다. 아래 그룹 이름은 통합 전 출처 이력이다.
+
+[C42 검증 결과](../../support/docs/C42/3d/README.md) · KiCad 원본 217자리, 도면을 참조한 프로젝트 모델 12자리.
 
 # Project-local 3D models
 
@@ -12,8 +14,7 @@ Store editable originals and generators in `source/`, with dimensions, source UR
 revision, license and any conversion notes. Use millimetres and align the model
 to the footprint so the association uses scale 1, offset 0 and rotation 0.
 
-The original `Sailing_GNSS` library still has no STEP models. See
-`../../support/docs/library-standards.md` for that A0 status.
+The C42 board includes a project-built SE868SY-D view. See the [per-reference source list](../../support/docs/C42/3d/models.csv). Old A0 status reports are historical.
 
 ## 2026-12-06 추가 모델
 

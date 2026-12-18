@@ -6,7 +6,7 @@
 
 ## KiCad 프로젝트 열기
 
-KiCad 10.0.8에서 [공통 메인](kicad/sailing_device_main.kicad_pro) 또는 [코치보트 NMEA 2000](kicad/sailing_device_nmea.kicad_pro) 프로젝트를 엽니다. 회로도, PCB, 프로젝트 전용 심볼·풋프린트·3D 모델을 `kicad/`에 함께 보관하며 라이브러리는 프로젝트 상대 경로를 사용합니다.
+KiCad 10.0.8에서 [C42 공용 프로젝트](kicad/sailing_device_main.kicad_pro)를 엽니다. NMEA 2000은 [회로도 9장](kicad/support/preview/main-circuits.pdf#page=9)에 통합했습니다. 회로도, PCB, 프로젝트 전용 심볼·풋프린트·3D 모델을 `kicad/`에 함께 보관하며 라이브러리는 프로젝트 상대 경로를 사용합니다.
 
 ```text
 SailingAnalyzer/
@@ -28,9 +28,9 @@ SailingAnalyzer/
 
 ## 현재 설계
 
-[C38 회로도와 실장표](kicad/support/docs/C38/README.md) · [메인과 NMEA 2000 배선 검증](kicad/support/docs/C38/routing-17/README.md)
+[C42 회로도와 실장표](kicad/support/docs/C42/README.md) · [J12와 부저 핀맵](kicad/support/docs/module-pinmap.md) · [좌우 상태등 배치](kicad/support/docs/C40/led-placement.png) · [C38 당시 메인과 NMEA 2000 배선 검증](kicad/support/docs/C38/routing-17/README.md)
 
-두 보드는 같은 폴더에 있는 독립 4층 프로젝트입니다. 배선과 DRC 검사를 마쳤으며 시제품 시험과 제조 조건 확인이 남아 있습니다.
+두 모델에 같은 100 × 78 mm 4층 PCB를 사용합니다. 코치보트용 J8은 전선 직납 또는 3.50 mm 단자대 선택을 남겨 뒀습니다. sailing_device_nmea 파일은 분리형 설계 이력입니다. C42에서는 별도 제작하지 않습니다. 시제품 실물 검증과 제조 조건 확인이 남아 있습니다.
 
 ## C35 이하 이력
 
@@ -48,6 +48,6 @@ C35 · A4 12장. 6장 U27 출력과 +3V3 사이에 7장 R117 20mΩ을 넣고 U29
 
 회로·보드·라이브러리·설계 문서·제조사 참고자료를 포함합니다. KiCad 자동 백업, 잠금 파일, 개인 작업 설정, 패키지 캐시 및 과거 대형 검토 스냅샷은 Git에서 제외하고 로컬에 유지합니다. 이전 R1 검증 결과는 포함합니다. 과거 문서의 로컬 보고서 링크는 저장소에 없을 수 있습니다.
 
-`support/scripts/`에는 설계 과정의 생성·이행 스크립트도 포함됩니다. 일부는 과거 작업 경로나 백업을 전제로 하므로, 현재 CAD를 재생성하는 명령으로 일괄 실행하지 않습니다. 최신 상태는 C35 회로도와 실장표를 기준으로 합니다.
+`support/scripts/`에는 설계 과정의 생성·이행 스크립트도 포함됩니다. 일부는 과거 작업 경로나 백업을 전제로 하므로, 현재 CAD를 재생성하는 명령으로 일괄 실행하지 않습니다. 최신 상태는 C42 회로도와 실장표를 기준으로 합니다.
 
 기존 저장소의 `LICENSE`를 유지합니다. 포함된 제조사 데이터시트와 제3자 원본 자료의 저작권·라이선스는 각 원저작자의 조건을 따릅니다.

@@ -1,0 +1,16 @@
+Netlist pins 751 -> 706 unchanged 686 unrelated changes 0
+D1/D2/D3/D4 pin 1 GND, pin 2 via 470R to U1.19 and U15.4,5,6. P17 restored. D12 and D20 unchanged.
+Removed ['C91', 'C92', 'C93', 'C94', 'C95', 'C96', 'C97', 'C98', 'L6', 'R123', 'R124', 'R125', 'R126', 'U31', 'U32']
+4 new LED pad pairs, mask and paste positions match, pitch 1.65 mm
+Footprints 248 to 233
+Moved footprints [] rotated ['D3', 'D4']
+Track or via changes by net ['/Buttons and LEDs/BLE_ON', '/Buttons and LEDs/GPS_ON', '/Buttons and LEDs/LORA_ON', '/Buttons and LEDs/UI_SPARE_P00', '/Buttons and LEDs/UI_SPARE_P01', '/Buttons and LEDs/UI_SPARE_P02', '/Status indicators/DIN_5V', '/Status indicators/LED_FB', '/Status indicators/LED_SW', '/Status indicators/RGB_1', '/Status indicators/RGB_2', '/Status indicators/RGB_3', 'CAN_RX', 'CAN_TX', 'GND', 'LED_5V', 'LED_BLE_A', 'LED_GPS_A', 'LED_IN_3V3', 'LED_LORA_A', 'LED_PWR_EN', 'LED_REC_A', 'Net-(U32-Y)', 'SYS_RAW', 'UI_SPARE_P17']
+Tracks 1512 Vias 349 to 333
+Plated 0.30mm via drill file coordinate match 333
+Unchanged ERC Counter({'four_way_junction': 7, 'single_global_label': 3})
+DRC, unconnected, parity, ignored 0 0 0 0
+main-Coach_I2C.csv 214 rows, fitted 174
+main-Coach_UART.csv 214 rows, fitted 171
+main-Race_I2C.csv 214 rows, fitted 193
+main-Race_UART.csv 214 rows, fitted 190
+PASS U15 port 0, 524288 latch/config/LED combinations and 6 I/O faults, stale write check. Mock only, ESP target not compiled.

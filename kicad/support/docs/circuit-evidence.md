@@ -1,6 +1,8 @@
 # 회로 검토 근거와 결정 기록
 
-검토를 시작할 때 품번, 참조번호, 핀 이름, 넷 이름으로 이 문서부터 찾는다. [저장된 원문](../sources/)과 [최신 메인 J2와 거버](C38/routing-13/README.md), [직전 메인과 현재 NMEA의 DRC·거버·리턴패스](C38/routing-12/README.md), [이전 제조 DRC](C38/routing-11/README.md), [메인 C38 RF 배선](C38/routing-10/README.md)과 [NMEA C36 및 직전 메인 배선](C38/routing-09/README.md)을 먼저 대조한다. 이전 자료의 설계 결론은 해당 리비전에만 적용한다.
+현재 설계는 [C42 통합 PCB](C42/README.md)와 [9장 NMEA 회로](../preview/main-circuits.pdf#page=9)를 먼저 확인한다. 분리형 NMEA 자료는 C41까지의 이력이다.
+
+검토를 시작할 때 품번, 참조번호, 핀 이름, 넷 이름으로 이 문서부터 찾는다. [저장된 원문](../sources/)과 [C38 메인 J2와 거버](C38/routing-13/README.md), [C38 메인과 분리형 NMEA의 DRC·거버·리턴패스](C38/routing-12/README.md), [이전 제조 DRC](C38/routing-11/README.md), [메인 C38 RF 배선](C38/routing-10/README.md)과 [NMEA C36 및 직전 메인 배선](C38/routing-09/README.md)을 먼저 대조한다. 이전 자료의 설계 결론은 해당 리비전에만 적용한다.
 
 - 이미 확인한 조건이 동일하면 원문 위치와 결론을 재사용한다. 검토가 빠진 부분, 변경된 부품·결선·문서, 시점에 따라 바뀌는 정보, 사용자가 재확인을 요청한 내용만 추가 조사한다.
 - 새 근거를 찾으면 날짜, 회로 리비전, 부품과 신호, 원문 판본·페이지, 실제 적용 사례, 현 회로 연결, 결론 및 남은 의문을 이 문서에 추가한다. 새로 확인한 내용이 앞선 결론을 바꾸면 이전 판단의 철회 이유도 남긴다.
@@ -919,3 +921,264 @@ R64 이동안은 주변 비아 간격 때문에 철회했다. R66 위치를 유�
 - **사용자 결정** 메인 보드 앞뒤에서 MAIN / C38 인쇄를 빼고 fetm.kr과 2027을 표기한다. 앞면 FETM은 오른쪽에 유지한다. 프로젝트 리비전 C38에는 변경이 없다.
 - **배치와 근거** 직전 양면 실크와 같은 KiCad 벡터 글꼴, 1 mm 글자, 0.15 mm 획을 사용했다. 제품명, 도메인과 연도, 모델 표시의 외곽을 글자 획 기준으로 맞췄다. 기존 2.5 mm 표시 칸의 좌상단은 RACE (69.400, 41.500), COACH (77.804, 41.500) mm로 갱신했다. 칸과 글자 간격은 둘 다 약 0.807 mm다. 왼쪽으로 옮겨 본 복사본에서는 LOGO1 동박과 DISP_DC 비아 등의 충돌이 있어 그 안은 적용하지 않았다.
 - **검증** KiCad 10.0.8에서 메인과 NMEA 저장본 및 구리 재채움 검사 결과 DRC 위반, 미연결, 회로도 불일치 0건이다. 실크 글자 186개, 글자 획 6,460개를 대조해 누락 0건이다. 직전판 대비 거버·드릴 26개에서 메인 앞뒤 실크만 바뀌었고 실장 좌표는 같다.
+
+## 2026-12-17 · C38 상태등 단색 점등 검토
+
+- **제조사 원문** [Worldsemi 제품군 목록 7번](https://www.world-semi.com/ws2812-family/)은 WS2812B-2020-V6에 채널별 12 mA, 하한 3.3 V를 명시한다. 웹판은 쪽수와 판본이 없다. 상한은 웹 5.5 V와 [보관본 V1.4 3~4쪽](../sources/worldsemi/WS2812B-2020-V6_V1.4_EN.pdf#page=3)의 5.3 V가 달라 웹 수치로 설계 전압을 높이지 않는다.
+- **적용과 계산** D1~D4에 각각 RGB 한 채널만 최대 밝기로 켜면 명목 합계 48 mA, 두 채널은 96 mA, 세 채널은 144 mA다. 백색에서 한 채널로 줄일 때 U27과 R117에서 회복되는 전압은 96 mA × 73 mΩ ≈ 7 mV다. 전류와 전압 모두 실측값은 아니다.
+- **설계 판단과 사용자 요청** 별도 LED 전원 없이 운용할 수 있는지 문의했다. 시제품에서는 기존 +3V3과 한 채널 점등부터 시험하고 무선 송신·SD 기록이 겹칠 때 D1·D4 단자 전압을 확인하도록 권한다. 부품 선정은 보류하고 회로와 펌웨어는 유지했다.
+
+## 2026-12-17 · C38 TPS63070 3.40 V 검토와 J13 OLED
+
+- **원문** [TI SLVSC58B 7쪽 및 17쪽 식 6·표 4](../sources/support-circuits-2026-12-06/TPS63070.pdf#page=7)은 VFB 800 mV, PS/SYNC High 및 VIN ≥ 3 V에서 −1/+3%, FB 누설 최대 100 nA로 명시한다. [RAK3112 제품 사양](https://docs.rakwireless.com/product-categories/wisduo/rak3112-module/), [CEVA BNO08X v1.17 45쪽](../sources/selected-parts-2026-12-06/BNO08X-v1.17.pdf#page=45), [Bosch BMP581 DS004-13 10쪽 표 4](https://www.bosch-sensortec.com/media/boschsensortec/downloads/datasheets/bst-bmp581-ds004.pdf#page=10), [TI AXC4T245 B 포트](https://www.ti.com/product/SN74AXC4T245), [SD Association 물리층 간이규격 7.10](https://www.sdcard.org/cms/wp-content/themes/sdcard-org/dl.php?f=Part1_Physical_Layer_Simplified_Specification_Ver7.10.pdf#page=23)의 관련 동작 상한은 3.6 V다. 웹 사양표는 쪽수 없음.
+- **적용 사례** 실제 J13.2는 +3V3 직결이다. [SparkFun LCD-23453 Hardware Overview, Power](https://docs.sparkfun.com/SparkFun_Qwiic_OLED_1.3in/hardware_overview/#power) 웹판은 레귤레이터가 없어 3.3 V 초과 금지다. J1.1, J17.6, R76을 실장한 J12.1도 같은 전압이 된다. U10은 U11의 1.8 V 출력이다. U16 로직 측은 [ISO1044 VCC1 1.71~5.5 V](https://www.ti.com/product/ISO1044)다. U22를 쓰는 외장 GNSS 안테나 바이어스는 안테나 입력 사양도 확인한다.
+- **계산과 판단** R34 182 kΩ, R35 56 kΩ 각 0.1%로 바꾸면 0.8 × (1 + 182/56) = 3.400 V다. R101 실장·R102 개방에서 기준과 저항 공차만 적용하면 3.361~3.507 V, FB 누설을 양방향으로 18.2 mV 추가한 보수 계산은 약 3.343~3.526 V다. 배선·과도응답·온도계수는 미포함이다. 0.30 A에서 U27·R117 전형 합 73 mΩ 기준 명목 3.378 V다. 분압기 전류는 약 5.33 → 14.29 µA다. OLED 연결 개발 보드는 현 설정 유지 및 J13 실측, 외장 부하 없이 시험할 때만 3.40 V 후보를 검토한다.
+- **파랑** [Worldsemi V1.4 3~4쪽](../sources/worldsemi/WS2812B-2020-V6_V1.4_EN.pdf#page=3)은 파란 다이의 VF 및 내부 드라이버의 최소 전압 여유를 명시하지 않는다. [Kingbright 기술 자료 16쪽](https://www.kingbrightusa.com/webimages/2013/catalog/Technical%20Notes.pdf#page=16)의 다른 InGaN 파랑 10 mA 전형 3.0 V는 비교 예다. 실기에서 파랑 4개 동시 점등과 무선 송신, SD 쓰기 조건으로 D1·D4 전압과 광량을 확인한다.
+- **사용자 요청** 공용 전압 상향 가능성 검토다. 저항 변경을 확정하지 않았고 CAD·BOM은 유지했다.
+
+## 2026-12-17 · C38 LCD-23453 실배선과 3.40 V
+
+- **원문** [SparkFun 회로도 v10, 1/1쪽](https://docs.sparkfun.com/SparkFun_Qwiic_OLED_1.3in/assets/board_files/SparkFun_Qwiic_OLED_1.3in_Schematic.pdf)와 [EAGLE 원본](https://docs.sparkfun.com/SparkFun_Qwiic_OLED_1.3in/assets/board_files/SparkFun_Qwiic_OLED_1.3in.zip)에서 Qwiic J1·J2.2는 OLED 6번 VBAT, 9번 VDD, 11번 BS1과 동일한 VDD 넷이다. 10 kΩ R2와 1 µF C7은 RESET용이다. [SparkFun 전원 지침](https://docs.sparkfun.com/SparkFun_Qwiic_OLED_1.3in/hardware_overview/#power)은 모듈 입력 상한 3.3 V를 지정한다.
+- **원문 해석** [Solomon Systech SSD1306 Rev 1.1 표 11-1·12-1, 47~48쪽](https://docs.sparkfun.com/SparkFun_Qwiic_OLED_1.3in/assets/board_files/SSD1306.pdf#page=47)에서 VDD 동작 범위 1.65~3.3 V, 절대최대 4 V다. [동봉 앱노트 Rev 0.4, 3쪽, PDF 62쪽](https://docs.sparkfun.com/SparkFun_Qwiic_OLED_1.3in/assets/board_files/SSD1306.pdf#page=62)는 승압 입력 VBAT 3.3~4.2 V, VDD < VBAT, 패널 구동 VCC 7.5 V를 설명한다. SparkFun은 두 입력을 같은 전원에 묶었다. VBAT 허용치를 모듈 전체에 적용할 수 없다.
+- **적용 사례** C38 J13.2는 U8 → U27 → R117 → +3V3 경로다. U8 3.400 V 가정, U27·R117 합계 전형 73 mΩ 근사, 전체 부하 0.30 A에서 J13은 3.378 V다. 배선과 케이블 전압 강하를 뺀 계산으로 실측 전이다. J13.3·4의 R48·49 4.7 kΩ과 기본 점퍼로 연결된 OLED R13·14 2.2 kΩ은 선당 약 1.50 kΩ, 3.4 V에서 LOW가 0 V일 때 선당 2.27 mA다. 점퍼를 끊어도 OLED 로직 전압은 유지된다.
+- **설계 판단** 3.4 V에서 즉시 손상된다는 근거는 없지만 모듈 직결은 명시 사양 밖이다. OLED 연결 개발용은 3.3 V 명목을 유지하고 J13에서 실측한다. 3.4 V LED 시험은 OLED 분리 상태를 권한다.
+- **사용자 요청** OLED 회로와 전압 영향 검토만 요청했다. 전압 변경 미확정, 회로도·PCB·BOM 변경 없음.
+
+### LCD-23453 드라이버 교차 확인 · 2026-12-17
+
+- **원문** [SparkFun 하드웨어 안내](https://docs.sparkfun.com/SparkFun_Qwiic_OLED_1.3in/hardware_overview/)와 위 v10 회로도 1쪽은 Solomon Systech SSD1306을 지정한다. [공식 예제](https://github.com/sparkfun/SparkFun_Qwiic_OLED_1.3in/blob/main/docs/examples.md)의 Qwiic1in3OLED와 [공식 라이브러리](https://github.com/sparkfun/SparkFun_Qwiic_OLED_Arduino_Library)의 LCD-23453 설명도 일치한다. 웹 문서는 쪽수 없음.
+- **적용 사례와 정정** [SparkFun 포럼 2024-04-15~05-23](https://community.sparkfun.com/t/lcd-23453-contains-a-ssd1306-and-not-sh1106/47285)에 ESP32에서 SSD1306 드라이버로 동작한 사례와 구 SH1106 링크 표기를 SSD1306으로 정정한 답변이 있다.
+- **판단과 사용자 요청** 선정 모델의 드라이버 확인 요청이다. 위 전압 검토는 SSD1306 기준을 유지한다. 보유 실물의 로트 및 동작은 검증하지 않았다.
+
+### SSD1306 3.4 V 이상 사용 사례 · 2026-12-18
+
+- **적용 사례** [Arduino Forum, zapta, 2014-07-17 글 51](https://forum.arduino.cc/t/oled-display-with-4-wire-spi-mode-but-without-cs/211543?page=3)에서 구형 Heltec 1.3인치 SPI 모델은 전원이 컨트롤러에 직결되고 ATmega328P와 화면을 3.8 V로 함께 구동한다고 보고했다. SSD1306을 사용했다는 게시자의 설명이다. 패널 VDD 실측, 사용 기간, 온도 시험은 제시되지 않았다. 글 56에서 언급한 약 30개의 전압 조건은 개별 확인되지 않았다.
+- **간접 사례** [Cave Pearl 2020-11-15 및 2021-04-05 추기](https://thecavepearlproject.org/2020/11/15/adding-two-oled-displays-to-your-arduino-logger-with-no-library/)는 SSD1306 모듈의 레귤레이터 우회와 리튬 AA 2개로 무조정 구동한 로거의 점등 시 간헐적 통신 문제를 기술했다. [동 프로젝트 배터리 기록](https://thecavepearlproject.org/2019/01/11/pro-mini-logger-project-for-the-classroom-edu-version-2-2019/)은 새 전지 두 개 약 3.6 V를 명시한다. 로거 시험 때의 OLED VDD 전압과 통신 문제의 원인은 확정할 수 없다. 웹 자료는 쪽수 없음.
+- **원문과 판단** 위 SSD1306 Rev 1.1 47~48쪽과 SparkFun LCD-23453 모듈 상한 3.3 V를 유지한다. 동일 모듈 VDD 3.4 V 이상 직접 계측 사례는 찾지 못했다. 디버깅 한정이면 별도 전원 추가 없이 시제품에서 J13 기동·부하 변동 시 전압과 OLED 초기화·I²C 통신을 측정해 예외 사용을 판단할 수 있다. 상시 동작 보증으로 확대하지 않는다.
+- **사용자 요청** 디버깅용 OLED의 3.4 V 이상 사용 사례 조사다. 전압 변경은 미확정이며 CAD와 BOM은 유지했다.
+
+### C38 공용 전원 3.50 V 검토 · 2026-12-18
+
+- **원문** [TI TPS63070 SLVSC58B 7쪽](https://www.ti.com/lit/ds/symlink/tps63070.pdf#page=7)은 PS/SYNC High, VIN ≥ 3 V에서 PFM 피드백 정확도가 −1/+3%다. [CEVA BNO08X v1.17 45쪽 그림 6-1·6-2](../sources/selected-parts-2026-12-06/BNO08X-v1.17.pdf#page=45)는 VDDIO 동작 상한 3.60 V와 절대최대 3.63 V를 구분한다.
+- **적용 사례와 계산** C38 Race_I2C 실장표의 R101 연결, R102 개방 조건이다. U2.3·U2.28은 U27과 R117 뒤의 +3V3을 공유한다. U8 3.50 V 설정은 피드백 오차만으로 3.605 V에 이를 수 있다. 분압기 양쪽 ±0.1%를 추가한 정적 상단은 0.824 × (1 + 3.375 × 1.001 / 0.999) ≈ 3.611 V다. 같은 계산에서 3.40 V 설정은 3.507 V다. 이 두 값에는 FB 누설과 부하 변동 시 과도응답을 포함하지 않았다.
+- **판단** 경부하에서는 전원 스위치와 션트의 전압 강하가 작아 3.50 V 설정으로 IMU 동작 상한 준수를 보장하기 어렵다. OLED를 제외하더라도 3.40 V 시제품 시험을 우선한다. U2 근처에서 기동과 무선 송신 종료 시 최고 전압, D4에서 송신 및 SD 쓰기 중 최저 전압을 확인한다. 실측 전이다.
+- **사용자 의견** 3.50 V 후보를 제시했다. 설정 변경 미확정, CAD·실장표 변경 없음.
+
+### C38 상태등 데이터 단절 검토 · 2026-12-18
+
+- **원문** [Worldsemi WS2812B-2020-V6 V1.2, 1쪽](https://www.tme.com/Document/f57342b0dc3e7d573aa1f8b6b5942fcf/WS2812B-2020-V6_V1.2_EN.pdf)은 각 픽셀이 신호를 다음 픽셀로 전달한다. [TI TCA9535 SCPS201F, 16·25쪽](https://www.ti.com/lit/ds/symlink/tca9535.pdf#page=25)은 개별 출력으로 상태 표시 LED를 구동하는 용도를 설명한다.
+- **적용 사례** C38은 D1~D4 전원은 병렬, 데이터는 GPIO42 → R121 → D1 → D2 → D3 → D4다. 발광부 고장과 데이터 전달 고장은 구분한다. D1의 DO 전달이 멈추면 D2~D4도 새 데이터를 받지 못한다. U15 P00~P03은 R44~R47 풀다운이 붙은 예비 핀이다.
+- **설계 제안** 회로 변경 시 일반 0603 LED를 각각 직렬 저항과 함께 사용하고 기록 확인등만 GPIO42로 제어한다. LoRa·BLE·GNSS는 U15 P00~P02로 분리한다. 기록등은 SD 쓰기 성공에 연동해 I²C 표시 경로가 멈춰도 마지막 상태를 계속 표시할 가능성을 줄인다. 전원과 MCU는 여전히 공유한다.
+- **사용자 의견** 유일한 상태 표시 수단을 한 줄에 묶는 데 우려를 표했다. LED 구성과 전압 변경은 미확정이며 CAD와 실장표는 유지한다.
+
+### C38 LED 전용 5 V 후보 · 2026-12-18
+
+- **사용자 요청** 메인 3.3 V를 유지하면서 LED만 5 V로 구동하는 소형 저비용 전원 검토다. 실장, 부품 선정과 CAD 변경은 미확정이다.
+- **원문과 적용 사례** [TI LM2775 SNVSA57 1·3·5·10·12~14쪽, 그림 19](https://www.ti.com/lit/ds/symlink/lm2775.pdf#page=12)는 3.1~5.5 V 입력에서 5 V 최대 200 mA, WSON-8 2 × 2 mm다. 예제 회로는 CIN·COUT 각 10 µF, C1 1 µF다. PFM High, OUTDIS High에서 저부하 절전과 종료 시 출력 방전을 사용한다. EN Low에서 부하 분리, 셧다운 전류 전형 0.7 µA다. [TI TPS610333 SLVSGI6D 1~6·17~18쪽](https://www.ti.com/lit/ds/symlink/tps61033.pdf#page=4)은 FB를 VIN에 연결하면 5 V 고정, 인덕터 전형 0.47 µH, 입출력 세라믹 커패시터가 필요하다. 전압 설정용 저항이 필요 없고 종료 시 입력과 출력을 분리한다.
+- **계산** [WS2812B-2020-V6 V1.4 3~4쪽](../sources/worldsemi/WS2812B-2020-V6_V1.4_EN.pdf#page=3) 광학 시험 조건 합계는 단색 48 mA, 백색 144 mA다. 최대 규격은 아니다. LM2775 13쪽 식 3~5로 3.3 V 입력에서 이론 효율 약 76%, 백색 시 3.3 V 부하 약 288 mA와 발열 약 0.23 W다. IC 자체 소모와 과도응답은 제외했다.
+- **제어 검토** C38에서 U27·R117 뒤 +3V3으로 승압기를 구동하면 기존 측정과 전원 재기동 대상에 포함된다. U15 P00과 R44 10 kΩ 풀다운을 EN에 쓸 수 있다. 전원 투입 전과 종료 전 GPIO42를 Low로 둔다. 5 V에서 D1 입력 High 최소 2.75 V, [ESP32-S3 v2.2 표 5-4 65쪽](https://documentation.espressif.com/esp32-s3_datasheet_en.pdf#page=65) 3.3 V 기준 VOH 최소 2.64 V라 직결 여유를 보증하기 어렵다. [SN74AHCT1G125 SCLS378P 4·9~10쪽](https://www.ti.com/lit/ds/symlink/sn74ahct1g125.pdf#page=9)은 5 V 전원에서 2 V부터 High로 인식한다. 이 버퍼 1개와 100 nF로 D1 앞에서 변환하는 안이다. 전원 분리는 직렬 데이터 단절 문제를 해결하지 않는다.
+- **구매 비교** DigiKey 한국 검색 표시 1개 기준 [LM2775DSGR](https://www.digikey.kr/en/products/detail/texas-instruments/LM2775DSGR/5438061) 약 2,800원, [TPS610333DRLR](https://www.digikey.kr/ko/products/detail/texas-instruments/TPS610333DRLR/22106777) 약 1,700~1,850원, [SN74AHCT1G125DBVR](https://www.digikey.kr/en/products/detail/texas-instruments/SN74AHCT1G125DBVR/375382) 약 200원이다. 결제 가격과 실물 동작은 미확인이다.
+
+### C38 WS2812 4개 데이터 분리와 5 V 비용 비교 · 2026-12-18
+
+- **원문** [TI SN74AHCT08 SCLS237P 5·9쪽 표 8-1](https://www.ti.com/lit/ds/symlink/sn74ahct08.pdf#page=9)은 독립 AND 게이트 4개, 전원 4.5~5.5 V, VIH 2 V, VIL 0.8 V, 3.3 V → 5 V 변환을 명시한다. [Worldsemi WS2813B-2121, LCSC C22371528 배포본 1~3쪽, 판본 미확인](https://datasheet.lcsc.com/datasheet/pdf/1de48041e2ea8cc08583bbc611ae89cb.pdf?productCode=C22371528#page=1)은 주·예비 데이터 입력과 6개 패드, 백색 전형 48 mA, 5 V에서 VIH 최소 3.25 V다. 4개 192 mA면 200 mA 전원 여유가 작다. [판매처](https://www.lcsc.com/product-detail/C22371528.html)는 2.2 × 2.2 mm, 5개 단위다. 기존 4패드에 호환되지 않는다.
+- **설계 제안** 위 LM2775를 R117 뒤에 넣고 U15 P17과 기존 R84 풀다운을 EN에 쓴다. 이 안에서는 P00~P03이 각각 D1~D4 선택선이며 기존 R44~R47 풀다운을 유지한다. P15는 카드 감지 후보로 남는다. GPIO42의 RMT 신호를 4게이트의 공통 데이터 입력으로 사용하고 각각의 출력은 각 LED DIN 하나에 연결한다. LED DO는 모두 개방한다. 단일 버퍼 SN74AHCT1G125는 불필요하다. GPIO42를 LOW로 둔 상태에서 선택 비트를 바꾼 후 24비트씩 송신하고 각 DIN의 리셋 LOW 280 µs 초과를 지킨다. U15 출력 래치를 먼저 LOW로 초기화하고 나머지 포트 비트를 보존한다. I²C 장애, 전원 단락, 게이트 IC 공통 고장은 남는다. C38에서 전원·데이터 재배선과 펌웨어 변경이 필요하며 위 조합은 설계 제안으로 실측 전이다.
+- **가격 예시** LCSC 표시 단가 기준 3대분 최소 구매는 [LM2775DSGR](https://www.lcsc.com/product-detail/C473361.html) 5개 × $0.4718, [SN74AHCT08PWR](https://www.lcsc.com/product-detail/C155175.html) 5개 × $0.3753, [10 µF](https://www.lcsc.com/product-detail/C91606.html) 10개 × $0.0875, [1 µF](https://www.lcsc.com/product-detail/C106248.html) 50개 × $0.0157, [100 nF](https://www.lcsc.com/product-detail/C14663.html) 50개 × $0.0124다. 약 $6.52이며 칩 두 종류만 약 $4.24다. 40대는 두 IC를 각각 50개로 구매해도 $18.35 + $15.00이고, 10 µF 80개 × $0.0626 및 1 µF·100 nF 각 50개를 포함하면 약 $39.76이다. 배송·세금·LED·PCB·실장 제외, 웹 수집 시점별 변동 및 DC 바이어스 실효 용량 재검토 필요.
+- **사용자 요청** 대안 조사다. 회로·PCB·펌웨어·구매목록은 변경하지 않았다.
+
+### C38 LM2775와 TPS63070 비교 · 2026-12-18
+
+- **원문** [TI TPS63070 SLVSC58B 1·13·15쪽](https://www.ti.com/lit/ds/symlink/tps63070.pdf#page=1)의 D001 곡선은 5 V 출력에서 입력 3 V와 4.2 V의 효율을 보여준다. §8.4.7의 VSEL은 한 출력의 전압을 전환한다. [TI LM2775 SNVSA57 12~14쪽](https://www.ti.com/lit/ds/symlink/lm2775.pdf#page=12) 그림 19와 식 3~5에 따르면 2배 차지펌프는 커패시터로 전하를 옮겨 5 V로 조정한다.
+- **적용 사례** C38 Race_I2C 실장표와 메인 PCB에서 U8.7/8은 3V3_AON, U8.15는 GND, FB2는 개방이다. L1은 1.5 µH, R34/R35는 470 kΩ/150 kΩ이다. 기존 U8 단독으로 3.3 V와 5 V를 동시에 공급할 수 없다.
+- **설계 판단** 동일한 3.3 V 입력에서 LED 4개 백색 예시 5 V × 144 mA를 비교했다. LM2775 이론 효율 75.8%에서 약 288 mA, 손실 230 mW다. 두 번째 TPS63070을 90%로 가정하면 약 242 mA, 손실 80 mW다. 전단 손실을 제외한 계산이며 최대전류 보증이나 실측값은 아니다. R117 뒤에서 승압하면 기존 부하 측정과 워치독 차단은 유지되며 3.3 V 전원과 부하 변동을 공유한다.
+- **사용자 요청** 방식 비교만 요청했다. 회로·PCB·구매목록은 변경하지 않았다.
+
+### C38 SYS_RAW 직결과 LED 딥슬립 · 2026-12-18
+
+- **원문** [TI LM2775 SNVSA57 3~5·10~13쪽](https://www.ti.com/lit/ds/symlink/lm2775.pdf#page=5) 입력 2.7~5.5 V, 200 mA 조건 3.1~5.5 V, EN High 1.2 V~VIN, Low 0~0.4 V, 절대최대 VIN+0.3 V 및 6 V 이내. EN Low 시 입력과 출력 분리, OUTDIS High로 방전. 3.6 V 시험 조건에서 셧다운 0.7 µA 전형, 3 µA 최대. [TI TCA9535 SCPS201F 16~18·24쪽](https://www.ti.com/lit/ds/symlink/tca9535.pdf#page=16) 전원 리셋 시 입력으로 복귀한다.
+- **적용 사례** C38 메인 PCB 및 Race_I2C, Coach_I2C 실장표에서 경기정 Q6 또는 D8·9 중 하나와 D10, 코치 D13 경로로 SYS_RAW에 급전한다. U8 → U27 → R117 → +3V3에서 SYS_RAW로 분기점을 바꾸면 LED 부하가 U29 전류 측정에서 빠지며 U27과 U8 저전압 정지의 직접 차단 대상에서도 빠진다. U15 P17(20번)은 +3V3로 구동되는 예비 핀이며 R84 10 kΩ 풀다운이 있다.
+- **계산** 식 3~5에서 5 V 144 mA 예시일 때 입력 3.3 / 3.7 / 4.2 / 4.6 V 각각 펌프 효율 약 76 / 68 / 60 / 54%, 손실 약 0.23 / 0.35 / 0.49 / 0.60 W다. 외부 전원 4.6 V는 가정값이다. U8 90% 가정 시 3.3 V 경유 합산 약 68%, 분기점 약 3.67 V다. 고정 소비와 U27·R117 손실은 제외했다.
+- **설계 판단** R117 뒤를 우선 제안한다. 직결 대안은 P17 → 4.7 kΩ → EN, EN → R84 10 kΩ → GND로 EN 약 2.24 V를 만든다. PFM과 OUTDIS는 LM2775의 VIN에 연결한다. +3V3를 유지하는 딥슬립 전에 데이터·선택선을 LOW로 두고 P17 LOW를 기록·확인한다. 재기동은 출력 래치를 LOW로 준비하고 출력으로 전환한다. 워치독이나 저전압으로 +3V3가 내려가면 R84로 EN을 내리는 안으로, 전원 전환, I²C 고착, 역급전, 저전압과 최대 부하 발열은 실측 전이다.
+- **사용자 요청** SYS_RAW 직결 및 딥슬립 동작 검토다. 회로·PCB·펌웨어·구매목록 변경 없음.
+
+### C38 휴대기기·헤드랜턴 LED 전원 사례 · 2026-12-18
+
+- **헤드랜턴 제조사 자료** [Convoy H2 18650의 출력 사양](https://convoylight.com/products/convoy-h2-18650-l-shape-flashlight?data_from=search_detail)에서 519A는 3 V급 6 A 선형, B35AM·719A는 6 V급 2.2 A 승압, XHP50.3 HI는 6 V급 3 A 승압이다. [Sofirn HS21 공식 사양](https://us.sofirnlight.com/products/sofirn-hs21-led-rechargeable-red-and-white-headlamp)은 18650 한 셀에 벅 정전류 방식이다. [1Lumen 리뷰](https://1lumen.com/review/sofirn-hs21/)도 벅 구동을 보고한다. LED 등급과 전류는 제조사 옵션 표기이며 고정 전원 레일이나 실측 지속 출력으로 해석하지 않는다.
+- **스마트폰 원문** [PinePhone v1.2a 10~11쪽](https://files.pine64.org/doc/PinePhone/PinePhone%20v1.2a%20Released%20Schematic.pdf#page=10)을 직접 대조했다. U1000 AW3641EDNR은 VBAT를 받아 플래시를 구동한다. [AW3641E V1.3 1~4쪽](https://datasheet.lcsc.com/datasheet/pdf/e23034f69f138d62e02106774ae9ab87.pdf?productCode=C164096#page=1)은 1배·2배 자동 전환 정전류 차지펌프다. 같은 폰의 LED2 상태등은 PD18~20에 R1111~1113 각 220 Ω 직렬, LCD 백라이트는 PS에서 L1100·U1100으로 승압한다. [iPhone 13 Pro iFixit 부품 식별 6단계](https://www.ifixit.com/Teardown/iPhone+13+Pro+Full+Chip+ID/144993)는 TI LM3567A1 플래시 드라이버로 식별한다. 이 자료만으로 내부 변환 방식은 확정하지 않는다.
+- **태블릿 원문** [PineTab2 V2.0 20230417 5·27쪽](https://files.pine64.org/doc/PineTab/PineTab2_V2_schematic-20230417.pdf#page=27)에서 단셀 전원 경로 VCC_SYS를 L12·U17·D21으로 승압한다. VCC_LED−의 R122 1.5 Ω로 전류를 검출하고 LCD_BL_PWM을 EN에 연결하며 R121 100 kΩ으로 당겨 내린다. 3.3 V 계통 및 USB용 5 V 계통과 분리돼 있다.
+- **참고 설계** [ADI Design Note 231 그림 1~3](https://www.analog.com/en/resources/design-notes/tiny-regulators-drive-white-led-backlights.html)은 단셀에서 5 V 차지펌프로 백색 LED 4개를 각 15 mA로 켜는 예와 정전류 승압 방식을 비교한다. [오픈소스 타이머 손목밴드 Rev 1.0 2·4·6~8쪽](https://github.com/muquitarif/LED-Timer-Wristband/blob/main/LED_TIMER_BAND.pdf)에서는 VBAT에서 3.3 V 벅부스트와 별도의 5 V TPS61023을 병렬로 공급하고 ESP32가 5V_BOOST_EN을 제어한다. 공개 회로 사례이며 양산 검증 자료는 아니다.
+- **설계 판단** 일반 저전류 상태등은 전압 여유와 밝기 편차가 허용되면 직렬저항으로 시작한다. 조명은 LED 순방향 전압과 셀 전압 범위에 맞춰 정전류 회로를 고른다. C38 D12·D20은 저항 방식이며 D1~D4는 드라이버 내장형이다. 일정한 5 V가 필요하면 SYS_RAW에서 전용 승압기를 분기하는 안이 있다. [TI TPS610333 SLVSGI6D 1·2·4~6쪽](https://www.ti.com/lit/ds/symlink/tps61033.pdf#page=6)은 정지 시 입출력 분리와 EN을 지원한다. P17·R84 활용은 제안이며 U29 전류 측정 및 U8 저전압 차단 우회는 앞 절과 동일하다.
+- **사용자 요청** 일반 휴대용 장비·휴대폰·태블릿·헤드랜턴 조사다. 부품 변경 결정은 없으며 CAD·실장표·구매목록은 유지했다.
+
+### C38 LED용 TPS610333과 TPS60131 · 2026-12-18
+
+- **원문** [TI TPS6013x SLVS258B 1·5~6쪽](https://www.ti.com/lit/ds/symlink/tps60130.pdf#page=1)에서 TPS60131은 3 V 입력에서 5 V 300 mA, 1.5배·2배 자동 전환, 외부 커패시터 4개, HTSSOP-20이다. 셧다운 전형 0.05 µA다. [TI TPS61033x SLVSGI6D 1~2·4~6쪽](https://www.ti.com/lit/ds/symlink/tps61033.pdf#page=4)에서 TPS610333은 SOT583-8, VIN 1.8~5.5 V, FB를 VIN에 연결해 5 V 출력, EN High 1.2 V 이상, 종료 시 입출력 분리, 셧다운 전형 0.1 µA(3.6 V, 25 °C)다. 권장 전형값은 0.47 µH, 실효 입력 4.7 µF·출력 10 µF(1 A 이하)다. VIN이 출력 설정보다 높으면 통과 모드다.
+- **적용 사례와 가격** 앞 절의 타이머 손목밴드는 TPS61023을 병렬 분기한 사례다. TPS610333은 이 프로젝트용 별도 제안이다. DigiKey 한국 검색 스냅샷에서 1개 단가 [TPS610333DRLR](https://www.digikey.kr/ko/products/detail/texas-instruments/TPS610333DRLR/22106777) 1,840원, [TPS60131PWPR](https://www.digikey.kr/ko/products/detail/texas-instruments/TPS60131PWPR/1671982) 6,525원이다. 수동소자와 배송비 제외, 주문 시점 가격은 달라질 수 있다.
+- **설계 판단** 5 V가 필요하면 SYS_RAW → TPS610333 → D1~4를 우선 제안한다. 3 V 입력, 5 V 144 mA, 효율 85% 가정에서 평균 입력 약 282 mA다. 144 mA는 광학 시험 조건 합산이며 실측 최대치가 아니다. P17·R84로 EN 기본 LOW, 딥슬립 전 데이터 LOW 및 EN LOW. 이 경로는 R117과 U8 UVLO를 우회한다. +3V3 상실 시 EN이 확실히 LOW가 되는지, 5 V 데이터 입력 레벨, 동시 점등 기동과 자력계 영향을 시제품에서 확인한다.
+- **사용자 결정** 비교와 추천 요청이다. 품번 확정, CAD·구매목록 수정은 하지 않았다.
+
+### C38 AW3641E와 5 V LED 데이터 입력 · 2026-12-18
+
+- **원문과 사례** 위 PinePhone U1000에 사용된 [AW3641E V1.3 1~2·6~7·12쪽](https://datasheet.lcsc.com/datasheet/pdf/e23034f69f138d62e02106774ae9ab87.pdf?productCode=C164096#page=12)은 1배·2배 자동 전환으로 토치 모드에서 검출 저항 양단 47 mV를 제어한다. 0.22 Ω 사용 예는 약 214 mA다. 1 A는 플래시 모드이며 연속 0.4 A는 절대최대정격이다. 이 제어 방식은 일반 백색 LED용이고 WS2812용 5 V 정전압을 보증하지 않는다.
+- **회로와 판단** C38 보드와 Race_I2C에서 U1.19 → R121 100 Ω → D1.3, R123 100 kΩ 풀다운과 D1.1 → D2.3을 확인했다. [Worldsemi V1.4 3쪽](../sources/worldsemi/WS2812B-2020-V6_V1.4_EN.pdf#page=3) 및 [ESP32-S3 v2.2 65쪽 표 5-4 각주 2](https://documentation.espressif.com/esp32-s3_datasheet_en.pdf#page=65)에서 VDD 5 V와 3.3 V 기준 HIGH 여유 최솟값은 2.64 − 2.75 = −0.11 V, LOW 여유는 0.70 − 0.33 = 0.37 V다. 양산용 직렬 구성은 첫 DIN 앞에서 5 V LED 전원과 함께 켜지는 SN74AHCT1G125 한 개를 권한다. 4채널 분리 제안에서는 앞 절 SN74AHCT08이 변환도 겸한다.
+- **사용자 요청** 적합성 검토만 진행했다. 실제 LED 공급은 아직 +3V3이며 회로·보드·구매표에 변경은 없다.
+
+### C38 U12 잔여 채널과 범용 LED 버퍼 사례 · 2026-12-18
+
+- **원문 및 현 회로** [TI SN74AXC4T245 SCES877B 4·6·20쪽](https://www.ti.com/lit/ds/symlink/sn74axc4t245.pdf#page=4)에서 A/B 전원은 각각 최대 3.6 V로 동작한다. C38 Race_I2C와 메인 PCB에서 U12.1은 +1V8_GNSS, 16은 +3V3, 3과 14는 GND다. 2B1→2A1이 GNSS 수신 경로라 남는 2B2(10번, GND)→2A2(7번, 개방)도 3.3 V→1.8 V다. R96은 없다. GPIO42를 현재 10번에 직접 묶으면 GND와 연결된다.
+- **적용 사례** [WLED 권장표](https://kno.wled.ge/basics/compatible-hardware/), [Adafruit 가이드](https://learn.adafruit.com/neopixel-levelshifter), [QuinLED Dig-Quad 부품표](https://quinled.info/2020/06/23/quinled-dig-quad-hardware-guide/)에서 공통으로 확인한 품번은 4채널 74AHCT125다. [TI SCLS264R 5쪽](https://www.ti.com/lit/ds/symlink/sn74ahct125.pdf#page=5)과 [SCLS378P 4쪽](https://www.ti.com/lit/ds/symlink/sn74ahct1g125.pdf#page=4)은 각각 4채널과 1채널의 HIGH 입력 하한이 2 V다. [Adafruit MiniBoost](https://www.adafruit.com/product/4654)와 [bq25185 충전·승압 보드](https://learn.adafruit.com/adafruit-bq25185-usb-dc-solar-charger-with-5v-boost-board)는 [TPS61023 SLVSF14B 1쪽](https://www.ti.com/lit/ds/symlink/tps61023.pdf)을 채택했다.
+- **설계 판단** 현재 직렬 LED 4개를 5 V로 구동할 때는 1채널 SN74AHCT1G125DBVR 하나를 첫 DIN 앞에 제안한다. LED 공급을 끄기 전 데이터는 LOW를 유지한다. 4채널 채택 사례와 1채널 추천을 구분한다. TPS61023은 승압기 적용 사례이고 기존 TPS610333 제안은 그대로다.
+- **사용자 요청** 사례와 재사용 가능성 검토다. 회로, PCB, 주문 목록을 수정하지 않았다.
+
+### C38 TPS61023의 LED 부하 적용 사례 · 2026-12-18
+
+- **실제 LED 연결 사례** [BLE Roundpad](https://www.hackster.io/piotrvv/ble-roundpad-f616b4)는 WS2812B 12개를 배터리에서 TPS61023으로 5 V 승압해 사용 시에만 켠다. [Adafruit Supernova POV Pixel Poi V2 배선도](https://learn.adafruit.com/supernova-pov-pixel-poi-v2/wiring-diagram)는 Feather BAT → TPS61023 MiniBoost → DotStar VCC이며 EN은 Feather EN과 전원 스위치로 제어한다. [LED Timer Wristband Rev 1.0 2·4·6~8쪽](https://github.com/muquitarif/LED-Timer-Wristband/blob/main/LED_TIMER_BAND.pdf)은 U11이 배터리에서 WS2812B-2020 25개와 LED 스트립 접점용 5 V를 만들고 ESP32가 EN을 제어한다. 공개 제작 사례와 회로이며 시장점유율 자료는 없다.
+- **원문·용도 구분** [TI TPS61023 SLVSF14B 1·3~5쪽](https://www.ti.com/lit/ds/symlink/tps61023.pdf#page=5)은 출력 설정형이며 피드백 분압이 필요하다. EN LOW에서 입출력을 분리하며 VIN=VSW=3.6 V, 25 °C에서 VIN·SW 셧다운 전류 전형 0.1 µA다. [TI TPS61169 SNVSA40B 1쪽](https://www.ti.com/lit/ds/symlink/tps61169.pdf)은 백색 LED 직렬 부하용 정전류 승압기이며 [Adafruit 6354](https://www.adafruit.com/product/6354)가 적용 예다.
+- **설계 판단·사용자 요청** 5 V LED 승압 실사용 사례를 우선하면 TPS61023DRLR을 제안한다. 피드백 저항을 줄이는 목적에서는 기존 고정 출력 TPS610333도 후보로 유지한다. P17 제어 및 SYS_RAW 분기 시 저전압 차단과 전류 측정 검토는 앞 절을 따른다. 변경 결정은 없고 회로와 주문목록은 유지했다.
+
+## 2026-12-18 · C39 메인 1·3·13장 · D1~D4 전용 전원 및 데이터
+
+- **사용자 결정** 경기정과 코치보트 모두 SYS_RAW 직결 TPS61023, SN74AHCT1G125, U15 P17로 딥슬립 전 차단, 좌우 표시를 적용한다. 메인 전압은 3.3 V로 유지한다. C38의 차지펌프, TPS610333 및 전압 상향은 비교 이력으로 남긴다.
+- **원문** [TI TPS61023, SLVSF14B, 2020-08, 3~5·12~15·18쪽 및 DRL0006A](../sources/led-c39/tps61023.pdf) 표 8-2의 [Würth 74438357010, 003.002, 1쪽, 패턴 1](https://www.we-online.com/components/products/datasheet/74438357010.pdf)을 L6에 적용했다. TI의 입력 0.5~5.5 V, 최소 기동 전압 1.8 V, EN LOW에서 입출력 분리, VIN이 설정값보다 높을 때 통과 동작을 구분한다. C95는 10 µF, C96·C97은 22 µF 두 개다. 실제 직류 바이어스와 온도에서 유효 입력 1 µF 이상, 출력 4~1,000 µF 조건을 확인한다. R124 732 kΩ / R125 100 kΩ에서 기준전압 전형값 595 mV와 601 mV를 8.32배 하면 PWM 4.950 V, PFM 5.000 V다. 전형값 계산이며 실측 전이다.
+- **원문** [TI SN74AHCT1G125, SCLS378P, 2024-03, 3~5쪽 및 DBV0005A](../sources/led-c39/sn74ahct1g125.pdf)에서 VCC 4.5~5.5 V, VIH 최소 2 V, 1번 OE는 LOW에서 활성이다. U32도 LED_5V로 구동한다. [Worldsemi WS2812B-2020-V6 V1.4, 3~4쪽](../sources/worldsemi/WS2812B-2020-V6_V1.4_EN.pdf#page=3)의 데이터 임계, 타이밍과 리셋 시간에 맞춰 GPIO42의 3.3 V 신호를 버퍼로 전달하고 소등 데이터 후 300 µs 이상 LOW를 둔다. 기존 U12의 전원과 연결은 그대로 둔다.
+- **원문** [TI TCA9535 SCPS201F, 23~25쪽](../sources/ui-can-2026-12-06/TCA9535.pdf#page=23)에서 P17은 포트 1의 bit 7이다. 처음에 출력 래치는 HIGH, 핀 방향은 입력이다. R84 10 kΩ은 P17이 입력일 때 EN을 LOW로 유지한다. GPIO 방향을 바꾸기 전에 래치부터 LOW로 설정한다. MCU 단독 리셋이나 딥슬립 진입 시 확장기 출력이 자동으로 초기화된다고 가정하지 않는다.
+- **적용 사례** [BLE Roundpad](https://www.hackster.io/piotrvv/ble-roundpad-f616b4)는 배터리에서 TPS61023으로 5 V를 만들어 WS2812B를 켠다. 이 보드의 부품 배치, 통신 품질 및 전류는 별도로 검증한다.
+- **설계 판단** U31은 좌하단 전원부에, U32는 D1 뒷면에 둔다. U31이 R117 및 U8보다 앞에서 분기되므로 U29에 LED 전원 전류가 잡히지 않는다. U8의 EN 분압이 U31을 직접 차단하지 않는다. 전지 하한 전 P17을 끄고 U15가 꺼질 때 EN과 실제 배터리 전류를 확인한다. 측정 전에는 배터리 총전류, 저전압·재기동과 절전 동작을 보증하지 않는다.
+- **검증** [C39 실장표 및 검증](C39/README.md)과 [P17 제어 예제](C39/c39_led_sleep.h)에 경로와 확인 범위를 기록했다. 기존 시험기 펌웨어에는 이식하지 않았다.
+
+## 2026-12-18 · C39 · U10 PPS와 사용자 표시 구분
+
+- **제조사 원문** [SE868SY-D HW User Guide 1VV0301705 Rev.1, 23쪽 §5.3.3](https://atoma.spb.ru/sites/default/files/documents/telit_se868syd_hardware_design_guide_r1.pdf#page=23)과 [Telit 제품 설명 2024-10, 2쪽](https://www.telit.com/wp-content/uploads/2024/10/TC_SE868SY-D_Product_Brief.pdf#page=2)은 동기용 1PPS를 명시한다. [V50 SW User Guide r11](https://www.telit.com/se868sy-d-download-zone/) 원문은 로그인 화면으로 연결됐다. 현 펌웨어가 최초 위치 획득 전과 위치 상실 시 펄스를 차단하는지 미확인이다.
+- **적용 사례** [Telit SE868SY-D EVK User Guide 1VV0301700 Rev.0, 13쪽 표 4-1](https://atoma.spb.ru/sites/default/files/documents/telit_se868sy_d_evk_user-guide_r0.pdf#page=13)은 DL102를 1PPS 표시등으로 정의한다. 현재 위치 유효성을 직접 표시하는 사례로 해석하지 않는다.
+- **실제 회로** C39 넷리스트에서 U10.28 → GNSS_PPS_1V8(TP9) → U12.5/12 → HOST_PPS_3V3 → U1.18(GPIO41)이다. J12.3 분기 R75는 네 가지 실장 예시에서 모두 개방이다. D1~4는 GPIO42 직렬 데이터로 제어한다.
+- **설계 판단** GNSS 위치 표시는 최신 수신 데이터의 유효 상태와 경과 시간을 함께 확인한다. 위치 무효 중에도 SD 저장은 독립 표시한다. 평가 시 TP9와 위치 유효 값을 동시에 기록해 냉간 기동, 수신 상실 및 재획득을 비교한다.
+- **사용자 요청** 장비에서 즉시 확인할 상태와 BLE 앱에서 확인할 진단을 구분한다. IMU 보정 등 세부 진단은 앱으로 제안한다. 표시 패턴이나 배정은 미확정이며 CAD와 펌웨어는 그대로다.
+
+### C39 · 2026-12-18 · 적색 상태등 4개 대안 검토
+
+- **기존 설계와 대조** C36의 단색 LED 독립 구동 선례와 C39 넷리스트, 경기정·코치보트 실장 예시를 대조했다. C39 U15 P00~P03은 각각 R44~R47 10 kΩ 풀다운만 연결된 예비 포트다. 고정 표시 네 개를 따로 구동할 수 있다. GPIO42는 R121 또는 디버그 R74와 택일한다.
+- **원문** [TI TCA9535 SCPS201F 6쪽](../sources/ui-can-2026-12-06/TCA9535.pdf#page=6) 권장 IOH 크기는 포트당 10 mA다. [Lite-On LTST-C190KRKT DS-22-99-0151 전기 특성](https://optoelectronics.liteon.com/upload/download/DS-22-99-0151/LTST-C190KRKT.PDF#page=5)의 순방향 전압 1.60~2.40 V는 20 mA 조건이다. 저전류에서의 밝기는 실물 확인이 필요하다.
+- **설계 판단** REC를 GPIO42로 직접 구동하고 나머지 세 등은 U15로 구동하면 I²C 오류 중에도 MCU가 기록 상태를 계속 표시할 수 있다. 소스 출력 → 직렬저항 → LED → GND, 출력 3.3 V와 Vf 2.0 V 가정 시 470 Ω에서 약 2.8 mA/개다. 직사광과 케이스를 포함해 실측 전이다.
+- **사용자 질문** D1~D4 적색 단색화 가능성을 검토했다. 별도 D12와 D20의 외부 노출, 실장·표시 배정, 부품 변경 모두 미확정이다. C39의 5 V 회로, 구매목록, 보드는 유지한다.
+
+### C40 · 2026-12-18 · 3.3 V 단색 표시 회로 채택
+
+- **사용자 결정** WS2812 4개와 전용 5 V 승압부를 제거하고 고휘도 적색 LED 4개로 바꾼다. REC는 GPIO42, 나머지는 현행 확장기 TCA9535에서 구동한다. 좌우 중심 위치와 별도 전원·충전 표시는 유지한다. 전면 조작 모듈은 검토 단계다.
+- **원문** [Kingbright APTD1608LSURCK DSAO7433 V.6A, 1~2쪽](../sources/led-c40/APTD1608LSURCK.pdf). 1=K, 2=A, 패드 0.8 mm 정사각, 간격 0.85 mm, 몸체 1.6×0.8×0.95 mm. 2 mA, 25°C 조건의 Vf는 최소 1.50, 전형 1.75, 최대 2.10 V다. 주파장 630 nm, 반치 전각 60°다. 시감도 표의 두 수치 계열을 야외 시인성 보증으로 사용하지 않는다. [TI TCA9535 SCPS201F, 6·23~25쪽](../sources/ui-can-2026-12-06/TCA9535.pdf#page=23)의 출력 조건과 0x02/0x06 초기화 순서를 적용한다.
+- **사례와 대조** C36 독립 직렬 저항 방식과 C39의 P00~P03 예비 입력을 대조했다. C40에서는 P00·P01·P02만 출력으로 사용한다. 실제 연결은 [메인 13장](../preview/main-circuits.pdf#page=13)과 [검증 기록](C40/verification.txt)에서 확인한다.
+- **설계 판단** D1 REC 좌하, D2 GPS 좌상, D3 LoRa 우상, D4 BLE 우하다. GPIO42와 P00~02에서 470 Ω 1%를 각각 거쳐 양극으로 들어간다. 3.3 V와 2 mA의 전형 Vf로 단순 계산하면 3.3 mA/개다. 케이스와 실제 출력 전압에서 확인한다. [LED](https://www.digikey.kr/en/products/detail/kingbright/APTD1608LSURCK/7043070)와 [저항](https://www.digikey.kr/en/products/detail/panasonic-industry/ERJ-3EKF4700V/1746781)의 재고는 한국몰 검색 색인의 표시값으로 실시간 확보 수량은 아니다.
+- **검증 범위** R84는 P17 풀다운으로 복구했다. 기존 U15의 다른 비트를 유지하는 [예제](C40/c40_leds.h)를 모의 레지스터로 확인했다. D12는 충전기 직결, D20은 3.3 V 표시다. 하드웨어 점등과 절전 전류를 실측하기 전이다.
+
+## 2026-12-18 · C40 / C36 커넥터와 SPI 검토
+
+- **사용자 우선순위** 기존 SD 기록·LoRa 등 우선 기능을 가능한 한 유지한다. 실제 조치 전에 설명을 요청했다. J12 용도 변경이나 삭제, 저항 재배정, 충전 커넥터 변경은 결정되지 않았다.
+- **현행 파일 검증** [단자 16곳·테스트 패드 12개 검토표](C40/connector-review/index.html)와 [핀별 대조·원본 SHA256](C40/connector-review/verification.json)을 참조한다. KiCad 10.0.8에서 저장본의 사본을 검사했다. 메인 704핀과 NMEA 58핀의 회로·PCB 넷이 일치하며 DRC와 미배선은 양쪽 0건이다. ERC 오류는 없고 경고는 각각 10건과 1건이다. 내보낸 실장 예시 6개가 기존 파일과 일치한다. 미실장으로 빠진 기능은 DRC가 검출할 수 없다.
+- **SPI 원문·사례** [Espressif ESP32-S3 SPI Master v5.1 개요](https://docs.espressif.com/projects/esp-idf/en/v5.1/esp32s3/api-reference/peripherals/spi_master.html), [RAK3112 내부 연결표와 핀표](https://docs.rakwireless.com/product-categories/wisduo/rak3112-module/datasheet/), [ESP-IDF v6.1.1 SD 버스 공유와 초기화 순서](https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/api-reference/peripherals/sdspi_share.html). 이전 시험기 lora-range-test의 firmware-idf/main/sdcard_idf.cpp 32~48행과 lora.cpp 130~137행은 SPI2와 SPI3를 분리한다. firmware-rak/include/board_rak.h 175~178행의 MISO10·SCK13은 C40 MISO13·SCK46과 다르다. GPIO10은 전류 ADC다. 같은 헤더 251~254행의 LoRa SCK5·MOSI6·MISO3·CS7은 RAK 내부 배선과 일치한다. [Adafruit 2.9형 eInk와 SD](https://learn.adafruit.com/adafruit-2-9-eink-display-breakouts-and-featherwings/pinouts)는 버스를 공유하고 CS를 구분한 사례다. 이 프로젝트의 적용·검증 사례는 아니다.
+- **J12 설계 판단** [8장](../preview/main-circuits.pdf#page=8)에서 R73~76과 C61·62는 4개 실장 예시 모두 비었다. 기본은 2·6·7·8만 시스템에 연결된다. R75는 GPIO41 PPS 관측용이며 SCK가 아니다. R73과 R74는 각각 코치 CAN TX와 REC를 점유한다. 현재 회로에 저항만 넣어서는 SPI 화면을 쓸 수 없다. SD 및 내부 무선은 전용으로 유지하고 디버그 OLED는 J13을 권한다. 화면 SPI를 선택하는 경우에도 [TI TCA9535 SCPS201F 16쪽](../sources/ui-can-2026-12-06/TCA9535.pdf#page=16) 기준 P15는 전원 투입 직후 입력이며 현재 R57이 10 kΩ 풀다운이라 그대로 CS에 쓸 수 없다. 선택 배선, 초기 CS HIGH 보장과 기록 지연 검증이 필요하다.
+- **정정 필요, 미반영** J5의 Design_Note에 구형 무보호 셀과 CELL_MINUS 표기가 남았다. BT1은 보호팩이며 J5.2는 GND다. J2 1 mm 돌출 문구도 [GCT B4 1쪽](../sources/usb-bias-sense-c22/usb4105.pdf)과 실제 끝면 일치 도형에 맞춰야 한다. [Hirose EDC3-156814 Rev 3 PDF 3쪽](../sources/connectors-2026-12-08/Hirose_DM3D-SF.pdf#page=3) 주 2의 J9 감지 A/B는 NC다. 주 3의 상단 구리 금지 깊이는 10.2−8.2=2.00 mm로 읽히며 현재 1.85 mm보다 0.15 mm 크다. 이 차이를 포함한 두 사선 영역에서 B.Cu 패드·배선·비아·채움 침범은 발견되지 않았다. 풋프린트 경계는 다음 변경 전 재확인한다.
+- **하네스와 조립** [JST GH 1~5쪽](../sources/connectors-2026-12-08/JST_GH.pdf)과 [ST DS4260 Rev 7 1쪽](https://www.st.com/resource/en/datasheet/usblc6-2.pdf#page=1) 기준 J6의 5 V를 동일한 J3·J4에 연결하면 U4를 통한 역급전 우려가 있다. 키 B 한 쌍은 후보이며 체결은 미검증이다. [Maretron CLMD16 v2 그림 7](https://www.maretron.com/support/manuals/CLMD16UM_2.0.pdf#page=21)과 J8 순서가 일치한다. J17/J18은 1대1이며 1번 5 V와 6번 3.3 V 역순 압착에 주의한다. GH AWG26 1 A, [F1 1.6 A 지연형 2쪽](../sources/review-c12/UMT_250.pdf#page=2), [U20 1.2 A 1쪽](../sources/review-c10/TMR6WI.pdf), [D13 onsemi Rev 7 2쪽](../sources/tp4054-rak19007-20261208/mbr140sf.pdf#page=2)을 구분한다. [TI TPL5010 SNAS651A 9~10쪽](https://www.ti.com/lit/ds/symlink/tpl5010.pdf#page=9) 기준 첫 디버깅에서 DONE 미지원 시 R114를 개방한다. 네 실장 예시는 R114가 실장이고 J14·J15의 외장 RF 선택은 열려 있다. 검토 기록만 추가했고 설계와 펌웨어 변경은 없다.
+
+## 2026-12-18 · C40 전면 조작부 일체형 유지
+
+- **사용자 결정** 전면 조작부는 현재 메인 PCB에 유지한다. 별도 UI 기판과 10심 연결 케이블은 추가하지 않는다. NMEA 2000은 기존 별도 보드 구성을 유지한다.
+- **현행 설계** C40 회로도 [3장](../preview/main-circuits.pdf#page=3)·[4장](../preview/main-circuits.pdf#page=4)·[13장](../preview/main-circuits.pdf#page=13)과 [경기정 실장 예시](C40/main-Race_I2C.csv) 기준 U15, 버튼 단자 J3·J4, U3·BZ1 및 좌우 D1~D4는 메인에 있다.
+- **설계 판단** [전면 조작 보드 분리안](C40/README.md)은 검토 이력으로 남긴다. 일체형은 추가 기판과 연결부의 조립 및 접점 관리 부담을 줄인다. 이번 결정은 기판 분할에 관한 것으로, J12 확장 핀 재배정과 부저 배율 저항 선택안은 원본에 미반영 상태다.
+
+## 2026-12-18 · C41 일체형 메인 J12 확장과 U3 부저
+
+- **사용자 결정** U15와 표시등·부저·버튼을 메인에 유지한다. J12에는 U15의 여유 포트 6개, +3V3, GND를 연결한다. U1 핀 배정을 유지하고 U3 전압 배율은 저항으로 선택한다. C40에서 제안 상태였던 두 가지 변경을 원본에 적용했다.
+- **원문** [Diodes PAM8904E DS41667 Rev. 4-2, 4~5쪽](../sources/antenna-c16/Diodes_PAM8904E_DS41667_Rev4-2.pdf#page=4)의 EN1·EN2 순서로 LH=1배, HL=2배, HH=3배다. DIN이 LOW로 유지되면 통상 42 ms 후 대기 상태가 된다. [PT-2040PQ Rev F 1쪽](../sources/selected-parts-2026-12-06/PT-2040PQ-revF.pdf#page=1)은 공진 4,000 ± 500 Hz, 정격 5 Vpp, 최대 30 Vpp다.
+- **원문과 적용** [TI TCA9535 SCPS201F, 16·23~25쪽](../sources/ui-can-2026-12-06/TCA9535.pdf#page=23)의 기동 상태와 방향 레지스터를 사용한다. 메인 예시에서 출력 래치 0x00·0x02를 먼저 쓰고 방향을 0xF8·0xBC로 쓴다. 표시등·리셋·전류계 이외는 입력으로 시작한다. U15는 부저 배율을 제어하지 않는다.
+- **설계 판단** [8장](../preview/main-circuits.pdf#page=8)에서 R73~76과 C61·62를 삭제해 PPS·CAN TX·REC의 겸용과 SPI 오해를 없앴다. 6~8번은 기존 U15 포트를 유지했다. [4장](../preview/main-circuits.pdf#page=4)의 R127·128은 EN1, R129·130은 EN2로 각 쌍에서 하나만 실장한다. P06·P07은 R11·12를 옮겨 10 kΩ 풀다운을 유지했다.
+- **적용 사례와 한계** [네 실장 예시](C41/README.md) 모두 소모와 음량을 시험할 시작값으로 1배(R127·130)를 택했다. 같은 쌍을 모두 넣으면 단락이다. 0 Ω은 ERJ-3GEY0R00V를 공용한다. 케이스를 닫고 음량·소비전류를 실제로 측정하기 전이다.
+
+## 2026-12-18 · C41 LoRa J16 왼쪽 이동 검토
+
+- **검토 범위** 원본 C41 메인 PCB 앞면 J16 중심 (10.50, 42.30) mm, 1.60 mm 정사각형, CAN_RX 중심 x=8.45, CAN_TX 중심 x=7.80 mm, 신호 폭 0.15 mm. [네트 간격표](C41/main-net-widths.csv)의 간격 기준은 0.20 mm다. [C38 RF 검토](C38/rf-review-e916421/README.md)의 공통 분기 기하와 동일하다. 새 외부 부품 자료는 없다.
+- **적용 사례** KiCad 10.0.8에서 C41 복사본의 J16과 직결 트랙 끝점만 왼쪽으로 옮겨 구리면 재채움 후 회로 대조와 전체 DRC를 실행했다. 원래 CAN_RX와 간격은 1.175 mm다. 0.8 mm 이동은 0.375 mm로 위반 0건, 1 mm 이동은 0.175 mm로 간격 위반 1건, 8 mm 이동은 CAN_RX와 CAN_TX 동층 교차 2건이다.
+- **설계 판단** 8 mm 이동 시 선이 PCB 위로 지나는 부분은 줄어든다. 분기를 그대로 두면 J10 사용 시 J16 쪽 개방 분기가 중심 기준 1.8 mm에서 9.8 mm로 길어진다. 가장자리로 옮길 때는 CAN 우회, 접지 연속성, 50 Ω 급전과 안테나 선택부를 같이 검토한다. 정합과 방사 성능은 측정 전이다.
+- **사용자 결정** 영향 검토만 요청했다. 원본 CAD는 변경하지 않았다.
+
+## 2026-12-18 · C41 J16 출선과 CAN 우회 제안
+
+- **검토 근거** C41 메인 기판 SHA-1 `97e2a8da35c08350720aa60aede66ac142a454f2`, [기존 길이표](C41/route-lengths.csv), [경기정](C41/main-Race_I2C.csv)·[코치](C41/main-Coach_I2C.csv) 실장표와 KiCad 10.0.8 회로 대조. J17.3/4는 R71·R72 이후의 CAN_TX·CAN_RX 로직 신호다. 경기정에서는 R71·R72·J17이 미실장이다. 이번 검토에는 새로운 외부 문헌이 없다.
+- **복사본 검증** J16 (10.5,42.3) mm에서 왼쪽으로 직선 출선 시 두 CAN 신호의 투영 교차가 2곳에서 0곳으로 줄고 가정한 선 중심선과 CAN 신호 동박의 최소 평면 간격은 4.425 mm다. R71 (29.5,21.5,0°), R72 (13.95,20.65,0°), R122 (16.35,21,-90°)에 배치했다. 보드 좌상단 기준 mm다. 워치독 DONE 비아 한 개 위치 및 VBAT 측정 가지의 굴곡을 조정했다. F.Cu에서 왼쪽 출선 영역의 구리 채움을 제한해 세 RF 급전부의 접지 채움 형상 차이 0 mm², 그 아래 L2 형상 차이 0 mm²를 확인했다. SD·USB·IMU의 트랙과 비아는 동일하다. 복사본 DRC·미연결·회로 불일치·거버 간격 위반은 모두 0건이다.
+- **설계 판단** R71·R72에서 J17까지 TX/RX 길이는 87.79/62.92 mm에서 76.17/80.58 mm로, 전체 비아는 338개에서 342개로 바뀐다. 경기정에서 쓰는 ADC_CAN_RX의 전체 동박 배선 길이는 5.44 mm에서 6.82 mm로 늘어난다. 안테나 성능과 ADC 노이즈는 실측 전이다. J16 자체를 옮기면 급전 분기를 다시 검토해야 한다.
+- **사용자 결정** 설계 우선순위를 지키면서 부품 위치도 조정해 볼 수 있다. 이번 결과는 제안이며 원본 보드와 회로에는 적용하지 않았다.
+
+## 2026-12-18 · C41 메인 LoRa 왼쪽 배치 적용
+
+- **사용자 결정** RF·센서·전원의 우선순위를 유지하면서 LoRa 급전과 정합, J10·J16을 묶어 왼쪽으로 옮기고 CAN 로직선을 우회한다. 직전 제안의 J16 좌표와 4.425 mm 간격은 이동 전 검토값이다. [현재 배치와 실장 조건](C41/README.md)을 따른다.
+- **원문과 판본** [RAK3112 Pin Definition 및 RF 절](https://docs.rakwireless.com/product-categories/wisduo/rak3112-module/datasheet/) 웹판 2026-12-18 확인. NO-IPEX의 37번 LoRa와 15번 Wi-Fi를 구분하고 50 Ω 급전을 적용했다. [Hirose U.FL 2025년 8월판 12쪽](../sources/expansion-selection-20261208/hirose-ufl.pdf#page=12)의 중심 배선 금지부와 페이스트 형상을 유지했다. [Analog Devices RF 배선 가이드 그림 4·5 및 Transmission Line Bends](https://www.analog.com/en/resources/technical-articles/pcbs-layout-guidelines-for-rf--mixedsignal.html)의 양쪽 접지 연결과 3W 이상 곡률 권고를 참조했다.
+- **적용 사례와 표준 범위** [TI SWRA730 2022-02 §1.2, 5쪽](https://www.ti.com/lit/an/swra730/swra730.pdf#page=5)의 단일 대역 안테나 π 정합 구조를 참고했다. 해당 안테나의 소자값은 이식하지 않았다. [IPC-2228 2022-10 공개 목차](https://www.electronics.org/TOC/IPC-2228_TOC.pdf) §3.2.4.1·6.2·A.3의 전송선과 접지 항목을 참고했다. 전문 적합성 및 완제품 EMC 판정은 하지 않았다.
+- **설계 판단** 보드 좌상단 기준 J16 (2.50,36.60), J10 (4.70,39.575) mm. 0603 C57·C58의 신호 패드를 선상에 놓고 직렬 R69 사이의 앞면 GND 돌출을 차단했다. 네 실장 예시는 모두 R69 0 Ω, C57·58 개방, J10 실장으로 유지한다. J16과 J10은 같은 넷이라 안테나는 하나만 연결한다. 급전 폭 0.30 mm, 옆 접지 간격 0.20 mm, 곡선 반경 1.20 mm, 신호 비아 0개다. [한샘 4층 단면 모델](C38/routing-10/README.md)을 다시 계산해 [균일부 50.128 Ω](C41/impedance.txt)을 얻었다. 유전율과 실제 완성 두께, 안테나 정합은 실측 전이다.
+- **검증** [검사 기록](C41/verification.txt)과 [검토용 거버](C41/CAM-main-review-only.zip). J16에서 좌측 직선으로 뺀 선 중심과 CAN_TX·CAN_RX 트랙 및 비아의 투영 간격은 11.784 mm다. 급전 동박과 해당 로직선 사이 최단 투영 간격은 7.94 mm다. 실장 케이블은 포함하지 않았다. 2층 GND 누락 0 mm², DRC·미연결·회로 불일치·CAM 검사 위반 각 0건. 기존 ERC 경고 10건 유지. 메인 PCB SHA-256 `b907d2f47dadabc3ba9fb5ff9a675ec34192a8c3bca8d44523a78fbc82dc8ebc`.
+
+
+## 2026-12-18 · C42 직사각형 메인과 NMEA 통합, U30 회색 표시
+
+- **사용자 결정** 직사각형 복귀 및 NMEA 2000 통합. 외부선 직납과 터미널 선택은 보류했다. 기존 6핀 J17·J18로 두 보드를 잇는 방안은 C42에서 종료한다.
+- **제조사 원문** [Bosch BST-BMP581-DS004-13 68~69쪽 §8.2 그림 32](https://www.bosch-sensortec.com/media/boschsensortec/downloads/datasheets/bst-bmp581-ds004.pdf#page=69)와 기존 U30 검토를 재사용했다. [Phoenix Contact 1751277, 2026-12-17 출력본 4·6~7쪽](https://www.phoenixcontact.com/en-us/products/printed-circuit-board-terminal-mkds-1-5-35-1751277?type=pdf#page=7)에 3.5 mm 피치, 1.1 mm 홀, 18 × 7.3 mm 몸체와 실장 높이 8.5 mm가 제시돼 있다. U16은 [TI SLLSFB0A 25~27쪽](https://www.ti.com/lit/ds/symlink/iso1044.pdf#page=26), U20은 [TRACO TMR 6WI](../sources/review-c10/TMR6WI.pdf)와 기존 C36의 접지 분리 설계를 이어 쓴다.
+- **적용 사례** 이전 C41 메인과 C36 별도 NMEA에서 쓰던 ISO1044BD와 TMR 6-2411WI를 같은 기판의 경계에 배치했다. J8의 1751277은 외형과 구멍 설계에 쓰는 기준품이다. 이 단자대를 실제 제품에 장착한 사례나 구매 결정으로 해석하지 않는다.
+- **설계 판단** 100 × 96 mm, H3 (62,90), J2 중앙 하단, J8 공용 PTH를 설계안으로 반영했다. J8.1은 TP12로만 잇고 J8.3과 시스템 GND는 분리한다. U20.6 → D13 → SYS_RAW이며 Q6와 D13은 동시에 실장하지 않는다. 3 mm는 자체 배선 기준이다. 네 층 CAD 투영 최소 3.22 mm, [검증 기록](C42/verification.txt). 간격만으로 인증 또는 내전압을 판정하지 않는다.
+- **U30 정정** [C42 거버 비교](C42/U30-mask.png)에서 F.Mask는 2.2 mm 정사각형 한 개로 열린다. 10개 패드와 10개 페이스트의 위치와 치수가 일치한다. 3D STEP과 2D 마스크 또는 배선 제한 영역은 별도 표시다. 센서 위치와 랜드는 유지한다. 실물 단자, 케이스·코팅, 열·EMC·USB·RF 시험은 남았다.
+
+## 2026-12-18 · C42 통합 기판 100 × 78 mm
+
+- **사용자 결정** 100 × 78 mm로 먼저 배치·배선하고 부득이한 경우에만 82 mm까지 허용했다. 78 mm 안에서 배선을 마쳤다. J8 직납 또는 터미널 결정은 보류했다.
+- **근거** [C42 배치와 핀 연결 검증](C42/verification.txt), [네 층 배선](C42/layers.png), [거버 검사](C42/main-cam.txt). C42 회로도 13장 및 기존 USB·RF 설계 근거를 재사용했다. 부품이나 원문 사양 변경은 없다.
+- **설계 판단** 96 mm 시안의 기구 치수를 대체한다. J8 하단 중앙, J2 우측 하단, H3 (17, 74) mm. U20과 J9 사이에서 SD_MISO 굴절 위치를 조정했다. RF, IMU, TPS63070 스위칭 루프와 SD_SCK 경로를 유지했다. J2 이동에 맞춰 USB 커넥터 구간 규칙 시작점을 KiCad 좌표 Y=167.40 mm로 조정했다. 기본 선폭과 간격은 유지했다.
+- **검증** 248개 풋프린트, 관통 비아 377개. 네 층 투영 최소 간격 3.207 mm. DRC 위반·미연결·회로도 불일치·비활성 검사 0건. ERC 오류 0건, 기존 경고 10건. [실물 시험](production-checklist.md) 전이며 3.207 mm는 프로젝트 내 기하학적 측정치다.
+
+## 2026-12-18 · C42 통합 기판 고정홀 4개
+
+- **사용자 결정** 왼쪽 아래 H3 (17, 74)를 유지하고 오른쪽 아래 H4 (96, 74)를 추가한다. 좌표는 앞면 좌상단에서 오른쪽과 아래 방향으로 잰 mm 값이다.
+- **설계 반영** [C42 9장](../preview/main-circuits.pdf#page=9)과 [기판](../../sailing_device_main.kicad_pcb)에 기존 H1~H3와 동일한 M2.5용 Ø2.9 mm 비도금홀을 사용했다. 통합 기판의 새 H4는 분리형 NMEA 기판의 옛 H4와 별개다. [고정홀 위치](C42/mounting.csv)
+- **검증** [검사 기록](C42/verification.txt)과 [거버·드릴](C42/CAM-main-review-only.zip)에서 고정홀 네 곳을 확인했다. 기존 풋프린트 248개와 배선·비아는 그대로이고 총 249개다. H4 주변의 양면 체결 공간은 Ø7 mm다. H4 중심부터 J4 패드까지 4.275 mm, 체결 공간과 J4 부품 배치 경계 사이 여유는 0.27 mm다. 지지대와 플러그 실물 조립은 확인 전이다. DRC 위반·미배선·회로도 불일치와 거버 검사 위반은 모두 0건이다. ERC 오류 0건, 기존 경고 10건이다.
+
+## 2026-12-18 · C42 양면 실크 참조번호 대조
+
+- **원본** KiCad 10.0.8, [기판](../../sailing_device_main.kicad_pcb) SHA256 ed83d643c1e1c8bf924be296216809a6a9a67e76e6d14e22f9079ea94d11b3d0. [거버](C42/CAM-main-review-only.zip) F.Silkscreen 및 B.Silkscreen과 KiCad에서 내보낸 SVG의 앞면 98개·뒷면 60개 문자열을 비교했다. 각각 3,593개·1,999개 글자 획이 일치한다.
+- **현재 상태** 선택 실장과 RF 튜닝 패드를 포함한 수동소자 135자리(앞 74, 뒤 61)에 참조번호가 인쇄되지 않는다. 저항 65개, 커패시터 67개, 인덕터 3개다. 이 중 AE2 정합용 L3·L4는 외곽 실크도 없다. 두 부품의 프로젝트 라이브러리는 기본 참조번호를 F.SilkS에 두지만 현재 PCB에서는 F.Fab에 둔다. 실장표에 따른 수량과 구분한다.
+- **판단** C38의 밀집 구역 실크 생략 원칙은 이전 항목에 기록했다. 135개 각각의 공간 부족 여부는 확인하지 않았다. 수작업 정합용 부품은 식별 표시를 우선 검토한다. 이번 대조에서 PCB와 실장 설정은 변경하지 않았다.
+
+## 2026-12-18 · C42 부품 번호 검토
+
+- **검증 대상** [공유 회로도](../preview/main-circuits.pdf) 1~13장과 원본 넷리스트, [통합 PCB](../../sailing_device_main.kicad_pcb), [실장표 4종](C42/README.md). 참조번호 기준 249개, 중복 0개. U5의 3개 유닛은 한 부품이다. BT1은 외장 배터리, LOGO1은 기판 그래픽이다. 각 실장표 228행이 BOM 포함 대상과 일치한다.
+- **결과** 각 접두사에서 1부터 현재 최댓값까지 비어 있는 번호는 R 38, C 14, U 7, D 5, Q 5, J 2, TP 1, L 1로 모두 73개다. 빈 번호는 실장 누락 수가 아니다.
+- **비교안** 종류별 오름차순으로 빈 번호만 당기면 188개, 시트 순서와 Y·X 좌표순으로 1부터 연속 부여하면 224개가 변경된다. 후자의 경우 1·5장 Q6 및 D13 동시 실장 금지 안내는 Q1 및 D6으로 바뀐다. 현재 주문·조립 자료와의 일치를 위해 기존 번호 유지를 권고했다. 번호 변경은 미결정이며 원본 CAD와 실장표는 그대로다.
+
+## 2026-12-18 · C42 양면 실크 확정
+
+- **사용자 결정** 기존 참조번호와 결번을 유지하고 선택 실장 자리까지 양면에 모두 표시한다. 위의 번호 재부여 검토와 실크 누락 집계는 변경 전 이력이다.
+- **적용** [통합 PCB](../../sailing_device_main.kicad_pcb)에서 수동소자 135개와 H1~H4에 참조번호를 추가했다. 기판 그래픽 LOGO1을 제외한 248개 자리에 실크가 있다. 글자 높이 1.00 mm와 획 두께 0.15 mm를 유지했다. J8 단자대가 가릴 수 있는 핀 순서는 뒷면에서도 확인한다.
+- **검증** [C42 양면 거버 및 검사 결과](C42/README.md)에서 KiCad 10.0.8 실크 SVG의 10,766획이 거버와 일치한다. 글자 간 최소 간격은 앞면 0.25 mm, 뒷면 0.45 mm다. R81과 비아 구멍 사이의 간격은 설계상 약 0.016 mm로 시제품에서 인쇄 상태를 확인한다. 실크 글자 외의 PCB 항목과 네 실장표는 동일하다. DRC 위반·미배선·회로도 불일치·CAM 위반은 모두 0건이다.
+
+
+## 2026-12-18 · C42 한샘 발주 전 핀·풋프린트 검토
+
+- **사용자 요청과 범위** 모듈·부품 핀 간격, 기능, 방향과 위치를 점검했다. [전체 검토표와 확대도](C42/pin-review/index.html) · [위치 249개](C42/pin-review/components.csv) · [패드 객체 792개](C42/pin-review/pads.csv) · [주요 네트 대조 65건](C42/pin-review/connections.csv). 원본 SHA-256은 `797a520f6ff2fda69746a607e9bf1c6854352b87ee249a2e22179122216fa458`이다. 원본 CAD·실장표·주문 파일은 그대로다. 설계 변경이나 제작 승인은 아직 없다.
+- **제조사 원문** [Würth 74438356015 Rev.003.002 1쪽](https://www.we-online.com/components/products/datasheet/74438356015.pdf#page=1)의 두 권장 랜드 도면에서 부품 아래 비아·배선을 피하도록 명시했다. [Telit 1VV0301705 Rev.5 25~26쪽](https://manualzz.com/doc/77923850/telit-wireless-solutions-se868sy-d-hw-design-manual)은 GNSS 급전선 주위 접지를 최소 2 mm마다 접지면에 연결하도록 한다. 13~15쪽 및 29~30쪽은 핀 배치·NSMD 기준이다. [핀표](../sources/Telit_r5_p13_pinmap.jpg) · [랜딩 도면](../sources/Telit_r5_p29_footprint.png). [제조사에 등재된 제품군 Rev.17](https://www.telit.com/se868sy-d-download-zone/) 본문은 대조하지 못했다.
+- **부품 원문과 적용 사례** [Diodes DS11303 Rev.40-2 4쪽](https://www.diodes.com/datasheet/download/2N7002.pdf#page=4) 대비 Q5·8은 Nexperia 2N7002 그림 14의 소형 리플로 랜드다. SOT-23 방향을 맞추면 0.70×0.60 mm 대 권장 0.90×0.80 mm다. 핀 순서·1.90 mm 피치는 일치한다. D11은 [Good-Ark Doc.USBZT52BxxxxZD4.0 1·6쪽](https://goodarksemi.com/docs/datasheets/zener_diodes/BZT52Bxxx.pdf#page=6)의 띠 방향·길이 3.55~3.85 mm와 비교했다. U3 중앙 접지는 [기존 Adafruit X1 사례](../sources/c33/README.md) 근거다. [RAK 패턴](../sources/selected-parts-2026-12-06/pcb_footprint.png), [CEVA v1.17 54쪽](../sources/selected-parts-2026-12-06/BNO08X-v1.17.pdf#page=54), [Bosch DS004-13 46·69쪽](https://www.bosch-sensortec.com/media/boschsensortec/downloads/datasheets/bst-bmp581-ds004.pdf#page=69)도 대조했다.
+- **실측 대신 CAD에서 측정한 결과** [위치 확대도](C42/pin-review/layout.png). 앞면 좌상단 기준 L1 아래 GND 비아 (16.40,58.00)와 앞뒤 GND 패턴이 있다. (17.95,60.25)의 링도 공칭 외형에 0.10 mm 걸친다. C49.2~U10.8 RF_IN 3.80 mm 직선에서 C49.2와 가장 가까운 GND 비아 (42.90,25.20)의 중심까지 2.983 mm다. 입력선 양쪽 2 mm 범위에 2.90 mm 길이의 GND 비아 공백이 있다. 이 수치는 급전선에서 비아까지의 거리와 선을 따라 측정한 빈 길이를 구분했다.
+- **설계 판단** L1 아래 비아와 GND 패턴을 옮기고 PGND 귀환 경로를 짧게 유지한다. GNSS는 안테나 금지 영역과 50 Ω 단면을 보존하며 국부 접지를 보강한다. 두 구간 수정·재검증 전 현 거버 제출 보류를 권한다. Q5·8은 구매품 기준으로 납땜 여유를 확보하는 안을 권한다. 기능 불량이 실측된 것은 아니다.
+- **제조 조건** 새 출력 14개가 기존 검토 ZIP과 시각 필드를 제외하고 일치했다. KiCad 10.0.8 [DRC](C42/pin-review/drc.json) 위반·미배선·회로도 불일치 0, [ERC](C42/pin-review/erc.json) 오류 0·기존 경고 10. [한샘 작업사양 2절](https://www.hsdgt.com/order/information.html)과 [0.10 mm 재검사](C42/pin-review/cam-0.10mm.txt), [0.12 mm 비교](C42/pin-review/cam-0.12mm.txt)에 따라 U29 6곳과 U15 22곳의 0.10 mm 댐 유지 여부를 CAM 단계에서 확인한다. 녹색·ENIG, 원동박 1 oz 이하 조건을 권한다. 검정·흰색, 침지 주석 또는 원동박 2 oz 이상이면 현 28곳은 제거 대상이다.
+- **실장 조건** 네 실장표에서 Q6/D13 및 ADC/CAN과 I²C/UART 전환은 서로 분리된다. 모두 R114가 실장으로 기재되어 있어 개발 시 GPIO9 DONE 펌웨어가 준비되기 전에는 분리한다. J1 외부 UART 연결 전 R108·109를 모두 분리한다. J8은 직납 또는 3.50 mm 단자대 방식이 미정이다.
+
+## 2026-12-18 · C42 제작 전 국부 수정 · PCB fbaf7917
+
+- **사용자 결정** L1 아래 비아·통과 배선을 옮기고 수신기 RF_IN에 접지 비아를 추가한다. Q5·Q8은 구매한 Diodes 2N7002-7-F의 권장 패턴을 쓴다.
+- **제조사 도면** [Würth 74438356015 Rev.003.002 1쪽](https://www.we-online.com/components/products/datasheet/74438356015.pdf#page=1), [Telit 1VV0301705 Rev.5 25~26쪽](https://manualzz.com/doc/77923850/telit-wireless-solutions-se868sy-d-hw-design-manual), [Diodes DS11303 Rev.40-2 4쪽](https://www.diodes.com/datasheet/download/2N7002.pdf#page=4)을 기존 검토와 같은 조건으로 적용했다. Telit의 최신판 본문과 실물 RF 특성은 미확인이다.
+- **적용 결과** L1을 우측으로 0.35 mm 이동하고 R27·R29를 재배치했다. 최대 4.30 mm 정사각형 아래 비아·뒷면 패드·통과 배선이 없다. 전면 두 단자 인입과 내층 평면은 유지했다. 새 L1 풋프린트에 양면 비아 및 뒷면 배선 금지 영역을 추가했다. C49.2~U10.8의 0.30 mm 직선을 유지하고 일반 접지 비아 세 개를 추가해 좌우 각각 최대 간격 1.65 / 1.05 mm를 확보했다. 거버에서 세 링의 전면 및 2층 접지 동박 접속을 확인했다.
+- **설계 판단** Q5와 Q8의 핀 1·2·3은 G·S·D, 피치 1.90 mm, 두 열 간격 2.00 mm다. 보드 방향에 맞춰 동박 0.90 × 0.80 mm, 페이스트 1대1, 마스크 사방 0.05 mm 확장으로 설정했다. 3D 외형은 기존 SOT-23 공용 모델을 유지했다. SD·RF 배선 및 전기 연결은 그대로다.
+- **제조 조건** DRC·미배선·회로도 불일치 0건, ERC 오류 0건과 기존 경고 10건. 거버·드릴은 0.10 mm 마스크 댐 기준 위반 0건이다. 0.12 mm 조건에서는 U29와 U15의 댐 28곳을 유지하기 어렵다. 0.10 mm 댐 유지 조건을 한샘 CAM 담당자와 확인한다.
+
+[수정 전후 거버와 검증 결과](C42/dfm-fix/README.md)
+
+## C42 · 2026-12-18 · KiCad 3D 연결과 실장 확인
+
+- **사용자 결정** KiCad 기본 모델이 있으면 우선 사용한다. 설치 디렉터리 의존성을 피하기 위해 원본을 프로젝트 3D 폴더에 복사한다. [KiCad 라이브러리](https://www.kicad.org/libraries/download/)와 [커뮤니티의 프로젝트 라이브러리 연결 사례](https://forum.kicad.info/t/adding-3d-models-to-the-library/51324)를 참고했다.
+- **원문과 적용** [품번별 도면·쪽수와 대조 결과](C42/3d/README.md), [참조번호별 출처·해시](C42/3d/models.csv). U1 RAK3112-9-SM-NI, U10 SE868SY-D, J8 단자대 예시, U20 TMR 6WI, J5 및 BZ1은 도면 기반 표시용 모델이다.
+- **판단** 229개 중 217개는 설치본과 같은 KiCad STEP이다. 기타 12개는 프로젝트 모델이다. 3D 연결 누락 62곳을 복구했다. 회로도와 4개 조립 예시 CSV의 실장 항목이 일치한다. 모델은 실장 지시가 아니다.
+- **검증** 기존 PCB의 위치 파일은 9개 부품에서 구성별 실장표와 달랐다. R127~R130 네 개 동시 실장은 단락이다. PCB에 저장된 구성별 실장 속성은 이번 3D 작업 범위 밖이므로 유지했다. **PCB 자동 실장 좌표는 사용 보류**. 아래 차이를 먼저 해결한다. **실장 주의**　코치보트용 PCB 좌표 목록에 R127~R130이 동시에 들어간다. 목록을 실장 발주에 사용하지 않는다. 네 실장표 모두 R127·R130만 사용하며 R128·R129는 비운다. 두 쌍 중 하나라도 상하 0Ω을 함께 실장하면 3.3V와 GND가 단락된다. 현재 보드 9457184d의 거버·분리 드릴 등 14개는 생성 시각 외 기존 ZIP과 같다.
+- **사용자 결정** 금속 덮개를 은색으로 표시한다. U1·U10 각 STEP의 색상 값 두 개만 바꿨다. 원래 형상과 기판 파일은 유지했다. [게시용 렌더와 뷰어 표시 차이](C42/3d/README.md)

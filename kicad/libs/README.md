@@ -1,3 +1,9 @@
+**C42 · 3D**　[부품별 모델과 4개 조립 예시 확인](../support/docs/C42/3d/README.md). 공유 3D에는 선택 부품도 포함된다. 실장표에 따라 조립한다.
+
+**C41 · J12와 PAM8904E**　TestPads_8 심볼과 TestPads_2x04_P2.54mm_D1.5mm 풋프린트는 J12 전용이다. 1번부터 +3V3, GND, P03, P15, P17, P12, P13, P14다. 1.5 mm 표면 패드와 2.54 mm 피치를 유지했다. 뒷면 R127~130은 R_H 심볼과 R_0603_1608Metric 랜드를 사용한다. 실장 품번은 ERJ-3GEY0R00V다. [배율별 실장표](../support/docs/C41/README.md)를 확인한다.
+
+**C40 · Kingbright APTD1608LSURCK**　[원문 DSAO7433 V.6A 1쪽](../support/sources/led-c40/APTD1608LSURCK.pdf) 기준 D1~4 전용 심볼과 LED_Kingbright_APTD1608LSURCK_0603 풋프린트다. 1번 K, 2번 A. 실크 ㄷ자는 K 쪽이다. 패드 크기 0.8×0.8 mm, 중심 피치 1.65 mm, 몸체 높이 0.95 mm. 3D 모델은 포함하지 않는다. D12와 D20은 Lite-On을 유지한다.
+
 **C36 · Littelfuse SMAJ6.0CA**　D19는 양방향 TVS로 단자 1은 SOLAR_5V, 2는 GND다. [제조사 권장 랜드 5쪽](https://www.littelfuse.com/assetdocs/tvs-diodes-smaj-datasheet?assetguid=13c2a823-03b8-4d1f-9ddc-9b44670aed9d#page=5) 기준 두 패드는 각각 2.10 × 1.80 mm, 안쪽 간격 2.30 mm, 중심 간격 4.40 mm다. STEP은 [KiCad 라이브러리](https://www.kicad.org/libraries/license/)의 Diode_SMD.3dshapes/D_SMA.step을 복사한 외형 확인용 범용 모델이다. 모델의 띠로 극성을 판단하지 않는다.
 
 **C36 · SN74AXC4T245PWR_1AB_2BA**　U12 전용 심볼은 [TI 표 7-1](https://www.ti.com/lit/ds/symlink/sn74axc4t245.pdf#page=20)에 따라 1DIR은 HIGH, 2DIR과 두 OE는 LOW로 고정한 회로에 사용한다. 입력 핀은 4·5·10·11, 출력 핀은 6·7·12·13이다. 10번 2B2는 GND에 직결되므로 2DIR을 HIGH로 변경하지 않는다. 방향이 달라지면 결선과 심볼을 함께 재검토한다. 기존 범용 양방향 심볼과 품번, 풋프린트는 유지한다.

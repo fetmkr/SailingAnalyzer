@@ -1,0 +1,27 @@
+Pin assignments 724 to 751 - original pins unchanged 711 - reviewed changes 13 - new pins 27
+C91.1 +3V3 -> LED_5V
+C92.1 +3V3 -> LED_5V
+C93.1 +3V3 -> LED_5V
+C94.1 +3V3 -> LED_5V
+D1.3 LED_DATA -> /Status indicators/DIN_5V
+D1.4 +3V3 -> LED_5V
+D2.4 +3V3 -> LED_5V
+D3.4 +3V3 -> LED_5V
+D4.4 +3V3 -> LED_5V
+R121.2 LED_DATA -> LED_IN_3V3
+R123.1 LED_DATA -> LED_IN_3V3
+R84.1 UI_SPARE_P17 -> LED_PWR_EN
+U15.20 UI_SPARE_P17 -> LED_PWR_EN
+Preserved symbols 112 additional symbols ['TPS61023DRLR', 'SN74AHCT1G125DBVR', 'WE-MAPI_74438357010']
+Footprints 238 to 248
+Moved or rotated ['C91', 'C92', 'C93', 'C94', 'D1', 'D2', 'D3', 'D4', 'R121', 'R123']
+Track or via changes by net ['+3V3', '/Status indicators/DIN_5V', '/Status indicators/LED_FB', '/Status indicators/LED_SW', '/Status indicators/RGB_1', '/Status indicators/RGB_2', '/Status indicators/RGB_3', 'CAN_RX', 'CAN_TX', 'GND', 'LED_5V', 'LED_DATA', 'LED_GPIO42', 'LED_IN_3V3', 'LED_PWR_EN', 'Net-(U32-Y)', 'SYS_RAW', 'UI_SPARE_P17']
+Tracks 1672 Vias 328 to 349
+Plated 0.30mm via drill file coordinate match 349
+Unchanged ERC Counter({'four_way_junction': 7, 'single_global_label': 3})
+DRC, unconnected, parity, ignored 0 0 0 0
+PASS P17 register logic: 131072 combinations, 6 injected I/O failures and stale readback. Mock bus, no physical board or ESP-IDF build.
+main-Coach_I2C.csv 229 rows, fitted 189
+main-Coach_UART.csv 229 rows, fitted 186
+main-Race_I2C.csv 229 rows, fitted 208
+main-Race_UART.csv 229 rows, fitted 205

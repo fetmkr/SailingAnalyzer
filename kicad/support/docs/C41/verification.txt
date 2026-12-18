@@ -1,0 +1,79 @@
+C41   2026-12-18   LoRa left / CAN logic reroute
+All PCB signal pads match XML netlist. 700 unique ref/pin pairs. 231 footprints
+Moved or rotated footprints ['C57', 'C58', 'J10', 'J16', 'R122', 'R69', 'R71', 'R72']
+Track or via changes by net ['/MCU_BOOT_N', '/SVC_BOOT_N', '/USB and RF options/LORA_RF_ANT', 'ADC_CAN_RX', 'CAN_RX', 'CAN_TX', 'GND', 'LORA_RF', 'MCU_CAN_TX', 'VBAT', 'WDT_DONE']
+Tracks 1499 Vias 338 to 342
+Plated 0.30mm via drill file coordinate match 342
+Unchanged ERC Counter({'four_way_junction': 7, 'single_global_label': 3})
+DRC, unconnected, parity, ignored 0 0 0 0
+SD keepout [([157.475, 159.975, 139.775, 141.775], []), ([154.425, 162.925, 143.975, 145.975], [])]
+main-Coach_I2C.csv R69 0R, J10 fitted, C57/C58 open by default, CAN options confirmed.
+main-Coach_UART.csv R69 0R, J10 fitted, C57/C58 open by default, CAN options confirmed.
+main-Race_I2C.csv R69 0R, J10 fitted, C57/C58 open by default, CAN options confirmed.
+main-Race_UART.csv R69 0R, J10 fitted, C57/C58 open by default, CAN options confirmed.
+Arc on LORA_RF [113.75, 135.4] [113.398528, 136.248528] [112.55, 136.6] length 1.8849555921538759
+/MCU_BOOT_N 13.208 mm, vias 1
+/SVC_BOOT_N 2.243 mm, vias 0
+/USB and RF options/LORA_RF_ANT 6.975 mm, vias 0
+ADC_CAN_RX 6.823 mm, vias 1
+CAN_RX 80.578 mm, vias 3
+CAN_TX 76.169 mm, vias 3
+GND 235.88 mm, vias 180
+LORA_RF 5.79 mm, vias 0
+MCU_CAN_TX 4.303 mm, vias 1
+VBAT 72.724 mm, vias 2
+WDT_DONE 27.818 mm, vias 2
+F.Cu Gerber confirmed 0.30mm and R=1.2mm, J16 no paste. 14 CAM files.
+PCB SHA256 b907d2f47dadabc3ba9fb5ff9a675ec34192a8c3bca8d44523a78fbc82dc8ebc
+
+CAD geometry in mm. Board top-left is (0,0).
+In1 zones [('GND', 'L2 continuous SYSTEM GND')]
+L2 uncovered RF area (including pad bounding boxes) mm2 0.0 minimum distance to plane edge 1.1995
+No F.Cu ground between R69 pads. Local gaps at y=36.60, horizontal section [(3.85, 0.2005), (5.55, 0.2005), (7.3, 0.2005), (10.4, 0.2005), (12.15, 0.2005)]
+GCPW GNSS F.Cu change 0.0 L2 under 0.0
+GCPW WiFi F.Cu change 0.0 L2 under 0.0
+J16 straight exit to CAN tracks projected all layers, edge gap measured from wire center (mm) 11.784 LoRa copper incl. pads to CAN traces 7.94
+CAN_TX F.Cu lost underlying copper area excl. own via clearance 0.0
+CAN_TX B.Cu lost underlying copper area excl. own via clearance 0.0
+CAN_RX F.Cu lost underlying copper area excl. own via clearance 0.0
+CAN_RX B.Cu lost underlying copper area excl. own via clearance 0.0
+SD_SCK F.Cu lost underlying copper area excl. own via clearance 0.0
+SD_SCK B.Cu lost underlying copper area excl. own via clearance 0.0
+WDT_DONE F.Cu lost underlying copper area excl. own via clearance 0.0
+WDT_DONE B.Cu lost underlying copper area excl. own via clearance 0.0
+USB_DP USB_DN MCU_DN MCU_DP F.Cu lost underlying copper area excl. own via clearance 0.0
+USB_DP USB_DN MCU_DN MCU_DP B.Cu lost underlying copper area excl. own via clearance 0.0
+BNO_INT_N BNO_SCL BNO_SDA F.Cu lost underlying copper area excl. own via clearance 0.0
+BNO_INT_N BNO_SCL BNO_SDA B.Cu lost underlying copper area excl. own via clearance 0.0
+GND U1 36 to nearest GND via, mm 0.9002
+GND U1 38 to nearest GND via, mm 0.9002
+GND J10 2 to nearest GND via, mm 1.0
+GND J10 2 to nearest GND via, mm 1.0
+GND C57 2 to nearest GND via, mm 0.9
+GND C58 2 to nearest GND via, mm 0.9
+J10 keepout [('F.Cu', '(polygon (pts (xy 105.65 140.675) (xy 105.65 138.585) (xy 103.75 138.585) (xy 103.75 140.675)))', '(keepout (tracks not_allowed) (vias not_allowed) (pads not_allowed) (copperpour not_allowed) (footprints allowed))')]
+before F.Cu distance RF to switch nodes inc. pad boxes (mm) 13.699
+after F.Cu distance RF to switch nodes inc. pad boxes (mm) 19.87
+PASS
+
+Previous C41 checks before the LoRa relocation, historical only
+All PCB signal pads match XML netlist. 700 unique ref/pin pairs. 231 footprints
+Only requested pin changes [('J12', '1'), ('J12', '3'), ('J12', '4'), ('J12', '5'), ('J12', '6'), ('J12', '7'), ('J12', '8'), ('R11', '1'), ('R12', '1'), ('R47', '1'), ('R54', '1'), ('R55', '1'), ('R56', '1'), ('R57', '1'), ('R84', '1'), ('U15', '10'), ('U15', '11'), ('U15', '15'), ('U15', '16'), ('U15', '17'), ('U15', '18'), ('U15', '20'), ('U15', '7'), ('U3', '1'), ('U3', '2')] U1 unchanged 44
+J12 pins 1 to 8 and their pulldowns, EN1/EN2 and spare P06/P07 verified. PWM is GPIO45.
+Moved or rotated footprints ['R11', 'R12']
+Track or via changes by net ['+3V3', '/Audio/PAM_EN1', '/Audio/PAM_EN2', '/Buttons and LEDs/UI_SPARE_P03', '/Buttons and LEDs/UI_SPARE_P06', '/Buttons and LEDs/UI_SPARE_P07', 'BUZZ_EN1', 'BUZZ_EN2', 'DISP_3V3', 'DISP_BUSY', 'DISP_CS', 'DISP_DC', 'DISP_MOSI', 'DISP_RST_N', 'GND', 'HOST_PPS_3V3', 'J12_P03', 'J12_P12', 'J12_P13', 'J12_P14', 'J12_P15', 'J12_P17', 'LED_GPIO42', 'MCU_CAN_TX', 'PPS_MON', 'UI_SPARE_P15', 'UI_SPARE_P17']
+Tracks 1478 Vias 333 to 338
+Plated 0.30mm via drill file coordinate match 338
+Unchanged ERC Counter({'four_way_junction': 7, 'single_global_label': 3})
+DRC, unconnected, parity, ignored 0 0 0 0
+SD keepout [([157.475, 159.975, 139.775, 141.775], []), ([154.425, 162.925, 143.975, 145.975], [])]
+main-Coach_I2C.csv 212 common part deltas []
+Fitted: 176 1x R127 + R130. Power options verified
+main-Coach_UART.csv 212 common part deltas []
+Fitted: 173 1x R127 + R130. Power options verified
+main-Race_I2C.csv 212 common part deltas []
+Fitted: 195 1x R127 + R130. Power options verified
+main-Race_UART.csv 212 common part deltas []
+Fitted: 192 1x R127 + R130. Power options verified
+Missing width classes set()
+PASS U15 port 0, 524288 latch/config/LED combinations and 6 I/O faults, stale write check. Mock only, ESP target not compiled.

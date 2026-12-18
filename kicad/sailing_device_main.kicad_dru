@@ -81,7 +81,7 @@
  (constraint clearance (min 0.5mm)))
 (rule "Keep unrelated control and clock routes out of U10"
  (severity warning)
- (condition "A.intersectsCourtyard('U10') && (A.NetName == 'UI_SDA' || A.NetName == 'BNO_SDA' || A.NetName == 'BNO_INT_N' || A.NetName == 'BUZZ_PWM' || A.NetName == 'CHRG_RAW_N' || A.NetName == 'SD_SCK' || A.NetName == 'LED_DATA' || A.NetName == 'CHG_IN_N' || A.NetName == 'PANEL_BUTTON_N')")
+ (condition "A.intersectsCourtyard('U10') && (A.NetName == 'UI_SDA' || A.NetName == 'BNO_SDA' || A.NetName == 'BNO_INT_N' || A.NetName == 'BUZZ_PWM' || A.NetName == 'CHRG_RAW_N' || A.NetName == 'SD_SCK' || (A.NetName == 'LED_GPIO42' || A.NetName == 'LED_REC_A' || A.NetName == 'LED_GPS_A' || A.NetName == 'LED_LORA_A' || A.NetName == 'LED_BLE_A' || A.NetName == '/Buttons and LEDs/GPS_ON' || A.NetName == '/Buttons and LEDs/LORA_ON' || A.NetName == '/Buttons and LEDs/BLE_ON') || A.NetName == 'CHG_IN_N' || A.NetName == 'PANEL_BUTTON_N')")
  (constraint disallow track via))
 # SD SPI. Hansem sample L1/L4 outer microstrip, nominal 50 ohms.
 (rule "C38 SD SCK width 0.35 mm"
@@ -109,12 +109,12 @@
  (constraint disallow track via))
 (rule "BNO086 sensitive area"
  (severity warning)
- (condition "A.intersectsCourtyard('U2') && (A.NetName == 'BUZZ_PWM' || A.NetName == 'LED_DATA' || A.NetName == 'SD_SCK' || A.NetName == 'CHRG_RAW_N' || A.NetName == 'PANEL_BUTTON_N')")
+ (condition "A.intersectsCourtyard('U2') && (A.NetName == 'BUZZ_PWM' || (A.NetName == 'LED_GPIO42' || A.NetName == 'LED_REC_A' || A.NetName == 'LED_GPS_A' || A.NetName == 'LED_LORA_A' || A.NetName == 'LED_BLE_A' || A.NetName == '/Buttons and LEDs/GPS_ON' || A.NetName == '/Buttons and LEDs/LORA_ON' || A.NetName == '/Buttons and LEDs/BLE_ON') || A.NetName == 'SD_SCK' || A.NetName == 'CHRG_RAW_N' || A.NetName == 'PANEL_BUTTON_N')")
  (constraint disallow track via))
 (rule "TPS63070 switching area front"
  (severity warning)
  (layer F.Cu)
- (condition "A.intersectsCourtyard('U8') && (A.NetName == 'CHRG_RAW_N' || A.NetName == 'CHG_IN_N' || A.NetName == 'BUZZ_PWM' || A.NetName == 'SD_SCK' || A.NetName == 'LED_DATA')")
+ (condition "A.intersectsCourtyard('U8') && (A.NetName == 'CHRG_RAW_N' || A.NetName == 'CHG_IN_N' || A.NetName == 'BUZZ_PWM' || A.NetName == 'SD_SCK' || (A.NetName == 'LED_GPIO42' || A.NetName == 'LED_REC_A' || A.NetName == 'LED_GPS_A' || A.NetName == 'LED_LORA_A' || A.NetName == 'LED_BLE_A' || A.NetName == '/Buttons and LEDs/GPS_ON' || A.NetName == '/Buttons and LEDs/LORA_ON' || A.NetName == '/Buttons and LEDs/BLE_ON'))")
  (constraint disallow track via))
 
 # C38. Width checks for the current four-layer layout.
@@ -138,8 +138,13 @@
 (rule "C38 USB at series resistor lands"
  (condition "A.NetName == 'USB_DP' && B.NetName == 'USB_DN' && (A.intersectsCourtyard('R104') || B.intersectsCourtyard('R103'))")
  (constraint diff_pair_gap (min 0.21mm) (opt 0.21mm) (max 1.45mm)))
-# C38 J2 escape begins past Y=145.40 mm. Recheck this boundary if J2 or U21 moves.
+# C42 J2 escape begins past Y=167.40 mm. Recheck this boundary if J2 or U21 moves.
 # J2 pitch 0.50 mm and U21 pitch 0.95 mm with 0.30 mm tracks.
 (rule "C38 USB connector and ESD breakout"
- (condition "A.NetName == 'USB_DP' && B.NetName == 'USB_DN' && (A.Start_Y >= 145.40mm || A.End_Y >= 145.40mm || B.Start_Y >= 145.40mm || B.End_Y >= 145.40mm)")
+ (condition "A.NetName == 'USB_DP' && B.NetName == 'USB_DN' && (A.Start_Y >= 167.40mm || A.End_Y >= 167.40mm || B.Start_Y >= 167.40mm || B.End_Y >= 167.40mm)")
  (constraint diff_pair_gap (min 0.20mm) (opt 0.21mm) (max 0.65mm)))
+
+# C42 functional isolation reserve. Check filled zones separately.
+(rule "C42 NMEA galvanic barrier"
+ (condition "(A.NetName == '/NMEA2000/N2K_*' || A.NetName == 'unconnected-(U20-REMOTE-Pad3)') && B.NetName != '/NMEA2000/N2K_*' && B.NetName != 'unconnected-(U20-REMOTE-Pad3)' && B.NetName != ''")
+ (constraint clearance (min 3mm)))

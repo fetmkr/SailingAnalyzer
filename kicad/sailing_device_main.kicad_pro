@@ -740,10 +740,6 @@
       },
       {
         "netclass": "Power_Local",
-        "pattern": "DISP_3V3"
-      },
-      {
-        "netclass": "Power_Local",
         "pattern": "Net-(U22-OUT)"
       },
       {
@@ -853,6 +849,30 @@
       {
         "netclass": "SD_50R",
         "pattern": "SD_SCK"
+      },
+      {
+        "netclass": "Power_Main",
+        "pattern": "/NMEA2000/N2K_NET_S"
+      },
+      {
+        "netclass": "Power_Main",
+        "pattern": "/NMEA2000/N2K_FUSED"
+      },
+      {
+        "netclass": "Power_Main",
+        "pattern": "/NMEA2000/N2K_VIN"
+      },
+      {
+        "netclass": "Power_Local",
+        "pattern": "/NMEA2000/N2K_5V"
+      },
+      {
+        "netclass": "Ground",
+        "pattern": "/NMEA2000/N2K_GND"
+      },
+      {
+        "netclass": "Ground",
+        "pattern": "/NMEA2000/N2K_SHIELD"
       }
     ]
   },

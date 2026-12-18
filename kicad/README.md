@@ -1,10 +1,20 @@
-# C38 · 경기정과 코치보트 공용 메인 PCB
+# C42 · 경기정과 코치보트 공용 직사각형 PCB
 
-[메인 프로젝트](sailing_device_main.kicad_pro) · [회로도 13장](support/preview/main-circuits.pdf) · [모델별 실장표와 검증](support/docs/C38/README.md) · [핀맵](support/docs/module-pinmap.md) · [NMEA 보드](sailing_device_nmea.kicad_pro)
+[메인 프로젝트](sailing_device_main.kicad_pro) · [회로도 13장](support/preview/main-circuits.pdf) · [모델별 실장표와 검증](support/docs/C42/README.md) · [핀맵](support/docs/module-pinmap.md) · [NMEA 2000 통합](support/preview/main-circuits.pdf#page=9)
 
-두 모델 모두 GPIO42로 상태등을 구동하고 GPIO0은 부트 전용으로 쓴다. 경기정은 GPIO1에 배터리 측정 회로를 연결하고 코치보트는 R72를 통해 CAN RX를 연결한다. CAN TX는 GPIO38이다. Q6와 D13은 함께 실장하지 않는다. C36 NMEA 보드는 4층으로 전환하고 메인과 별도로 배선했다.
+[LoRa 급전부](support/docs/C41/lora.png) · [4층 배선](support/docs/C42/layers.png) · [앞면](support/docs/C42/top.png) · [뒷면](support/docs/C42/bottom.png) · [상태등 위치](support/docs/C40/led-placement.png) · [상태등 제어 예제](support/docs/C41/c41_leds.h) · [메인 검토용 거버와 드릴](support/docs/C42/CAM-main-review-only.zip)
 
-[양산 전 체크리스트](support/docs/production-checklist.md) · [C38 회로와 두 보드 변경 검증](support/docs/C38/routing-17/README.md) · [최신 검토용 거버와 드릴](support/docs/C38/routing-17/CAM-review-only.zip)
+**100 × 78 mm · 4층 · 2026-12-18**  두 모델 모두 한 장이다. [M2.5 고정홀 4개](support/docs/C42/mounting.csv)는 Ø2.9 mm 비도금이며 양면 Ø7 mm 체결 공간을 둔다. J17·J18 케이블을 없앴다. [J8](support/docs/C42/isolation.png)은 전선 직납과 3.50 mm 터미널 블록을 검토할 수 있는 공용 도금홀이다. 외부 접속 방식은 미정이다. 기존 독립 NMEA 프로젝트는 이력으로만 보존한다. [BMP581의 회색 표시](support/docs/C42/U30-mask.png)와 [실물 확인 항목](support/docs/production-checklist.md)을 확인한다.
+
+D1 REC와 D2 GPS는 왼쪽, D3 LoRa와 D4 BLE는 오른쪽이다. GPIO42는 D1, U15 P00~02는 D2~4를 구동한다. 각 등은 470 Ω을 통해 HIGH에서 켜진다. P17은 J12.5에 연결된다. 딥슬립 전 네 등을 LOW로 끈다.
+
+J12는 1번부터 +3V3, GND, P03, P15, P17, P12, P13, P14다. GPIO45가 부저 PWM을 맡고, 전압 배율은 [뒷면 저항 두 개](support/docs/C41/README.md)로 정한다. 예시 실장값은 1배(R127·R130)다. P06·P07은 예비 입력이다.
+
+두 모델 모두 GPIO42로 REC를 구동하고 GPIO0은 부트 전용으로 쓴다. 경기정은 GPIO1에 배터리 측정 회로를 연결하고 코치보트는 R72를 통해 CAN RX를 연결한다. CAN TX는 GPIO38이다. Q6와 D13은 함께 실장하지 않는다. C42부터 NMEA 회로를 메인에 통합했다.
+
+## 이전 리비전 이력
+
+[양산 전 체크리스트](support/docs/production-checklist.md) · [C38 회로와 두 보드 변경 검증](support/docs/C38/routing-17/README.md) · [C38 당시 거버와 드릴](support/docs/C38/routing-17/CAM-review-only.zip)
 
 [이전 메인 SD 클록 귀환 경로](support/docs/C38/routing-16/README.md) · [C21 전후 비교](support/docs/C38/routing-16/C21.png) · [C21 검토 당시 거버와 드릴](support/docs/C38/routing-16/main-SD-return-review.zip)
 
@@ -14,13 +24,13 @@
 
 [이전 J2 장공 변경](support/docs/C38/routing-13/README.md) · [J2 확대](support/docs/C38/routing-13/J2.png) · [메인 검토용 거버·드릴](support/docs/C38/routing-13/main-J2-070-review.zip)
 
-[이전 메인과 현재 NMEA 검토](support/docs/C38/routing-12/README.md) · [리턴패스](support/docs/C38/routing-12/return.png) · 일반 관통 비아만 사용했다. USB 평행 구간의 차동 임피던스 추정값은 90.3 Ω이며 실측은 남아 있다.
+[이전 메인과 당시 NMEA 검토](support/docs/C38/routing-12/README.md) · [리턴패스](support/docs/C38/routing-12/return.png) · 일반 관통 비아만 사용했다. USB 평행 구간의 차동 임피던스 추정값은 90.3 Ω이며 실측은 남아 있다.
 
 [이전 제조 규칙과 비아 수정](support/docs/C38/routing-11/README.md) · [거버 전후 비교](support/docs/C38/routing-11/changes.png) · 최소 0.10 mm 마스크 댐 조건은 유지한다.
 
 [직전 메인 RF 배선과 검증](support/docs/C38/routing-10/README.md) · [RF 확대](support/docs/C38/routing-10/rf-gcpw.png) · [메인 4층](support/docs/C38/routing-10/main-all.png)
 
-[이전 메인 배선과 현재 NMEA 배선](support/docs/C38/routing-09/README.md) · [전후 그림](support/docs/C38/routing-09/routing.png) · [134개 넷 증감](support/docs/C38/routing-09/main-delta.csv)
+[이전 메인 배선과 당시 NMEA 배선](support/docs/C38/routing-09/README.md) · [전후 그림](support/docs/C38/routing-09/routing.png) · [134개 넷 증감](support/docs/C38/routing-09/main-delta.csv)
 
 메인과 NMEA 모두 4층이다. KiCad 10.0.8에서 두 보드의 DRC 오류·경고, 미연결, 회로도 불일치와 ERC 오류는 모두 0건이다. 모든 검사를 켠 뒤 ERC 경고는 메인 10건, NMEA 1건이다. 경기정과 코치보트 모두 SCK 비아 옆 C21을 실장한다. 메인에 관통 비아 328개, NMEA에 34개가 있다. 한샘디지텍 4층 1.6T 기본 적층으로 RF 급전선을 계산했다. 실제 적층과 50 Ω 임피던스 확인, 기구 및 실물 RF·EMC 시험 전이므로 제작은 보류한다.
 

@@ -1,0 +1,30 @@
+C42 model update, PCB SHA256 9457184decf06b2778e7595f819d7c88fd67e2c1876a3602045ac1d25ea46d5c
+Assembly and export checks in 3d/README.md and 3d/models.csv.
+
+Earlier fabrication checks before the model update
+C42 · 2026-12-18 · KiCad 10.0.8 · 100 x 78 mm · four copper layers
+PCB SHA256 fbaf791779fc3a4eb3abcd2c89f65e2a80412bb36beb366dd3fbd4ba9d4eb973
+CAM SHA256 860a64415105218b5d673e002e50c8e2d125f4f3a810b37b766f86fd787c753e
+KiCad DRC errors 0, warnings 0, unconnected 0, schematic parity 0, ignored checks 0.
+ERC errors 0, existing 10 warnings (7 four-way junctions, 3 single global labels).
+Four variants compared. 249 footprints, 56 library footprints, 792 pad objects. No library mismatch.
+746 PCB electrical pin/net pairs match XML. BT1 is external. No new part or population change.
+Front and rear text: 176/121, 6491/4275 strokes, 0 lost. J8 marked on both sides.
+CAM: 14 files including 4 copper, 2 masks, 2 silks, 2 pastes, edge, job, PTH and NPTH.
+380 standard 0.60/0.30 vias. 394 circular PTH + 4 plated slots, 6 NPTH.
+0.10 mm mask web rules passed. 0.12 mm rules fail on U29 and U15. Confirm vendor process.
+Moved: [('Q5', (36.0, 24.75), (36.0, 24.5)), ('L1', (18.3, 58.0), (18.65, 58.0)), ('Q8', (27.25, 43.25), (26.85, 43.35)), ('R27', (17.2, 55.55), (14.35, 55.75)), ('R29', (18.0, 61.0), (18.475, 61.0))]
+No net or pin change; only footprint field on Q5 and Q8 in four BOMs. No ERC warning delta by type.
+via delta old/new 4 7 changed networks ['GND', 'SYS_RAW']
+segment delta old/new 35 44 changed networks ['+3V3', '/3V3 and watchdog/DCDC_L1', '/3V3 and watchdog/DCDC_L2', '/GNSS receiver/GNSS_RESET_N', 'CHG_IN_N', 'GND', 'HOST_RESET_HIGH', 'HOST_RX_3V3', 'Net-(U7-PROG)', 'SYS_RAW', 'VEXT_CHG']
+L1 maximum envelope: (16.5, 55.85, 20.799999999999997, 60.15) no via copper, other pad, cross trace or B.Cu routed track. Nearest via annulus to envelope 0.1
+L1 closest rear trace edge: 0.1
+Gerber Q5 {'1': (35.0, 23.55), '2': (35.0, 25.45), '3': (37.0, 24.5)} Cu + paste .90 x .80, mask 1.00 x .90; pitch 1.90, row 2.00
+Gerber Q8 {'1': (25.85, 44.3), '2': (25.85, 42.4), '3': (27.85, 43.35)} Cu + paste .90 x .80, mask 1.00 x .90; pitch 1.90, row 2.00
+gtl ground zone area mm2 686.88 ring overlap mm2 [0.2117, 0.2117, 0.2117]
+g1 ground zone area mm2 6517.81 ring overlap mm2 [0.2117, 0.2117, 0.2117]
+RF_IN to U10.8 pitch along line, incl. both ends
+[(42.95, 23.55), (42.9, 25.2)] projected max 1.65 via pitch 1.6508
+[(44.35, 23.8), (44.35, 24.85)] projected max 1.5 via pitch 1.05
+Nearest new GND via to C49.2 center 1.4311
+All local checks passed
