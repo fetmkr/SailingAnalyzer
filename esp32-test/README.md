@@ -82,3 +82,12 @@ D1은 계속 점멸하고 D2~D4는 한 번씩 순서대로 켠 뒤 모두 켜 �
 저장 성공 응답을 받으면 두 번 울린 뒤 메인 화면으로 넘어간다. 자기장 상태가 부족하면 4~7단계를 최대 두 번 더 안내한다. 한 자세에서 3분이 경과하거나 센서 데이터가 끊기면 이번 보정값을 따로 저장하지 않고 메인 화면으로 넘어간다. 저장 실패와 보정 미완료는 화면과 USB 기록에서 구분한다. 저장 성공은 실제 자북 방향을 검증한 결과가 아니다.
 
 [보정 근거와 한계](../kicad/support/docs/circuit-evidence.md#c42-bno-guide) · [동작 테스트](09-display/tests/guide_test.c) · [한글 안내 그림 생성](09-display/tools/guide_labels.py)
+
+## 10-wireless · C42 휴대폰·시계 실시간 수신 시험
+
+- `./build.sh 10-wireless`로 빌드한다. 09-display의 화면, 센서, PPS와 부팅 시험을 공유한다. 이 버전은 부팅 때 보정 안내를 실행하거나 보정값을 새로 저장하지 않는다. 09-display는 오프라인 보정 시험용으로 남아 있다. 향후 버튼이나 앱으로 재보정을 시작할 수 있도록 기존 `run_guide()`를 유지한다. 이번 판에는 수동 시작 버튼을 연결하지 않았다.
+- 기존 Sailing Monitor 휴대폰 앱과 워치 앱에서 각각 같은 `SAIL-C42-XXXX` 모듈을 선택한다. 실시간 수신에 별도 Wi-Fi 연결은 필요 없다. BLE가 3대까지 동시 연결을 받아들이도록 설정했다. 4 Hz로 새 측정값을 게시하며 광고 데이터는 1초에 한 번 갱신한다. USB의 LINK에서 peers는 연결 수, subs는 구독 수, sent는 송신 요청 성공 누계, drops는 실패 누계다.
+- [기존 통신 규격](../dinghy/PROTOCOL.md)의 광고와 GATT 읽기·알림을 사용한다. 확장 데이터는 배터리 전압까지 39바이트다. 편각과 LoRa 필드는 보내지 않는다. 9축·피치가 준비되기 전이나 MTU가 작을 때는 기본 12바이트를 보낸다. 헤딩은 자북, COG는 진북이다. GNSS 미수신 시 속력과 진행 방향은 무효로 보낸다. 배터리 잔량은 기존 전압 곡선으로 추정하며 배터리가 분리된 상태에서는 의미가 없다.
+- 블루투스는 기존 앱과 호환되는 공개 시험용 데이터다. 좌표는 보내지 않는다. 제어 쓰기, 파일 전송, SD 기록, LoRa는 지원하지 않는다. 안테나가 없는 LoRa 무선 칩과 해당 SPI는 초기화하지 않는다.
+- Wi-Fi는 같은 이름의 WPA2 시험용 AP를 켜 둔다. [로컬 설정 예시](../dinghy/firmware-rak/include/secrets.example.h)를 참고해 Git 추적에서 제외된 같은 디렉터리의 secrets.h에 SAIL_AP_PASS를 준비한다. 실제 키와 빌드 결과는 공유하지 않는다. 보드에 연결한 뒤 [실시간 화면](http://192.168.4.1/)이나 [JSON](http://192.168.4.1/live)에서 온도, 기압, 전압, 전류, GPS 수평 오차, 헤딩 추정 오차까지 확인할 수 있다. 와이파이 파일 전송용 서버와 분리된 읽기 전용 시험 화면이다.
+- [전송 시험](10-wireless/tests/packet_test.cpp)은 10-wireless에서 `c++ -std=c++17 -Imain -I../09-display/main -I../../dinghy/firmware-rak/include tests/packet_test.cpp main/packet.cpp -o /tmp/c42-packet-test && /tmp/c42-packet-test`로 실행한다. SH-2 3축 데이터의 단위 변환은 [CEVA 디코더](https://github.com/ceva-dsp/sh2/blob/main/sh2_SensorValue.c)를 따른다.

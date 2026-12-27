@@ -1,8 +1,14 @@
 #include "selftest.h"
 #if !CONFIG_ESP_CONSOLE_USB_SERIAL_JTAG || !CONFIG_USJ_ENABLE_USB_SERIAL_JTAG || \
-    CONFIG_BOOTLOADER_LOG_LEVEL || CONFIG_LOG_DEFAULT_LEVEL || \
-    CONFIG_ESP_WIFI_ENABLED || CONFIG_BT_ENABLED
-#error "Keep USB diagnostics and native download available, and radios off"
+    CONFIG_BOOTLOADER_LOG_LEVEL || CONFIG_LOG_DEFAULT_LEVEL
+#error "Keep USB diagnostics and native download available"
+#endif
+#ifdef C42_WIRELESS_TEST
+#if !CONFIG_BT_NIMBLE_ENABLED || !CONFIG_ESP_WIFI_ENABLED
+#error "The wireless test requires Wi-Fi and NimBLE"
+#endif
+#elif CONFIG_ESP_WIFI_ENABLED || CONFIG_BT_ENABLED
+#error "Keep the standalone display test offline"
 #endif
 
 display_data_t data_now = {
@@ -144,7 +150,14 @@ void app_main(void)
     test_adc();
     test_bmp(bus);
     bool pps_ok = leds && start_pps();
+#ifdef C42_WIRELESS_TEST
+    monitor_adc();
+    monitor_gnss();
+    wireless_start(&data_now);
+#else
+    // The offline calibration test retains the guided procedure.
     run_guide();
+#endif
     start_heading();
     TickType_t refresh=xTaskGetTickCount();
     unsigned frame=0;
@@ -153,6 +166,10 @@ void app_main(void)
         monitor_bmp();
         monitor_bno();
         monitor_gnss();
+#ifdef C42_WIRELESS_TEST
+        wireless_publish(&data_now);
+        if (frame%4==0) wireless_status();
+#endif
         bool drawn=draw_oled();
         if(frame%4==0){
             printf("LIVE screen=%02x ok=%d frames=%u hdgM=%.1f heel=%.1f pitch=%.1f acc=%d errDeg=%.1f cogT=%.1f kn=%.1f accM=%.2f V=%.3f mA=%.1f C=%.2f hPa=%.2f ppsReady=%d edges=%u flashes=%u ledErr=%u\n",

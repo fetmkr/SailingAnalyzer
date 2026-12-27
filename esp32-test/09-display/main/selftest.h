@@ -18,6 +18,9 @@ void test_bmp(i2c_master_bus_handle_t bus);
 extern char tone_result[120], imu_result[160], gps_result[100], adc_result[160], bmp_result[160];
 
 #include "screen.h"
+#ifdef C42_WIRELESS_TEST
+#include "wireless.h"
+#endif
 #include <math.h>
 extern display_data_t data_now;
 void oled_start(i2c_master_bus_handle_t bus);

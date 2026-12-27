@@ -1,0 +1,37 @@
+#pragma once
+#include "screen.h"
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+enum { BASIC_BYTES=12, LIVE_BYTES=39, MFG_BYTES=12 };
+typedef struct {
+    bool fix;
+    uint8_t satellites;
+    float hdop;
+    float xyz[3][3]; // SH-2 calibrated acceleration (g), gyro (deg/s), field (uT)
+    uint32_t axis_ms[3];
+    unsigned seen;
+} sensor_extras_t;
+
+typedef struct {
+    display_data_t display;
+    uint32_t ms;
+    uint8_t gatt[LIVE_BYTES], mfg[MFG_BYTES], length;
+} wireless_frame_t;
+
+// Producers and the packer run together in app_main. Consumers get a copy.
+extern sensor_extras_t radio_input;
+void radio_vector(sensor_extras_t *s, uint32_t ms, const uint8_t *report);
+void encode_frame(wireless_frame_t *frame, const display_data_t *d,
+                  const sensor_extras_t *s, const char *name, uint32_t ms);
+bool radio_snapshot(wireless_frame_t *out);
+void wireless_start(const display_data_t *d);
+void wireless_publish(const display_data_t *d);
+void wireless_status(void);
+bool wifi_dashboard_start(const char *name);
+
+#ifdef __cplusplus
+}
+#endif

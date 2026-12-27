@@ -61,12 +61,15 @@ static void reports(const uint8_t *p, unsigned n)
         unsigned size;
         switch (p[0]) {
         case 0xfb: case 0xfa: size=5; break;
-        case FIELD: size=10; break;
+        case 1: case 2: case FIELD: size=10; break;
         case GAME: size=12; break;
         case ROTATION: size=14; break;
         default: return;
         }
         if (size>n) return;
+#ifdef C42_WIRELESS_TEST
+        if (!guiding && p[0]>=1 && p[0]<=FIELD) radio_vector(&radio_input,millis(),p);
+#endif
         if (p[0]==FIELD && guiding) guide_field(&guide,millis(),p[2]&3);
         if (p[0]==GAME && guiding)
             guide_motion(&guide,millis(),(quat_t){q14(p+4),q14(p+6),q14(p+8),q14(p+10)});
@@ -228,12 +231,21 @@ void run_guide(void)
     guide.since=millis();
     guide_step_t prev=GUIDE_WAIT;
     uint32_t drawn=0, tone_start=0, logged=0;
+#ifdef C42_WIRELESS_TEST
+    uint32_t published=0;
+#endif
     bool sound=false;
     unsigned lost_display=0;
     while (guide.step<GUIDE_SAVE) {
         poll_imu(12);
         monitor_gnss();
         uint32_t now=millis();
+#ifdef C42_WIRELESS_TEST
+        if (now-published>=250) {
+            wireless_publish(&data_now);
+            published=now;
+        }
+#endif
         guide_tick(&guide,now);
         if (guide.step>=GUIDE_SAVE) break;
         bool change=prev!=guide.step;
@@ -254,6 +266,9 @@ void run_guide(void)
             printf("CAL step=%d progress=%u mag=%d motion=%u field=%u rxErrors=%u\n",
                    guide.step,guide.progress,guide.mag,guide.samples,guide.mag_samples,failures);
             fflush(stdout);
+#ifdef C42_WIRELESS_TEST
+            wireless_status();
+#endif
             logged=now;
         }
         vTaskDelay(pdMS_TO_TICKS(4));
@@ -295,8 +310,14 @@ void run_guide(void)
 void start_heading(void)
 {
     if (!live_imu) return;
-    // Only the calibration guide needs a separate magnetic field stream.
     if (!feature(ROTATION,100000)) ++failures;
+#ifdef C42_WIRELESS_TEST
+    // Calibrated acceleration, gyro and field for the app, independent of HDG.
+    for (int id=1;id<=3;++id) {
+        if (!feature(id,200000)) ++failures;
+        vTaskDelay(pdMS_TO_TICKS(5));
+    }
+#endif
 }
 
 void monitor_bno(void)

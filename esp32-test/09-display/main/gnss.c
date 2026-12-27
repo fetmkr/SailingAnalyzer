@@ -5,6 +5,10 @@
 #include <stdlib.h>
 static bool connected;
 static TickType_t last_rmc;
+#ifdef C42_WIRELESS_TEST
+static TickType_t last_gga;
+static float dilution=NAN;
+#endif
 static telit_epe_t epe={.time_s=-1};
 static int fix_utc=-1;
 static int logged_ack;
@@ -64,7 +68,14 @@ static void parse(void)
     if (line[6]!=',') return;
     bool is_gga = !memcmp(line+3, "GGA", 3);
     bool is_rmc = !memcmp(line+3, "RMC", 3);
-    if (is_gga) ++gga;
+    if (is_gga) {
+        ++gga;
+#ifdef C42_WIRELESS_TEST
+        quality=sats=-1;
+        dilution=NAN;
+        last_gga=xTaskGetTickCount();
+#endif
+    }
     if (is_rmc) ++rmc;
     if(is_rmc) {
         valid='-';
@@ -80,6 +91,9 @@ static void parse(void)
         if (is_rmc && valid=='A' && field==7) data_now.sog=decimal_field(p+1,999);
         if (is_rmc && valid=='A' && field==8) data_now.cog=decimal_field(p+1,360);
         if (is_rmc && field==12 && p[1]=='N') {valid='V';data_now.sog=data_now.cog=NAN;}
+#ifdef C42_WIRELESS_TEST
+        if (is_gga && field==8) dilution=decimal_field(p+1,999);
+#endif
         if (is_gga && field == 6 && p[1] >= '0' && p[1] <= '9') quality = p[1]-'0';
         if (is_gga && field == 7 && p[1] >= '0' && p[1] <= '9') {
             sats = p[1]-'0';
@@ -137,6 +151,12 @@ void monitor_gnss(void)
     }
     bool stale=xTaskGetTickCount()-last_rmc>pdMS_TO_TICKS(2500);
     data_now.ehpe_m=telit_epe_read(&epe,gnss_ms(), !stale && valid=='A' ? fix_utc : -1);
+#ifdef C42_WIRELESS_TEST
+    bool fresh_gga=gga && xTaskGetTickCount()-last_gga<=pdMS_TO_TICKS(2500);
+    radio_input.fix=!stale && valid=='A' && fix_utc>=0;
+    radio_input.satellites=fresh_gga && sats>0 ? sats : 0;
+    radio_input.hdop=fresh_gga && quality>0 ? dilution : NAN;
+#endif
     if(stale)
         data_now.sog=data_now.cog=NAN;
 }
