@@ -1,9 +1,18 @@
 #include "selftest.h"
 #include "driver/uart.h"
+#include "telit_epe.h"
 #include <string.h>
 #include <stdlib.h>
 static bool connected;
 static TickType_t last_rmc;
+static telit_epe_t epe={.time_s=-1};
+static int fix_utc=-1;
+static int logged_ack;
+static bool logged_report;
+static uint32_t gnss_ms(void)
+{
+    return (uint32_t)xTaskGetTickCount()*portTICK_PERIOD_MS;
+}
 static float decimal_field(const char *s, float limit)
 {
     if(!s || !*s || *s==',') return NAN;
@@ -13,7 +22,7 @@ static float decimal_field(const char *s, float limit)
 }
 
 char gps_result[100] = "UART init failed";
-// Passive only, no command or configuration is sent to the receiver.
+// Enable Telit EPE once at startup. Keep navigation settings and PPS unchanged.
 // Do not print raw sentences, time, or coordinates over the diagnostic port.
 enum { GNSS_PORT = UART_NUM_1, WINDOW_MS = 2400 };
 
@@ -32,7 +41,7 @@ static int hexval(char ch)
 
 static void parse(void)
 {
-    if (pos < 10 || line[6] != ',' || line[pos-3] != '*') return;
+    if (pos < 10 || line[pos-3] != '*') return;
     unsigned sum = 0;
     for (size_t i=1; i<pos-3; ++i) sum ^= (uint8_t)line[i];
     int hi = hexval(line[pos-2]), lo = hexval(line[pos-1]);
@@ -42,12 +51,24 @@ static void parse(void)
     }
     ++good;
     line[pos-3] = 0;
+    if (!strncmp(line,"$PTWSEPE,",9)) {
+        telit_epe_parse(&epe,line,gnss_ms());
+        if (epe.ack!=logged_ack || (!logged_report && epe.reports)) {
+            printf("GNSS EPE ack=%d reports=%u\n",epe.ack,epe.reports);
+            fflush(stdout);
+            logged_ack=epe.ack;
+            logged_report=epe.reports!=0;
+        }
+        return;
+    }
+    if (line[6]!=',') return;
     bool is_gga = !memcmp(line+3, "GGA", 3);
     bool is_rmc = !memcmp(line+3, "RMC", 3);
     if (is_gga) ++gga;
     if (is_rmc) ++rmc;
     if(is_rmc) {
         valid='-';
+        fix_utc=utc_seconds(line+7);
         data_now.sog=data_now.cog=NAN;
         last_rmc=xTaskGetTickCount();
     }
@@ -58,7 +79,7 @@ static void parse(void)
         if (is_rmc && field == 2 && (p[1] == 'A' || p[1] == 'V')) valid = p[1];
         if (is_rmc && valid=='A' && field==7) data_now.sog=decimal_field(p+1,999);
         if (is_rmc && valid=='A' && field==8) data_now.cog=decimal_field(p+1,360);
-        if (is_rmc && field==12 && p[1]=='N') data_now.sog=data_now.cog=NAN;
+        if (is_rmc && field==12 && p[1]=='N') {valid='V';data_now.sog=data_now.cog=NAN;}
         if (is_gga && field == 6 && p[1] >= '0' && p[1] <= '9') quality = p[1]-'0';
         if (is_gga && field == 7 && p[1] >= '0' && p[1] <= '9') {
             sats = p[1]-'0';
@@ -85,9 +106,11 @@ void test_gnss(void)
         .flow_ctrl = UART_HW_FLOWCTRL_DISABLE, .source_clk = UART_SCLK_DEFAULT,
     };
     if (uart_param_config(GNSS_PORT, &serial) != ESP_OK ||
-        uart_set_pin(GNSS_PORT, UART_PIN_NO_CHANGE, C42_GNSS_RX,
+        uart_set_pin(GNSS_PORT, C42_GNSS_TX, C42_GNSS_RX,
                      UART_PIN_NO_CHANGE, UART_PIN_NO_CHANGE) != ESP_OK ||
         uart_driver_install(GNSS_PORT, 8192, 0, 0, NULL, 0) != ESP_OK) return;
+    const char enable[]=TELIT_EPE_ON;
+    int tx=uart_write_bytes(GNSS_PORT,enable,sizeof enable-1);
     quality = sats = -1;
     valid = '-';
     unsigned bytes = 0;
@@ -99,8 +122,8 @@ void test_gnss(void)
         for (int j=0; j<count; ++j) feed(buf[j]);
     }
     connected=true;
-    snprintf(gps_result, sizeof gps_result, "RX=%s bytes=%u ok=%u bad=%u fix=%d sats=%d valid=%c",
-             good >= 2 ? "OK" : "CHECK", bytes, good, bad, quality, sats, valid);
+    snprintf(gps_result, sizeof gps_result, "RX=%s bytes=%u ok=%u bad=%u fix=%d sats=%d valid=%c EPEtx=%d ack=%d",
+             good >= 2 ? "OK" : "CHECK", bytes, good, bad, quality, sats, valid, tx, epe.ack);
 }
 
 void monitor_gnss(void)
@@ -112,6 +135,8 @@ void monitor_gnss(void)
         if(n<=0) break;
         for(int j=0;j<n;++j) feed(buf[j]);
     }
-    if(xTaskGetTickCount()-last_rmc>pdMS_TO_TICKS(2500))
+    bool stale=xTaskGetTickCount()-last_rmc>pdMS_TO_TICKS(2500);
+    data_now.ehpe_m=telit_epe_read(&epe,gnss_ms(), !stale && valid=='A' ? fix_utc : -1);
+    if(stale)
         data_now.sog=data_now.cog=NAN;
 }

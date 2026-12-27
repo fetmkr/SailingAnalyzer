@@ -57,10 +57,10 @@ static void label(int x,int y,const char *s)
     }
 }
 // A decimal point needs less side bearing than a full-width numeral.
-static int gap_before(const char *s, const char *p)
+static int gap_before(const char *s, const char *p, bool compact)
 {
     if (p == s) return 0;
-    return (*p == '.' || p[-1] == '.') ? 1 : 2;
+    return (compact || *p == '.' || p[-1] == '.') ? 1 : 2;
 }
 
 static void number(int left, int right, int y, bool nav, const char *s)
@@ -68,14 +68,14 @@ static void number(int left, int right, int y, bool nav, const char *s)
     int w = nav ? 10 : 8, h = nav ? 19 : 14;
     int width = 0;
     for (const char *p = s; *p; ++p)
-        width += gap_before(s,p) + (*p == '.' ? 2 : w);
+        width += gap_before(s,p,y==32) + (*p == '.' ? 2 : w);
     if (width > right-left) {
         s = "--";
         width = 2*w + 2;
     }
     int x = left + (right-left-width)/2;
     for (const char *p = s; *p; ++p) {
-        x += gap_before(s,p);
+        x += gap_before(s,p,y==32);
         if (*p == '.') {
             for (int j = h-2; j < h; ++j) {
                 dot(x,y+j);
@@ -131,22 +131,48 @@ static void value(int left, int end, int y, float v, int decimals)
     number(left,end,y,false,s);
 }
 
+// Two compact lines per caption leave all three live readings 14 pixels tall.
+static void mini(int x,int y,const char *s)
+{
+    static const char glyphs[]="COGSATknm*";
+    static const uint8_t rows[][5]={
+        {7,4,4,4,7},{7,5,5,5,7},{7,4,4,5,7},{7,4,7,1,7},{2,5,7,5,5},
+        {7,2,2,2,2},{4,4,5,6,5},{0,0,6,5,5},{0,0,7,7,5},{2,5,2,0,0}
+    };
+    for(;*s;s++,x+=4){
+        const char *p=strchr(glyphs,*s);
+        if(!p) continue;
+        for(int j=0;j<5;j++) for(int i=0;i<3;i++)
+            if(rows[p-glyphs][j]&(4>>i)) dot(x+i,y+j);
+    }
+}
+
+static void gps_row(const display_data_t *d)
+{
+    mini(0,32,"COG");mini(2,40,"*T");
+    char course[8]="---";
+    if(isfinite(d->cog) && d->cog>=0 && d->cog<=360)
+        snprintf(course,sizeof course,"%03u",(unsigned)(d->cog+0.5f)%360u);
+    number(13,41,32,false,course);
+    mini(43,32,"SOG");mini(45,40,"kn");
+    value(56,85,32,d->sog, d->sog<9.95f ? 2 : d->sog<99.95f ? 1 : 0);
+    mini(86,32,"ACC");label(89,38,"m");
+    float m=d->ehpe_m;
+    value(99,128,32,m,m<9.995f ? 2 : m<99.95f ? 1 : 0);
+}
+
 void render_screen(uint8_t fb[1024],const display_data_t *d)
 {
     buf=fb;
     memset(buf,0,1024);
     label(5,0,"HDG M"); label(52,0,"HEEL"); label(92,0,"PITCH");
-    if (isfinite(d->hdg) && d->accuracy<2) label(36,0,"~");
+    // Local caution threshold. Retain the live bearing when uncertainty rises.
+    if (isfinite(d->hdg) && d->heading_error_deg >= 10.0f) label(36,0,"~");
     bearing(0,9,true,d->hdg);
     tilt(43,d->heel);
     tilt(85,d->pitch);
 
-    label(0,35,"COG");
-    bearing(20,32,false,d->cog);
-    label(55,35,"T");
-    label(65,35,"SOG");
-    value(84,115,32,d->sog,d->sog>=99.95f?0:1);
-    label(117,35,"kn");
+    gps_row(d);
 
     value(0,40,50,d->temp,1); label(42,53,"*C");
     value(58,108,50,d->hpa,1); label(110,53,"hPa");

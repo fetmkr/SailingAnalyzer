@@ -6,6 +6,8 @@ char tone_result[120] = "PWM init failed";
 
 enum { START_HZ = 500, END_HZ = 3000, INTERVALS = 300, SWEEP_MS = 3000 };
 
+static bool pwm_ready;
+
 void test_buzzer(void)
 {
     // U3 DIN stays low until the three-second sweep, then returns low.
@@ -22,6 +24,7 @@ void test_buzzer(void)
     if (ledc_timer_config(&timer) != ESP_OK || ledc_channel_config(&tone) != ESP_OK)
         return;
     if (gpio_input_enable(C42_BUZZ_PWM) != ESP_OK) return;
+    pwm_ready=true;
     unsigned changes = 0, steps = 0, first = 0, mid = 0, last = 0;
     TickType_t start = xTaskGetTickCount(), next = start;
     esp_err_t result = ledc_set_duty(tone.speed_mode, tone.channel, 512);
@@ -52,4 +55,14 @@ void test_buzzer(void)
     bool ok = result == ESP_OK && stop == ESP_OK && steps == INTERVALS + 1 && changes && !idle;
     snprintf(tone_result, sizeof tone_result, "PWM=%s steps=%u ms=%u Hz=%u/%u/%u edges=%u idle=%d",
              ok ? "OK" : "FAIL", steps, duration, first, mid, last, changes, idle);
+}
+
+// Re-use the tested PWM output. Zero silences the channel and holds DIN low.
+void guide_tone(unsigned hz)
+{
+    if (!pwm_ready) return;
+    if (!hz || ledc_set_freq(LEDC_LOW_SPEED_MODE,LEDC_TIMER_0,hz)!=ESP_OK ||
+        ledc_set_duty(LEDC_LOW_SPEED_MODE,LEDC_CHANNEL_0,512)!=ESP_OK ||
+        ledc_update_duty(LEDC_LOW_SPEED_MODE,LEDC_CHANNEL_0)!=ESP_OK)
+        ledc_stop(LEDC_LOW_SPEED_MODE,LEDC_CHANNEL_0,0);
 }

@@ -1,4 +1,5 @@
 #include "selftest.h"
+#include "heading.h"
 
 char imu_result[160] = "IMU init failed";
 static i2c_master_dev_handle_t bno[2];
@@ -41,44 +42,50 @@ static unsigned last_length;
 
 static i2c_master_dev_handle_t live_imu;
 static TickType_t last_attitude;
-static float q14(const uint8_t *p)
+enum { FIELD=3, ROTATION=5, GAME=8, SAVE_DCD=6, ME_CAL=7 };
+static guide_t guide;
+static bool guiding;
+static uint8_t ctrl_seq=1, cmd_seq, pending_cmd, pending_seq;
+static int reply=-1;
+
+static uint32_t millis(void)
 {
-    return (int16_t)(p[0]|(p[1]<<8))/16384.0f;
+    return (uint32_t)xTaskGetTickCount() * portTICK_PERIOD_MS;
 }
-// SH-2 0x05, sensor to magnetic ENU. C42 upright: antenna up, USB down,
-// parts face the sailor. The bow points out of the back of the PCB (-Z).
-// Project -column 3 of the quaternion matrix; no persistent sensor remap.
-static void rotation(const uint8_t *p, unsigned n)
+
+// CEVA SH-2 v1.9 sections 6.5.16/18/19. A single input can contain several
+// reports after its base timestamp. Never guess the length of an unknown ID.
+static void reports(const uint8_t *p, unsigned n)
 {
-    while(n){
-        if((*p==0xfb || *p==0xfa) && n>=5){p+=5;n-=5;continue;}
-        if(*p!=5 || n<14) break;
-        float x=q14(p+4),y=q14(p+6),z=q14(p+8),w=q14(p+10);
-        float norm=x*x+y*y+z*z+w*w;
-        float east = -2.0f * (x*z + w*y);
-        float north = 2.0f * (w*x - y*z);
-        const float deg = 57.2957795f;
-        data_now.hdg = data_now.heel = data_now.pitch = NAN;
-        if (norm > 0.85f && norm < 1.15f) {
-            // +X starboard, +Y mast up, -Z bow. Use the same attitude for
-            // all three angles. Positive = bow up / starboard down.
-            float bow_up = 2.0f * (x*x + y*y) - norm;
-            float horizontal = sqrtf(east*east + north*north);
-            data_now.pitch = atan2f(bow_up, horizontal) * deg;
-            // Near vertical bow, heading and heel cannot be separated.
-            if (horizontal > 0.1f * norm) {
-                float starboard_up = 2.0f * (x*z - w*y);
-                float mast_up = 2.0f * (y*z + w*x);
-                data_now.heel = atan2f(-starboard_up, mast_up) * deg;
-                float h = atan2f(east, north) * deg;
-                if (h < 0) h += 360.0f;
-                data_now.hdg = h >= 360.0f ? 0.0f : h;
-            }
-            data_now.accuracy = p[2] & 3;
+    while(n) {
+        unsigned size;
+        switch (p[0]) {
+        case 0xfb: case 0xfa: size=5; break;
+        case FIELD: size=10; break;
+        case GAME: size=12; break;
+        case ROTATION: size=14; break;
+        default: return;
+        }
+        if (size>n) return;
+        if (p[0]==FIELD && guiding) guide_field(&guide,millis(),p[2]&3);
+        if (p[0]==GAME && guiding)
+            guide_motion(&guide,millis(),(quat_t){q14(p+4),q14(p+6),q14(p+8),q14(p+10)});
+        if (p[0]==ROTATION && !guiding) {
+            heading_report(&data_now,p);
             last_attitude = xTaskGetTickCount();
         }
-        p+=14;n-=14;
+        p+=size; n-=size;
     }
+}
+
+// Match both SH-2 command and command sequence. A successful I2C write
+// alone says nothing about the nonvolatile save (SH-2 sections 6.4.5/6).
+static void response(const uint8_t *p, unsigned n)
+{
+    if (n<16 || !pending_cmd || p[0]!=0xf1 || p[2]!=pending_cmd || p[3]!=pending_seq)
+        return;
+    reply=p[5];
+    if (pending_cmd==ME_CAL && (!p[6] || !p[8])) reply=256;
 }
 
 static bool receive_frame(i2c_master_dev_handle_t dev)
@@ -101,7 +108,8 @@ static bool receive_frame(i2c_master_dev_handle_t dev)
                packet[0], packet[1], packet[2], packet[3], packet[4]);
     }
     if (actual != len || packet[2] != header[2] || packet[2] > 5) return false;
-    if(packet[2]==3 && live_imu) rotation(packet+4,len-4);
+    if(packet[2]==3 && live_imu) reports(packet+4,len-4);
+    if(packet[2]==2 && live_imu) response(packet+4,len-4);
     ++frames;
     last_channel = packet[2];
     last_report = packet[4];
@@ -171,21 +179,130 @@ void test_bno(void)
 }
 
 // Control sequence 0 was used by the boot product-ID request.
-void start_heading(void)
+static bool feature(uint8_t id, uint32_t period_us)
 {
-    if(!live_imu) return;
-    const uint8_t set_rv[21]={21,0,2,1,0xfd,5,0,0,0,0xa0,0x86,1,0}; // 100000 us
-    if(i2c_master_transmit(live_imu,set_rv,sizeof set_rv,100)!=ESP_OK) live_imu=NULL;
+    uint8_t cfg[21]={21,0,2,ctrl_seq++,0xfd,id};
+    for(int i=0;i<4;i++) cfg[9+i]=(uint8_t)(period_us>>(8*i));
+    return i2c_master_transmit(live_imu,cfg,sizeof cfg,100)==ESP_OK;
 }
-void monitor_bno(void)
+
+static void poll_imu(unsigned budget)
 {
-    if(!live_imu) return;
-    for(int i=0;i<8;i++){
+    for(unsigned i=0;i<budget;i++){
         if(i && gpio_get_level(C42_BNO_INT_N)) break;
         if(!receive_frame(live_imu)){++failures;break;}
         if(!last_length) break;
         vTaskDelay(pdMS_TO_TICKS(1));
     }
-    if (xTaskGetTickCount()-last_attitude > pdMS_TO_TICKS(1000))
-        data_now.hdg = data_now.heel = data_now.pitch = NAN;
+}
+
+static bool command(uint8_t id)
+{
+    pending_seq=cmd_seq++;
+    pending_cmd=id;
+    reply=-1;
+    uint8_t cmd[16]={16,0,2,ctrl_seq++,0xf2,pending_seq,id};
+    if (id==ME_CAL) cmd[7]=cmd[9]=1;  // accel + magnetic, no hand-only gyro mode
+    if (i2c_master_transmit(live_imu,cmd,sizeof cmd,100)==ESP_OK) {
+        uint32_t t=millis();
+        while (reply<0 && millis()-t<2000) {
+            poll_imu(6);
+            monitor_gnss();
+            vTaskDelay(pdMS_TO_TICKS(3));
+        }
+    }
+    pending_cmd=0;
+    printf("CAL command=%u seq=%u result=%d\n",id,pending_seq,reply);
+    return reply==0;
+}
+
+// The app task owns both the I2C receiver and the guide. While calibrating,
+// poll every few ms instead of waiting for a normal 250 ms dashboard frame.
+void run_guide(void)
+{
+    guide_begin(&guide,millis());
+    if (!panel_addr) return;
+    guiding=true;
+    if (!live_imu || !command(ME_CAL) || !feature(GAME,20000) || !feature(FIELD,20000))
+        guide.step=GUIDE_ERROR;
+    guide.since=millis();
+    guide_step_t prev=GUIDE_WAIT;
+    uint32_t drawn=0, tone_start=0, logged=0;
+    bool sound=false;
+    unsigned lost_display=0;
+    while (guide.step<GUIDE_SAVE) {
+        poll_imu(12);
+        monitor_gnss();
+        uint32_t now=millis();
+        guide_tick(&guide,now);
+        if (guide.step>=GUIDE_SAVE) break;
+        bool change=prev!=guide.step;
+        if (sound && now-tone_start>=65) {guide_tone(0);sound=false;}
+        if (change || now-drawn>=110) {
+            if (draw_guide(&guide,now)) lost_display=0;
+            else if (++lost_display>=3) {guide.step=GUIDE_ERROR;break;}
+            drawn=now;
+        }
+        if (change) {
+            prev=guide.step;
+            bool back=prev==GUIDE_UNROLL || prev==GUIDE_UNPITCH || prev==GUIDE_UNYAW;
+            guide_tone(back?1500:2700);
+            sound=true;
+            tone_start=millis();
+        }
+        if (change || now-logged>=1000) {
+            printf("CAL step=%d progress=%u mag=%d motion=%u field=%u rxErrors=%u\n",
+                   guide.step,guide.progress,guide.mag,guide.samples,guide.mag_samples,failures);
+            fflush(stdout);
+            logged=now;
+        }
+        vTaskDelay(pdMS_TO_TICKS(4));
+    }
+    guide_tone(0);
+    if (guide.step==GUIDE_SAVE) {
+        draw_guide(&guide,millis());
+        poll_imu(12);
+        if (!guide_mag_ready(&guide,millis())) guide.step=GUIDE_WEAK;
+        else guide.step=command(SAVE_DCD) ? GUIDE_DONE : GUIDE_UNSAVED;
+    }
+    guiding=false;
+    if (live_imu) {
+        if(!feature(GAME,0)) ++failures;
+        if(!feature(FIELD,0)) ++failures;
+    }
+    bool done=guide.step==GUIDE_DONE;
+    guide.progress=done?100:0;
+    draw_guide(&guide,millis());
+    printf("CAL end=%d saved=%d mag=%d errors=%u\n",guide.step,done,guide.mag,failures);
+    fflush(stdout);
+    guide_tone(done?3000:1000);
+    vTaskDelay(pdMS_TO_TICKS(100));
+    guide_tone(0);
+    if (done) {
+        vTaskDelay(pdMS_TO_TICKS(90));
+        guide_tone(3000);
+        vTaskDelay(pdMS_TO_TICKS(100));
+        guide_tone(0);
+    }
+    uint32_t t=millis();
+    while (millis()-t<1500) {
+        monitor_gnss();
+        if(live_imu) poll_imu(4);
+        vTaskDelay(pdMS_TO_TICKS(10));
+    }
+}
+
+void start_heading(void)
+{
+    if (!live_imu) return;
+    // Only the calibration guide needs a separate magnetic field stream.
+    if (!feature(ROTATION,100000)) ++failures;
+}
+
+void monitor_bno(void)
+{
+    if (!live_imu) return;
+    poll_imu(16);
+    if (xTaskGetTickCount()-last_attitude>pdMS_TO_TICKS(1000))
+        heading_expire(&data_now);
 }

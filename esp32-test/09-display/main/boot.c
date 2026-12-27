@@ -6,7 +6,7 @@
 #endif
 
 display_data_t data_now = {
-    .hdg=NAN, .heel=NAN, .pitch=NAN, .cog=NAN, .sog=NAN,
+    .ehpe_m=NAN, .heading_error_deg=NAN, .hdg=NAN, .heel=NAN, .pitch=NAN, .cog=NAN, .sog=NAN,
     .vb=NAN, .ma=NAN, .temp=NAN, .hpa=NAN,
 };
 enum { OUT0 = 0x02, CFG0 = 0x06, LED_MASK = 0x07, GPS_LED = 0x01, PPS_BLINK_MS = 100 };
@@ -143,8 +143,9 @@ void app_main(void)
     test_gnss();
     test_adc();
     test_bmp(bus);
-    start_heading();
     bool pps_ok = leds && start_pps();
+    run_guide();
+    start_heading();
     TickType_t refresh=xTaskGetTickCount();
     unsigned frame=0;
     for (;;) {
@@ -154,9 +155,9 @@ void app_main(void)
         monitor_gnss();
         bool drawn=draw_oled();
         if(frame%4==0){
-            printf("LIVE screen=%02x ok=%d frames=%u hdgM=%.1f heel=%.1f pitch=%.1f acc=%d cogT=%.1f kn=%.1f V=%.3f mA=%.1f C=%.2f hPa=%.2f ppsReady=%d edges=%u flashes=%u ledErr=%u\n",
+            printf("LIVE screen=%02x ok=%d frames=%u hdgM=%.1f heel=%.1f pitch=%.1f acc=%d errDeg=%.1f cogT=%.1f kn=%.1f accM=%.2f V=%.3f mA=%.1f C=%.2f hPa=%.2f ppsReady=%d edges=%u flashes=%u ledErr=%u\n",
                 panel_addr,drawn,frame,data_now.hdg,data_now.heel,data_now.pitch,
-                data_now.accuracy,data_now.cog,data_now.sog,
+                data_now.accuracy,data_now.heading_error_deg,data_now.cog,data_now.sog,data_now.ehpe_m,
                 data_now.vb,data_now.ma,data_now.temp,data_now.hpa,
                 pps_ok,pps_edges,pps_blinks,pps_errors);
             printf("BOOT rec=%d ticks=%u led_latches=%d\n", rec_ok, rec_transitions, leds);

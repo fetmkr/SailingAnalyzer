@@ -28,3 +28,8 @@ void monitor_bmp(void);
 void monitor_bno(void);
 void start_heading(void);
 void monitor_adc(void);
+
+#include "guide.h"
+bool draw_guide(const guide_t *g, uint32_t now);
+void guide_tone(unsigned hz);
+void run_guide(void);

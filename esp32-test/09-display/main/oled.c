@@ -8,10 +8,9 @@ static bool send(const uint8_t *data, size_t n)
 {
     return i2c_master_transmit(panel,data,n,TIMEOUT_MS)==ESP_OK;
 }
-bool draw_oled(void)
+static bool flush_frame(void)
 {
     if(!panel_addr) return false;
-    render_screen(fb, &data_now);
     const uint8_t range[]={0,0x21,0,127,0x22,0,7};
     if(!send(range,sizeof range)) return false;
     uint8_t row[129]={0x40};
@@ -20,6 +19,16 @@ bool draw_oled(void)
         if(!send(row,sizeof row)) return false;
     }
     return true;
+}
+bool draw_oled(void)
+{
+    render_screen(fb,&data_now);
+    return flush_frame();
+}
+bool draw_guide(const guide_t *g, uint32_t now)
+{
+    render_guide(fb,g,now);
+    return flush_frame();
 }
 void oled_start(i2c_master_bus_handle_t bus)
 {
@@ -38,5 +47,6 @@ void oled_start(i2c_master_bus_handle_t bus)
     const uint8_t on[]={0,0xaf};
     if(!send(init,sizeof init)) return;
     panel_addr=a;
-    if(!draw_oled() || !send(on,sizeof on)) panel_addr=0;
+    const guide_t intro={.step=GUIDE_WAIT,.mag=-1};
+    if(!draw_guide(&intro,0) || !send(on,sizeof on)) panel_addr=0;
 }
