@@ -1,0 +1,13 @@
+(footprint "NMEA2000_Wire_Terminal_1x05_P3.50mm" (version 20260206) (generator "pcbnew") (layer "F.Cu") (descr "Five plated holes for direct wires or optional 3.50 mm terminal. Phoenix Contact 1751277 dimensional reference only.") (tags "5P wire terminal NMEA 2000") (attr through_hole) (property "Reference" "REF**" (at 7 -5.1 0) (layer "F.SilkS") (effects (font (size 1 1) (thickness 0.15)))) (property "Value" "NMEA2000_Wire_Terminal_1x05_P3.50mm" (at 7 5.1 0) (layer "F.Fab") (effects (font (size 1 1) (thickness 0.15)))) (fp_rect (start -2 -3.7) (end 16 3.6) (stroke (width 0.1) (type solid)) (fill no) (layer "F.Fab") (uuid "a57f5d99-6313-545f-a686-199ecf88bcf2")) (fp_rect (start -2.5 -4.2) (end 16.5 4.1) (stroke (width 0.05) (type solid)) (fill no) (layer "F.CrtYd") (uuid "22d970bc-575a-596e-978b-0c59b25d6ed1")) (fp_rect (start -2.15 -3.85) (end 16.15 3.75) (stroke (width 0.15) (type solid)) (fill no) (layer "F.SilkS") (uuid "c647ecae-f843-592a-b257-bf7eaa164411")) (fp_poly (pts (xy -1.85 -2.55) (xy -1.85 -3.50) (xy -0.9 -3.50)) (stroke (width 0) (type solid)) (fill yes) (layer "F.SilkS") (uuid "dd0ff311-14a0-5ba1-9dd2-3cccc58c8229")) (pad "1" thru_hole rect (at 0.0 0) (size 2.4 2.4) (drill 1.1) (layers "*.Cu" "*.Mask") (uuid "009224c4-24e1-55bd-98cd-5545b5d15d09")) (pad "2" thru_hole circle (at 3.5 0) (size 2.4 2.4) (drill 1.1) (layers "*.Cu" "*.Mask") (uuid "55d08e52-ae82-5f00-ad1e-a1b68c7fd98d")) (pad "3" thru_hole circle (at 7.0 0) (size 2.4 2.4) (drill 1.1) (layers "*.Cu" "*.Mask") (uuid "4f418747-2c10-5148-83f1-7dccb5f78fff")) (pad "4" thru_hole circle (at 10.5 0) (size 2.4 2.4) (drill 1.1) (layers "*.Cu" "*.Mask") (uuid "0fc683a0-6bd3-5dbf-8a90-ff1ea32d5676")) (pad "5" thru_hole circle (at 14.0 0) (size 2.4 2.4) (drill 1.1) (layers "*.Cu" "*.Mask") (uuid "528f8d28-f504-5725-bbec-c0c1b7806b2e"))
+	(model "${KIPRJMOD}/libs/3dmodels/sailing_device_reference.3dshapes/NMEA2000_Wire_Terminal_1x05_P3.50mm.step"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
+)

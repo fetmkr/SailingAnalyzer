@@ -1,0 +1,2 @@
+(sym_lib_table (version 7)
+ (lib (name "sailing_device_reference") (type "KiCad") (uri "${KIPRJMOD}/libs/sailing_device_reference.kicad_sym") (options "") (descr "Sailing device project-local library")))

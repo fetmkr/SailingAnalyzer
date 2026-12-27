@@ -1,0 +1,60 @@
+{
+  "revision": "C21",
+  "sources": [
+    {
+      "file": "iso1050.pdf",
+      "sha256": "e91f89be4f979392a4be5f167a60175e32b826da99df9970e5ef93065cf82e3a"
+    },
+    {
+      "file": "tps7b69-q1.pdf",
+      "sha256": "91652020d6cc8bc6d293c68a11c2b9fe5521bb7f79edd3ee75ff89d6c006c2d2"
+    },
+    {
+      "file": "SM712.pdf",
+      "sha256": "68cbb25462cc51536525d7da2ba3dbcbc1ae253daf5c26168bf6a1cf490f307b"
+    },
+    {
+      "file": "sn6501.pdf",
+      "sha256": "e8d64d8f2668d3952bcefb93aab0dd87005ba8b494e2fb0c9f6af8bf72f8595e"
+    }
+  ],
+  "parts": [
+    {
+      "ref": "U16",
+      "old": "ISO1042DWV",
+      "new": "ISO1050DUBR",
+      "fp": "TI_ISO1050_DUB8_Normal",
+      "mfr": "Texas Instruments",
+      "code": "C16428",
+      "url": "https://www.ti.com/lit/ds/symlink/iso1050.pdf",
+      "note": "C21 user confirmed ISO1050DUBR. Pin2 RXD, pin3 TXD. VCC2 4.75-5.25V; 1Mbps; DUB8 2.5kVrms component rating. SM712 transient protection; no continuous bus miswire guarantee."
+    },
+    {
+      "ref": "U17",
+      "old": "MCP1792-5002H_DB",
+      "new": "TPS7B6950QDCYRQ1",
+      "fp": "TI_TPS7B69_DCY4_Normal",
+      "mfr": "Texas Instruments",
+      "code": "C108469",
+      "url": "https://www.ti.com/lit/ds/symlink/tps7b69-q1.pdf",
+      "note": "C21 supporting selection: 5V +/-3% combined line/load/temp,150mA. VIN 4-40V; 45V absolute only for <=200ms. CAN-only non-isolated rail. 18V/73mA loss <=0.97W; Ta<=60C, effective thetaJA<=79C/W pending thermal test. Tab4=GND2."
+    },
+    {
+      "ref": "D7",
+      "old": "PESD1CAN",
+      "new": "SM712.TCT",
+      "fp": "Semtech_SM712_SOT23_Normal",
+      "mfr": "Semtech",
+      "code": "C12067",
+      "url": "https://www.semtech.com/products/circuit-protection/esd-protection/sm712",
+      "note": "C21 supporting selection: SM712.TCT. TI SN6501 ISO1050 application uses SM712. VRWM +12/-7V; VC +26/-12V at17A 8/20us,25C. ESD/transients only; sustained CAN-to-18V miswire not protected. Pins1/2 CAN lines;3 N2K_GND."
+    }
+  ],
+  "land_patterns": "Manufacturer nominal/normal land; pad corner radius0.05mm",
+  "KLC_exceptions": [
+    "S6.2 project MPN/Manufacturer/LCSC/Design_Note fields",
+    "S4.4 passive TVS common GND is not a power-consuming pin",
+    "F9.3 project-local KIPRJMOD model path required by user"
+  ],
+  "models": "Simplified body/lead envelopes, not exact maximum-tolerance assembly models"
+}

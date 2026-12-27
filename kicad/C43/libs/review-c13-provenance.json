@@ -1,0 +1,70 @@
+{
+  "date": "2026-12-09",
+  "convention": "KiCad KLC general conventions; manufacturer lands override generic pad sizing. Normal, not hand-soldering. No CERN certification.",
+  "MCP1792": {
+    "part": "MCP1792T-5002H/DB",
+    "source": "https://ww1.microchip.com/downloads/en/DeviceDoc/MCP1792-Family-Data-Sheet-DS20006229D.pdf",
+    "pages": [
+      12,
+      20,
+      21
+    ],
+    "drawing": "C04-2032A",
+    "pins": {
+      "1": "VIN",
+      "2": "GND",
+      "3": "VOUT",
+      "4": "GND tab"
+    },
+    "land_mm": [
+      [
+        1,
+        -3.05,
+        -2.3,
+        1.9,
+        0.95
+      ],
+      [
+        2,
+        -3.05,
+        0,
+        1.9,
+        0.95
+      ],
+      [
+        3,
+        -3.05,
+        2.3,
+        1.9,
+        0.95
+      ],
+      [
+        4,
+        3.05,
+        0,
+        1.9,
+        3.25
+      ]
+    ],
+    "orientation": "manufacturer drawing rotated90deg; pin1 upper left in front view"
+  },
+  "capacitors": [
+    {
+      "file": "C_1206_3216Metric.kicad_mod",
+      "MPN": "C3216X7R1E106K160AB",
+      "upstream": "KiCad10.0.8 Capacitor_SMD.pretty/C_1206_3216Metric.kicad_mod",
+      "upstream_sha256": "b2e4a08e3aaf40bc587090190c0e3969e962d7ae962c172cce0581ae8327651c",
+      "changes": "Model path replaced with project-relative local STEP; pad geometry unchanged",
+      "normal": true
+    },
+    {
+      "file": "C_1210_3225Metric.kicad_mod",
+      "MPN": "GRM32ER71H106KA12L",
+      "upstream": "KiCad10.0.8 Capacitor_SMD.pretty/C_1210_3225Metric.kicad_mod",
+      "upstream_sha256": "e1dae516e079b70c4736d001fb81bfb4ef5f9c2a37c8175223a44f83a04ff75f",
+      "changes": "Model path replaced with project-relative local STEP; pad geometry unchanged",
+      "normal": true
+    }
+  ],
+  "STEP": "Local nominal body-only models; no lead geometry or toleranced assembly validation."
+}

@@ -1,0 +1,98 @@
+{
+  "source": "KiCad 10.0.1 bundled official footprint libraries",
+  "license": "CC-BY-SA-4.0 with KiCad libraries exception",
+  "files": [
+    "Package_TO_SOT_SMD.pretty/SOT-23-5.kicad_mod",
+    "Package_TO_SOT_SMD.pretty/SOT-363_SC-70-6.kicad_mod",
+    "Package_TO_SOT_SMD.pretty/SOT-23.kicad_mod",
+    "Capacitor_SMD.pretty/C_0402_1005Metric.kicad_mod",
+    "Capacitor_SMD.pretty/C_0603_1608Metric.kicad_mod",
+    "Capacitor_SMD.pretty/C_0805_2012Metric.kicad_mod",
+    "Resistor_SMD.pretty/R_0402_1005Metric.kicad_mod",
+    "Connector_PinHeader_2.54mm.pretty/PinHeader_1x06_P2.54mm_Vertical.kicad_mod",
+    "TestPoint.pretty/TestPoint_Pad_D1.0mm.kicad_mod"
+  ],
+  "modification": "Removed global 3D model paths; copper and pads unchanged.",
+  "additions": [
+    {
+      "date": "2026-12-08",
+      "source": "KiCad 10.0.8 bundled Connector_JST.pretty/JST_PH_S2B-PH-SM4-TB_1x02-1MP_P2.00mm_Horizontal.kicad_mod",
+      "local_name": "JST_PH_S2B-PH-SM4-TB_1x02-1MP_P2.00mm_Horizontal",
+      "license": "CC-BY-SA-4.0 with KiCad libraries exception",
+      "modification": "Only model path changed to project-local nominal envelope. Copper, paste, mask, silk, Fab and courtyard unchanged.",
+      "original_sha256": "47c7b317c6e5f13694f33abcd6383353999e07e54c02739b006a9a771f436e3c"
+    },
+    {
+      "date": "2026-12-08",
+      "source": "KiCad 10.0.8 bundled Connector_JST.pretty/JST_GH_SM02B-GHS-TB_1x02-1MP_P1.25mm_Horizontal.kicad_mod",
+      "local_name": "JST_GH_SM02B-GHS-TB_1x02-1MP_P1.25mm_Horizontal",
+      "license": "CC-BY-SA-4.0 with KiCad libraries exception",
+      "modification": "Only project-relative STEP reference. All pads, courtyard and manufacturer keepouts unchanged.",
+      "original_sha256": "985f322473c9ef1ab4cf2fd290304dcf3a0c55c7bd7d65f9049b6b1bc3299670",
+      "step_original_sha256": "5a6b7dc9f24b3e12dafe0a70189e9b9102689f2fb2b2866ad35fa8605756ca8a"
+    },
+    {
+      "date": "2026-12-08",
+      "source": "KiCad 10.0.8 bundled Connector_JST.pretty/JST_GH_SM03B-GHS-TB_1x03-1MP_P1.25mm_Horizontal.kicad_mod",
+      "local_name": "JST_GH_SM03B-GHS-TB_1x03-1MP_P1.25mm_Horizontal",
+      "license": "CC-BY-SA-4.0 with KiCad libraries exception",
+      "modification": "Only project-relative STEP reference. All pads, courtyard and manufacturer keepouts unchanged.",
+      "original_sha256": "8fab88ecea16ec06c03d5b7d1cf79350fa00a47752cbfdd55b19b608f8e21dae",
+      "step_original_sha256": "c02685bf34438acc08c7d8a43f3da26bb5c288e7078b4632446b5be81f15feaf"
+    },
+    {
+      "date": "2026-12-08",
+      "source": "KiCad 10.0.8 bundled Connector_JST.pretty/JST_GH_SM04B-GHS-TB_1x04-1MP_P1.25mm_Horizontal.kicad_mod",
+      "local_name": "JST_GH_SM04B-GHS-TB_1x04-1MP_P1.25mm_Horizontal",
+      "license": "CC-BY-SA-4.0 with KiCad libraries exception",
+      "modification": "Only project-relative STEP reference. All pads, courtyard and manufacturer keepouts unchanged.",
+      "original_sha256": "d28e139f60db2bef02272b37d5075e87f3e804aef0b442d0fd81a3f7cfe07ebe",
+      "step_original_sha256": "aacba39c0ebf407941d81e202e5fc85121532adadfd38f26725330dea8815ac7"
+    },
+    {
+      "date": "2026-12-08",
+      "source": "KiCad 10.0.8 bundled Connector_JST.pretty/JST_GH_SM05B-GHS-TB_1x05-1MP_P1.25mm_Horizontal.kicad_mod",
+      "local_name": "JST_GH_SM05B-GHS-TB_1x05-1MP_P1.25mm_Horizontal",
+      "license": "CC-BY-SA-4.0 with KiCad libraries exception",
+      "modification": "Only project-relative STEP reference. All pads, courtyard and manufacturer keepouts unchanged.",
+      "original_sha256": "bbf07e844b083b117f94b1fe6634e5d2dd57d5ef09f095cb9bd5c521abcdf907",
+      "step_original_sha256": "83904d0811d071430211aa3207f46b5940102c2bdb39218e713e5751c04c26fe"
+    },
+    {
+      "date": "2026-12-08",
+      "source": "KiCad 10.0.8 bundled Connector_JST.pretty/JST_GH_SM06B-GHS-TB_1x06-1MP_P1.25mm_Horizontal.kicad_mod",
+      "local_name": "JST_GH_SM06B-GHS-TB_1x06-1MP_P1.25mm_Horizontal",
+      "license": "CC-BY-SA-4.0 with KiCad libraries exception",
+      "modification": "Only project-relative STEP reference. All pads, courtyard and manufacturer keepouts unchanged.",
+      "original_sha256": "d1855caf77704056d0af0775660442c74af40b18ae3e40bd244db5997fdc072f",
+      "step_original_sha256": "34ab88598f0e201dadfc72ee0492aa279ab0d4931a92da70a2536d69804cb5d3"
+    },
+    {
+      "date": "2026-12-08",
+      "source": "KiCad 10.0.8 bundled Connector_Card.pretty/microSD_HC_Hirose_DM3D-SF.kicad_mod",
+      "local_name": "microSD_HC_Hirose_DM3D-SF",
+      "license": "CC-BY-SA-4.0 with KiCad libraries exception",
+      "modification": "Only project-relative STEP reference. All pads, courtyard and manufacturer keepouts unchanged.",
+      "original_sha256": "59f4e884b32fcf675e26126635e6bad5c9b3dfc308d14b4fa9812c4f807bcfcf",
+      "step_original_sha256": "86a63216d65970ae01b64d83d6dce2a0a3d42b4f33bfdec4f227811c9eb24d1d"
+    },
+    {
+      "date": "2026-12-08",
+      "source": "KiCad 10.0.8 bundled Connector_JST.pretty/JST_SH_SM04B-SRSS-TB_1x04-1MP_P1.00mm_Horizontal.kicad_mod",
+      "local_name": "JST_SH_SM04B-SRSS-TB_1x04-1MP_P1.00mm_Horizontal",
+      "license": "CC-BY-SA-4.0 with KiCad libraries exception",
+      "modification": "Only model path changed to project-local STEP. All pad/graphic geometry unchanged; manufacturer SH land and pin-1 orientation checked.",
+      "original_sha256": "fcf75d7a8c7a92e3748de7972eac2adc2bf2ea1adc2d10942df5f1be542d1320",
+      "step_original_sha256": "4b0f89a75d3758add0041ca9e5ded3a780c23ef4e3e99bcc398b41177dff5d0f"
+    },
+    {
+      "date": "2026-12-09",
+      "source": "/Applications/KiCad/KiCad.app/Contents/SharedSupport/footprints/Connector_JST.pretty/JST_GH_SM08B-GHS-TB_1x08-1MP_P1.25mm_Horizontal.kicad_mod",
+      "local_name": "JST_GH_SM08B-GHS-TB_1x08-1MP_P1.25mm_Horizontal",
+      "license": "CC-BY-SA-4.0 with KiCad libraries exception",
+      "modification": "Only STEP path changed. Official KiCad normal geometry retained. Signal land 0.6 x 1.7 mm vs JST reference 0.6 x 1.35 mm; additional toe length is KiCad library choice, not a manufacturer dimension.",
+      "original_sha256": "127acbfb479e3a3b30b7476b86f4de3deef40affffee43963fe6ad775964d3e9",
+      "step_original_sha256": "38ec5ea738ca3ac47fea2b125a9725bf6c56b3e8ed942df666378dc55b43e322"
+    }
+  ]
+}
