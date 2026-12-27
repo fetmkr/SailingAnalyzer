@@ -1,0 +1,55 @@
+# firmware-idf 기본 설정 (ESP-IDF v6.1). 이름은 전부 ~/esp/esp-idf 의 Kconfig 에서 확인했다 (2026-09-15).
+# 보드: RAK3112 = ESP32-S3, 플래시 16 MB QIO 80 MHz, PSRAM OPI 8 MB (firmware-rak/rakwireless/boards/rak3112.json)
+
+CONFIG_IDF_TARGET="esp32s3"
+
+# ── 플래시 · 파티션 — firmware-rak 과 같은 표 (NVS 0x9000, 코어덤프 0xFF0000) ──
+CONFIG_ESPTOOLPY_FLASHSIZE_16MB=y
+CONFIG_ESPTOOLPY_FLASHMODE_QIO=y
+CONFIG_ESPTOOLPY_FLASHFREQ_80M=y
+CONFIG_PARTITION_TABLE_CUSTOM=y
+CONFIG_PARTITION_TABLE_CUSTOM_FILENAME="partitions.csv"
+
+# ── CPU · PSRAM ──
+CONFIG_ESP_DEFAULT_CPU_FREQ_MHZ_240=y
+CONFIG_SPIRAM=y
+CONFIG_SPIRAM_MODE_OCT=y
+CONFIG_SPIRAM_SPEED_80M=y
+
+# ── FreeRTOS 틱 — 아두이노판과 같은 1000 Hz. IDF 기본은 100 이라 1 틱이 10 ms 가 된다 ──
+CONFIG_FREERTOS_HZ=1000
+
+# ── 루프 스택 — ★ app_main 이 곧 firmware-rak 의 loop 다. 아두이노 loopTask 는 8192 였다
+#   (framework-arduinoespressif32 cores/esp32/main.cpp:14 ARDUINO_LOOP_STACK_SIZE). IDF 기본 3584 로는 반도 안 된다.
+#   2026-09-15 5단계 작업이 찾음 — 1·2단계 보드 시험은 3584 로 돌았다 (memory: esp32-stack-and-leak-rules)
+CONFIG_ESP_MAIN_TASK_STACK_SIZE=8192
+# ── 루프 코어 — ★ firmware-rak loopTask 는 코어 1 (아두이노 CONFIG_ARDUINO_RUNNING_CORE=1). IDF 기본은 코어 0 이라
+#   SD 쓰기 일꾼(코어 0) · LoRa 받기 일꾼(코어 0) · NimBLE 호스트(코어 0 고정)와 한 코어에 몰렸다 (09-15 외부 검토 R5)
+CONFIG_ESP_MAIN_TASK_AFFINITY_CPU1=y
+
+# ── 콘솔 — 보드의 USB 포트(USB Serial/JTAG, /dev/cu.usbmodem*) ──
+CONFIG_ESP_CONSOLE_USB_SERIAL_JTAG=y
+
+# ── 코어덤프 — 죽은 이유를 플래시에 남긴다 (memory: esp32-coredump-postmortem) ──
+CONFIG_ESP_COREDUMP_ENABLE_TO_FLASH=y
+
+# ── SD 카드 FAT — 세션 파일 이름이 8.3 보다 길다 (S00046_20260913-1333_nosat.HLG) ──
+#   긴 이름 버퍼는 힙에. 스택에 올리지 않는다 (memory: esp32-stack-and-leak-rules)
+CONFIG_FATFS_LFN_HEAP=y
+
+# ── BLE (NimBLE) — firmware-rak 이 실제로 쓴 NimBLE-Arduino nimconfig.h 값에 맞춘다 (3단계 보고) ──
+#   이름은 ~/esp/esp-idf/components/bt/Kconfig · host/nimble/Kconfig.in · controller/esp32c3/Kconfig.in 에서 확인 (2026-09-15)
+#   ★ 호스트 작업 스택 4096 — firmware-rak 실제 값 (CLAUDE.md 의 "5120" 은 틀린 기록, PORTING.md)
+#   ★ 기본 송신 P9 는 광고 전 기본값. 코드의 setPower(ESP_PWR_LVL_P9) 는 firmware-rak 과 같이 실제 +12 dBm (사용자 결정 대기)
+CONFIG_BT_ENABLED=y
+CONFIG_BT_NIMBLE_ENABLED=y
+CONFIG_BT_CONTROLLER_ENABLED=y
+CONFIG_BT_NIMBLE_MAX_CONNECTIONS=3
+CONFIG_BT_NIMBLE_HOST_TASK_STACK_SIZE=4096
+CONFIG_BT_NIMBLE_PINNED_TO_CORE_0=y
+CONFIG_BT_NIMBLE_ATT_PREFERRED_MTU=255
+CONFIG_BT_NIMBLE_MAX_BONDS=3
+CONFIG_BT_NIMBLE_NVS_PERSIST=y
+CONFIG_BT_NIMBLE_LOG_LEVEL_NONE=y
+CONFIG_BT_CTRL_BLE_MAX_ACT=6
+CONFIG_BT_CTRL_DFT_TX_POWER_LEVEL_P9=y

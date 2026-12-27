@@ -4,7 +4,7 @@
 
 [프로젝트](../../../sailing_device_main.kicad_pro) · [회로도 13장](../../preview/main-circuits.pdf) · [9장 NMEA 2000](../../preview/main-circuits.pdf#page=9) · [PCB](../../../sailing_device_main.kicad_pcb) · [핀맵](../module-pinmap.md)
 
-**현재 PCB 9457184d** · [부품 3D와 실장별 검증](3d/README.md) · [L1, GNSS, Q5·Q8 수정 및 확대도](dfm-fix/README.md) · [현재 거버](CAM-main-review-only.zip). pin-review 폴더는 변경 전 PCB 797a520f의 검토 이력이다.
+**현재 PCB 9457184d** · [부품 3D와 실장별 검증](3d/README.md) · [L1, GNSS, Q5·Q8 수정 및 확대도](dfm-fix/README.md) · [현재 거버](../../../SailingAnalyzer-C42-100x78-4L-fbaf7917.zip). pin-review 폴더는 변경 전 PCB 797a520f의 검토 이력이다.
 
 **실장 주의**　코치보트용 PCB 좌표 목록에 R127~R130이 동시에 들어간다. 목록을 실장 발주에 사용하지 않는다. 네 실장표 모두 R127·R130만 사용하며 R128·R129는 비운다. 두 쌍 중 하나라도 상하 0Ω을 함께 실장하면 3.3V와 GND가 단락된다.
 
@@ -21,6 +21,10 @@
 - 글자 높이 1.00 mm, 획 0.15 mm를 유지했다. 297개 문구 가운데 22개는 폭을 0.75~0.90 mm로 줄였다. 서로 다른 문구 사이의 최소 획 간격은 앞면 0.25 mm, 뒷면 0.45 mm다.
 - KiCad 10.0.8의 실크 SVG와 거버를 대조해 앞면 6,491획, 뒷면 4,275획을 확인했다. 글자 획과 비아 구멍의 최소 설계 간격은 앞면 R81에서 약 0.016 mm다. 인쇄 편차와 비아 위 마스크 상태는 시제품에서 확인한다.
 - J8 단자대를 쓰면 외곽선 안쪽의 배선 표기가 가려질 수 있다. 조립 후에는 외곽선 옆의 J8과 뒷면 핀 순서를 확인한다. 거버와 분리 드릴은 수정한 원본에서 다시 출력했다.
+
+## 이번 시제품 · GNSS 안테나 실장
+
+**C71은 4.3 pF C0G 0603 (Murata GQM1875C2E4R3BB12D)을 쓴다.** [손실장 18단계](C42-hand-assembly.html#s18)와 [인쇄본 21쪽](C42-hand-assembly.pdf#page=21)에 반영했다. 회로도와 아래 비교용 실장표의 3.9 pF는 원 설계값이다. [시험값 결정과 근거](../circuit-evidence.md#c42-c71-prototype-43)
 
 ## 모델별 구성
 
@@ -75,7 +79,7 @@ U30의 F.Mask는 2.20 × 2.20 mm로 한 번에 열어 둔다. 풋프린트에는
 
 ## 검증과 남은 시험
 
-[결과](verification.txt) · [DRC](main-drc.json) · [ERC](main-erc.json) · [넷별 선폭](main-net-widths.csv) · [마스크·드릴 검사](main-cam.txt) · [검토용 거버·드릴](CAM-main-review-only.zip) · [실물 확인 목록](../production-checklist.md)
+[결과](verification.txt) · [DRC](main-drc.json) · [ERC](main-erc.json) · [넷별 선폭](main-net-widths.csv) · [마스크·드릴 검사](main-cam.txt) · [검토용 거버·드릴](../../../SailingAnalyzer-C42-100x78-4L-fbaf7917.zip) · [실물 확인 목록](../production-checklist.md)
 
 - 249개 풋프린트, 일반 관통 비아 380개(Ø0.60/0.30 mm). 96 mm 시안에서 CHG_IN_N, CAN_RX, CURRENT_EN, BUZZ_PWM, PANEL_BUTTON2_N에 두 개씩 추가하고 3.3 V에서 하나를 줄인 뒤 GNSS에 GND 비아 3개를 추가했다. 유지한 751개 참조번호·패드 번호의 네트가 일치한다. XML 넷리스트와 PCB의 전기 핀 746개도 일치한다.
 - DRC 위반·미배선·회로도 불일치·비활성 검사 0건. ERC 오류 0건. 기존 경고 10건은 4방향 접점 7건과 한 번만 쓰는 전역 라벨 SD_DAT1·SD_DAT2·SOLAR_5V 3건이다. 검사에서 제외하지 않았다.

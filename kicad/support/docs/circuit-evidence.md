@@ -1134,11 +1134,11 @@ R64 이동안은 주변 비아 간격 때문에 철회했다. R66 위치를 유�
 
 - **사용자 결정** 왼쪽 아래 H3 (17, 74)를 유지하고 오른쪽 아래 H4 (96, 74)를 추가한다. 좌표는 앞면 좌상단에서 오른쪽과 아래 방향으로 잰 mm 값이다.
 - **설계 반영** [C42 9장](../preview/main-circuits.pdf#page=9)과 [기판](../../sailing_device_main.kicad_pcb)에 기존 H1~H3와 동일한 M2.5용 Ø2.9 mm 비도금홀을 사용했다. 통합 기판의 새 H4는 분리형 NMEA 기판의 옛 H4와 별개다. [고정홀 위치](C42/mounting.csv)
-- **검증** [검사 기록](C42/verification.txt)과 [거버·드릴](C42/CAM-main-review-only.zip)에서 고정홀 네 곳을 확인했다. 기존 풋프린트 248개와 배선·비아는 그대로이고 총 249개다. H4 주변의 양면 체결 공간은 Ø7 mm다. H4 중심부터 J4 패드까지 4.275 mm, 체결 공간과 J4 부품 배치 경계 사이 여유는 0.27 mm다. 지지대와 플러그 실물 조립은 확인 전이다. DRC 위반·미배선·회로도 불일치와 거버 검사 위반은 모두 0건이다. ERC 오류 0건, 기존 경고 10건이다.
+- **검증** [검사 기록](C42/verification.txt)과 [거버·드릴](../../SailingAnalyzer-C42-100x78-4L-fbaf7917.zip)에서 고정홀 네 곳을 확인했다. 기존 풋프린트 248개와 배선·비아는 그대로이고 총 249개다. H4 주변의 양면 체결 공간은 Ø7 mm다. H4 중심부터 J4 패드까지 4.275 mm, 체결 공간과 J4 부품 배치 경계 사이 여유는 0.27 mm다. 지지대와 플러그 실물 조립은 확인 전이다. DRC 위반·미배선·회로도 불일치와 거버 검사 위반은 모두 0건이다. ERC 오류 0건, 기존 경고 10건이다.
 
 ## 2026-12-18 · C42 양면 실크 참조번호 대조
 
-- **원본** KiCad 10.0.8, [기판](../../sailing_device_main.kicad_pcb) SHA256 ed83d643c1e1c8bf924be296216809a6a9a67e76e6d14e22f9079ea94d11b3d0. [거버](C42/CAM-main-review-only.zip) F.Silkscreen 및 B.Silkscreen과 KiCad에서 내보낸 SVG의 앞면 98개·뒷면 60개 문자열을 비교했다. 각각 3,593개·1,999개 글자 획이 일치한다.
+- **원본** KiCad 10.0.8, [기판](../../sailing_device_main.kicad_pcb) SHA256 ed83d643c1e1c8bf924be296216809a6a9a67e76e6d14e22f9079ea94d11b3d0. [거버](../../SailingAnalyzer-C42-100x78-4L-fbaf7917.zip) F.Silkscreen 및 B.Silkscreen과 KiCad에서 내보낸 SVG의 앞면 98개·뒷면 60개 문자열을 비교했다. 각각 3,593개·1,999개 글자 획이 일치한다.
 - **현재 상태** 선택 실장과 RF 튜닝 패드를 포함한 수동소자 135자리(앞 74, 뒤 61)에 참조번호가 인쇄되지 않는다. 저항 65개, 커패시터 67개, 인덕터 3개다. 이 중 AE2 정합용 L3·L4는 외곽 실크도 없다. 두 부품의 프로젝트 라이브러리는 기본 참조번호를 F.SilkS에 두지만 현재 PCB에서는 F.Fab에 둔다. 실장표에 따른 수량과 구분한다.
 - **판단** C38의 밀집 구역 실크 생략 원칙은 이전 항목에 기록했다. 135개 각각의 공간 부족 여부는 확인하지 않았다. 수작업 정합용 부품은 식별 표시를 우선 검토한다. 이번 대조에서 PCB와 실장 설정은 변경하지 않았다.
 
@@ -1217,3 +1217,657 @@ R64 이동안은 주변 비아 간격 때문에 철회했다. R66 위치를 유�
 
 - **사용자 결정** 기본 3.3 V의 R34 470 kΩ과 R35 150 kΩ을 유지한다. 3.4 V를 시험할 때는 R34 182 kΩ과 R35 56 kΩ을 모두 1%로 함께 교체한다.
 - **적용과 검증** [전원 시트](../../sheets/main_power_adc.kicad_sch)와 [공유 PDF 6장](../preview/main-circuits.pdf#page=6)에 주석을 추가했다. 전압 계산 근거는 위 TI SLVSC58B 17쪽 식 6을 따른다. 전후 넷리스트는 생성 시각 외 동일하며 191개 넷, 249개 부품이다. ERC 오류 0건, 기존 경고 10건으로 변화가 없다. 보드와 실장표는 유지했다.
+
+## 2026-12-19 · C42 · 코치보트 인클로저 후보와 패널 단자 공간
+
+- **사용자 결정** STA Shenzhen Electronics의 전선 부착형 M12 A코드 5핀 패널 커넥터를 구입했다. 안테나 단자는 사용자가 선정했으며, 케이스 품번은 아직 미정이다.
+- **원도면** [Hammond 1554H, Rev 28.02.2020, 1쪽](https://www.hammfg.com/files/parts/pdf/1554H2GY.pdf)과 [1554H2GYCL 제품표](https://www.hammfg.com/part/1554H2GYCL). PC 투명 뚜껑, 가공 전 IP68, 제조사 최대 PCB 167.13 × 106.68 mm, 내부 높이 54.50 mm, 바닥 M3 인서트 간격 132 × 84 mm. 1554H2GYSL은 같은 외형의 스모크 뚜껑이다. [BOPLA Bocube 96023224 도면 1쪽, 1K 5390.035.03](https://www.bopla.de/fileadmin/product_data/Alle_Bocube/96023224_B-141306-PC-V0-G-7024.pdf)은 외형 151 × 125 × 60 mm, 바닥 쪽 내부 114.4 × 118.4 mm, 높이 52 mm다. [Hammond 1557FA, Rev 05.08.2022, 1쪽](https://www.hammfg.com/files/parts/pdf/1557FA2BK.pdf)은 160 × 160 × 70 mm로 1557FA2BK는 불투명 검정이다.
+- **적용 및 설계 판단** [C42 좌표](C42/mounting.csv)와 [코치 구성](C42/main-Coach_I2C.csv) 기준. 1554H에서 100 mm 변을 짧은 축으로 두면 기판 한도 기준 좌우 약 3.34 mm씩 남는다. 비대칭 M2.5 네 홀은 절연 어댑터판으로 기존 보스에 연결하고, J10·J15 쪽과 J8 M12 쪽을 양 끝에 나눠 두는 제안이다. 뚜껑에 비금속 필름을 쓰고 D1~D4 창을 남길 수 있다. STA 정확한 부품도와 패널 두께, 안쪽 너트 및 배선, 실제 외장 안테나 각도와 하중, 내장 GNSS 수신, LED 시야각, 조립 후 누수는 시제품 실측 전이다. 케이스 가공이나 회로 변경을 확정하지 않았다.
+
+## 2026-12-19 · C42 · 코치보트 패널 단자 방향
+
+- **원문과 사례** [Raymarine 81394 Rev 9, Mounting using a single bracket](https://docs.raymarine.com/81394/en-US/latest/MountingSystemsUsingTheBracket-7E947DF6.html)은 해당 모듈을 수직 거치하고 커넥터가 아래를 향하도록 규정한다. [Garmin Boat Switch 설치 지침](https://support.garmin.com/en-US/?faq=RRfeAc6o0X7kL5SziC6EqA)은 X1·X2 하네스 하향 및 NMEA 2000 드롭 케이블의 물끊기 루프를 지시한다. [RAK7249 Quick Start Guide 2쪽, Step 1·2](https://downloads.rakwireless.com/LoRa/DIY-Gateway-RAK7249/Application-Notes/RAK7249_Quick_Start_Guide.pdf#page=2)는 직접 체결하는 LoRa·Wi-Fi·LTE를 위쪽, GPS와 PoE 이더넷을 아래쪽에 둔다. [Taoglas GGBLA.125.A 3쪽](https://www.taoglas.com/datasheets/GGBLA.125.A.pdf#page=3)은 방향이 바뀌는 기기에 적용 가능한 전방향성 루프 안테나로 설명한다.
+- **설계 판단, 미확정** 직선형 막대 안테나를 직접 체결한다면 본체를 세워 고정 측벽 위쪽 양 끝에 RF, 아래쪽에 M12를 두고 케이블은 단자보다 아래에서 굽힌다. 외부 안테나를 브래킷에 별도로 설치하면 동축 케이블 단자도 하향 배치할 수 있다. 내장 GNSS와 IMU는 실제 거치 방향에서 수신과 좌표축을 검증한다. 위쪽 RF 체결면의 방수·하중은 별도 검증한다. 직전 평면 배치도와 같은 PCB 방향으로 본체를 세우는 대안이며 사용자 거치 방향 결정이나 가공 지시는 없다.
+
+## 2026-12-19 · C42 · Bocube 내부판과 Ø50 카본 파이프 거치 검토
+
+- **원문** [B 141306 PC-V0-G 7024, 1K 5390.035.03, 2014-09-08, 1쪽](https://www.bopla.de/fileadmin/product_data/Alle_Bocube/96023224_B-141306-PC-V0-G-7024.pdf)의 외형은 151 × 125 × 60 mm, 본체 고정 홀 간격은 127 × 108 mm다. [B M 1413, 3K 5390.064.01, 2012-07-13, 1쪽](https://www.bopla.de/fileadmin/product_data/Alle_Bocube/96603200_B-M-1413.pdf)은 110.5 × 116 × 2 mm, 본체용 외곽 홀 간격은 100 × 105 mm다. 내부판 96603200에 B M-SHR 96600010 한 봉지(4개)를 별도 사용한다. 기판 지지대는 별도다.
+- **설계 검토** C42 기판 100 × 78 mm의 왼쪽 위를 판 기준 (5.25, 18.00) mm에 두면 H1~H4 중심은 (9.25, 44), (101.25, 44), (22.25, 92), (101.25, 92) mm다. M2.5 절연 지지대 높이 8 mm로 가조립하고 H4 주변 빈 홀, 나사 머리와 보스, J8 하네스, 뒤쪽 부품의 간섭을 대조한다. 외장 Wi-Fi용 J15는 R70을 비우고 R93을 0 Ω로 선택한다. 가공 좌표는 실물 확인 전이며 스케치의 안테나와 M12 형상은 예시다.
+- **순정 부품 적용 사례** [Bocube 거치 선택표 2021-03-23, 1쪽](https://www.bopla.de/fileadmin/product_data/_Product_Information/MH_Auswahl_Befestigungssatz_Selection_Mounting_Kit_Bocube.pdf) B 141306 H는 MH 167, V는 MH 122, 나사는 모두 BFS MH 1이다. H와 V는 케이스 방향을 가리킨다. [현행 카탈로그 인쇄 15쪽](https://www.bopla.de/fileadmin/product_data/00_the_red_book/bocube_en.pdf#page=14)의 MH-2 167(96502167)은 2개 한 세트, BFS MH 1(96500001)은 5대분, 밴드 MH S 50-70(96500070)은 10개 포장이다. [MH-2 167 도면 3K 5200.210.02, 2025-06-13, 1쪽](https://www.bopla.de/fileadmin/product_data/Alle_Allg.-Zubehoer/96502167_MH-2-167.pdf)은 파이프 외경 40~65 mm에 MH S 50-70을 지정한다. 일반 폴용 치수이며 카본 적용 승인은 미확인이다.
+- **사용자 조건과 제안 구분** 사용자는 Ø50 카본 파이프 수직 거치 방법을 문의했다. 151 mm 폭을 가로로 유지해 상단 RF와 하단 M12를 보존하는 H 방향을 제안한다. [Seldén 595-540-E, 68쪽](https://support.seldenmast.com/files/1456145013/595-540-E.pdf#page=68)은 카본 폴의 점하중 균열을 경고한다. 파이프 무타공, 금속 톱니와 밴드를 카본에서 분리하는 하중 분산용 분할 보호 슬리브, 독립 탈락 방지줄을 검토한다. 파이프 제조사의 고정 허용 위치·하중, 슬리브 포함 외경, 미끄럼·회전, 실장 후 GNSS 수신 및 방위 오차는 미검증이다. 거치 부품 구매나 CAD 변경은 확정하지 않았다.
+
+## 2026-12-19 · C42 · 코치보트 외장 안테나 간격과 내부판 체결
+
+- **원문과 적용 사례** [Antenova 배치 지침의 Co-existing antennas](https://www.antenova.com/best-practice-for-antenna-placement)와 [Garmin MARQ Carbon 개발 사례](https://www.garmin.com/en-CA/blog/outdoor/the-making-of-marq-carbon/)는 복수 안테나의 이격과 카본의 GNSS·Wi-Fi·Bluetooth 신호 영향에 관한 참고 자료다. 두 웹 문서에 판본·쪽수 표시는 없으며 이 장비의 최소 간격을 지정하지 않는다.
+- **추천안, 미확정** 위 B 141306 도면 및 C42의 J10·J15·AE1 위치 기준. 상단 패널 중앙에서 좌우 35 mm였던 단자 축을 각각 40 mm로 두면 중심 간격이 70 mm에서 80 mm로 늘어난다. 중앙 Ø50 폴의 가장자리와 각 축의 정면 투영 간격은 10 mm에서 15 mm가 된다. 깊이 방향 거리나 안테나 몸체 사이의 간격과는 다르다. 내부 폭 114.4 mm 기준 양쪽 벽까지 축에서 17.2 mm가 남는다. 실물 N 잭 안쪽 육각부와 공구, 나사 보스와 씰 간섭, 동축선 길이·굽힘, GNSS 및 동시 송수신 영향은 확인 전이다. 간섭 시 70 mm 유지도 가능하다. 타공·설계 변경 지시는 없었다.
+- **내부판 부속 구분** [B M 1413 구성품](https://www.bopla.de/en/enclosure-technology/bocube/front-and-mounting-panels-3/mounting-panels-laminated-paper-2-mm-1/b-m-1413)과 [B M-SHR 구성품](https://www.bopla.de/en/enclosure-technology/bocube/accessories-28/sets-of-screws/b-m-shr), 웹 제품표로 판본·쪽수 미표시. 내부판 1장에 본체용 96600010 한 봉지(4개)가 필요하다. 5대면 5장과 5봉지다. PCB 지지대 20개와 그 체결구, 폴용 외부 브래킷 및 부속은 별도다.
+
+## 2026-12-19 · C42 · Ø50 폴 장착도와 시판 체결재
+
+- **사용자 결정** 코치보트 케이스의 RF 두 축을 80 mm 간격으로 벌린 흑백 장착도를 요청했다. 케이스, 내부판과 브래킷은 모델을 쓰고 외부 스테인리스 볼트와 밴드 타이는 일반품으로 표시한다.
+- **원문** [BOPLA BFS MH 1, 96500001 구성표](https://www.bopla.de/en/enclosure-technology/interzoll/accessories-33/assembly-kit-for-mast-mounting-1/bfs-mh-1)의 Scope of delivery에 스테인리스 SHR Z M4×16 TX VA와 MU M4 VA 너트가 각각 20개로 명시돼 있다. 웹 제품표로 판본과 쪽수는 없다. 위의 Bocube 선택표 1쪽과 MH-2 167 도면 3K 5200.210.02, 2025-06-13, 1쪽을 함께 확인했다.
+- **적용안** FETM-C42-pole-80mm-BW 장착도에는 케이스 96023224, 고정판 96603200, 브래킷 96502167 1세트와 본체 한 대당 시판 스테인리스 M4×16 볼트 및 M4 너트 각 4개, 밴드 타이 2개를 표기했다. 내부판 고정 나사 4개와 PCB M2.5 지지대 4개는 용도가 다르다. 일반 타이는 브래킷 입구 폭과 슬리브 포함 둘레, 머리 간섭과 조임 한도를 실물에서 확인한다. 보플라의 순정 밴드 표기와 일반 타이 길이를 동일시하지 않는다. 폴 고정과 안테나 조립을 설명하는 개념도이며 타공 위치와 하중은 검증 전이다.
+
+## 2026-12-19 · C42 · 코치보트 장착재 구매 수량과 공급처
+
+- **사용자 요청** 코치보트 장착안의 구매 목록. 기존 C42 기판과 별도 선정된 RF 단자, 구매한 M12는 제외했다. 실제 주문과 기구 검증은 하지 않았다.
+- **원문 및 적용안** [Würth 970080155, Rev 001.003, 2023-09-28, 1쪽](https://www.we-online.com/components/products/datasheet/970080155.pdf)은 M2.5 양쪽 암나사, 높이 8 mm, 대변 5 mm 나일론이다. 4개에 [M2.5×5 나사](https://www.devicemart.co.kr/goods/view?no=10912321) 8개를 조합하는 가조립안이다. [한국미스미 CTSMH-3357-10P 제품표](https://kr.misumi-ec.com/vona2/detail/110400210410/?HissuCode=CTSMH-3357-10P)는 SUS316 폭 7 mm, 길이 335 mm, 결속 직경 89 mm로 표시된다. 10개 한 팩은 5대분이며 여분이 없다. 두 시판 부품은 실물 간섭, 브래킷 및 카본 파이프 적합성 검증 전이다.
+- **공급 확인** [Mouser 영국](https://www.mouser.co.uk/en/ProductDetail/BOPLA/96023224?qs=sGAEpiMZZMv0DJfhVcWlK20icQh7WK72%2F3RnV92Ph3%2FfQTHfTJeqbg%3D%3D)에 케이스 1개 표시. [DigiKey](https://www.digikey.com/en/products/detail/bopla-enclosures/96023224/4317081)는 비재고 주문 품목이다. 96502167의 국내 재고는 미확인이라 [피닉스메카노 한국 지사](https://phoenixmecano.com.sg/contact-us-2/)를 납기 확인처로 기록한다. 웹 판매 페이지와 지사 정보는 판본·쪽수 미표시이며 재고는 예약 수량이 아니다.
+
+## 2026-12-19 · C42 · 코치보트 기구 구매처 한정
+
+- **사용자 결정** 구매처를 마우저와 디지키로 한정한다. 기존 구매 페이지 `output/coach-enclosure/C42-coach-enclosure-buy.html`을 갱신했다. 앞 기록의 다른 판매처는 이번 구매 대상에서 제외한다.
+- **원문과 공급 조사** [마우저 Bocube 카탈로그 14쪽](https://www.mouser.com/datasheet/2/1444/bocube_en-3177230.pdf#page=14)의 MH 167은 96500167이다. 기존 2025-06-13 도면의 MH-2 167은 96502167이며 두 유통사에서 현행품의 주문 페이지는 확인하지 못했다. [디지키 한국 96603200](https://www.digikey.kr/en/products/detail/bopla-enclosures/96603200/4318286) 5장, [96600010](https://www.digikey.kr/en/products/detail/bopla-enclosures/96600010/4318282) 15봉, [970080155](https://www.digikey.kr/en/products/detail/w%C3%BCrth-elektronik/970080155/9488691) 1,707개 표시. [디지키 96023234](https://www.digikey.kr/en/products/filter/boxes/ip66-ip67/594?s=N4IgjCBcoOwAwyqAxlAZgQwDYGcCmANCAG4B2UALgE4CuhIA9lANogDMAbHNwCwgC6RAA4UoIAMrUAlqQDmIAL5KgA)는 90 mm 깊이 후보로 기존 60 mm 선정 유지. 웹 판매표의 판본·쪽수는 없으며 공개 색인과 실제 주문 가능 수량은 다를 수 있다.
+- **적용 후보** [CNC Tech 109-360M-STS 도면 2024-06-08, 1쪽](https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/6452/109-360M-STS.pdf) SUS316 폭 8 mm 길이 360 mm 최대 결속경 102 mm. [디지키 미국 판매표](https://www.digikey.com/es/products/detail/cnc-tech/109-360M-STS/24420794)에 100개 표기, 최소 1개. 카본 보호 슬리브와 브래킷 사용 시 체결 및 허용 하중, 국내 판매 조건은 미확인이다. 일반 스테인리스 M2.5×5, M4×16, M4 너트의 소량 일괄 주문은 미확인이다. 실제 발주 및 기구 설계 변경 없음.
+
+## 2026-12-20 · C42 · 트랜섬 속도계와 코치 모듈, 풍향계의 독립 NMEA 2000 망
+
+- **사용자 구상** M12 A코드 5핀 다분기형에 장비 세 대를 연결한다. 사진 속 제품의 정확한 품번, 센서 모델, 패널 단자 성별 및 배선 길이는 미확인이다.
+- **원문** [Amphenol LTW H-555555-FFFFFM-S001](https://amphenolltw.com/product-info/NMEA-2000-Connector-System/NMEA2000.Accessory/H-555555-FFFFFM-S001.html) 및 [NMEA 2000 Connector V092722, PDF 34~35쪽](https://www.mouser.com/catalog/specsheets/Amphenol_3-12-2024_ALTW%20NMEA%202000%20Connector.pdf#page=34)에서 Micro-C 4분기 T와 수·암 종단 HMC-05BMMT-SL8001 및 HMC-05BFFT-SL8001을 확인했다. [Actisense Complete Guide Rev.4, 2021, PDF 15쪽](https://actisense.com/wp-content/uploads/2021/08/Complete-Guide-to-NMEA-2000_Revision_4_2021.pdf#page=15) 핀 번호, [Actisense 종단과 접지](https://actisense.com/news/3-fundamentals-of-designing-an-nmea-2000-network/), [Garmin 급전 방법](https://www8.garmin.com/manuals/webhelp/GUID-1415AAD0-FE63-42A6-8F8D-DB713D616122/EN-US/GUID-816FDA8B-B36A-4003-BDB6-D161F9020E15.html)과 [드롭 6 m 제한](https://support.garmin.com/en-US/?faq=arc0giXnf67FFuq813k9Z5)을 적용했다. 웹판은 고정 쪽수가 없다.
+- **적용안** 새 독립망은 아래 네 포트에 장비 세 개와 12 V 급전 한 개, 양끝에 120 Ω씩 두 개를 둔다. 전원을 끄고 4–5번 사이 약 60 Ω을 확인한다. C42 PCB와 main_can 시트에서 J8.1~5는 SHIELD, NET-S, NET-C, H, L 순서다. 코치 실장표에서 R62·Q6 미실장, U20·D13·R71·R72 실장이다. 기존 망 확장에는 종단과 전원을 중복하지 않는다.
+- **구매 후보** [전원 전용선 HPC-05CMMM-SL8AXX Rev.A, 2017-06-15, 1쪽](https://tc.amphenolltw.com/down.php?prod_files=144486)에는 3 A 퓨즈, 1 드레인, 2 양극, 3 음극, 4·5 미사용이 표기된다. [일반 한쪽 인출선 HPC-05BMMM-SL8A01](https://amphenolltw.com/product-info/NMEA-2000-Connector-System/NMEA2000.MicroScrew/HPC-05BMMM-SL8A01.html)과 별도 퓨즈는 직접 제작할 때의 후보로 부하, 선재, 결선 및 방수 검증 전이다. 연결도 및 마우저·디지키 구매표는 작업 폴더의 `output/coach-enclosure/C42-NMEA2000-4way.html`에 기록했다. CAD·실장표 변경 및 구매 없음.
+
+## 2026-12-20 · C42 · NMEA 2000 한국 판매처 재고 정정
+
+- **재확인** 검색 색인에 남은 값과 브라우저에서 확인한 한국 판매 페이지의 수량이 달라 한국몰의 즉시 출고 값을 적용했다. 주문 예약과 입고 예정은 포함하지 않는다. 아래 웹 판매표는 판본과 쪽수가 없으며 조회 시점의 표시값이다.
+- **한국몰 현장 조회** [마우저 4분기 T](https://www.mouser.kr/en/ProductDetail/Amphenol-LTW/H-555555-FFFFFM-S001?qs=Wmhir8UuqEkfZrfUYmeLmQ%3D%3D) 808개, [수형 종단](https://www.mouser.kr/en/ProductDetail/Amphenol-LTW/HMC-05BMMT-SL8001?qs=Wmhir8UuqEnw3Gkt0LR72Q%3D%3D) 225개, [암형 종단](https://www.mouser.kr/en/ProductDetail/Amphenol-LTW/HMC-05BFFT-SL8001?qs=Wmhir8UuqEkoknomuL3znQ%3D%3D) 367개. 디지키는 같은 순서로 84·20·0개였다. 마우저 퓨즈 내장 HPC-05CMMM-SL8A01/02 [1 m](https://www.mouser.kr/en/ProductDetail/Amphenol-LTW/HPC-05CMMM-SL8A01?qs=rrS6PyfT74d4%2FqHbVwbOYQ%3D%3D) 39개, [2 m](https://www.mouser.kr/en/ProductDetail/Amphenol-LTW/HPC-05CMMM-SL8A02?qs=rrS6PyfT74cciUbG9gAkZQ%3D%3D) 9개, 디지키는 10·0개였다.
+- **선정안** 위 제조사 Rev.A 1쪽의 퓨즈 내장 전원선을 사용하면 자작 부품 3종은 제외한다. 2 m 수–암 장비 케이블 HMC 금속형의 양사 재고는 합계 4개여서 [HPC-000505-0MF-CSA02 플라스틱 체결형](https://www.mouser.kr/en/ProductDetail/Amphenol-LTW/HPC-000505-0MF-CSA02?qs=rrS6PyfT74dI8tRculwwaQ%3D%3D) 74개를 대안으로 표시했다. 장비선 길이와 수량은 미정이다. 기존 C42-NMEA2000-4way.html에 구매 링크와 수량을 정정했다. 발주와 회로 변경은 하지 않았다.
+
+## 2026-12-20 · C42 · 검정 NMEA 2000 분배기 및 양단 종단 후보
+
+- **제조사 원문** [S-555555-FFFFFM-S001 도면 Rev.F, 2020-11-23, 1쪽](https://www.mouser.kr/datasheet/3/59/4/S_555555_FFFFFM_S001.pdf)과 [제품 사양](https://amphenolltw.com/product-info/NMEA-2000-Connector-System/NMEA2000.Accessory/S-555555-FFFFFM-S001.html)에서 검정 커넥터, 금속 너트, 정격 4 A, 체결 시 IP68, 고정홀 중심 간격 76 ±0.5 mm, 5핀 직결을 확인했다. [수형 MC-05BMMT-SL8001 Rev.C](https://www.mouser.kr/datasheet/3/59/4/MC_05BMMT_SL8001.pdf) 및 [암형 MC-05BFFT-SL8001 Rev.B](https://www.mouser.kr/datasheet/3/59/5/MC_05BFFT_SL8001.pdf) 2014-12-09 도면 각 1쪽은 검정 외장과 4–5번 사이 120 Ω ±5%를 명시한다. [ALTW 20170622 13-12·13-14쪽](https://www.mouser.com/datasheet/2/18/1/13_ALTW_NMEA2000connectors-2324151.pdf#page=12)에서 MC는 미인증형이고 S형 제품 사양도 인증란 N/A다. 인증형은 별도 E 및 UMC 품번이다.
+- **적용 사례 및 판단** 사용자 사진과 같은 형태의 독립망에서 장비 3대와 전원 1개를 아래로 연결하고 백본 양끝에 종단 한 개씩 적용한다. 사진 속 물품의 품번은 확정하지 않았다. S형을 파란색 H형과 구분한다.
+- **한국몰 조회** [마우저 S형](https://www.mouser.kr/en/ProductDetail/Amphenol-LTW/S-555555-FFFFFM-S001?qs=IzEXb42eLufzmfJGL0OGWQ%3D%3D) 51개, [디지키 수형](https://www.digikey.kr/ko/products/detail/amphenol-ltw/MC-05BMMT-SL8001/7618952) 8개, [디지키 암형](https://www.digikey.kr/ko/products/detail/amphenol-ltw/MC-05BFFT-SL8001/7618943) 15개. 세 품목 약 92,882원이며 케이블·운송·세금 별도다. 마우저 암형의 입고 예정 20개는 가용 수량에서 제외했다.
+- **사용자 결정** 검정 후보 조회 요청이다. 기존 연결도 내 구매 비교표에 선택지를 추가했다. 발주·품번 확정·회로·실장표 변경은 없다.
+
+## 2026-12-20 · C42 · 디지키 Bocube 141306 동형 모델
+
+- **원문** [BOPLA Bocube 88112502, 8쪽](https://www.bopla.de/fileadmin/user_upload/Bocube_GB_88112502.pdf#page=8)과 [현행 PC-V0-G 제조사 표](https://www.bopla.de/en/enclosure-technology/bocube/pc-ul-94-v0-crystal-clear-lid)에서 96023224와 96023225는 각각 흑연색 7024·연회색 7035이고 두 모델 모두 투명 덮개, 151 × 125 × 60 mm, 내부 높이 52 mm다. 96023234는 흑연색 151 × 125 × 90 mm, 내부 높이 82 mm다.
+- **적용 및 공급** 디지키 한국 원화 상품 페이지 당일 조회. [96023224](https://www.digikey.kr/ko/products/detail/bopla-enclosures/96023224/4317081)는 비재고·제조사 표준 4주, [96023225](https://www.digikey.kr/ko/products/detail/bopla-enclosures/96023225/4318267)는 1개 재고, 두 품번 모두 1개 표시가 59,057원이다. [96023234](https://www.digikey.kr/ko/products/detail/bopla-enclosures/96023234/4317082)는 재고 6개, 1개 65,106원, 5개 278,309원이다. [내부판 96603200](https://www.digikey.kr/ko/products/detail/bopla-enclosures/96603200/4318286)은 세 모델과 호환되며 5장 재고, 1장 7,955원이다. 판매표는 판본·쪽수가 없으며 수량은 예약 전이다.
+- **판단 및 사용자 결정** 원형과 같은 크기인 96023225는 시제품 1대 대안이다. 96023234 사용 시 깊이가 30 mm 늘어난다. 동형 제품 조회 요청이며 케이스 변경은 미확정이다.
+
+## 2026-12-20 · C42 · 디지키 우선 구매안
+
+- **사용자 결정** 가능한 한 디지키에서 조달한다. 색상이나 길이 변경을 확정하거나 주문하지 않았다. 기존 C42-coach-enclosure-buy.html과 C42-NMEA2000-4way.html에 대체안과 소계를 기록했다.
+- **제조사 원문** Amphenol LTW [HMCP-05BMMT-SL8001](https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/5849/HMCP-05BMMT-SL8001%28A%29.pdf) 및 [HMCP-05BFFT-SL8001](https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/5849/HMCP-05BFFT-SL8001%28A%29.pdf) Rev.A, 2016-01-05 각 1쪽에서 수·암 양쪽 모두 4–5번 간 120 Ω ±5%, 1/4 W, 파랑 몰딩과 검정 PA66 너트를 확인했다. [수형](https://amphenolltw.com/product-info/NMEA-2000-Connector-System/NMEA2000.Accessory/HMCP-05BMMT-SL8001.html)과 [암형](https://amphenolltw.com/product-info/NMEA-2000-Connector-System/NMEA2000.Accessory/HMCP-05BFFT-SL8001.html) 제품표 모두 NMEA 2000 인증 표시. [HPC-000505-0MF-CSAXX Rev.C, 2018-12-12, 1쪽](https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/5849/HPC-000505-0MF-CSAXX%28C%29.pdf)은 수–암 핀 1–5 직결, 01=1 m, 02=2 m다.
+- **적용안 및 공급** 디지키 한국몰 실재고 [파랑 H 4분기](https://www.digikey.kr/ko/products/detail/amphenol-ltw/H-555555-FFFFFM-S001/7618412) 84개, [HMCP 수형](https://www.digikey.kr/ko/products/detail/amphenol-ltw/HMCP-05BMMT-SL8001/7618525) 24개, [HMCP 암형](https://www.digikey.kr/ko/products/detail/amphenol-ltw/HMCP-05BFFT-SL8001/7618524) 33개, [1 m 급전선](https://www.digikey.kr/ko/products/detail/amphenol-ltw/HPC-05CMMM-SL8A01/21300722) 10개. 독립망 1개당 100,104원이다. 장비선은 [1 m](https://www.digikey.kr/ko/products/detail/amphenol-ltw/HPC-000505-0MF-CSA01/7618534) 9개, [2 m](https://www.digikey.kr/ko/products/detail/amphenol-ltw/HPC-000505-0MF-CSA02/20371625) 10개이며 길이와 수량은 미정이다.
+- **기구 조달** 96023225 1개, 96603200 5장, 96600010 27봉, 970080155 1,627개 재고로 시제품 1대에 1개·1장·1봉·4개 73,864원이다. 96502167과 96500167은 디지키 검색 결과가 없다. 50M025045N005는 나일론 가조립 대안이다. PCB 나사와 폴 부품·장비선은 기본 합계에서 제외했다. 판매 페이지는 판본·쪽수 미표시이며 재고 예약 및 회로 변경은 없다.
+
+## 2026-12-20 · C42 · Bocube 한국 판매처 추가 비교
+
+- **조회 근거** [element14 한국 Bocube 케이스](https://kr.element14.com/c/enclosures-racks-cabinets/enclosures-boxes-cases/plastic-enclosures?brand=bopla&product-range=bocube)는 28종 중 [재고 필터 4종](https://kr.element14.com/w/c/enclosures-racks-cabinets/enclosures-boxes-cases/plastic-enclosures?brand=bopla&product-range=bocube&range=inc-in-stock)이다. 151 × 125 × 60 mm는 네 품목에 없다. [96023225 · 2362369](https://kr.element14.com/bopla/b-141306-pc-v0-g-light-grey/enclosure-pc-light-grey-clear/dp/2362369)는 1개 55,965원, 5개부터 개당 50,469원, 제조사 표준 6주로 표시됐다. 96023224 검색이 연회색 96023225로 연결돼 동일 제품으로 집계하지 않았다.
+- **적용 및 판단** [RS 한국 773-9575](https://kr.rs-online.com/web/p/general-purpose-enclosures/7739575) 흑연색 96023224는 개당 64,920원, [773-9578](https://kr.rs-online.com/web/p/general-purpose-enclosures/7739578) 연회색 96023225는 개당 64,480원이다. RS 수량별 배송일 조회에서 1개는 양 색상 2026-12-31, 연회색 5개도 2026-12-31로 표시됐다. 흑연색 5개는 최초 2027-01-15 2개와 2027-02-25 3개 분할로 나왔으나 재조회가 실패했다. 일정 확정 전이며 한국 내 보유 수량으로 간주하지 않는다. 96502167은 RS 한국과 element14 한국에서 정확한 품번 검색 결과가 없다. 웹 상품표는 판본·쪽수가 없고 가격은 배송비 및 세금 반영 전 참고값이다.
+- **사용자 요청** 디지키 우선 원칙을 유지하며 다른 판매처만 비교했다. 구매나 설계 변경은 없다.
+
+## 2026-12-20 · C42 · 코치보트 폴 브래킷 MH-2 167 조달
+
+- **제조사 원문** [BOPLA MH-2 167](https://www.bopla.de/en/enclosure-technology/cable-glands-general-accessories/mast-mounting/mast-mounting-stainless-steel-v2a-uncoated-9/mh-2-167)은 96502167이다. [도면 3K 5200.210.02, 2025-06-13, 1쪽](https://www.bopla.de/fileadmin/product_data/Alle_Allg.-Zubehoer/96502167_MH-2-167.pdf) 및 앞서 확인한 Bocube 카탈로그 인쇄 15쪽을 적용한다. B 141306 가로 설치 시 상하 2개 한 세트, 5대에 총 5세트다. 구형 96500167은 별도 품번이다.
+- **공급 확인** 디지키·마우저·RS·element14·TME 한국몰은 현행 정확한 품번의 재고 판매 페이지를 확인하지 못했다. [Soyter](https://soyter.pl/en/products/bopla-mh-167-96502167-stainless-steel-mast-mounting-5977.html)는 세전 21.56유로, 납기 확인 주문이며 [배송 안내](https://soyter.pl/en/delivery.html)에서 한국 배송 미확인이다. [LAPP 스웨덴 83657942](https://www.lapp.com/en/se/SEK/mast-mount/p/83657942)는 MH-2 167로 등록됐지만 한국몰에서 찾지 못했다. 웹 판매표는 판본·쪽수 미표시다.
+- **사용자 요청 및 판단** 재고와 한국 직배송이 모두 확인되는 판매처를 요청했다. 두 조건을 충족하는 곳은 확인하지 못했다. [보플라 한국 판매 담당](https://www.bopla.de/en/contact/sales/international)인 [피닉스메카노 한국지사](https://phoenixmecano.com.sg/contact-us-2/) 051-517-6924, info@pmecano.co.kr은 국내 및 본사 가용 수량 문의처다. 재고와 납기는 미확인이다. 문의 발송·주문·대체품 결정은 하지 않았다.
+
+## 2026-12-20 · C42 · 코치보트 3 m 마스트와 4분기 배치 제안
+
+- **사용자 조건** 3 m 마스트 끝의 중량과 박스 크기를 제한하며 풍향풍속계·코치 모듈·트랜섬 속도계와 전원을 연결한다. 장착 위치와 트랜섬 센서 실물 모델은 미확정이다.
+- **원문 및 적용 사례** [Calypso ULP NMEA2000 영문 매뉴얼 v1.0, 2023-10-20, 5·9쪽](https://www.calypsoinstruments.com/web/content/99276#page=5)은 마스트 끝 설치, 반경 2 m 안의 기류 방해물 회피, 선수 방향 North 표식과 6 m 초과 시 종단 변경을 안내한다. [Garmin 드롭 길이](https://support.garmin.com/en-HK/?faq=YAVjvOOkeh5TQIzXrUw0Y7)는 개별 드롭 6 m를 넘으면 백본 연장을 안내한다. [Actisense Rev.4, 2021, 9쪽](https://actisense.com/wp-content/uploads/2021/08/Complete-Guide-to-NMEA-2000_Revision_4_2021.pdf#page=9)은 백본 양끝 종단을 설명한다. [검정 ALTW S-555555-FFFFFM-S001](https://amphenolltw.com/product-info/NMEA-2000-Connector-System/NMEA2000.Accessory/S-555555-FFFFFM-S001.html)의 IP68은 체결 조건이다. 웹 제품표·Garmin 웹 문서는 고정 판본·쪽수가 없다.
+- **설계 제안** 마스트 최상단은 CMI1035만 두고 박스와 안테나는 기류 방해를 줄이려고 마스트 하부 A프레임 쪽에 둔다. 4분기는 외부 하단 물보라가 적고 손이 닿는 위치에 고정한다. 각 드롭 6 m 이내인 독립망, 양단 120 Ω, C42 main-Coach_I2C.csv의 R62 미실장 유지, J8에는 전원과 데이터를 한 선로로 연결한다. 기존 specs/README.md의 [NASA EML-2 설명서 3쪽](https://www.nasamarine.com/wp-content/uploads/2018/12/EML-2-User-manual.pdf#page=3) 기준이면 별도 NMEA 0183→2000 변환이 필요하다. 직결형 속도계 사용 여부와 GNSS 시야·LoRa 통신거리는 현장 확인 대상이다. 배치 확정이나 CAD 변경은 없다.
+
+## 2026-12-20 · C42 · 코치보트 LoRa 안테나 높이와 외장 동축 연장
+
+- **사용자 우선순위 및 정정** 마스트는 LoRa 통신거리를 위한 것이므로 앞선 하단 박스 직결 그림으로 LoRa 위치까지 확정하지 않는다. specs/sailing-device-functional-spec-v2.md 75행의 기준은 수면에서 안테나까지 3 m다. 폴 자체의 길이와 구분한다. lora-range-test/firmware-idf/main/lora.cpp 176행은 시험 주파수 922.55 MHz다. C42 메인 회로도 및 main-Coach_I2C.csv에서 J10 U.FL, R69 0 Ω 경로를 확인했다.
+- **원문** Times Microwave Systems 표준 50 Ω [LMR-240](https://timesmicrowave.com/wp-content/uploads/2022/06/lmr-240-datasheet.pdf) 및 [LMR-400](https://timesmicrowave.com/wp-content/uploads/2022/06/lmr-400-datasheet.pdf), 제조사 2022-06 경로 각 PDF 1쪽 기계 사양과 2쪽 전형 감쇠식. f 단위 MHz, dB/100 ft 기준으로 각각 0.242080√f + 0.000330f, 0.122290√f + 0.000260f다. 25°C 및 정합 조건이다. [Radiall N-Type 2018 D1C165CE, PDF 5쪽](https://www.radiall.com/media/document_library/N-Type_2018_D1C165CE_Section4.pdf#page=5)에서 N 직선형 손실 사양 예시를 확인했다. 실제 연장선에 대한 보증치는 아니다.
+- **계산 및 적용안** 922.55 MHz에서 3 m 표준 LMR-240은 0.754 dB, 6.10 mm, 약 150 g이며 LMR-400은 0.389 dB, 10.29 mm, 약 300 g이다. 중량과 감쇠는 커넥터 제외. 기존 N 암 패널과 N 수 안테나를 쓴다면 박스 쪽 [N 수](https://timesmicrowave.com/connectors/ez-240-nmh-x-coax-connectors/)와 상부 지지대의 [N 암 벌크헤드](https://timesmicrowave.com/connectors/ez-240-nf-bh-x-coax-connectors/)를 단 LMR-240 연장선을 우선 검토한다. 두 단부 및 조립 오차에 0.2 dB를 가정한 3 m 연장분 예산은 약 0.95 dB다. 기존 내부 피그테일은 별도다. Calypso 반경 2 m 기류 조건, 카본 폴 영향, 상부 방수와 실제 수신율은 미검증이며 길이·부품·장착 위치 확정 및 CAD 변경은 없다.
+
+## 2026-12-20 · C42 · 코치보트 박스 상부 설치와 단일 마스트
+
+- **사용자 결정** LoRa 수신 높이를 위해 박스를 3 m로 올리고 외부 동축 연장선을 사용하지 않는다. A프레임은 비용상 제외한다. 직전 박스 하단 배치도와 LMR-240 연장 제안은 현행 설치안에서 제외한다. 칼립소는 위 또는 옆으로 분리하는 방향으로 검토한다.
+- **기준과 해석** specs/sailing-device-functional-spec-v2.md 75행의 수면 기준을 사용해 이번 도면은 수면에서 박스 중심까지 약 3 m로 해석했다. 실제 LoRa 안테나는 그보다 높다. 폴 절단 길이나 센서 높이는 미확정이다.
+- **제조사 근거 및 사례** [Calypso ULP NMEA2000 영어판 v1.0, 2023-10-20, 5·9쪽](https://www.calypsoinstruments.com/web/content/99276#page=5)은 반경 2 m 안에서 기류를 방해하는 물체를 피하도록 한다. [Scanstrut SC100 Pole Mount](https://www.scanstrut.com/marine/mount/radar/pole)는 트랜섬·갑판용 베이스와 전후·좌우 지지 부속을 쓴다. 웹 원문 판본·쪽수 미표시. 이 사례로 Ø50 카본 폴·고정구 강도나 선체 무타공 가능 여부를 확정하지 않는다.
+- **배치 제안** 기존 박스 상단 LoRa와 Wi-Fi/BLE 직결 유지. 안테나 끝보다 높은 조절식 연장봉을 우선하고 측면 방식을 비교한다. 안테나와 박스에 의한 풍향별 오차 및 RF 수신, 카본 폴 흔들림과 하중, 선외기 최대 조향·틸트 간섭은 검증 전이다. 4분기는 선미 안쪽, 박스와 풍향계는 각각 별도 NMEA 2000 드롭 한 개를 쓴다. 도면은 작업 폴더 output/coach-enclosure/FETM-C42-single-pole.svg 및 PNG, output/pdf/FETM-C42-single-pole.pdf다. CAD·BOM·발주 변경은 없다.
+
+## 2026-12-20 · C42 · 해외 이동용 코치보트 계측 키트
+
+- **사용자 요청** 보트를 바꿔도 파이프, 분기 커넥터, 코치 모듈, 풍향풍속계가 일체로 이동하고 트랜섬 속도계는 별도로 탈착한다. 파이프를 보트에 고정하는 방식은 사용자 담당이다. 앞선 선미 고정형 분기 T 구상을 폴 부착형으로 변경한다.
+- **제안** 폴 하단에 외부 4분기 T와 양단 120 Ω 두 개를 부착하고 A 코치 모듈과 D 풍향계의 케이블 및 C 급전선을 연결한 채 운반한다. B 속도계만 T에서 뽑고 C는 보트 전원 출력 쪽에서 분리한다. 도면의 A~D는 식별용이다. 보트별 전원 단자가 달라질 경우 퓨즈 등 보호를 포함한 보트 측 12 V 전원 어댑터를 맞춘다. 보트의 기존 NMEA 2000 망과 별개의 독립망 전제다. 현장에서는 폴의 선수 기준 표시로 회전 방향을 맞춘다. B가 NMEA 0183 전용이면 속도계 쪽 변환기와 전원이 필요하다. 해외 보트 단자·속도계 모델과 실제 운송 규격은 미확정이다.
+- **원문과 대조** [Actisense A2K-SCREWCAPS](https://actisense.com/products/a2k-screwcap/)는 T의 미사용 분기구와 케이블 끝용 보호 마개 적용 예다. [Garmin NMEA 2000 전원 연결](https://www8.garmin.com/manuals/webhelp/GUID-1415AAD0-FE63-42A6-8F8D-DB713D616122/EN-US/GUID-816FDA8B-B36A-4003-BDB6-D161F9020E15.html)은 전용 케이블, 12 V, 스위치를 명시한다. 웹판은 쪽수 미표시다. 2026-12-20 독립망 항목의 종단·급전선 자료, specs/README.md 키 연동 전원 박스, C42 main-Coach_I2C.csv의 R62 미실장 조건을 재사용한다. 작업 폴더 output/coach-enclosure/FETM-C42-portable-mast.svg 및 PNG, output/pdf/FETM-C42-portable-mast.pdf에 반영했다. 구매·회로·PCB 변경 없음.
+
+## 2026-12-20 · C42 · Ø50 카본 폴 1 m 3단과 상단 장비 배치 검토
+
+- **사용자 조건과 선호** 1 m 봉 세 개로 3 m를 구성한다. 장비를 상단 한 봉에 모으고 4분기 T의 돌출과 노출 배선을 줄이는 방향을 검토한다. 하부 고정은 사용자 담당이다. 이전 도면의 하단 T 위치는 비교안으로 남긴다.
+- **원문 재확인** Amphenol LTW [S-555555-FFFFFM-S001 Rev.F, 2020-11-23, 1쪽](https://www.mouser.kr/datasheet/3/59/4/S_555555_FFFFFM_S001.pdf) 길이 138 mm 참조, 분기 방향 47.3 ±0.5 mm, 지지부 포함 두께 28.5 mm, 고정홀 Ø5.0 mm 2개 중심 76 ±0.5 mm, 분기 피치 25.4 mm. [HPC-000505-0MF-CSAXX Rev.C, 2018-12-12, 1쪽](https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/5849/HPC-000505-0MF-CSAXX%28C%29.pdf) 수 커넥터 46.0 mm, 암 커넥터 42.5 mm, 케이블 Ø6.7 mm. 플러그 자체 길이가 체결 후 돌출 길이는 아니다. 실물 품번과 최소 굽힘 반경은 미확인이다.
+- **적용 제안** 폴 앞쪽 BOPLA 141306 반대편에 두 개의 넓은 분할 클램프와 완충 패드로 후면판을 잡는다. 카본 관을 직접 뚫지 않는다. T는 후면판 한쪽에 세로로 체결해 플러그가 후면판을 따라 향하도록 한다. 양단 120 Ω, 분기 D 풍향계와 A 모듈은 상단에 유지하고 C 전용 급전선과 B 속도계 연장선만 내린다. 하단에서 탈착한다. 후면 덮개 폭 151 mm 이내는 설계 목표이며 조립 치수 확정이 아니다. 기존 박스 브래킷과의 간섭, 상부 추가 하중, 클램프 허용 조임 및 풍향 오차 검증 전이다. 내부 통선에는 중공 조인트 유효 내경과 별도 측면 인입 경로가 필요하다. 대안은 후면 탈착식 배선 덮개다.
+- **제약 및 사례** [Calypso 영문 v1.0, 5·9쪽](https://www.calypsoinstruments.com/web/content/99276#page=5) 기류 방해물 반경 2 m와 [Garmin 기술 참조 웹판 용어집](https://www8.garmin.com/manuals/webhelp/GUID-1415AAD0-FE63-42A6-8F8D-DB713D616122/EN-US/GUID-9C47C97C-88A2-4EC6-9846-9B6937C3ACA7.html) 장비별 드롭 최대 6 m를 적용한다. 상단 T에서 속도계까지 연장선과 센서 기본선을 합산한다. [Scanstrut SPR-1i-RM](https://www.scanstrut.com/marine/mount/mfd/scanpod/rail/spr-1i-rm)은 클램프를 통해 레일 내부로 통선하는 상용 사례다. 두 웹 자료는 판본·쪽수 미표시. 현재 카본 폴 조인트의 통과 가능성은 별도 확인한다.
+- **산출물** 작업 폴더 output/coach-enclosure/FETM-C42-mast-head.svg 및 PNG, output/pdf/FETM-C42-mast-head.pdf. 검토용이며 회로·PCB·구매 내역 변경 없음.
+
+## 2026-12-20 · C42 · 상단 외부 4분기 없이 백본 한 가닥을 쓰는 대안
+
+- **사용자 요청** 상단 1 m 봉의 4분기 T와 후면 덮개를 단순화할 방법 검토. 변경 확정 전이다.
+- **제조사 근거** [Garmin Technical Reference for Garmin NMEA 2000 Products, 영문판 Network Termination 그림 2, PDF 11쪽](https://www8.garmin.com/manuals/webhelp/GUID-1415AAD0-FE63-42A6-8F8D-DB713D616122/EN-US/Technical_Reference_for_Garmin_NMEA_2000_Products_EN-US.pdf#page=11) 및 [해당 웹 절](https://www8.garmin.com/manuals/webhelp/GUID-1415AAD0-FE63-42A6-8F8D-DB713D616122/EN-US/GUID-FABDEBBC-4930-4460-BC64-232E160406E3.html)에서 마스트 풍향계를 인라인 종단으로 연결하는 사례를 확인했다. [부품표](https://www8.garmin.com/manuals/webhelp/GUID-1415AAD0-FE63-42A6-8F8D-DB713D616122/EN-US/GUID-615828B1-7687-41A8-B079-1A949B333E37.html)의 010-11096-00은 백본 쪽 수, 장비 쪽 암으로 연결하고 반대쪽 끝은 암형 종단 1개를 쓴다. 웹 자료는 고정 쪽수 미표시. Calypso ULP NMEA2000 v1.0 설치 안내와 대조했다.
+- **상용 사례** [Furuno FI-5002 배선 보충 설명서 PDF 2쪽](https://www.furunousa.com/-/media/sites/furuno/document_library/documents/manuals/public_manuals/fi5002_supplemental_instructions.pdf#page=2)에는 하우징 안에서 백본과 드롭을 단자대로 연결한 사례가 있다. [Ancor 2024 카탈로그 19쪽](https://docs.navico.com/view/362211770/19/)은 2분기 270103을 기재한다. Furuno 제품 채택이나 자작 배선의 인증을 의미하지 않는다.
+- **제안** 상단은 Calypso 쪽 인라인 종단, 케이블 글랜드, BOPLA 내부의 별도 5심 병렬 분기 하네스, J8로의 짧은 드롭, 하부 M12 한 개로 구성한다. J8에 복수 전선을 물리지 않는다. 기존 C42 main_can 및 main-Coach_I2C.csv의 R62 미실장 유지. 마스트에는 백본 한 가닥만 내려서 탈착식 하부 2분기 T에 전용 퓨즈 급전선과 NMEA 2000 트랜섬 센서를 연결한다. 하부에 암형 종단 유지. 센서 드롭은 하단 T부터 6 m 이내다. 기존 전원 1개인 독립망 전제다. 패널 M12 암수, 내부 배선 공간, 인입구 방수, 케이블 장력과 굽힘, 조인트 실통과 여부 및 전압강하 미검증. 작업 폴더 output/coach-enclosure/FETM-C42-single-trunk.svg 및 PNG, output/pdf/FETM-C42-single-trunk.pdf. CAD·실장표·구매 변경 없음.
+
+## 2026-12-20 · C42 · 코치 박스 내부에 백본과 종단 두 개를 넣는 대안
+
+- **사용자 질문** BOPLA 박스 하나에 분기와 120 Ω 종단을 함께 넣을지 검토. 4분기 T·하단 분기안과의 비교이며 제작 확정 지시는 아니다.
+- **원문 및 사례** [Furuno NAVpilot-1000 설치 설명서 IME72890D, PDF 46쪽 §2.3.2](https://www.furunousa.com/-/media/sites/furuno/document_library/documents/manuals/public_manuals/navpilot1000_installation_manual.pdf#page=46)에서 FI-5002 외부 백본 0/1/2개에 따라 내장 종단 2/1/0개를 활성화한다. [Actisense A2K-SBN-1 v2.0, 1쪽](https://actisense.com/wp-content/uploads/2020/01/A2K-SBN-1-Datasheet-v2.0.pdf#page=1)은 4분기, 121 Ω 250 mW 2개 및 급전선 일체형이다. [Furuno CAN bus Network Design Guide §1.2, PDF 2쪽](https://www.furunousa.com/-/media/sites/furuno/document_library/technical_info/interfacing_and_installation/interfacing_and_installation/furuno_can_bus_network_design.pdf#page=2)은 백본 양끝에 120 Ω 1/4 W, 각 드롭 길이 최대 6 m를 명시한다.
+- **현행 대조** C42 main_can, PCB, main-Coach_I2C.csv에서 J8.1–5는 SHIELD, NET-S, N2K_GND, CANH, CANL 순서다. R62는 CANH와 CANL 사이의 미실장 선택 종단이며 [ERJ-3EKF1200V](https://www.digikey.com/en/products/detail/panasonic-industry/ERJ-3EKF1200V/1746726)는 120 Ω 1% 0.1 W다. 웹 제품 사양은 판본과 쪽수가 없다.
+- **제안과 차이** 독립망으로 작은 수동 분기 기판 안에 백본을 두고 양끝에 120 Ω 1% 0.25 W를 하나씩 H와 L 사이에 넣는다. R62는 열어 두고 외부 종단을 더하지 않는다. J8, 칼립소, 트랜섬 NMEA 2000 장비는 각자 드롭이다. 전원은 별도 퓨즈를 거친 한 곳에서 공급한다. 상단 이후로는 속도계선과 급전선 두 개가 내려가며 속도계 전체 드롭은 상단 기판부터 6 m 이하여야 한다. 기존 한 가닥 백본 대안과 종단 위치를 혼용하지 않는다. B M 1413 기존 배치 하단 투영 여유는 116−18−78 = 20 mm다. 실제 공간과 케이블 굽힘, 전압강하, 속도계 모델 및 길이 확인 전. 작업 폴더 output/coach-enclosure/FETM-C42-integrated-bus.svg 및 PNG, output/pdf/FETM-C42-integrated-bus.pdf에 개념도만 작성했다. CAD·실장표·구매 변경 없음.
+
+## 2026-12-20 · C42 · 코치보트용 BOPLA 96023224와 Hammond 1555F 조립 검토
+
+- **사용자 요청** 기존 메인보드와 소형 NMEA 2000 분기판을 한 외함에 넣는다. 아래 중앙은 트랜섬 센서용 STA 5핀 A코드 M12, 양옆은 풍향계와 12 V 글랜드다. M12는 실측 전이라 넉넉히 잡고 기판 높이 차이를 허용했다. 상부는 안테나 80 mm 간격을 유지하고 필요하면 외부 동축선으로 연장한다. 제품 변경, 분기판 제작, 타공과 구매는 아직 결정하지 않았다.
+- **공식 자료** [B 141306 PC-V0-G 7024 외형도 1K 5390.035.03, 2014-09-08, 1쪽](https://www.bopla.de/fileadmin/product_data/Alle_Bocube/96023224_B-141306-PC-V0-G-7024.pdf), [96023224 제조사 3D 모델, 판본·쪽수 없음](https://www.bopla.de/fileadmin/product_data/00_glb/96023224-glb_B-141306-PC-V0-G-7024.glb), [B M 1413 96603200 도면 3K 5390.064.01, 2012-07-13, 1쪽](https://www.bopla.de/fileadmin/product_data/Alle_Bocube/96603200_B-M-1413.pdf)을 사용했다. 고정판 110.5 × 116 × 2, 본체 40, 전체 151 × 125 × 60 mm다. [LAPP DB53017010EN v09, 2026-06-09, 2쪽](https://imager.lapp.com/e/lapp/5g92zdNtODrg0yJgJypzQA~~/DB53017010EN.pdf#page=2) 53017210 M16 × 1.5, 나사 길이 12, 케이블 외경 3.5~8, 본체 Ø21.1, [DB53119000DE 2019-02-19, 2쪽](https://imager.lapp.com/e/lapp/1lXTTkjoAWrz_pWvQ4Z_0g~~/DB53119000DE.pdf#page=2) 53119110 너트 SW22 외경 24.2 높이 5를 두 곳에 적용한 가정이다.
+- **현행 대조와 계산** C42 sailing_device_main.kicad_pcb 및 support/docs/C42/3d/models.csv의 Coach_I2C 실장 191개와 기판 외곽을 대조했다. PCB 좌상단 기준 H1~H4 (4,26), (96,26), (17,74), (96,74). 고정판 좌상단 기준 메인 (5.25,14) 100 × 78, 8 mm 지지대, 아래 분기판 (25.25,94) 60 × 15 × 1.6, 32 mm 지지대. 분기판 아래 납 돌출 ≤1.5, 윗면 부품과 선 높이 ≤5, 뒷면은 나사 머리 돌출 없이 고정한다. 본체 좌우 중심에서 X = -35 / 0 / +35, 발 제외 후면에서 Z = 24. M12 안쪽 Ø26 × 20 원통 가정 시 고정판 간격 1, 분기판 납 간격 3.5, 메인보드 끝까지 5.2, 덮개와 분기판 상부 6.4 mm. 같은 높이에 두면 M12와 겹친다. 상단 안테나 단자는 X = ±40, Z = 24에서 왼쪽 Ø24 × 12, 오른쪽 Ø16 × 10 안쪽 공간을 가정했다. 왼쪽 위 고정판 나사 머리 Ø7.4 높이 3일 때 단자까지 보수적 간격 0.68 mm라 높이 2 이하 권장. 고정판을 먼저 설치하고 저상 공구로 너트를 잡는다.
+- **비교 사례 및 판단** [Hammond 1555F 제품군](https://www.hammfg.com/electronics/small-case/plastic/1555f), [1555FF42](https://www.hammfg.com/files/parts/pdf/1555F2F42GY.pdf?v=1697661938)와 [1555NF42](https://www.hammfg.com/files/parts/pdf/1555N2F42GY.pdf?v=1697661938) Rev 01.11.2019 각 1쪽, [1555QF42 Rev 23.08.2022, 1쪽](https://www.hammfg.com/files/parts/pdf/1555Q2F42GY.pdf?v=1697661938) 대조. F형 내부판 세로 76, N형 중앙 배치 하단 18.44로 M12가 빠듯하다. 1555Q2F42GY 날개 포함 180 × 141.05 × 62.2. 표준 1554QPL 철판 외곽에 맞춘 2 mm 비금속판 가정, 깊은 몸체 내측 바닥에서 단자 축 25, 내벽까지 65로 잡았다. 판 기준 메인 (18.5,20.75), 분기판 (1,33.75) 세로 방향, 각각 8 mm 지지대. M12와 판 4, 기판 끝 10, 기판 사이 2.5 mm. 2D 치수와 부품 경계 비교다. 후면 나사 접근과 표시등 시인성은 보플라가 유리하다.
+- **남은 검증** STA 실제 너트 대각·뒤 몰딩 돌출·고정 구멍 규격, 케이블 외경과 선단 통과, 굽힘, 너트 공구 접근성, 안테나 피그테일과 볼트 머리, 조립 공차 및 수밀은 실물 확인 대상이다. 타공용 지름으로 해석하지 않는다. 작업 폴더 output/pdf/FETM-C42-enclosure-comparison.pdf 및 FETM-C42-BOPLA-A4.pdf, output/coach-enclosure/FETM-C42-enclosure-pair.png 참조. 회로·PCB·실장표·구매목록은 변경하지 않았다.
+
+## 2026-12-20 · C42 · 상단 N형과 RP-SMA, 하단 센서 M12 두 개와 전원 글랜드 한 개
+
+- **사용자 정정** 풍향계도 M12다. 코치보트의 칼립소 풍향·풍속계와 트랜섬 속도계는 각각 M12로 분리하고 전원만 글랜드로 인입한다. 좌우 폭을 좁히고 세로 길이를 늘릴 수 있다. 이전의 하단 글랜드 두 개와 M12 한 개 도면은 비교 이력이다. 외함·글랜드·타공은 아직 구매 또는 제작 확정 전이다.
+- **외함 원문** [Hammond 1555HF42, 도면 1쪽, 판본 미표기](https://www.hammfg.com/files/parts/pdf/1555H2F42GY.pdf?v=1697661938#page=1)의 PC 제품 1555H2F42GY를 세로로 돌렸다. 몸체 119.97 × 179.97, 날개 포함 120.79 × 220.79 × 62.34, 깊은 몸체 안쪽 42.50 mm. [1555RF42 Rev 01.11.2019, 1쪽](https://www.hammfg.com/files/parts/pdf/1555R2F42GY.pdf?v=1697661938#page=1) 폭 160.19는 단자 여유가 더 크다. [1555UF Rev 16.01.2025, 1쪽](https://www.hammfg.com/files/parts/pdf/1555U2F42GY.pdf?v=1697661938#page=1)은 세로 240으로 더 길어져도 끝면 모서리 사이 폭은 75다.
+- **배선 부품 원문** [LAPP SKINTOP ST-M 53111200 표 2쪽](https://dam-media.lapp.com/9/917/91782/32f1ce4e45eb4b69b2dd28b70730b82a.pdf#page=2) M12 × 1.5, SW15, Ø16.6, 나사 8, 전원선 외경 3.5~7. [SKINDICHT SM-M 52103000](https://www.lapp.com/en_US/us/skindicht-sm-m/p/52103000)과 [LAPP 22260999 v00 2023-05-11, 3쪽 치수표](https://imager.lapp.com/e/lapp/uwa2gKaW8myR0CBNJP7miQ~~/DB22260999EN.pdf#page=3) SW15, Ø16.5, 두께 3. [Calypso 케이블 사례](https://www.calypsoinstruments.com/blog/blog-1/what-cable-length-should-i-use-for-my-wind-meter-209)는 NMEA 2000 나사식 케이블을 안내한다. 실제 사용자 케이블의 성별과 STA 몰딩 크기는 미확인이다.
+- **안테나 원문과 실장** 사용자 2026-12-17T065351.csv의 [Nearson SG1019NM-915 제조사 사양](https://www.nearson.com/antennas/sg1019nm-915-base-station-antenna-902-928-mhz-5-dbi-gain) N 수, 528 × Ø20, 128 g이며 [Taoglas GW.22.5151 SPE-19-8-001 D02, 11쪽](https://www.taoglas.com/datasheets/GW.22.5151.pdf#page=11)은 RP-SMA 수, 약 235.5 × Ø13. [GradConn CABLE 138 RF-0100-A-2 Rev 2.0 2021-11-05, 1쪽](https://media.ic-find.com/datasheets/6c2906ec90f78967f88d7ad97e475b01.pdf) 전체 100 ±5, 나사부 11.4. CABLE 329 RF-100-A N 잭의 상세 치수 미확보. 현 C42/main-Coach_I2C.csv는 J10·J15와 R69·R70 실장, R93 미실장이다. 외장 Wi-Fi/BLE 경로는 R70을 비우고 R93에 0 Ω 하나를 넣는다. LoRa R69 유지, J16 선 안테나는 동시에 달지 않는다. GNSS 내장 AE1을 가정했다.
+- **검토안** 1555HFPL 외곽을 따른 106.68 × 167.13 × 2 비금속 고정판 좌상단이 기준이다. 메인 100 × 78 좌상단 (3.34,29.57), 하단 60 × 15 납땜형 분기판 (23.34,123.57), 지지대 각각 8. C42 Coach_I2C 실장 191개 모델 및 PCB 경계로 간섭을 계산했다. 상단 중심축 X는 -21.5 및 +24.5로 간격 46이며 Z는 깊은 몸체 안쪽 바닥에서 25. N 안쪽 Ø28 × 20, RP-SMA Ø16 × 10을 가정했다. 내벽부터 J10, J15 중심까지의 동축선 예시 경로 각각 79.4 및 77.7, 굽힘 반경은 3차원 경로 계산상 약 12 및 10이다. 제품 굽힘 한계나 길이 보증치는 아니다. 긴 LoRa 안테나 하중은 별도 지지하고 필요시 외부에서 연장한다.
+- **여유와 미확인** 하단은 정면에서 왼쪽 풍향계, 중앙 전원, 오른쪽 트랜섬. X = -22.5, 0, +22.5 및 Z = 23.5, 31.5, 23.5. 모서리 사이 보수적 74, STA 두 곳 모두 안쪽 Ø26 × 20, 바깥쪽 Ø26 가정. 전원과 각 센서 간 내부 2.63, 외부 2.58, 모서리 1.5, M12와 고정판 2.5, 분기판 끝 11.5 mm. 공차 전의 명목 간격이다. 공구 공간, 나사 유효길이, 몰딩·너트 실물, 케이블 휨, 마스트 브래킷, 수밀과 RF 성능을 확인해야 한다. 작업 폴더 output/pdf/FETM-C42-RF-fit.pdf 및 FETM-C42-RF-front.pdf 참조. 회로·보드·실장표·구매목록은 변경하지 않았다.
+
+## 2026-12-20 · C42 · 외장 LoRa와 Wi-Fi/BLE 중심 간격 46 mm의 영향
+
+- **검토 요청** 상단 두 안테나를 가깝게 세우면 생기는 문제를 검토했다. 46 mm는 1555H2F42GY 기구 배치안이고 안테나 제조사가 지정한 최소 이격이 아니다.
+- **근거** [TE·Rohde & Schwarz IoT Design Guide §3.2, 10쪽](https://www.te.com/content/dam/te-com/documents/consumer-devices/global/iot-design-guide-eguide-en.pdf#page=10) 근접 도체와 안테나 상호결합이 방사 패턴과 정합에 미치는 영향. [Taoglas APN-11-8-001/C §10, 8쪽](https://www.taoglas.com/assets/application-notes/APN-11-8-001.C.pdf#page=8) 격리도 S21 측정. [Analog Devices AN-1354, 13쪽](https://www.analog.com/media/en/technical-documentation/application-notes/an-1354.pdf#page=13) 대역 밖 강한 신호와 감도 저하 원리. CDMA·LTE 예시 수치는 이 조합의 통과 기준으로 쓰지 않는다.
+- **사례 및 제안** [RAK3112 제품 설명](https://docs.rakwireless.com/product-categories/wisduo/rak3112-module/)의 ESP32-S3와 SX1262 조합 및 [Milesight UG65](https://www.milesight.com/iot/product/lorawan-gateway/ug65)의 Wi-Fi와 LoRa 동거 사례는 웹판으로 쪽수 미표기다. C42 실장표 기본값은 Wi-Fi 내장 R70이다. J15로 전환한 조건에서 46 mm는 시험기 922.55 MHz 약 0.142 파장, 2.4 GHz 약 0.368 파장이다. 장치·카본 폴 방향을 바꾸며 약한 LoRa 신호의 패킷 손실률을 Wi-Fi 정지, BLE 통신, Wi-Fi 연속 업로드 조건에서 비교한다. Wi-Fi 안테나를 임시 이격한 상태로도 같은 시험을 한다. 실측 전 손실량·최소 이격·거리 보증은 없다. 사용자의 설계 변경 결정은 없다.
+
+## 2026-12-21 · C42 · 카본 마스트 상단의 풍향계와 무선 안테나
+
+- **사용자 조건** Ø50 카본 1 m 세 구간을 분리 운반하고 상단 구간에 외함과 센서, 안테나를 모은다. LoRa 높이와 설치 폭, 계측 오차를 함께 검토했다. 외함과 연장봉, 아래 치수는 확정 전이다.
+- **풍향계 원문** specs/README.md의 Calypso CMI1035 기준. [ULP NMEA2000 영문 v1.0, 2023-10-20, 5~9쪽](https://www.calypsoinstruments.com/web/content/99276#page=5)은 마스트 최상단에 설치하고 N 표시를 선수에 맞추며 반경 2 m 안에 기류를 방해할 물체를 피하도록 안내한다. 안테나와의 수직 간격을 2 m로 지정하지는 않는다. [Gill WindSonic 1405-PS-0019 §5, 29쪽](https://gillinstruments.com/wp-content/uploads/2025/01/1405-PS-0019-WindSonic-Manual.pdf#page=29)의 세로봉 설치 사례도 참고했다.
+- **통신 사례와 근거** [Garmin MARQ Carbon, 2023-10-12 웹판](https://www.garmin.com/en-CA/blog/outdoor/the-making-of-marq-carbon/)의 카본 구조물에 의한 무선 방향별 영향과 [Amphenol Procom SMC 500/1000, 2023-07-06, 1쪽](https://amphenolprocom.com/media/pdfdocs/smc-500-smc-1000.en-GB.pdf#page=1)의 무지향 안테나 측면 장착 시 패턴과 정재파비 변화를 참고했다. 이 Ø50 폴의 실측 감쇠나 보장 간격 자료는 아니다. C42 Coach_I2C에서 J15 외장 Wi-Fi/BLE를 사용하려면 R70을 비우고 R93에 0 Ω을 옮긴다. J10 LoRa는 R69 유지, J16 선 안테나 동시 사용 금지. GNSS는 AE1 내장 가정이다.
+- **조립 검토안** 카본 상단에서 두 안테나 급전점을 수면 위 3 m로 가정한다. 선수에서 봐서 LoRa는 왼쪽 140, Wi-Fi/BLE는 오른쪽 100, 둘 다 선수 쪽 110 mm. 축 간격 240, 중심의 풍향계 전선 축에서 각각 약 178, 149 mm. LoRa는 짧은 N형 동축선과 비금속 지지대로 옮겨 외함 폭을 유지한다. 카본 위로 분리식 유리섬유 봉을 올리고 급전점보다 1 m 높은 곳에 측정면을 둔다. 528 mm 안테나 끝과의 높이 차이는 약 472 mm다. 수직으로 2 m까지 비운다고 가정하면 약 5.53 m라 별도 강도 검토가 필요하다. 실제 높이는 수면과 마스트 밑단 차이에 따라 달라진다.
+- **시험과 한계** 상단 모듈을 45°씩 돌리며 같은 높이의 기준계와 풍속·풍향을 비교한다. 센서의 수평과 세 구간의 회전 고정을 확인한다. 같은 상대 방향에서 Wi-Fi 송신과 BLE 사용 유무에 따라 LoRa 손실률과 GNSS C/N0, 2.4 GHz 연결을 확인한다. [FSU COAPS 선박 진풍 산출 사례, 웹판](https://www.coaps.fsu.edu/woce/truewind/paper/)를 참고해 이동 중에는 PGN 130306의 바람 기준, 진북 기준 선수 방위와 GNSS 속도 벡터를 구별한다. 방향별 편차, 선회와 롤, 접속부 강성 및 수밀은 시험 전이다. output/coach-enclosure/FETM-C42-wind-radio.png 및 output/pdf/FETM-C42-wind-radio.pdf 검토도만 작성했으며 회로·PCB·실장표·주문은 변경하지 않았다.
+
+## 2026-12-21 · C42 · 마스트 상단 LoRa 안테나 단거리 연장 검토
+
+- **사용자 요청과 전제** 이전 상단 모듈 검토도에서 LoRa만 비금속 브래킷으로 옮기는 데 필요한 연장선 제안이다. C42 J10 및 기존 [GCT CABLE 329 RF-100-A 패널 N 암](https://gct.co/connector/n-sp-rm-s-j-o-wp), [Nearson SG1019NM-915 N 수](https://www.nearson.com/antennas/sg1019nm-915-base-station-antenna-902-928-mhz-5-dbi-gain)를 유지한다. 두 제조사 웹판의 판본과 쪽수는 미표시다.
+- **시제품 제안** 패널 N 암 → 직각 N 수 → 50 Ω RG-142 → 직선 N 수 → 브래킷에 고정한 N 암–암 벌크헤드 → 안테나 N 수. 이전 도면 기준 급전 단자 사이 수평 거리는 194 mm다. 굽힘과 물방울이 아래로 떨어지는 여유를 포함해 50 cm로 제안했다. 조립 전 실물 확인이 필요하다. [알에프마트 케이블](https://www.rfmart.co.kr/goods/rg-142-test-cable-reel/np-npra-rg-142) 23,000원에서 50 cm 옵션 1,000원 차감, [CM-10074](https://www.rfmart.co.kr/goods/n-adaptor/nf-nf-bulk-head-adaptor) 1개 9,000원, 2~12개 구간 각 8,700원. 2026-12-21 판매 페이지 선택지 기준이며 주문 제작 케이블로 완제품 즉시 출고 수량은 공개되지 않았다.
+- **비교와 한계** [Pasternack RG142B/U Rev 1.3, 1쪽](https://www.pasternack.com/images/ProductPDF/RG142B-U.pdf#page=1)의 1 GHz 전형 감쇠 42.32 dB/100 m에서 0.5 m는 0.212 dB다. 국내 케이블의 보증치가 아니며 커넥터 및 어댑터 손실을 제외한 비교다. [Cisco Aironet AIR-ANT5117S 옥외 설치 사례, PDF 11쪽](https://www.cisco.com/c/en/us/td/docs/wireless/antenna/installation/guide/ant5117S.pdf#page=11)의 동축 접속부 밀봉을 참고한다. 실외 체결부 세 곳을 별도 밀봉해도 조립체 IP67과 내염수 성능은 미검증이다. 사용자 채택 전으로 CAD·주문표 변경 없음.
+
+## 2026-12-21 · C42 · 직선형 LoRa 외부 연장선과 체결부 방수
+
+- **사용자 의견** 직각 커넥터는 필요하지 않을 것으로 본다. 직전 제안은 RG-142였다. 특정 케이블 종류와 구매는 미확정이다.
+- **원문** [Phoenix Contact 1340122, 제품 사양 및 데이터시트 2~3쪽](https://www.phoenixcontact.com/en-us/products/coaxial-cable-nbc-cox-cnm-05-m-cox-cnm-1340122)은 양끝 N 수 직선, 각각 실리콘 O링과 정상 결합 시 IP67, 50 Ω 0.5 m 외경 4.9 mm, 최소 굽힘 반경 4배, 800 MHz 전형 감쇠 0.2 dB를 명시한다. RG-143이라는 사양은 없다. [Amphenol RF 082-66 제조사 표](https://www.amphenolrf.com/en-us/part/082-66/7266/)는 N 암–암 패널형 50 Ω IP67. 웹판의 별도 판본 및 쪽수는 없다. RFX 접미 제품은 이번 검토에 포함하지 않았다.
+- **디지키 한국 조회** 한국 판매 페이지의 USD 단가와 추가 입고 수량을 확인했다. [277-1340122-ND](https://www.digikey.kr/en/products/detail/phoenix-contact/1340122/17939481) 48.70달러, 즉시 출고 1개, 5개 조회 시 4개 추가 입고 예정일은 2027-05-10. [ARF1026-ND](https://www.digikey.kr/ko/products/detail/amphenol-rf/82-66/80292) 57.05달러, 746개. 배송비·세금 별도, 수량 예약 및 발주 없음.
+- **조립안과 한계** 검토도에서 외함 단자와 브래킷 축은 좌우 194 mm 떨어진다. 외함 N 암에서 수직으로 올라간 뒤 반경 20 mm 이상으로 휘고 브래킷 아래에서 N 암에 연결한다. 유연부에서 90도 방향을 바꾸는 데 필요한 공간은 플러그와 보강부 길이에 반경을 더한다. 실제 체결 길이, 판 두께, 커넥터 간섭은 실측 전이다. GCT 및 Nearson을 섞은 세 접속부의 동시 IP67, 해수 노출 및 부식 검증은 별도다. 옥외 접속부 밀봉은 기존 RAK 사례를 참조한다. 회로, 기구도, 실장표는 변경하지 않았다.
+
+## 2026-12-21 · C42 · 알에프마트 N형 직선 50 cm 대안
+
+- **요청 및 사양 대조** 직각이 필요 없다는 사용자 의견에 따라 국내 직선 케이블을 비교했다. [RG-142 분류](https://www.rfmart.co.kr/goods/rg-142-test-cable-reel)의 N 수–수 상품은 한쪽이 직각이다. [LMR-200](https://www.rfmart.co.kr/goods/lmr-200/n-male-to-n-male-cable-assembly-lmr-200)은 미국 Times 원선, 국내 커넥터, [RG-58](https://www.rfmart.co.kr/goods/rg-58/n-m-n-m-rg-58)은 국내 원선과 커넥터다. 두 제품 모두 N 수–수 직선 50 Ω이고 50 cm 옵션은 각각 24,000원, 13,500원이다. [CM-10074](https://www.rfmart.co.kr/goods/n-adaptor/nf-nf-bulk-head-adaptor)는 N 암–암 패널 고정형으로 1개 9,000원 및 2~12개 구간 개당 8,700원이다. 판매처 웹판은 판본·쪽수가 없다. 주문 제작 케이블로 즉시 출하 수량 미공개다.
+- **계산과 적용 사례** [Times LMR-200 제조사 자료 1~2쪽, 2022-06 경로](https://timesmicrowave.com/wp-content/uploads/2022/06/lmr-200-datasheet.pdf#page=2)에서 922.55 MHz 0.5 m 원선 전형 손실은 (0.320900 × √922.55 + 0.000330 × 922.55) × 0.5 / 30.48 = 0.165 dB다. 설치 굽힘 반경 12.7 mm, 반복 굽힘 50.8 mm. 판매처에는 커넥터 체결부 O링과 IP67 근거가 없다. [RAK 실외 RF 접속부 시공 사례, 웹판](https://docs.rakwireless.com/product-categories/accessories/cavity-band-pass-filter/installation-guide/)에 따라 세 체결부의 추가 방수 처리를 전제로 시제품에 LMR-200을 제안한다. 몰딩 옵션이나 테이프는 체결부 침수 성능 보증이 아니다. 사용자 채택·발주·설계 변경 없음.
+
+## 2026-12-21 · C42 · 마스트 외부 LoRa 체결부 최소화 검토
+
+- **사용자 우려** 실외 커넥터가 많아지면 운항 중 풀릴 수 있다. 끼움부 감소를 우선 검토하며 최종 채택 전이다.
+- **제안과 근거** 기존 GCT CABLE 329 RF-100-A 패널 N 암에 [Nearson SG1019NM-915](https://www.nearson.com/antennas/sg1019nm-915-base-station-antenna-902-928-mhz-5-dbi-gain) N 수를 직결하면 외부 LoRa 동축 체결이 한 곳이다. 플라스틱 패널의 보강과 회전 방지, 오링 밀착, 실제 운항 후 풀림과 누수, 기존 46 mm 간격에서 방향별 수신율을 먼저 검증한다. 제조사 웹판에 판본·쪽수 없음. 240 mm 이격이 필요하면 [Fairview FMCA1937-50CM Rev 1, 1쪽](https://www.fairviewmicrowave.com/content/dam/infinite-electronics/product-assets/fairview-microwave/product-datasheets/FMCA1937-50CM.pdf#page=1)처럼 N 수와 브래킷 고정 N 암이 한 케이블에 달린 구조로 외부 체결을 두 곳으로 줄일 수 있다. 구조 예시이며 해당 제품의 방수·구입을 확정하지 않았다. 별도 암–암 어댑터와 수–수 연장선 구입은 보류 권고. CAD와 구매목록 변경 없음.
+
+## 2026-12-21 · C42 · 알에프마트 N 수–브래킷 고정 N 암 일체형 확인
+
+- **원문** [알에프마트 HF300(LWR300) N(M)–N(F)B/H](https://www.rfmart.co.kr/goods/%EA%B5%AD%EC%82%B0lmr-lwr300/hf300-lmr300-n-male-n-female-b) 상품 1581068010 및 [카테고리](https://www.rfmart.co.kr/goods/%EA%B5%AD%EC%82%B0lmr-lwr300) 웹판, 판본·쪽수 없음. 50 Ω, 외경 7.62 mm, N 직선 수 및 패널 체결용 N 암 한 케이블이다. 기본 1 m 18,000원 주문 제작, 최소 1개. 표에 없는 길이는 근접 옵션 선택 후 주문 메모로 커넥터 포함 전체 길이를 지정하도록 안내한다. 500 mm는 별도 선택 옵션이 없어 제작 가능 여부와 최종 가격 미확정. 체결부 방수 등급은 미표기다.
+- **적용 제안** 기존 GCT 패널 N 암에 수단을 물리고 브래킷에 고정한 암단에 Nearson 안테나를 직결하면 실외 LoRa 나사 접속 두 곳이다. CM-10074 불필요. 50 cm를 제안하되 기존 LMR-200보다 굵으므로 케이블 고정과 굽힘, 브래킷 두께, 너트와 방수 조건을 별도 확인한다. 상품 채택·발주·도면 변경 없음.
+
+## 2026-12-21 · C42 · Ø50 카본 마스트 1 m 3단 연결 검토
+
+- **사용자 조건** 코치보트용 카본 파이프 세 개를 분해·운반해 약 3 m로 연결한다. 한 대에 이음 2곳이며 풍향계 연장봉과 선체 고정부는 별도다. 조인트 및 관 벽 두께는 미확정이다.
+- **원문과 계산** [RJX3166-ID50mm](https://www.rjxhobby.com/rjx-1pcs-5-50mm-aluminum-pipe-connector-carbon-tube-joint-for-drone-quadcopter-uav)의 50mm 옵션은 재고 있음, 개당 USD 38.99, 122.1 g. [판매 도면 2번째 그림](https://www.rjxhobby.com/image/cache/catalog/RJX3166g-20-800x800.jpg)의 길이 98.9 mm, 삽입 40 및 39.8 mm에서 관 세 개 전장 합이 3000 mm이고 모두 끝까지 삽입되면 조립 길이는 3038.2 mm다. 중앙 통로 Ø42.3, 옆면 Ø4 구멍이 있다. 제조사가 카본 관 무타공 체결을 승인했다는 근거는 없다. 웹판, 판본·쪽수 미표기.
+- **비교** [RK Rose+Krieger Solid Clamps 영문판 PDF 76쪽](https://www.mouser.com/datasheet/2/1444/vt_solidclamps_rohrverbinder_en-3450120.pdf#page=76) M 50 145000000200은 Ø50.22, 길이 140 mm, 650 g. [RS 한국](https://kr.rs-online.com/web/b/rose-krieger/) 448-9564 검색 표시가 개당 81,160원, 실시간 재고·출하 미확인. [Clearwater Composites FAQ](https://www.clearwatercomposites.com/resources/faq/carbon-fiber-tubing/)의 카본과 금속 사이 절연 및 Seldén 595-540-E 68쪽의 국부하중 주의를 참고한다.
+- **적용 사례 및 판단** [Skeeta Rigging Guide 본문 9쪽](https://www.marconyachting.com/notices-skeeta/SW-Skeeta-Rigging-Guide.pdf#page=10)은 2분할 카본 마스트를 끼워 방향을 맞추는 선례다. 휴대용은 중공 슬리브와 회전 방지·이탈 방지 잠금이 적합한지 먼저 검토한다. 카본 파이프 실제 치수·허용 면압, 해수 접촉부 절연, 완성품의 굽힘 하중과 반복 충격 시험 전이며 위 두 금속 부품은 운항 정격을 확인한 제품이 아니다. 발주·설계 변경 없음.
+
+## 2026-12-21 · C42 · Ø50 카본 마스트의 염수 노출과 기성 조인트
+
+- **사용자 조건** 직접 가공과 긴 삽입부의 염분 고착을 피하고 싶다. 기존 중공 슬리브 안은 확정하지 않았다. 1 m 봉 3개를 길이 방향으로 겹치지 않고 연결하는 기성품을 비교했다.
+- **원문** [Doughty Barrel Joiner](https://doughty-engineering.co.uk/products/doughty-barrel-joiner/) T57240 은색, T57241 검정. [제조사 개방 사진](https://doughty-engineering.co.uk/wp-content/uploads/2023/01/T57241-Doughty-Barrel-Joiner-Black-3-700x700-c-default.jpg)에서 양 날개너트와 개폐 덮개 확인. [T57240-Data-Sheet-US 1쪽](https://doughty-engineering.co.uk/wp-content/uploads/2023/01/T57240-Data-Sheet-US.pdf) Ø48–51 mm, 길이 153 mm, 1.40 kg/개, AW6082 T6, 스테인리스 핀, 아이볼트 조립품 8.8 등급, WLL Not Rated. [Stage Shop](https://stage-shop.com/aluminium-doughty-tube-barrel-joiner) 검정 선택 시 In stock 표시, 개당 영국 VAT 제외 £70.78, 포함 £84.94. 한국 배송과 실제 수량 미확인. [기존 RK M 도면](https://media.rs-online.com/f_auto,q_auto,t_line/L448953-01.gif)은 한쪽만 갈라진 슬리브.
+- **대안과 정정** RJX의 Ø50 옵션 선택 당시 모두 재고 표시. [3166의 계열 분리 사진](https://www.rjxhobby.com/image/cache/catalog/RJX3166-1al-800x800.jpg)에서 중앙 나사 결합 확인. [RJX3064-ID50mm 도면](https://www.rjxhobby.com/image/cache/catalog/RJX3064g-11-1-800x800.jpg)은 90°(USD 96.99), [RJX3787-50mm 도면](https://www.rjxhobby.com/image/cache/catalog/RJX3787g-50-800x800.jpg)은 130°(USD 149.99)로 두 모델 모두 180° 평행 수납을 확인할 수 없다. 각 웹판과 이미지의 판본·쪽수 미표기.
+- **적용 사례와 판단** [Aqua Bound 카약 관리 사례](https://www.aquabound.com/blogs/resources/how-to-care-for-your-kayak-properly)는 염수 사용 뒤 민물 세척과 연결부 분리 건조를 권장한다. [Clearwater Composites](https://www.clearwatercomposites.com/resources/how-to-guides/bond-carbon-fiber-tubes/)의 이종재료 절연 주의와 [Seldén 595-540-E 68쪽](https://support.seldenmast.com/files/1456145013/595-540-E.pdf#page=68) 카본 국부 하중 주의 참조. 기성 개폐형은 길게 뽑을 필요가 없으나 두 개 2.80 kg이며 카본 압착·굽힘·비틀림·내염 성능 미검증. 제조사의 금속 클램프 토크 수치를 카본관 조임에 적용하지 않는다. 운항용 채택·주문·설계 변경 없음.
+
+## C42 · 휴대용 마스트의 한쪽 접착식 내부 슬리브 검토
+
+- **사용자 조건** 외경 50 mm 카본관 세 개에 내부 슬리브를 쓰는 방안을 재검토했다. 채택 결정은 아직 없다.
+- **원문과 사례** [Rock West Composites BONDING-TUBE-FERRULE](https://www.rockwestcomposites.com/bonding-tube-ferrule.html) 제품 설명은 한쪽만 접착하고 상대 관을 반복 분리하는 시공 사례다. [Reptile Fibra 80 SDM](https://reptilesports.com/gb/windsurf-masts-reptile-fibra/reptile-fibra-80-sdm.html) Windsurf Mast Care Guide 5항은 이음부가 완전히 맞닿는지 확인하고 모래 유입 방지용 테이프를 권한다. 모두 웹판으로 판본 및 쪽수 미표기. 위 자료는 Ø50 코치보트 마스트의 구조 정격이나 방수 보증 근거가 아니다.
+- **제안** 하단·중단 관 위끝에 중공 카본 슬리브를 고정하면 돌출 체결부를 줄일 수 있지만 운반 길이는 1 m를 초과한다. 풍향계 기준 회전 및 상단 이탈 방지는 별도 잠금으로 검토한다. 외경으로 끼워맞춤을 정하지 않고 내경·진원도·하중 검토 및 염수 노출 후 분리 시험을 선행한다. 구매·도면 변경 없음.
+
+## C42 · 마스트 내부 슬리브 제작비 비교
+
+- **사용자 조건** Ø50 카본관 1 m 세 개, 이음 2곳에 3D 프린팅 또는 저비용 방식 검토 요청. 관 내경·벽 두께, 조인트 치수 및 재료 선택은 미확정이다.
+- **원문** [비에이치산업 Ø45×3T](https://shop.bhatech.kr/product/알루미늄-원형-파이프-45파이-3t/107/category/71/display/1/) 401~500 mm 8,830원과 배송비 7,000원. [iNOVA ASA 1 kg](https://www.jpm3d.com/shop/item.php?device=pc&it_id=1467178064) 19,800원. [Formlabs FDM 적층 방향별 강도](https://formlabs.com/blog/strongest-3d-printing-materials/) 및 [Clearwater Composites FAQ의 Galvanic Corrosion](https://www.clearwatercomposites.com/resources/faq/carbon-fiber-tubing/) 참고. 모두 웹판, 판본 및 쪽수 없음.
+- **계산과 판단** 출력물당 100 g 가정 시 두 개 3,960원은 소재비 예시다. 알루미늄관 500 mm 한 본은 배송 포함 15,830원, 절단·절연·접착·잠금 부속 별도. 외경 50 mm, 두께 2 mm이면 Ø45 관과 반경 방향 틈 0.5 mm라 출력 부싱 여유가 작다. Ø40 관은 3 mm 공칭 여유로 출력 부싱 시험 후보. 알루미늄은 고정측과 분리측 모두 카본과 전기적으로 절연한다. 우선 내경에 맞는 카본·유리섬유 보강관 자투리와 짧은 시험용 링을 검토한다. 구조 하중, 회전·이탈 방지와 염수 반복 탈착 미검증. 도면 변경 및 발주 없음.
+
+## C42 · 카본 마스트 내경 44 mm 반영
+
+- **사용자 확인** 카본관 외경 50 mm, 내경 44 mm. 계산상 두께 3 mm다. 앞서 가정한 내경 46 mm와 반경 여유 3 mm는 적용하지 않는다.
+- **원문과 판단** [금속재료 판매처 Ø40×2T 알루미늄관](https://www.metalkorea.co.kr/product/2t-x-40파이-알루미늄-튜브-길이선택-무료정밀절단/525/category/1/display/16/) 웹판, 판본·쪽수 없음. 기본 표시 5,890원, 배송 8,000원. 길이별 최종 금액 미확인. Ø45 관은 들어가지 않는다. Ø40 관은 반경 여유 2 mm에 절연층, 부싱과 끼움 여유까지 포함해야 한다. 탈착부는 시험 링의 외경 실측치 43.6, 43.8 mm를 비교하는 안으로, 운항용 최종 공차 및 강도·잠금 설계는 미확정이다. 발주·도면 변경 없음.
+
+## C42 · Ø50 마스트용 Hammond 브래킷 및 내부판 구분
+
+- **사용자 요청** 1555H2F42GY에 맞는 폴 키트와 내부판, 투명 뚜껑 선택지 및 마우저 구매처 확인. 케이스 변경 결정이나 발주 없음.
+- **원문** [Hammond PMB 호환표](https://www.hammfg.com/electronics/small-case/accessories/pmb) 1555HF 및 1554/55H 행과 [PMB6687KIT1 도면 1쪽](https://www.hammfg.com/files/parts/pdf/PMB6687KIT1.pdf). Ø38~178 mm, 케이스당 한 키트에 브래킷 2개와 스테인리스 밴드 2개 및 체결품 포함. 카본관 허용 조임력은 이 도면으로 확인 불가.
+- **자료 차이** [1555H2F42GY 상품 페이지](https://www.hammfg.com/part/1555H2F42GY)는 1554HPL을 안내하지만 [1555F 시리즈의 해당 품번 행](https://www.hammfg.com/electronics/small-case/plastic/1555f)과 [1555HF42 도면 REV 01.11.2019 1쪽](https://www.hammfg.com/files/parts/pdf/1555H2F42GY.pdf?v=1697661938) 모두 1555HFPL을 지정하여 후자를 우선한다. 해당 플랜지형에 맞는 투명 뚜껑 단품은 확인하지 못했다. [1554H2GYCL](https://www.hammfg.com/part/1554H2GYCL)은 투명 덮개 포함 별도 비플랜지형 IP68 세트이며 1554HPL과 PMB6687KIT1 조합. 웹판 판본 및 쪽수 없음.
+- **구매 참고** 마우저 한국 조회 당시 [PMB6687KIT1](https://www.mouser.kr/en/ProductDetail/Hammond-Manufacturing/PMB6687KIT1?qs=EU6FO9ffTwcvkGiCSNfFRQ%3D%3D) 50개, [1555HFPL](https://www.mouser.kr/en/ProductDetail/Hammond-Manufacturing/1555HFPL?qs=7K3lszHfYlfxc3apboeCvw%3D%3D) 2개, [1554H2GYCL](https://www.mouser.kr/en/ProductDetail/Hammond-Manufacturing/1554H2GYCL?qs=AgcxVK4M7e3pXcJJnPoCkg%3D%3D) 203개, [1554HPL](https://www.mouser.kr/en/ProductDetail/Hammond-Manufacturing/1554HPL?qs=qVxIICNKHAEES%2FxgQIUhlA%3D%3D) 221개. 강판과 조립물의 헤딩 영향은 실측 전이다.
+
+### C42 · 1554H2GYCL 비플랜지형 브래킷 체결 확인
+
+- **원문** [1554H 도면 REV 28.02.2020 1쪽 INSIDE BOX](https://www.hammfg.com/files/parts/pdf/1554H2GYCL.pdf)에서 본체 Ø4 관통홀 4개 확인. 세로 배치 시 가로 87 × 세로 167 mm다. 덮개용 M4 인서트는 107 × 167 mm, 내부판 M3 인서트는 84 × 132 mm로 체결 위치가 서로 다르다.
+- **적용** [Hammond PMB 호환표 Non-Flanged 1554/55H](https://www.hammfg.com/electronics/small-case/accessories/pmb)에서 PMB6687KIT1, M4-0.7 × 20 mm 지정. [PMBINSERT 1쪽 그림 1~6](https://www.hammfg.com/files/products/pmb/pole-mount-bracket-installation-pmbinsert.pdf)과 [브래킷 도면 1쪽](https://www.hammfg.com/files/parts/pdf/PMB6687KIT1.pdf) 대조. 앞에서 본체 관통홀로 볼트를 넣어 뒤쪽 브래킷 장공에 플랜지 너트로 고정한다. 좌우 87 mm는 장공 65~88 mm 범위에 들어간다. 상하 밴드는 슬롯을 통과해 관에 감는다. 본체나 마스트 추가 타공 불필요. 조립도는 설명용이며 밴드의 카본관 조임 허용값은 미검증이다.
+
+### C42 · 1554H2GYCL 투명 덮개형과 PC 150 × 100 × 3T 고정판
+
+- **사용자 요청** 150 × 100 × 3 mm PC판으로 메인과 NMEA 분기를 함께 고정할 수 있는지 실치수 도면 검토. 장착 위치, 분기판 및 케이스 타공은 미확정이다.
+- **원문** [Hammond 1554H REV 28.02.2020 도면 1쪽](https://www.hammfg.com/files/parts/pdf/1554H2GYCL.pdf) SECTION A-A/B-B와 INSIDE BOX. 세로 배치 시 외형 120 × 180 × 60.5, 리브 사이 폭 108.91, 바닥부터 덮개 안쪽까지 54.5, 보스 6, 내부 M3 인서트 피치 84 × 132. PMB 관통홀과 뚜껑 인서트는 위의 기록 참조. 글랜드는 위 1555HF42 검토의 LAPP 53111200 표 2쪽 및 52103000 제원 재사용.
+- **현행 대조** 메인 C42 PCB SHA-256 9457184decf06b2778e7595f819d7c88fd67e2c1876a3602045ac1d25ea46d5c에서 기구 모델을 다시 내보냈다. [모델 목록](C42/3d/models.csv) Coach_I2C 191개 전부와 [고정홀](C42/mounting.csv) 4개 대조. 별도 분기부는 수동 배선용 제안이다. 실장모델 경계와 단자 예상 원통 비교이며 실물 조립·공차 검증은 아니다.
+- **설계 제안** PC판 앞면 왼쪽 위 (0,0), 오른쪽 +X, 아래 +Y. A1~4는 X 8/92, Y 9/141, Ø3.4. 메인 좌상단 (0,21), 지지대 높이 12, H1~4 (4,47) (96,47) (17,95) (96,95) Ø2.9. 60 × 15 × 1.6 분기판 좌상단 (20,115), 높이 4 지지대 B1~2 (25,122.5) (75,122.5) Ø2.9. 외경 6 지지대와 J4 1.375, 뒷면 부품과 판 7.665, U20과 덮개 20.706. J2 임시 플러그 14 × 8 × 25, 중심 Z 24.25 가정 시 X 54~80에 분기판 상부 돌출을 3으로 제한하면 높이 2.65가 남는다. 뒷면 납은 1.5 이하. J9는 조립 전에 넣는다. LoRa 선은 U1·H1 위에서 중심을 Z 30 전후로 띄우는 안이다.
+- **커넥터 제안** 정면 기준 외함 왼쪽 외벽에서 X, 안쪽 바닥에서 덮개 쪽으로 Z. 상단 N (38.5,25) Ø28 × 20, RP-SMA (84.5,25) Ø16 × 10, 하단 M12 (37.5,24)와 (82.5,24) 각 Ø26 × 20, 글랜드 (60,31.5) Ø16.6 × 8 가정. M12와 PC판 2, 분기판 끝과 M12 11.455, 글랜드와 M12 외곽 2.42. STA 몰딩과 너트, RF 단자, J8·USB 등 플러그 실측과 전선 굽힘·방수·공구 공간은 추가 확인. 지지대와 판을 먼저 설치한 후 커넥터를 조이고 기판을 올린다. 작업 폴더 output/pdf/FETM-C42-Hammond-1554H-PC3.pdf 및 output/coach-enclosure/FETM-C42-Hammond-1554H-PC3-plate-proposal.dxf 참조. DXF의 원점은 왼쪽 아래이고 +Y가 위다. KiCad·실장표 변경 없음.
+
+## 2026-12-22 · C42 · ExpressLRS 호환성과 외장 모듈 연결 검토
+
+- **원본과 적용 사례** C42 메인 PCB SHA-256 앞 8자리 `9457184d`의 U1은 RAK3112-9-SM-NI다. [RAK3112 데이터시트 Description·Pin Definition](https://docs.rakwireless.com/product-categories/wisduo/rak3112-module/datasheet/)의 ESP32-S3·SX1262 내장 구조를 [경기정·코치 실장표](C42/README.md), [핀맵](module-pinmap.md), 실제 보드의 R71·R108·R109 및 J1·J12·J13 패드 넷과 대조했다. [ExpressLRS 4.1.0 common.h 5–13행](https://github.com/ExpressLRS/ExpressLRS/blob/4.1.0/src/include/common.h#L5-L13)의 공식 RF 드라이버에는 SX1262가 없다. [같은 칩 조합의 업스트림 논의 #3054](https://github.com/ExpressLRS/ExpressLRS/discussions/3054)가 있다. RAK의 SX1262를 내장으로 쓰려면 별도 드라이버·보드 포팅과 호환성 시험이 필요하다.
+- **외장 연결 판단** 경기정 I²C 실장표에서 R71은 미실장이고 MCU 쪽 1번 패드가 GPIO38(MCU_CAN_TX)이다. 단방향 AirPort 벤치 시험의 UART TX로 배정해 외장 ELRS RX 데이터 입력에 연결할 후보이며 모듈 전원은 정격에 맞춰 따로 공급하고 GND를 공유한다. 코치 실장에서는 이 핀이 CAN TX이므로 같은 배정을 쓸 수 없다. J1.3/.4는 GPIO43/44의 GNSS와 공유한다. 공식 안내대로 J1용 UART를 격리하려면 R108·R109 분리가 필요하고 온보드 GNSS UART는 끊긴다. J12는 TCA9535 포트 확장이다. 양방향 UART와 GNSS를 함께 쓰는 시험은 J13 I²C에 UART 브리지를 붙이는 구성도 가능하다. [NXP SC16IS740/750/760 Rev. 7.1, 1~2쪽 및 I²C 주소 표](https://www.nxp.com/docs/en/data-sheet/SC16IS740_750_760.pdf)를 참고해 주소·풀업·전압과 펌웨어를 검증해야 한다. 케이스 실장과 RF 성능은 모듈 선택 후 확인한다.
+- **통신 방식 판단** [AirPort의 Description·Data rate·Receiver Wiring](https://www.expresslrs.org/software/airport/)은 1:1 시리얼 링크이며 사용자 데이터 ACK·재전송을 제공하지 않는다. [Team Racing](https://www.expresslrs.org/software/teamracing/)에서도 선택된 한 장치의 텔레메트리만 올라온다. [ExpressLRS 4.1.0 주파수표](https://github.com/ExpressLRS/ExpressLRS/blob/4.1.0/src/lib/FHSS/FHSS.cpp#L16-L25)의 AU915·FCC915를 국내 920MHz 장비 설정과 동일하게 취급하지 않는다. 경기정 35척의 1Hz 수집에는 기존 SX1262 기반 선단 프로토콜과 수집기를 평가한다. 현 펌웨어의 32슬롯 상한은 별도로 확장해야 한다.
+- **사용자 요청과 상태** C42의 ELRS 적용 가능성만 검토했다. 외장 모듈 선정·회로 변경·펌웨어 적용·실물 시험은 미확정이다.
+
+## 2026-12-22 · C42 내장 SX1262 한 대로 경기정 3 km 다대일 수신 모의시험
+
+- **원문과 실장 대조** C42 메인 PCB 9457184d, main-Race_I2C.csv와 main-Coach_I2C.csv의 U1 RAK3112-9-SM-NI 및 R69·J10을 확인했다. 저장한 selected-parts-2026-12-06/RAK3112-datasheet.html 및 [RAK3112 웹판 RX Sensitivity, 쪽수 없음](https://docs.rakwireless.com/product-categories/wisduo/rak3112-module/datasheet/)의 SF7·12/125·250 kHz 감도와 [Semtech SX1261/2 Rev 2.1, 19쪽 표 3-8·38쪽 및 §6.1.4](https://uelectronics.com/wp-content/uploads/2022/12/Datasheet-LoRa-SX1262.pdf#page=19)의 500 kHz 감도·SNR·송신 시간을 적용했다. 중간 SF는 보간, SF5·6은 외삽이다. [과기정통부고시 제2026-70호 제8조 제4항](https://www.law.go.kr/admRulLsInfoP.do?admRulSeq=2100000288352) 및 [복사전력 표](https://www.law.go.kr/LSW/flDownload.do?flSeq=171671761) 참조. 무선설비 적합성은 미확인이다.
+- **적용 사례** 경기정 40 cm, 수신 3 m, 수신 안테나 Nearson 5 dBi 및 손실 1 dB, 경기정 모의 EIRP 12 dBm, 유효 24 B와 관리·인증 예산 8 B를 가정했다. 3 km 전원 35척, 수면 2경로·변동 4 dB·여유 3 dB·파도 없음에서 검증 18,000초 중 전원 수신 0초, 1척 별도 설정 17,891초다. 모든 배가 매초 빠짐없이 도착하는 설정을 찾지 못했다.
+- **설계 판단** PPS 시간 분할과 다른 채널에서 다음 배가 송신 전 감지를 미리 하는 방법은 시험 후보다. 35척 전원 99% 모의 경계는 단일 SF7/500 kHz 약 880 m, 교대 SF5/125 kHz 약 990 m다. 측정된 거리가 아니며 저고도 수면 반사, 장착 이득, 간섭 및 2 ms 전환 시간에 민감하다. sailing analyzer/통신테스트/C42-3km.md, c42-fleet-results.json, c42-distance.json에 비교와 한계를 기록했다.
+- **사용자 결정** 수신기 한 대로 다대일 모의시험을 요청했다. 주파수·출력·배치와 신규 프로토콜은 확정하지 않았다. 회로·보드·펌웨어를 변경하지 않았다.
+
+## 2026-12-22 · C42용 다대일 ExpressLRS 변형과 자체 LoRa 비교
+
+- **원문** [ExpressLRS 4.1.0 common.cpp](https://github.com/ExpressLRS/ExpressLRS/blob/4.1.0/src/src/common.cpp#L9-L15)의 SX127x 900 MHz 단일 송신 모드 다섯 개와 [FHSS.cpp](https://github.com/ExpressLRS/ExpressLRS/blob/4.1.0/src/lib/FHSS/FHSS.cpp#L134-L177)의 순서 생성부를 사용했다. [Semtech SX1261/2 Rev 2.1, 38~39쪽](https://uelectronics.com/wp-content/uploads/2022/12/Datasheet-LoRa-SX1262.pdf#page=38)은 SX1276과의 SF6 비호환 및 오류정정 조건을 설명한다. 양쪽 모두 C42의 SX1262를 가정했다.
+- **적용 사례** [False Bay FDCR 2025, 47~49쪽 표 I](https://saicsit2025.org.za/FDCR_2025_Final.pdf#page=60)의 3.03 km에서 실측이 모델보다 약 4.9 dB 강했고(송신 이득 및 배선 손실 미상), [이탈리아 실측 Sensors 2019, §5~6 표 2·5·6](https://www.mdpi.com/1424-8220/19/14/3239)에서는 8.33 km에서 약 4.8~6.2 dB 약했다. 이들 측정치는 C42 실측이 아니다.
+- **설계 판단과 사용자 요청** 다대일로 변경한 ELRS와 자체 통신을 비교해 달라는 요청에 따라 통신테스트/ELRS-C42에 양단 시간표·수신 코어와 모의시험을 작성했다. 24 B 유효 데이터와 8 B 비용 기준으로 25 Hz 기반은 12척, 100 Hz 기반은 35척 시간표다. 35척·3 km에서 개선 확인은 못 했다. 공식 제품 호환·실기·오류정정 이득 미검증이며 C42 회로와 구동 펌웨어 변경이나 채택 결정은 없다.
+
+## 2026-12-23 · C42 손실장 열풍 작업 순서 검토
+
+- **원문** [Telit SE868SY-D 1VV0301705 Rev. 5, 2021-12-15, 32~33쪽 표 26](https://manualzz.com/doc/77923850/telit-wireless-solutions-se868sy-d-hw-design-manual)에서 리플로는 1회만 허용한다. 온도 기준은 패키지 윗면 실측이다. [RAK3112 데이터시트 웹판 Recommended Reflow Profile](https://docs.rakwireless.com/product-categories/wisduo/rak3112-module/datasheet/#recommended-reflow-profile)도 부품 리플로 곡선을 제시한다. 열풍기 설정값은 별도로 결정해야 한다.
+- **적용 사례** [TI SLUA271C 16쪽](https://www.ti.com/lit/an/slua271c/slua271c.pdf#page=16)은 인접 부품 가열을 줄이기 위한 국소 노즐과 배기 방향을 설명한다. [Bosch BMP5xy HSMI BST-BMP5XY-HS000 11쪽](https://www.bosch-sensortec.com/media/boschsensortec/downloads/handling_soldering_mounting_instructions/bst-bmp5xy-hs000.pdf#page=11)은 작업 중 압력 포트 오염 방지용 임시 덮개 사례로 캡톤을 든다. [3M 5413 2021년 7월 1쪽](https://multimedia.3m.com/mws/media/136011O/3m-polyimide-film-tape-5413-tds.pdf?fn=PFT-5413-TDS.pdf#page=1)은 고온 마스킹 용도다. 보유 테이프 품번과 내열 한계는 미확인이다.
+- **C42 설계 판단** [앞뒤 패드 위치 비교](C42/C42-hot-air.png)에서 점선은 패드 외접 사각형이다. U1 반대면 C21·R122와 R121 일부, U10 반대면 C38~40 일부가 겹친다. C37 간격은 3.0 mm다. 실측 열 분포는 미확인이다. 06 검증 후 전원을 분리하고 09의 U1 열풍 실장만 앞당긴다. 07·08 지정 부품과 검사를 완료하고 09에서 부팅한다. 13 앞면 U11·C35·C36·Q5·R42 실장과 1.8 V 확인 후 전원을 끄고 14 U10을 한 번만 리플로한다. 식은 뒤 C37~40과 나머지 14 부품을 붙여 전원 시험한다. 15 U12는 인두로 작업한다. 04 U8, 11 U30, 12 U2, 20 U3도 각 단계에서 주변 수동부품보다 먼저 열풍 작업한다.
+- **사용자 요청** 캡톤을 보유한 상태에서 기존 단계별 손실장 순서의 위험을 검토했다. 열풍 사용 시 권고이며 실제 조립·측정이나 CAD·기존 조립서 변경은 하지 않았다.
+
+
+### 2026-12-23 · C42 조립 가이드 열풍 작업 반영
+
+- **사용자 결정** 전원부터 검증한 뒤 열풍 순서와 캡톤 위치를 기존 [조립 가이드](C42/C42-hand-assembly.html)와 [인쇄본](C42/C42-hand-assembly.pdf)에 반영했다. 위 검토의 원문과 적용 근거를 그대로 따른다.
+- **적용** 03 입력 시험 후 03A [캡톤 위치도](C42/C42-hot-air.png)에서 잔류 전압을 확인한다. 06 주 전원 검증 뒤 06A U1, 13의 1.8 V 확인 뒤 13A U10과 냉각 후 C37~C40 순이다. 09와 14는 해당 부품을 재가열하지 않는다. 06A 하단에는 07·08을 먼저 진행한 경우의 별도 보호 위치를 표시했다. 21C는 U17을 앞면 D6·F1·J8보다 먼저 붙인다.
+- **검증** PCB 9457184d와 기종별 I²C 실장표를 대조했다. 경기정 194자리와 코치보트 191자리의 중복·누락은 없다. 통합 인쇄본은 37쪽이고 03A·06A·13A는 각각 6·11·19쪽이다. 캡톤 범위는 CAD에 근거한 작업 예시다. 실제 기판 열 분포나 통전 시험은 포함하지 않는다.
+
+
+### 2026-12-23 · C42 전원 시험 후 열풍 실장 순서 확정
+
+- **사용자 결정** 3.3 V를 확인한 다음 나머지 대형 SMD를 붙인다. 위 기록의 06A·13A 및 09 부팅은 이전 순서다. [조립 가이드](C42/C42-hand-assembly.html)와 [인쇄본](C42/C42-hand-assembly.pdf)의 순서와 캡처를 함께 바꿨다.
+- **원문과 적용 사례** 위의 Telit 1VV0301705 Rev. 5 32~33쪽, RAK3112 웹판 리플로 곡선, TI SLUA271C 16쪽, Bosch BST-BMP5XY-HS000 11쪽과 3M 5413 자료를 재사용했다. U10은 리플로 1회, U30은 통기구 오염 보호를 적용한다.
+- **설계 판단** 04에서 C29, 05에서 U27·R117 뒤 J1.1–J1.2의 3.3 V, 06에서 TP4–TP5의 1.8 V까지 확인한다. 전원을 분리하고 잔류 전압 0 V 확인 후 기준 저항을 기록한다. 07~11은 U1 → U10 → U2 → U30 → U3 순으로 하나씩 가열하고 냉각한 뒤 양면 및 두 레일의 단락 여부를 검사한다. 12~25는 인두 작업, 26~29는 커넥터와 부저, 30은 첫 부팅이다. 코치보트 U20·D13·U16 등은 해당 전원 시험 순서에 맞춰 별도로 붙인다. R114는 43 통과 후 44에서 연결한다.
+- **위치 검증** [03A 캡톤 위치도](C42/C42-hot-air.png)는 인쇄본 6쪽이다. U8은 뒷면 R29·C25, U10은 C36·U11·C35 및 바람이 닿을 때 R117, U30은 C35·U11 쪽을 보호한다. C42 PCB 9457184d에서 앞뒤 패드 외접 사각형 사이의 평면 거리는 U8–R29 1.91 mm, U10–C36 3.48 mm, U30–C35 3.30 mm다. 캡톤 표시와 보호 대상 패드의 겹침을 확인했다. 실제 열 분포나 보유 테이프의 내열 성능, 실물 전압과 납땜 품질은 미확인이다.
+- **실장표 검증** 경기정 I²C 44단계 194자리, 코치보트 I²C 46단계 191자리 모두 중복·누락이 없다. 통합 PDF 55쪽의 단계와 해당 실장 참조번호를 확인했다. 기종별 화면에서 기존 부품 체크와 이전 메모를 보존하며 변경된 단계의 검사 결과는 다시 기록한다.
+
+
+### 2026-12-23 · C42 열풍 직전 캡톤 위치 표시
+
+- **사용자 결정** [조립 가이드](C42/C42-hand-assembly.html)에서 별도 03A 단계를 없애고 각 열풍 단계 첫머리에 그때 필요한 캡톤 위치와 보호 대상을 표시했다. 이전 열풍 검토의 제조사 원문과 PCB 적용 조건은 동일하다.
+- **적용과 검증** 03 다음은 04R 또는 04C다. J2 분리와 C25 방전을 확인한 뒤 뒷면 R29·C25부터 고정하고 뒤집어 U8을 가열한다. 07~11은 각각의 그림 앞에 보호 지침을 넣었다. [전체 위치도](C42/C42-hot-air.png)는 [통합 인쇄본](C42/C42-hand-assembly.pdf) 55쪽의 참고용 부록이다. 경기정 43단계 194자리, 코치보트 45단계 191자리다. 부품과 전원 검증 순서는 유지했다.
+
+
+<a id="c42-pl-c23"></a>
+### 2026-12-23 · C42 손실장 03단계 C23 구매품 대조
+
+- **근거** [경기정 실장표](C42/main-Race_I2C.csv) 및 1차 구매목록 전체BOM의 ‘1차 주문’ 85행에 C23·C24·C37은 `GMC21X7R106K16NT`로 묶여 있다. 같은 시트 89행의 C27·C28용 `C2012X7S1E106K125AC`는 디지키 2026-12-12T004502.csv 색인 55에 100개 기재됐다. CSV에 기존 C23 품번은 없고 대체품의 사용 위치도 지정되지 않았다.
+- **판단 및 사용자 결정** 25 V 부품은 C23 대체 후보로만 기록한다. 실장 안내 시 설계 품번과 주문 내역의 차이를 알리고, [갱신 대기 목록](pending-changes.md)에 남긴다. PL과 설계 파일 갱신은 보류한다.
+
+
+<a id="c42-pad-ground-via"></a>
+### 2026-12-23 · C42 접지 패드 배선과 비아 확대 요청
+
+- **사용자 결정** 다음 PCB 개정에서 모든 부품의 접지 패드에서 접지 비아까지 선폭을 넓히고 해당 비아를 키우도록 [변경 대기 목록](pending-changes.md)에 등록했다.
+- **적용 범위** 앞뒷면의 부품 접지 연결 구간을 대상으로 한다. 목표 선폭, 비아 외경과 드릴 지름은 검토 전이다. 이번에는 PCB와 설계 규칙을 변경하지 않았다.
+
+<a id="c42-u8-prototype-34v"></a>
+### 2026-12-23 · C42 손실장 04단계 U8 시제품 설정
+
+- **사용자 결정** 이번 시제품의 목표는 3.4 V다. R34 182 kΩ, R35 56 kΩ(각 0603 ±1%)을 함께 사용하는 설정을 [업데이트 대기 목록](pending-changes.md)에 등록했다. 실장 완료 및 출력 실측은 아직 확인하지 않았다.
+- **근거 및 정정** [TI SLVSC58B 17쪽 식 6](../sources/support-circuits-2026-12-06/TPS63070.pdf#page=17)에 따라 명목 0.8 × (1 + 182/56) = 3.400 V다. [6장](../../sheets/main_power_adc.kicad_sch)의 3.4 V 주석을 이번 시제품에 적용한다. [조립 가이드](C42/C42-hand-assembly.html)의 기존 470 kΩ / 150 kΩ은 도면 기본값이다. 이번에는 기록만 추가했다.
+
+<a id="c42-power-led-open"></a>
+### 2026-12-23 · C42 시제품 전원등 미실장
+
+- **사용자 결정** 이번 시제품은 전원등 D20과 직렬저항 R120을 둘 다 비운다. [업데이트 대기 목록](pending-changes.md)에 등록했다. 보드·회로도·PL·조립 가이드는 변경하지 않았다.
+- **근거** [C37 전원등 회로](C37/README.md)와 C42 PCB에서 R117 뒤 +3V3 → R120 → D20 → GND 경로를 확인했다. 딥슬립에도 켜지는 전원등의 전류를 줄이기 위한 선택이다. 05단계에는 J1.1–J1.2에서 주 전원을 확인한다.
+- **사용자 실측** 04C에서 보고한 C29 출력은 3.43 V다. 목표 3.40 V 대비 약 +0.88%이며 U27 뒤 전압은 아직 측정 전이다.
+
+<a id="c42-u10-oven-check"></a>
+### 2026-12-23 · C42 다음 조립 시 U10 오븐 사용 검토
+
+- **원문** [Telit 1VV0301705 Rev. 5, 32~33쪽 표 25·26](https://manualzz.com/doc/77923850/telit-wireless-solutions-se868sy-d-hw-design-manual)은 SE868SY-D 리플로 1회, 무연 SAC 기준 패키지 윗면 피크 240~245 °C를 명시한다. 유연 크림납 오븐 설정값으로 사용하지 않는다.
+- **측정 사례** [KIC Profiling Software 2G User Manual, PDF 26쪽](https://kicthermal.com/wp-content/uploads/2023/10/sft-317000-000-profiling-software-2g-user-manual.pdf#page=26)은 열용량이 서로 다른 위치의 접합부 등에 열전대를 부착해 온도 곡선을 측정한다.
+- **사용자 보고와 제안** 기존 소형 오븐은 기판이 탄 이력이 있다. 다음 조립에서 U10의 열풍 작업을 오븐으로 대체하고 설정을 낮추는 방안을 제안했다. 오븐 사용과 온도는 미확정이다.
+- **조립 검토** 실장한 U10은 재리플로하지 않는다. 다음 보드는 장비 과열 원인과 제어 상태 점검 후 유사 시험 조립체의 모듈 윗면·접합부·과열 이력 위치에서 온도 편차와 반복성을 검증한다. 크림납과 부품 허용 조건을 함께 만족하면 U10은 기판의 마지막 오븐 공정에 한 번만 넣는 방안을 검토한다. 현재 실장 순서와 설계는 유지한다.
+
+<a id="c42-qs5100-snpb"></a>
+### C42 · QS-5100 유연납 사례와 U10 단독 실장 검토
+
+- **사용자 보고** 오븐은 Qinsi QS-5100이고 유연납을 쓴다. 크림납의 정확한 합금비는 미확인이다. 새 기판에 U10만 먼저 실장하는 방안은 검토 중이다.
+- **적용 사례** [IoT Expert, 2016-11-28, Run 12 및 13](https://iotexpert.com/qinsi-qs5100-sn63pb37-solder-profile/)에서 Sn63Pb37 사용자가 기판 표면 바로 위에서 측정했다. 예열 150 °C 60초, 가열 180 °C 58초, 납땜 210 °C 30초 설정에 각각 약 145, 186, 219 °C로 보고했다. [Dangerous Prototypes, 2013-02-14](https://dangerousprototypes.com/blog/2013/02/14/workshop-video-55-infrared-reflow-oven-qinsi-qs-5100/)는 해당 장비에서 사용자 설정 0번을 썼다. 두 웹 문서에는 쪽수가 없다.
+- **판단** 다른 장비의 온도차를 일괄 차감하지 않는다. [Telit 및 KIC 원문과 측정 조건](#c42-u10-oven-check)을 따른다. 기존 과열 원인 점검과 유사 열용량의 시험 기판 검증을 먼저 한다. 새 기판에 U10만 먼저 리플로하면 이후 전면 재리플로는 제외한다. U10 단독 실장만으로는 통신 또는 위성 수신이 검증되지 않는다.
+- **사용자 보고 · QS-5100 표시값** PREH 150 °C, HEAT 180 °C, SLDR 240 °C 30초, KEEP 190 °C, COOL 150 °C. 이전 기판 과열 때의 실제 온도는 미상이다.
+- **원문 대조** [Qinsi QS-5100 설명서 스캔 PDF 4·8쪽](https://wiki.makeict.org/images/a/a8/QS-5100_manual.pdf#page=4)의 Sn63Pb37 설정 예에서 SLDR은 230~240 °C 30초, KEEP은 180 °C다. [AIM Sn63/Pb37 합금 제품표, 웹판](https://www.aimsolder.com/products/sn63-pb37-leaded-solder-alloy/)의 용융점 183 °C, 피크 205~215 °C는 합금 자료다. 오븐 설정과 접합부 실측을 구별한다. 사용자 크림납의 규격과 실제 온도 확인 전까지 해당 장비의 작업값은 미확정이다.
+
+<a id="c42-u10-remelt"></a>
+### C42 · U10 내부 납과 외부 유연납의 재용융 구분
+
+- **원문** [Telit 1VV0301705 Rev.5, 32~33쪽 표 25·26](https://manualzz.com/doc/77923850/telit-wireless-solutions-se868sy-d-hw-design-manual)의 Sn/Ag/Cu는 모듈 실장용 페이스트다. 내부 접합 합금을 특정하지 않으며 리플로 1회 경고에 저온 예외가 없다. [AIM SAC305 TDS 1쪽](https://www.aimsolder.com/wp-content/uploads/legacy-files/alloy_sac305_tds.pdf#page=1)은 고상선 217 °C, 액상선 220 °C다. [AIM Sn63/Pb37 웹판](https://www.aimsolder.com/products/sn63-pb37-leaded-solder-alloy/)은 183 °C다.
+- **사용자 가설 및 판단** 외부가 Sn63/Pb37이고 내부가 SAC305라면 외부가 녹고 내부는 고상으로 남는 조건이 가능하다. 두 합금의 실제 조성과 온도는 확인되지 않았다. [동일 기종 사례](#c42-qs5100-snpb)에서 설정 210 °C일 때 기판 근처가 219 °C였지만 모듈 내부 실측은 아니다. 기존 U10의 두 번째 리플로를 승인된 공정으로 해석하지 않는다. 사용자 결정은 미정이다.
+
+<a id="c42-u10-materials"></a>
+### C42 · U10 내부 접합부의 무연납 사용 여부
+
+- **확인 자료** C42 PCB·실장표의 [SE868SYD160T001000](https://www.digikey.com/en/products/detail/telit-cinterion/SE868SYD160T001000/28167359)은 SE868SY-D다. [Telit 제품 개요 2024-10, 2쪽](https://www.telit.com/wp-content/uploads/2024/10/TC_SE868SY-D_Product_Brief.pdf#page=2)에 RoHS 준수가 명시된다. [EU 2011/65/EU 2026-07-01 통합본 부속서 II·III](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A02011L0065-20260701)는 균질 재료별 납 0.1% 한도와 용도별 예외를 구분한다.
+- **사례와 한계** [AIM SN100C 제품자료, 웹판](https://www.aimsolder.com/products/sn100c-lead-free-solder-alloy/)는 은을 쓰지 않는 무연납의 예다. U10에 사용된 합금이라는 뜻은 아니다. [1VV0301705 Rev.5, 29·32~33쪽](https://manualzz.com/doc/77923850/telit-wireless-solutions-se868sy-d-hw-design-manual)은 외부 실장 조건을 다룬다. [Telit 다운로드 목록](https://www.telit.com/se868sy-d-download-zone/)의 제품군 Rev.17 본문 및 이 품번 내부 솔더 성분표는 확인하지 못했다.
+- **검토 판단** 통상 내부 SMT 접합에 무연납을 사용했을 가능성이 높다. 은 함유 여부와 고상선은 미상이다. 내부가 SAC305라는 가정으로 저온 2차 리플로를 허용할 근거는 없다. 사용자 결정이나 설계 변경은 없다.
+
+<a id="c42-u10-peak"></a>
+### C42 · 모듈별 피크와 리플로 횟수
+
+- **원문** [Telit 1VV0301705 Rev.5, 33쪽 표 26과 경고](https://manualzz.com/doc/77923850/telit-wireless-solutions-se868sy-d-hw-design-manual)는 완성 모듈의 사용자 기판 실장 시 윗면 무연 피크 240~245 °C와 1회를 별도로 규정한다. [U1 RAK3112](https://docs.rakwireless.com/product-categories/wisduo/rak3112-module/datasheet/#recommended-reflow-profile)와 [비교용 RAK3172](https://docs.rakwireless.com/product-categories/wisduo/rak3172-module/datasheet/#recommended-reflow-profile)의 웹판 Recommended Reflow Profile은 각각 230~250 °C 피크, 220 °C 초과 30~60초이며 이 항목에는 횟수 명시가 없다.
+- **다른 제품 사례** [Telit BL871E2-HI Rev.3, 63쪽](https://atoma.spb.ru/sites/default/files/documents/telit_bl871e2-hi_hardware_user_guide_r3.pdf#page=63)은 뒤집힌 상태에서 내부 부품이 이탈할 위험을 언급한다. SE868SY-D의 제한 사유로 단정하지 않는다.
+- **조립 판단** 모듈 생산 공정은 고객 기판 실장 이전이다. 이미 열풍으로 외부 접합을 리플로한 U10의 오븐 재리플로는 두 번째 공정으로 본다. 피크 상한만으로 반복 횟수나 저온 예외를 추정하지 않는다.
+
+<a id="c42-u10-kapton"></a>
+### C42 · U10 금속 덮개 위 캡톤과 리플로 횟수
+
+- **원문과 시험 사례** [Telit 1VV0301705 Rev.5 33쪽 표 26 직후](https://manualzz.com/doc/77923850/telit-wireless-solutions-se868sy-d-hw-design-manual)에는 한 번의 리플로만 명시된다. [IPC 공개 비교 시험 11쪽](https://www.ipc.org/system/files/technical_resource/E38%26S17-02%20-%20Bob%20Wettermann.pdf#page=11)과 [Circuits Assembly 웹판 결론](https://www.circuitsassembly.com/ca/editorial/menu-features/24290-rework-1410.html)에서 주변 부품의 차열 성능은 캡톤 단독이 비교 재료 중 가장 낮았다. 해당 시험은 QS-5100 내부의 U10 측정이 아니다.
+- **조립 판단** 캡톤을 덮어도 PCB와 패드를 통한 열전달이 남는다. 저온·유연납·캡톤에 대해 이 판본에서 2회차 허용 문구를 확인하지 못했다. 이 제한만으로 두 번째 가열 때 반드시 고장 난다고 결론 내릴 수는 없다.
+
+### C42 · GNSS UART 직렬저항과 첫 부팅 순서
+
+- **원문** [C42 메인 회로도 1장](../../sailing_device_main.kicad_sch)의 R105·108·109·110 설계 메모와 [GNSS 호스트 시트](../../sheets/gnss_host.kicad_sch), [코치 실장표](C42/main-Coach_I2C.csv), [조립 가이드 12단계 15쪽 및 33단계 39쪽](C42/C42-hand-assembly.pdf#page=39)을 대조했다.
+- **적용 사례** U1.7에서 U12.11로 가는 선은 R105 499 Ω과 R108 0 Ω을 지난다. U12.13에서 U1.6으로 가는 선은 R109 1 kΩ을 지난다. R110 499 Ω은 J1.4로 나가는 별도 분기다. USB는 U1.2·3과 R103·104를 쓴다.
+- **설계 판단과 안내 정정** R109를 분리하면 GNSS 쪽 수신 신호원이 MCU에서 분리된다. 실장 중에는 잘못된 동시 구동 시 전류를 제한하는 효과가 있다. 1 kΩ 선정 계산은 확인되지 않았다. J1 외부 UART를 쓰려면 반드시 전원을 끄고 R108·109를 모두 분리한다. 33단계까지 개방하는 순서는 분리 시험을 위한 것으로 USB 부팅의 전기적 필수 조건은 아니다.
+- **사용자 논의** USB로 개발할 시제품에서 두 저항을 12단계에 함께 붙이는 방법을 논의했다. 실물 실장 완료는 확인 전이며 조립 가이드와 CAD는 변경하지 않았다.
+
+- **R109 대체 검토 근거** [ESP32-S3 Series Datasheet v2.2 22·65쪽](../sources/ui-can-2026-12-06/ESP32-S3.pdf#page=65)의 GPIO44 U0RXD와 표 5-4, [TI SN74AXC4T245 제품 사양 웹판](https://www.ti.com/product/SN74AXC4T245)의 푸시풀 출력 및 C42 코치 실장표를 대조했다.
+- **시제품 적용 판단** GPIO44를 수신 입력으로 쓰고 J1에 외부 송신기를 연결하지 않는 조건에서 R109에 R105·110과 같은 ERJ-3EKF4990V 499 Ω 사용 가능으로 판단한다. J1에 잘못 연결한 두 출력이 서로 반대로 구동되는 경우 3.3 V 차이와 직렬 저항만 가정한 전류는 3.3 V / (1 kΩ + 499 Ω) ≈ 2.2 mA에서 3.3 V / (499 Ω + 499 Ω) ≈ 3.3 mA로 증가한다. 동시 구동을 허용하지 않는다. 사용자 대체 문의이며 실제 실장 및 통신은 미확인이다. 원본과 실장표는 1 kΩ 유지.
+
+- **R109 0 Ω 직결 문의** 위 C42 1·11·12장과 ESP32-S3 v2.2 22·65쪽 및 TI SN74AXC4T245 자료를 적용했다. U12.13은 GNSS 송신을 메인 전원 레벨로 변환한 출력이므로 U1.6 GPIO44를 RX 입력으로 유지하고 J1 외부 송신기가 분리된 조건에서 논리 레벨상 0 Ω 직결도 가능하다. U1.7 GPIO43 TX 출력과 U12.13을 연결하면 출력끼리 경합할 수 있다. R109를 0 Ω으로 대체하면 R110은 J1 쪽에만 있어 GPIO44 출력 오설정에 대한 직렬 전류 제한이 사라진다. 파형과 동작 미검증이며 대체 확정이나 원본 변경은 없다.
+
+<a id="c42-r109-499"></a>
+### C42 · GNSS 수신 직렬저항 R109 변경 결정 · 2026-12-27
+
+- **원문 및 적용 사례** C42 회로도 1·12장과 [코치 실장표](C42/main-Coach_I2C.csv)에서 U12.13 → R109 → U1.6(GPIO44) 경로의 현행값은 1 kΩ이다. 위의 499 Ω 대체 검토와 같은 조건이다.
+- **사용자 결정** 다음 개정에서 R109를 **499 Ω**으로 변경한다. R105·R110과 같은 Panasonic `ERJ-3EKF4990V`(0603, ±1%)를 적용한다. R108은 0 Ω을 유지한다.
+- **반영 상태** [다음 개정 대기 목록](pending-changes.md#c42-r109-499)에 등록했다. 원본 회로도·PCB·실장표·조립 가이드는 아직 변경하지 않았다. 실물의 저항값 및 GNSS 수신 확인은 별도다.
+
+### C42 · U.FL 세 곳과 BMP581의 실물 갈색 영역 · 2026-12-27
+
+- **원문** [Hirose U.FL 2025년 8월판 12쪽](../sources/expansion-selection-20261208/hirose-ufl.pdf#page=12)은 중앙 도전 배선을 금지한다. 오른쪽 금속 마스크 치수는 스텐실용이다. [KiCad 라이브러리 변경 제안 3317, 2023-10-18](https://gitlab.com/kicad/libraries/kicad-footprints/-/merge_requests/3317)은 호환 I-PEX MHF I의 도면도 근거로 중앙 솔더마스크 개구를 추가했다. [I-PEX 20279C33 4쪽 주 4](https://www.i-pex.com/sites/default/files/downloads/pdf/2D_MHF_I_RECEPTACLE_20279C33.pdf#page=4)는 중앙 접지·신호·레지스트를 제외한다. [Bosch BST-BMP581-DS004-13 69쪽 §8.2](https://www.bosch-sensortec.com/media/boschsensortec/downloads/datasheets/bst-bmp581-ds004.pdf#page=69)는 센서 하부 마스크 접촉에 따른 성능 영향을 경고한다.
+- **적용 사례** C42 발주 ZIP SailingAnalyzer-C42-100x78-4L-fbaf7917.zip의 앞면 동박·마스크·실크·페이스트, 동일 보드와 라이브러리 및 코치 실장표를 대조했다. J10·14·15는 U.FL-R-SMT-1(80)이며 [원본 풋프린트](../../libs/3dmodels/source/expansion-20261208/U.FL_Hirose_U.FL-R-SMT-1_Vertical.kicad_mod)의 2.09 × 1.88 mm 개구를 [프로젝트 패턴](../../libs/sailing_device_reference.pretty/U.FL_Hirose_U.FL-R-SMT-1_ManufacturerPaste.kicad_mod)에서 1.95 × 1.60 mm로 축소해 패드 세 곳과 각각 0.15 mm 간격을 남겼다. J10은 90도 회전이다. [C38 당시 변경 기록](C38/routing-08/README.md). U30은 2.20 × 2.20 mm 마스크 개구 하나와 동박 패드·페이스트 각 10개다.
+- **조립 판단** 세 U.FL은 중앙에 전면 동박이 없고 U30은 패드 사이 녹색 마스크가 없으며 일부 인출 배선이 노출돼 있다. U30은 손으로 납을 미리 올릴 때 인출 배선으로 퍼지는 양에 유의한다. 갈색 영역은 납을 채우는 곳이 아니다. 실물 색이나 납땜 상태 자체는 사진으로 판정하지 않았다. 사용자 문의에 따른 확인이며 설계 변경은 없다.
+- **기계적 간섭에 대한 비교 근거** [I-PEX MHF-SW23 HIM-13004-04EN Rev.4, 3쪽 그림 4·5](https://www.i-pex.com/sites/default/files/downloads/pdf/MANUAL_MHF-SW23_HIM-13004-04EN.pdf#page=3)는 커넥터 밑의 동박·솔더마스크가 하우징과 간섭하면 실장 불량이 생길 수 있다고 설명한다. SW23은 다른 모델이다. 우리 U.FL의 중앙 개구는 위 KiCad와 MHF I 도면에 따른 처리이며, 밑면 높이 여유 확보는 설계상 해석이다. 히로세가 직접 명시한 마스크 제거 사유나 우리 보드의 실측 결과로 간주하지 않는다.
+
+#### C42 부품 하부 솔더마스크의 설계 출처와 공개 사례
+
+- **원문과 이력** 위 KiCad 변경 제안 3317은 I-PEX 20279C31을 참조했고 후속 도면 20279C33의 4쪽 주 4에도 접지·신호와 레지스트 제외가 명시돼 있다. 우리 프로젝트 보관 원본 58–68행과 초기 283886a, 수정 a6f4e70의 같은 중앙 F.Mask 사각형 식별자를 대조했다. [초기 실장 패턴 선정](expansion-selection.md#L142), [제조 여유 검토](C38/routing-review.md#L20), [수정 결과](C38/routing-08/README.md#L69). 배선 금지와 마스크 개구는 독립된 설정이다. 원본의 개구를 유지하다가 패드 옆 마스크 띠를 0.15 mm 확보하기 위해 개구를 줄였다.
+- **같은 품번** [OpenRX-Lite J1](https://github.com/OpenDrone-hw/OpenRX-Lite-UFL/blob/952951c144d984b7ab4470ff31bbfd808c49d2b0/hardware/OpenRX-Lite-UFL.kicad_pcb#L4553-L4586) 및 [ESP32-P4-CAM J4](https://github.com/momszx/esp32-p4-cam/blob/a3621f5866a40b4c0927dc1460e51042e3f94a5a/kicad/MAIN/ESP32-P4-CAM-MAIN.kicad_pcb#L18116-L18229)는 U.FL-R-SMT-1(80)이고 두 설계 모두 KiCad 계열의 2.09 × 1.88 mm 중앙 개구를 사용했다. [J4 뒷면 마스크 거버](https://github.com/momszx/esp32-p4-cam/blob/a3621f5866a40b4c0927dc1460e51042e3f94a5a/kicad/MAIN/fab/gerber/ESP32-P4-CAM-MAIN-B_Mask.gbs#L58-L65)의 회전된 직사각형도 일치한다.
+- **다른 U.FL 사례** [SparkFun ZED-X20P J10 기판](https://github.com/sparkfun/SparkFun_GNSS_ZED-X20P/blob/2a6ac010d52d38c1b80ea2da925fffd7c51fc211/Hardware/SparkFun_GNSS_ZED-X20P.kicad_pcb#L10163-L10230) 및 [제작용 마스크 거버](https://github.com/sparkfun/SparkFun_GNSS_ZED-X20P/blob/2a6ac010d52d38c1b80ea2da925fffd7c51fc211/Hardware/Production/SparkFun_GNSS_ZED-X20P_panelized.GTS#L2185-L2191), [Adafruit Ultimate GPS USB-C](https://github.com/adafruit/Adafruit-Ultimate-GPS/blob/70430c1240b49c1e054f1edee84ad0b5ec8ebe56/Adafruit%20Ultimate%20GPS%20USB-C.brd#L240-L260), [SparkFun ZED-F9R v1.2](https://github.com/sparkfun/SparkFun_GPS_Dead_Reckoning_ZED-F9R/blob/5f9ddc4a2083e7c8417bacd10507f2a6bb518ed1/Hardware/UFL/SparkFun_ZED-F9R_v12_uFL.brd#L1525-L1553)는 중앙 동박을 제한하고 마스크를 남긴다. 우리와 동일한 구매 품번으로 단정하지 않는다.
+- **BMP581 적용 사례** [SparkFun Qwiic 1×1 마스크 거버](https://github.com/sparkfun/SparkFun_Qwiic_Pressure_Sensor_BMP581/blob/6930241063938e0c3a6b49960bbec4178cf310d6/Hardware/Qwiic%201x1/SparkFun_Pressure_Sensor_BMP581_Qwiic.GTS#L351-L404), [Micro 마스크 거버](https://github.com/sparkfun/SparkFun_Qwiic_Pressure_Sensor_BMP581/blob/6930241063938e0c3a6b49960bbec4178cf310d6/Hardware/Qwiic%20Micro/SparkFun_Pressure_Sensor_BMP581_Qwiic_Micro.GTS#L135-L189), [Adafruit Rev B 패턴](https://github.com/adafruit/Adafruit-BMP5xx-Temperature-and-Pressure-Sensor-PCB/blob/0d42329e09e19452f154789a3a77a89a8873e5c7/Adafruit%20BMP581%20Temperature%20and%20Pressure%20Sensor%20rev%20B.brd#L4137-L4165)과 [실제 IC1 지정](https://github.com/adafruit/Adafruit-BMP5xx-Temperature-and-Pressure-Sensor-PCB/blob/0d42329e09e19452f154789a3a77a89a8873e5c7/Adafruit%20BMP581%20Temperature%20and%20Pressure%20Sensor%20rev%20B.brd#L14242)은 패드별로 마스크를 열고 중앙에는 남긴다. C42 U30은 위 Bosch 69쪽 권고에 따라 하부 전체를 연다.
+- **판단과 결정** 공개 설계는 이번 비교용이다. 당시 이 보드들을 참조했다는 기록은 없다. 히로세가 중앙 마스크 제거를 의무화했다거나 두 방식의 수율에 차이가 있음을 뜻하지 않는다. 사례 확인 요청이며 회로·PCB·실장 변경 결정은 없다.
+- **설치본 비교** KiCad 10.0.8 Connector_Coaxial.pretty 안의 U.FL 두 항목을 대조했다. U.FL_Hirose_U.FL-R-SMT-1_Vertical.kicad_mod 58–68행에 별도 F.Mask 개구가 있고 328–352행의 동박 제약과 독립적이다. 프로젝트 보관 원본과 파일이 일치한다. U.FL_Molex_MCRF_73412-0110_Vertical.kicad_mod 323–350행은 패드 4개에만 마스크를 열며 중앙에는 별도 개구가 없다. 풋프린트별 차이이며 핀 패턴 상호 호환 판단이 아니다. [C38 표준 검토표](C38/standards-review.md#L86)와 [제작 항목](C38/standards-review.md#L44)을 대조한 결과 국제표준을 직접 근거로 중앙을 개방했다고 볼 기록은 없다. 변경 결정 없음.
+- **원작자의 직접 설명과 정정** [2025-10-05 KiCad U.FL 풋프린트 기여자 답변](https://gitlab.com/kicad/libraries/kicad-footprints/-/issues/2705#note_2799208506)은 레지스트를 제외하는 도면과 고주파 성능에 미칠 수 있는 영향을 근거로 들었다. 도면은 [원 변경 기록](https://gitlab.com/kicad/libraries/kicad-footprints/-/merge_requests/3317)에서 인용한 호환 I-PEX MHF I 자료다. [2025-05-16 포럼 8번 글](https://forum.kicad.info/t/is-the-footprint-for-a-u-fl-antenna-connector-supposed-to-look-like-this/61181/8)의 들뜸 방지는 추정이다. 우리 제품의 RF 특성 개선이나 히로세의 의무 조건을 입증하지 않는다.
+- **적용 사례** [2025-10-07 최초 쇼트 제보자 정정](https://gitlab.com/kicad/libraries/kicad-footprints/-/issues/2705#note_2803003163)에 따르면 8층 기판에서 금지 영역을 삭제하고 마스크 개구를 유지해 실장면 동박이 드러났다. [후속 변경 4418](https://gitlab.com/kicad/libraries/kicad-footprints/-/merge_requests/4418)은 동박 금지 적용 층을 실장면으로 한정했다. C42의 J10·14·15는 중앙 개구에 앞면 동박이 없어 그 제보와 조건이 다르다. 사용자 요청은 사례 조사이며 설계 변경 결정은 없다.
+
+<a id="c42-rc-parts-consolidation"></a>
+### C42 · 저항과 커패시터 구매 품번 통합 검토 요청
+
+- **적용 사례** [코치보트 I²C 실장표](C42/main-Coach_I2C.csv) 9·67행의 C4와 C77은 1 µF 0603이지만 서로 다른 품번이다. C4는 리셋 회로에, C77은 주 전원과 접지 사이에 연결된다. 동일 명목값의 비교 사례로만 남긴다.
+- **사용자 결정** 다음 개정에서 기능상 허용되는 비슷한 값과 상위 정격 부품의 공용화를 검토하도록 [대기 목록](pending-changes.md#c42-rc-parts-consolidation)에 기록한다. 지금은 설계·조립·구매에 반영하지 않는다. 이번 요청으로 개별 대체를 승인한 것은 아니다. 앞서 별도로 확정한 R109 변경은 유지한다.
+
+### C42 · R121·R122 499 Ω 공용 가능성 문의
+
+- **원문과 적용** [ESP32-S3 v2.2 65쪽 표 5-4](../sources/ui-can-2026-12-06/ESP32-S3.pdf#page=65), [코치 실장표](C42/main-Coach_I2C.csv) 및 C42 회로 대조. R121은 GPIO42에서 D1으로 가는 470 Ω, R122는 J1.5에서 U1.24 GPIO0으로 가는 1 kΩ이며 R2는 10 kΩ 풀업이다.
+- **검토** R121을 499 Ω으로 쓰면 동일 순방향 전압 가정에서 전류가 약 5.8% 줄어든다. R2 유지, J1.5는 접지 또는 개방만 사용, GPIO0은 부트 입력으로 사용한다. 내부 풀업 전형 45 kΩ과 R2 병렬을 가정하면 3.4 V에서 499 Ω으로 접지 시 약 0.20 V로 LOW 상한 0.85 V보다 낮다. 출력 충돌 시 전류 제한 여유는 줄어든다. 두 자리 모두 시제품 조건부 대체 가능성 검토이며 실측 및 설계 변경 결정 없음.
+
+<a id="c42-r121-r122-499"></a>
+- **후속 사용자 결정** 위 검토 후 R121(470 Ω)과 R122(1 kΩ)를 다음 개정에서 각각 499 Ω으로 변경하기로 확정했다. [업데이트 대기 목록](pending-changes.md#c42-r121-r122-499)에 등록했다. 기존 설계와 실장표는 유지하며 실측은 아직 하지 않았다.
+
+### C42 · U.FL 탈착 내구성
+
+- **원문** [Hirose U.FL-R-SMT-1(80) 공식 사양, 2026-09-04 웹판](https://www.hirose.com/product/p/CL0331-0472-2-80) Mating/Unmating Cycles 30. [U.FL 카탈로그 2025년 8월판 4쪽](../sources/expansion-selection-20261208/hirose-ufl.pdf#page=4)도 30회 후 접촉 저항 기준을 명시한다.
+- **적용·판단** C42 J10·J14·J15 각각 체결과 분리 한 쌍을 1회로 본다. 정격을 넘기는 즉시 고장 난다는 뜻은 아니다. 반복 탈착은 외부 패널 쪽에서 하는 것을 권장한다. 변경 결정 없음.
+- **반복 탈착용 후보** Amphenol RF 웹판 제품 사양(판본·쪽수 없음)에서 [908-22106 MMCX](https://www.amphenolrf.com/part/908-22106)는 푸시온, [132134 SMA](https://www.amphenolrf.com/part/132134)는 나사 체결, 모두 수직 스루홀 50 Ω 잭으로 최소 500회다. [디지키 MMCX](https://www.digikey.kr/ko/products/detail/amphenol-rf/908-22106/2643383). 향후 소형 보드에서 자주 분리하는 용도에는 MMCX가 후보이며 현재 U.FL 자리 및 케이블과 직접 호환되지 않는다. 재설계·선정·구매 결정 없음.
+
+### C42 · BNO086의 보조·호스트 I²C 풀업과 대기 전류
+
+- **원문** [CEVA BNO08X 1000-3927 v1.17 13~14쪽 그림 1-11과 주 7·8, 33·46쪽](../sources/selected-parts-2026-12-06/BNO08X-v1.17.pdf#page=13)은 두 버스 모두 2.2 kΩ을 예시한다. 호스트의 일반 범위는 2~4 kΩ이며 보조 버스는 리셋 중 탐색하므로 센서가 없어도 풀업한다. [TI SLVA689A 3쪽](https://www.ti.com/lit/an/slva689/slva689.pdf#page=3)은 상승 시간과 정전용량에 따른 저항 상한을 설명한다.
+- **적용과 검토** C42 코치 I²C 실장표와 회로에서 R6·7은 U2.16·15 보조 SDA·SCL, R8·9는 U2.19·20과 U1.39·40을 연결하는 호스트 SCL·SDA로 모두 2.2 kΩ이다. 3.4 V에서 선 하나가 0 V일 때 약 1.55 mA, 3.3 kΩ 가정 시 1.03 mA다. HIGH가 전원과 같을 때 저항의 직류 전류는 0이다. 실제 대기 중 선 상태와 기동·상승 시간은 미측정이다. 저전력 검토 문의이며 값 변경 결정은 없다.
+- **보조 버스 풀업 재확인** [CEVA 1000-3927 v1.17 14쪽 7·8항](https://www.ceva-ip.com/wp-content/uploads/BNO080_085-Datasheet.pdf#page=14)에서 2~4 kΩ은 호스트 19·20번 핀에만 제시한 일반 범위다. 보조 15·16번 핀에는 고정 저항값이나 별도의 강한 풀업 요구가 없다. [SparkFun BNO086 Qwiic v10 1쪽](../sources/selected-parts-2026-12-06/SparkFun-BNO086-schematic-v10.pdf)에서 보조 R9·10은 4.7 kΩ이고 호스트 R12·13은 2.2 kΩ이다. C42 R6·7의 4.7 kΩ은 기동 및 상승 시간 확인이 필요한 시험 후보로만 본다. 대기 중 HIGH가 유지되면 절전 이득은 미미하므로 현재 2.2 kΩ 유지 권고. 변경 결정 없음.
+- **보조 버스 전기 사양 재검토** [CEVA 1000-3927 v1.17 45~46쪽 그림 6-3·6-4](../sources/selected-parts-2026-12-06/BNO08X-v1.17.pdf#page=46), [Bosch BMF055 rev.0.4 7·14·16쪽](../sources/selected-parts-2026-12-06/BMF055-rev04.pdf#page=7). 3.4 V에서 VIH(min)=1.87 V, VIL(max)=1.02 V. CEVA는 보조 핀의 슬립 상태, 개별 누설·핀 용량과 외부 풀업 저항 상한을 명시하지 않는다. [SAM D20 DS60001504E 565쪽 표 32-14](https://ww1.microchip.com/downloads/en/DeviceDoc/SAM-D20-Family-Data-Sheet-DS60001504E.pdf#page=565)의 20~60 kΩ은 내부 풀업·풀다운 사양으로 외부 저항 기준으로 쓰지 않는다.
+- **적용과 판단** C42 회로와 Coach_I2C 실장표 및 PCB에서 R6–U2.16 SDA 2.77 mm, R7–U2.15 SCL 3.36 mm이며 각각 칩 한 핀만 붙는다. [NXP UM10204 Rev.7.0 43~44·53쪽](https://www.nxp.com/docs/en/user-guide/UM10204.pdf#page=43)의 한 핀 입력전류 10 µA를 가정하면 4.7 kΩ에서 강하 47 mV. 실제 대기전류 보장값은 아니다. [TI SLVA689A 3쪽](https://www.ti.com/lit/an/slva689/slva689.pdf#page=3)의 tr=0.8473·Rp·Cb로 Fast-mode 300 ns 기준 4.7 kΩ은 선당 75.3 pF(저항 +1%에서 74.6 pF), 10 kΩ은 35.4 pF까지다. SparkFun과 같은 R6·7 각 4.7 kΩ을 저전력 시제품 시험 후보로 권한다. R8·9는 기존 2.2 kΩ 유지. 기동 시 상승 시간·반복 리셋·딥슬립 전류 미측정. HIGH 유지 시 절전 이득은 미미하다. 사용자 변경 결정 없음.
+- **R6·7 선정 기록 및 SparkFun 원본 대조** [초기 설계 기록](support-circuits.md#L256)은 CEVA 데이터시트와 EVB를 인용해 2.2 kΩ을 기재했고 당시 기판 용량 계산은 찾지 못했다. [SparkFun v10 도면 1쪽](../sources/selected-parts-2026-12-06/SparkFun-BNO086-schematic-v10.pdf) 및 [EAGLE 회로 원본](../sources/selected-parts-2026-12-06/SparkFun_VR_IMU_Breakout_BNO086_QWIIC.sch)에서 16번 S_SDA–R9, 15번 S_SCL–R10은 각각 4.7 kΩ으로 3.3 V에 연결하며 다른 부하는 없다. 19번 호스트 SCL–R12, 20번 호스트 SDA–R13은 각각 2.2 kΩ과 I2C 점퍼를 거쳐 3.3 V로 간다. TI SLVA689A 2~3쪽의 3 mA·0.4 V 기준에 3.4 V를 적용하면 하한 1 kΩ, 300 ns 상한에서 20·50 pF 가정 시 각각 17.7·7.1 kΩ이 상한이다. 이 용량은 계산 예시이고 실측이 아니다. 변경 결정 없음.
+
+<a id="c42-r6-r7-4k7"></a>
+
+- **사용자 결정 · 다음 개정 확정** 위 검토에 이어 BNO086 보조 풀업 R6(ENV_SDA)·R7(ENV_SCL)을 각각 2.2 kΩ에서 4.7 kΩ으로 변경하기로 했다. 호스트 R8·R9는 각 2.2 kΩ 유지. 앞선 시험 후보 상태를 갱신한다. 현행 설계와 실장표에는 적용하지 않았고 절전 효과는 미측정이다. [다음 개정 대기 목록](pending-changes.md#c42-r6-r7-4k7)
+
+### C42 · 앞면 집중 실장의 면적 및 배선 예비 검토
+
+- **원본·방법** [C42 통합 기판](../../sailing_device_main.kicad_pcb) 100 × 78 mm 4층, [코치 I²C 실장표](C42/main-Coach_I2C.csv), [현재 설계 검증 요약](C42/README.md). 원본 CAD·CSV는 쪽수 없음. 회전 반영한 부품별 CrtYd 외접 사각형을 합산했다. 코치 표상 앞 114곳 2,603.3 mm²와 뒤 77곳 921.3 mm²의 합은 한 면의 약 45.2%다. 선택 자리·고정홀·로고·시험점 등 249곳 전부는 4,368.5 mm²로 약 56.0%다. 구리 직선 배선 합은 앞 약 1,876 mm, 뒤 약 1,738 mm, In1 0 mm, In2 약 40 mm다. 면 채움은 이 길이에 포함하지 않았다.
+- **판단** 뒷면을 같은 좌표에서 앞면으로 투영하면 J9와 U20, U3와 BZ1, U12와 U10의 배치 경계 등이 겹친다. 재배치가 필요하다. 기존 4층에서 뒷면을 배선용으로 활용하는 안도 가능성은 있다. 외곽과 선택 자리를 모두 유지하면서 앞면을 밀집시키려면 6층을 우선 검토한다. 추가 신호층을 이용해 배선용 간격을 줄이되 안테나 금지 영역, NMEA 절연, 부품 조립·카드 삽입 공간은 별도 확보한다. 면적 합은 배치·배선 성공을 보장하지 않는다. 실배치·재배선·DRC 미수행. 층수와 설계 변경에 대한 사용자 결정 없음.
+
+<a id="c42-schematic-visible-connections"></a>
+### C42 · 회로도 연결 표시 방식
+
+- **사용자 결정** 다음 개정에서 저항을 관련 핀 옆에 배치하고 배선과 접속점을 그려 신호의 시작·분기·도착이 보이게 한다. 같은 회로를 라벨만으로 분리하지 않는다. [업그레이드 목록](pending-changes.md#c42-schematic-visible-connections)
+- **적용 예시** C42 회로 연결과 [코치보트 I²C 실장표](C42/main-Coach_I2C.csv) 기준으로 U15.19(P16)에서 U29.2로 가는 선에 R83이 GND로 분기하고, U15.8(P04)에 코치보트용 R106이 GND로 연결된다. GNSS 수신선에서는 U12.13에서 R109를 거친 선과 J1.4에서 R110을 거친 선이 U1.6에서 합쳐진다. 이 접속점과 R105·R108 사이 J1.3 송신 분기를 각각 그림에 드러낸다. 이번 결정은 도면 표현에 한하며 현재 회로도·PCB·실장표는 변경하지 않는다.
+
+<a id="c42-r83-r106-silk"></a>
+### C42 · U15 근처 뒷면 참조번호 식별 개선
+
+- **현상과 대조** [C42 PCB](../../sailing_device_main.kicad_pcb) 9457184d의 뒷면 실크와 배선을 USB 입구가 아래로 향하는 실물 방향으로 비교했다. 뒷면 좌상단 기준 R83 중심은 (26.00, 31.25) mm, R106은 (29.00, 31.25) mm다. R83 글자가 R106 오른쪽에 있어 잘못 읽기 쉽다. U15.19와 이어진 왼쪽은 R83 100 kΩ, U15.8과 이어진 오른쪽은 코치보트용 R106 10 kΩ이다.
+- **사용자 결정** [다음 개정](pending-changes.md#c42-r83-r106-silk)에서 뒷면 실크 위치를 수정한다. 회로도 연결 표시 개선과 별개다. 현재 PCB와 거버는 유지한다.
+
+### C42 · 외부 버튼을 길게 눌러 MCU 응답 없이 주 전원 재시작
+
+- **원문** [TI TPS342x SBVS211B 1·5·9·11쪽](https://www.ti.com/lit/ds/symlink/tps3422.pdf#page=11)에서 버튼 하나는 TPS3422EG, 두 개 동시 입력은 TPS3421EG다. TS를 GND로 두면 감지 시간 6~9초(전형 7.5초), 오픈드레인 LOW 출력 320~480 ms(전형 400 ms)다. [TPL5010 SNAS651A 4·10~11쪽](https://www.ti.com/lit/ds/symlink/tpl5010.pdf#page=11)의 6번 출력도 오픈드레인이다. 3번 DELAY/M_RST는 HIGH로 수동 리셋하는 입력으로 수 초간 길게 누르는 동작을 자체 판별하지 않는다. [TPS22918 SLVSD76C 3·12~13쪽](https://www.ti.com/lit/ds/symlink/tps22918.pdf#page=3) 3번 ON은 HIGH일 때 켜진다.
+- **현 회로·검토안** C42 J3·J4는 MCU 입력으로만 가며 U26.3에는 R111이 연결된다. 다음 설계 후보로 상시 전원에서 구동하는 TPS3422EG의 저활성 출력을 R113이 풀업하는 SYS_ON(U27.3)에 연결하고 U26.6에서 R114를 거치는 자동 복구 경로를 유지할 수 있다. 버튼 짧은 입력은 전원을 끊지 않는다. U27 뒤 주 전원만 재기동하며 U8·상시 전원은 남는다. 기존 버튼 공유 시 MCU·ESD 경로 역급전, 전원 차단 중 입력 상태, 주 전원 완전 방전 및 재시동을 별도 검증한다. 펌웨어 검증 전에는 R114를 비운다.
+- **사용자 요구와 상태** MCU가 멈췄을 때 외부 버튼을 길게 눌러 수동 복구하는 방법을 문의했다. 워치독 유지 방향이며 추가 부품 선정과 설계 변경은 미확정이다.
+
+#### C42 · 길게 누르는 버튼의 공개 적용 사례
+
+- **원문과 적용 사례** [MIKROE Button 4 Click](https://www.mikroe.com/button-4-click)은 위 TI TPS3422 계열을 사용한다. 앞서 기재한 7.5초와 400 ms는 EG형 TS=GND 조건이다. [ST STM6519 DocID022111 Rev 7 1·20~21쪽](https://www.st.com/resource/en/datasheet/stm6519.pdf#page=21)과 [DevPocket Rev.2 개발 기록](https://hackaday.io/project/205584/logs?sort=oldest)을 대조했다. STM6519AHARUB6F는 전형 4초 뒤부터 버튼을 놓을 때까지 리셋을 유지한다. 이 공개 기기는 MCU 리셋에 사용한다.
+- **전원 제어 사례** [Nordic nPM1300 EK 공식 예제, SDK main README](https://github.com/nrfconnect/sdk-nrf/blob/main/samples/pmic/native/npm13xx_one_button/README.rst)는 10초를 넘겨 누르면 PMIC와 그 출력 부하의 전원을 재시작한다. [Toradex Colibri 평가보드 기술지원 답변](https://community.toradex.com/t/power-off-and-power-on-via-button-the-imx6ull-module/17159)은 LTC2954를 사용해 전원을 켜고 끄며 INT와 KILL을 프로세서에서 제어하지 않는다. [PineTab 회로도 v1.2 6쪽](https://files.pine64.org/doc/PineTab/PineTab%20Schematic%20v1.2-20191125.pdf#page=6)의 AXP803과 [공식 복구 절차](https://pine64.org/documentation/PineTab/Tips_and_tricks/)도 확인했다. 태블릿은 7~8초 눌러 끈 후 3초 기다렸다가 다시 눌러 켠다.
+- **설계 판단·사용자 결정** 공개 사례는 보급 순위 근거로 사용하지 않는다. 계속 누른 채 자동 복귀해야 한다면 기존 워치독과 U27을 유지하고 정해진 폭의 펄스를 내는 TI 후보가 적합하다. 휴대폰은 비교 대상에서 제외했다. 채택 결정과 회로 변경은 없다.
+
+#### C42 · 긴 버튼 입력과 워치독을 모두 지원하는 부품 비교
+
+- **원문** [X-Powers AXP2101 SWcharge V1.0 1·28·30~31쪽](https://files.waveshare.com/wiki/common/X-power-AXP2101_SWcharge_V1.0.pdf#page=28) QFN-40 5×5 mm. REG22[1:0]·27의 버튼 장시간 입력(4·6·8·10초) 재시작과 REG18·19의 워치독(1~128초, 2배 간격) 재시작을 별도 설정한다. REG19[5:4]=11일 때 DC/DC와 LDO 전원을 재투입한다. 초기 설정과 주기적 서비스가 필요하다.
+- **적용 사례** AXP2101은 [LILYGO T-Beam Supreme](https://wiki.lilygo.cc/products/t-beam-series/t-beam-supreme/)의 DC1 ESP32-S3, ALDO3 무선부, ALDO4 GPS, BLDO1 SD용이다. GPS 백업은 배터리에서 따로 공급한다. [T-Beam 1W](https://wiki.lilygo.cc/products/t-beam-series/t-beam-1w/), [T-Watch S3](https://wiki.lilygo.cc/products/t-watch-series/t-watch-s3/), M5Stack [CoreS3](https://docs.m5stack.com/en/core/CoreS3)·[Core2 v1.1](https://docs.m5stack.com/en/core/Core2_v1.1), [Waveshare ESP32-S3-Touch-AMOLED-2.16](https://docs.waveshare.com/ESP32-S3-Touch-AMOLED-2.16)도 동일 칩이다. [XPowersLib ESP-IDF 예제](https://github.com/lewisxhe/XPowersLib/blob/master/examples/ESP_IDF_Example/main/port_axp2101.cpp#L1036-L1046)는 4초 워치독을 활성화한다. 전원 재투입 모드 설정은 확인되지 않는다.
+- **다른 후보와 적용** [ST STPMIC1 DS12792 Rev 10 1·54~55·59쪽](https://www.st.com/resource/en/datasheet/stpmic1.pdf#page=54) 표 12에서 RREQ_EN 설정 시 긴 버튼과 워치독 만료 양쪽이 모두 전원 재시작 조건이다. [STM32MP15 DK 리눅스 보드 설정](https://kunit.googlesource.com/linux/%2B/refs/heads/torvalds/master/arch/arm/boot/dts/stm32mp15xx-dkx.dtsi)은 버튼 10초, 해당 워치독 비활성이다. [Nordic nPM1300 TIMER 온라인 사양](https://docs.nordicsemi.com/r/bundle/ps_npm1300/page/chapters/core_components/timer/doc/frontpage.html)에도 전원 재시작 선택이 있다. [ZSWatch](https://github.com/ZSWatch/ZSWatch/blob/main/website/docs/getting-started/hardware.md)에서 칩 채택을 확인했다. [ADI LTC2952 Rev B 2·11·18쪽](https://www.analog.com/media/en/technical-documentation/data-sheets/2952fb.pdf#page=11)은 TSSOP-20 선택이 있으나 워치독은 1.6초 전형에 RST 신호만 낸다. [DC1033B 평가보드 1쪽](https://www.analog.com/media/en/technical-documentation/user-guides/dc1033bf.pdf) 사례.
+- **설계 판단·사용자 결정** 채택 빈도 순위나 제품별 두 기능 동시 활성화는 확정하지 않는다. C42 U26 TPL5010의 DONE 입력과 U27 TPS22918 전원 경로를 그대로 대체할 수 없다. 전원부 통합 검토 시 부팅 전 워치독 공백, 딥슬립 중 갱신, 전원별 방전 및 재기동을 다시 검증해야 한다. 사용자는 실제 사례 조사를 요청했고 부품 교체는 결정하지 않았다.
+
+#### C42 · 산업용 모듈 적용과 패키지 구분
+
+- **원문** [ADI 기술 문서](https://www.analog.com/en/resources/technical-articles/keep-the-product-working8212microprocessor-supervisors-offer-big-insurance-in-small-packages.html)는 MAX823을 업계 표준 감시 칩으로 소개한다. [MAX823 19-0487 Rev 5 1·4쪽](https://www.analog.com/media/en/technical-documentation/data-sheets/MAX823-MAX825Z.pdf#page=4)의 SOT-23-5, 워치독 1.6초 전형, MR 입력 펄스 1 µs 조건을 확인했다. 일반 수동 리셋 입력만으로는 수 초 누름을 판별할 수 없다. 제조사 표현을 정식 산업 표준이나 판매 순위로 해석하지 않는다.
+- **적용 사례** [DH electronics DHCOM STM32MP1 R01 10~11쪽](https://www.dh-electronics.com/fileadmin/user_upload/USM_DHCOM-STM32MP1_R01_2020-07-13.pdf#page=11)과 [Octavo OSD32MP15x 전원 설명](https://octavosystems.com/app_notes/osd32mp1-power-system-overview/)은 STPMIC1A 채택을 명시한다. STM32MP1 계열의 사례이며 두 기능 동시 설정은 미확인이다.
+- **추가 후보** [Nordic nPM1304 온라인 사양](https://docs.nordicsemi.com/r/bundle/ps_npm1304/page/keyfeatures_html5.html)과 [nPM1300·1304 SDK 예제](https://nrfconnectdocs.nordicsemi.com/ncs/latest/nrf/samples/pmic/native/npm13xx_one_button/README.html)에 버튼과 워치독 전원 재시작, QFN-32 선택이 확인된다. [웨어러블 개발자 논의](https://devzone.nordicsemi.com/f/nordic-q-a/124307/npm1304-watchdog-timer-power-cycle/548610)는 설계 검토 단계다.
+- **사용자 선호·설계 판단** 손실장에 QFN은 허용하고 [TI TPS3422EG USON-6 1.45 × 1.00 mm, SBVS211B DRY 패키지 도면](https://www.ti.com/lit/ds/symlink/tps3422.pdf#page=26)과 같은 초소형은 피하길 원한다. 현 보드의 짧은 입력 유지와 장시간 입력 전원 재기동을 함께 만족하는 보편적 단일 표준 품번은 확인되지 않았다. 선정·설계 변경 없음.
+
+#### C42 · 태블릿과 개발 보드의 전원 버튼 회로 사례
+
+- **수리 자료·정정** [Galaxy Tab A SM-T350 정비서 8-10·8-13쪽](https://www.scribd.com/document/1055557651/Samsung-SM-T350NZWAXAC-Tablet)에서 전원 인가 실패 시 버튼과 주변 수동 부품을 보고, PM8916의 KPD_PWR_N과 U4000 확인은 초기 부팅 불량 항목이다. [SM-T550 Rev0.5 시트 4](https://www.studocu.com/gt/document/universidad-mariano-galvez-de-guatemala/analisis-quimico/sm-t550-esquematico-completo-anibal-garcia-irepair/124693863)와 [갤럭시 탭 A 공통 Linux 보드 설정](https://linux.googlesource.com/linux/kernel/git/torvalds/linux/%2B/7711f4417f1870e4bfbee1a7d501f789255bc7aa/arch/arm64/boot/dts/qcom/msm8916-samsung-gt5-common.dtsi)에도 PM8916이 있다. [Android 공통 커널 6.6 PM8916 설명](https://android.googlesource.com/kernel/common/%2B/refs/heads/android15-6.6/arch/arm64/boot/dts/qcom/pm8916.dtsi)에서 PON 아래 버튼과 워치독을 정의한다. 삼성 출하 소프트웨어의 활성화 여부나 전원 차단 범위는 확인하지 못했다.
+- **응용 사례** [DragonBoard 410c Hardware User Manual, Power and Reset](https://www.96boards.org/documentation/consumer/dragonboard/dragonboard410c/hardware-docs/hardware-user-manual.md.html)은 S4를 PM8916의 RESIN_N에 연결해 짧게 누르면 음량을 낮추고 10초를 넘기면 리셋한다. 전체 전원 재인가 여부는 명시되지 않았다. [DART-SD410 12쪽](https://variscite.com/wp-content/uploads/2017/12/DART-SD410-Datasheet.pdf#page=12)과 [Open-Q 410 20쪽](https://www.mouser.com/pdfDocs/Intrinsyc_Open-Q410_SOM_DG.pdf#page=20)도 같은 계열 프로세서에 PM8916을 사용한다.
+- **Apple 사례** [iPad Air A1474 수리 답변](https://www.ifixit.com/Answers/View/436484/Circuit%2Bfor%2Bpower%2Bbutton)은 버튼 LOW를 PMIC에 전달한다고 설명한다. iFixit [iPad 10](https://www.ifixit.com/Teardown/iPad%2B10%2BChip%2BID/155642) 및 [iPad mini 7](https://www.ifixit.com/Teardown/iPad%2BMini%2B7th%2BGeneration%2BChip%2BID/178389)에서 APL1099 표기는 같지만 343S00565와 343S00513으로 다르다. 이 둘의 버튼·워치독 담당 여부는 미확인이다.
+- **판단과 사용자 요청** 태블릿 수리·분해 자료만 추가 확인했다. 다른 플랫폼에 이식 가능한 범용 칩 채택을 의미하지 않는다. 회로 변경 결정은 없다.
+
+#### C42 · C71의 변경 전후와 디지키 내역 대조
+
+- **대조 근거** [C42 코치보트 I²C 실장표](C42/main-Coach_I2C.csv)와 조립표의 C71은 Murata GQM1875C2E3R9BB12D, 3.9 pF C0G 0603이다. 기존 1차 구매목록 전체BOM 첫 시트 45행의 C71은 GRM1885C1H100JA01D 10 pF이며 68행 RF 튜닝용 GRM1885C1H3R9BA01D 3.9 pF 10개는 계획 수량이다.
+- **구매 확인 범위** 디지키 2026-12-12T004502.csv 색인 43은 구형 10 pF 100개다. 이 파일과 2026-12-17T065351.csv 모두 두 3.9 pF 품번과 해당 용량이 없다. 이 두 자료 이외의 구매·수령 여부는 미확인이다. 사용자는 주문 확인만 요청했고 신규 주문 및 부품 변경은 없다.
+
+#### C42 · C71 4.3 pF 수신 시험 후보
+
+- **원문·연결** [Taoglas GGBLA.125.A SPE-19-8-045-N §7.2 PDF 23쪽](../sources/antenna-c16/Taoglas_GGBLA.125.A_RevN.pdf#page=23)의 중앙 배치 예는 C1 1.2 pF, C2 3.9 pF, C3 미실장이다. C42 코치보트 회로에서 AE1.1에서 C71을 거쳐 R119.1로 가고 C90은 안테나 쪽, C72는 미실장이다. 디지키 2026-12-12T004502.csv 색인 44는 GQM1875C2E4R3BB12D 4.3 pF C0G 0603이다.
+- **설계 판단** 수신 안테나 직렬 C71에 4.3 pF를 시험할 때 용량 차이 자체로 수신기가 손상될 가능성은 낮다. GPS L1 1575.42 MHz의 이상적 직렬 리액턴스는 3.9 pF에서 −25.9 Ω, 4.3 pF에서 −23.5 Ω이다. 기생성분과 실장 환경을 반영한 감도·정합 차이는 미측정이다. 사용자는 위험 여부만 문의했으며 기본값 변경·실장 확정은 없다.
+
+<a id="c42-c71-prototype-43"></a>
+#### C42 · 시제품 C71 실장값 결정 및 AE1 단자 확인
+
+- **사용자 결정** 위의 시험 후보 검토 후 이번 시제품은 구매한 4.3 pF C0G 0603 (Murata GQM1875C2E4R3BB12D, 디지키 2026-12-12T004502.csv 색인 44)을 C71에 쓰기로 했다. [손실장 18단계](C42/C42-hand-assembly.html#s18)의 부품표·검색·확대도와 [인쇄본 21쪽](C42/C42-hand-assembly.pdf#page=21)에 반영했다. 회로·PCB·네 가지 비교용 실장표의 3.9 pF는 유지한다.
+- **원문** [Taoglas GGBLA.125.A SPE-19-8-045-N §6–7.3, 인쇄 19–23쪽](../sources/antenna-c16/Taoglas_GGBLA.125.A_RevN.pdf#page=20). 글자가 있는 면이 위다. 밑면 중앙 1번은 급전, 양 끝 2·3번은 튜닝 단자다. 중앙 배치 예시는 C1 1.2 pF, C2 3.9 pF, C3 미실장, R1·R2·R3 0 Ω, 0402다.
+- **적용 사례** C42 코치보트 내장 GNSS는 AE1.1 → C71 → R119 → R43 → C49 → U10.8로 이어진다. R119·R43은 직렬 0 Ω, R81은 미실장이다. AE1.2·3은 각각 R85·R86을 통해 0 Ω으로 접지되고 좌우가 같은 연결이다. C90 1.2 pF와 C49 27 pF는 유지하고 C72·C47·C48은 비운다.
+- **설계 판단** [Sensors 23(9), 4472 (2023), 실험 결과와 결론](https://www.mdpi.com/1424-8220/23/9/4472)에서 단일 점퍼는 국부 임피던스에 영향을 주었고 5 GHz까지 추가 감쇠는 뚜렷하지 않았다. C42의 0603 점퍼 두 개와 안테나 정합 회로가 결합된 상태는 별도로 검증해야 한다. 이번 4.3 pF는 수신 시험용이며 최종 정합 및 수신 감도는 미확정이다.
+
+<a id="c42-gnss-active-antenna-option"></a>
+#### C42 · 외장 액티브 GNSS 안테나 급전 회로의 모델별 적용
+
+- **사용자 결정** 다음 개정에서 기본형은 외장 액티브 GNSS 안테나 급전 회로를 삭제한다. 고급형에서만 선택 사양으로 제공하고, 그 경우 트랜지스터 두 개로 제어한다. 내장 안테나는 유지한다. 외장 RF 커넥터 자체의 삭제 여부는 별도다. [업그레이드 목록](pending-changes.md#c42-gnss-active-antenna-option)
+- **이번 시제품** [코치보트 I²C 실장표](C42/main-Coach_I2C.csv)와 [조립표 19단계](C42/C42-hand-assembly.html#s19)는 외장 급전부를 미리 실장하고 꺼 두는 구성이다. 이번 한 대는 이 단계의 U22·U23·C76~C79·R95·L5 여덟 곳을 생략한다. R81·R94는 계속 비우고 R43을 연결해 AE1의 수신 경로를 유지한다. 현재 회로도·PCB·조립표·비교용 실장표는 변경하지 않았다.
+- **원문** Telit SE868SY-D 1VV0301705 Rev.5 [25쪽 그림 7](../sources/usb-bias-sense-c22/Telit_r5_p25_active_reference.jpg)과 [27쪽 §7.3.3 표 23](https://manualzz.com/doc/77923850/telit-wireless-solutions-se868sy-d-hw-design-manual). 모듈은 안테나 전원을 직접 공급하지 않는다. LNA_EN으로 P채널 MOSFET과 NPN을 제어하는 예시이며 동축 단락 시 초크 손상에 주의한다.
+- **현행 설계 판단** [C22 설계 기록](usb-bias-sense-c22.md)과 C42 회로를 대조했다. Telit LNA_EN의 LOW 보장 상한 0.45 V가 [U22 TPS22948 SLVSEZ7A 4~5·8~9쪽](../sources/usb-bias-sense-c22/tps22948.pdf#page=4)의 LOW 입력 상한 0.35 V를 넘을 수 있어 [U23 SN74LVC1G34 SCES519O 5쪽](../sources/usb-bias-sense-c22/sn74lvc1g34.pdf#page=5)으로 신호를 정리했다. U22의 240 mA는 전류 제한 전형값이며 안테나에 상시 흐르는 전류를 뜻하지 않는다. U22에는 역전류 차단과 과열 보호도 있다. 트랜지스터 두 개만으로 같은 보호 성능을 가정하지 않는다.
+- **적용 사례** [u-blox NEO-F10N UBXDOC-963802114-12193 R05 84~86쪽](https://content.u-blox.com/sites/default/files/documents/NEO-F10N_IntegrationManual_UBXDOC-963802114-12193.pdf#page=84)은 두 MOSFET으로 급전을 제어한다. [SparkFun ZED-F9P와 NEO-D9S 보드](https://docs.sparkfun.com/SparkFun_GNSS_Combo_Breakout-ZED-F9P_NEO-D9S/hardware_overview/)는 NEO-D9S의 VCC_RF 출력과 10 Ω 직렬 저항을 쓴다. [MikroE GNSS 6 Click](https://www.mikroe.com/gnss-6-click)은 전류 제한 스위치 TPS22943을 쓴다. 고급형의 실제 부품값과 단락 보호 방식은 미확정이다.
+
+<a id="c42-gqm-hot-air-evidence"></a>
+#### C42 · GQM 계열 RF 커패시터 열풍 재작업 참고
+
+- **원문** [Murata C02E, 2017-11-27, 인쇄 276쪽 표 4와 그림 1](https://www.mouser.com/datasheet/2/281/murata_03122018_GQM_Series-1310188.pdf#page=38) 및 [같은 GQM18 계열 2.0 pF 예시 문서 19쪽](https://www.alldatasheet.net/html-pdf/1960301/MURATA1/GQM1875C2E2R0BB12/6814/19/GQM1875C2E2R0BB12.html). 0603 커패시터의 국소 열풍 재작업 조건은 기판에 대해 45°, 부품과 노즐 출구 사이 5 mm 이상, 출구 열풍 400°C 이하, 10초 미만이다. C71과 같은 계열의 참고 자료이며 4.3 pF 개별 품번과 보유 열풍기를 조합한 시험 자료는 아니다.
+- **적용 사례** [중국 수리 포럼의 칩 제거 경험](https://www.china2japan.com/bbs_forum/weixiujingyan/2021/0824/1058111.html)에는 400~450°C 설정으로 수초 안에 제거했다는 답글이 있다. [Quick 861DW로 크림납을 사용해 소형 부품을 실장한 사례](https://www.head-case.org/forums/topic/13520-diy-mini-t2-build-thread/page/9/)는 360°C·풍량 표시 5/120과 굽은 핀셋을 사용했다. 서로 다른 작업자의 경험이다.
+- **판단과 결정** 작업자 설정과 실제 노즐 출구 온도는 별도로 본다. 대형 커넥터·칩 제거 사례를 C71의 실장 조건이나 다른 RF 인덕터의 열 한계로 적용하지 않는다. 지정 장비의 작업 조건은 미확정이며 설계·실장 변경은 없다.
+
+<a id="c42-vbat-no-u5"></a>
+#### C42 · 다음 개정 · 경기정 배터리 전압 측정 버퍼 제거 및 무전원 입력
+
+- **사용자 결정** 부품 수를 줄이기 위해 다음 개정에서 경기정의 U5 MCP6042T-I/SN을 삭제한다. 배터리가 연결된 채 ESP32 전원이 끊기는 경우를 검토한다. [업데이트 대기 목록](pending-changes.md#c42-vbat-no-u5)에 반영하며 현행 CAD와 실장표는 유지한다.
+- **현행 연결** [회로 7장](../../preview/main-circuits.pdf#page=7)과 C42 경기정·코치보트 I²C 및 UART 실장표를 대조했다. 경기정은 VBAT → R15 330 kΩ → BAT_DIV(R16 100 kΩ 및 C19 10 nF로 접지) → U5A → R21 1 kΩ → GPIO1(ADC1_CH0, C17 100 nF)이다. [C36 기록](C36/README.md)과 같이 U5B는 미사용 팔로워다. 코치보트는 U5를 비우고 R72를 통해 GPIO1을 CAN RX로 사용한다.
+- **원문** [ESP32-S3 Series Datasheet v2.2](../../support/sources/ui-can-2026-12-06/ESP32-S3.pdf#page=65) 65~66쪽 표 5-4~5-6과 [Espressif 하드웨어 가이드 ADC 절](https://docs.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32s3/schematic-checklist.html#adc), [배터리 분압 예시](https://docs.espressif.com/projects/esp-iot-solution/en/latest/others/adc_range.html)를 확인했다. ADC1과 입력 100 nF를 사용하고 보정 및 정착 시간을 검증한다. 정상 전원에서의 입력 범위와 디지털 입력 특성으로 무전원 핀의 허용 주입 전류를 판정할 수 없다.
+- **적용 사례** [Seeed XIAO 1.47인치 IPS ESP32-S3 v1.0, 2026-06-10, 4쪽](https://files.seeedstudio.com/wiki/Display_Gadgets/resources/schematic/XIAO%201.47%27%27%20IPS%20Display%20%28ESP32-S3%29%20Schematic.pdf#page=4)은 SW1 뒤 VBAT에서 R14 316 kΩ과 R15 160 kΩ으로 나눠 D16에 연결한다. 배터리 스위치가 분압기 전원도 끊는다. [Waveshare ESP32-S3-LCD-1.28 회로도 1쪽](https://files.waveshare.com/wiki/ESP32-S3-LCD-1.28/Esp32-s3-lcd-.128-sch.pdf#page=1)은 R4·R7 각 100 kΩ과 C13 100 nF로 GPIO1에 연결하며 U3의 VIN과 CE도 같은 VBAT에 묶였다. 저항값은 해당 회로도 기준이다. 두 사례 모두 버퍼 생략의 선례이며 C42의 U27 차단 조건을 검증한 사례는 아니다.
+- **설계 판단** 4.2 V에서 무부하 분압은 0.977 V, 분압기 전류는 9.77 µA다. ADC가 0 V로 클램프된다고 가정해도 R15를 거쳐 배터리에서 지속 공급되는 전류의 상한은 약 12.7 µA다. 이는 실제 역류 측정값이나 허용 정격이 아니며 커패시터 방전은 별도다. 딥슬립 중 주 전원은 유지되지만 U27이 꺼질 때 VBAT은 남을 수 있다. 현행은 무전원 U5 입력, 버퍼 생략 시에는 무전원 GPIO1 입력을 확인해야 한다.
+- **검증 조건** 분압기 상단을 주 전원과 연동해 끊는 안을 비교한다. C17 잔류 전압과 전원 하강 순서, 워치독 차단 중 GPIO1·주 전원 전압 및 재기동, 대기 전류, 분압 오차와 ADC 정착 시간을 실측한다. 차단 소자나 필터 구성은 미확정이다. U5 빈 패드의 2–3번 상시 직결을 현행 실장 방법으로 채택하지 않는다.
+- **핀 전류와 보호 경로 재확인** [ESP32-S3 v2.2 64~66쪽 표 5-1, 5-4~6](https://documentation.espressif.com/esp32-s3_datasheet_en.pdf#page=64)에서 50 nA는 3.3 V·25 °C의 디지털 입력 전류 최대값이다. 무전원 GPIO1의 허용 주입 전류·입력 전력이나 전원 방향 보호 다이오드의 유무와 특성은 이 표에 명시되지 않았다. 전원으로 향하는 다이오드가 있다면 역급전 경로가 될 수 있다.
+- **전원 차단 선례** [Adafruit HUZZAH32 전원 관리](https://learn.adafruit.com/adafruit-huzzah32-esp32-feather/power-management)는 배터리 분압을 GPIO35로 읽으며 EN으로 3.3 V를 꺼도 BAT 전원은 남는다. [ESP32 Feather V2 핀 안내](https://learn.adafruit.com/adafruit-esp32-feather-v2/pinouts)도 200 kΩ 두 개와 레귤레이터 EN을 쓴다. 두 보드 모두 초기 ESP32로, S3 무전원 핀의 실측 사례와는 구분한다.
+- **워치독 차단 시 판단** [TI TPS22918 SLVSD76C 5쪽 §6.5](https://www.ti.com/lit/ds/symlink/tps22918.pdf#page=5)와 [13쪽 §8.3.2 식 1](https://www.ti.com/lit/ds/symlink/tps22918.pdf#page=13), C42 회로 6~7장과 경기정 실장표를 대조했다. 3V3_AON이 유지되고 U27이 OFF이면 +3V3 → R117 20 mΩ → R115 100 Ω → U27.5 QOD → GND로 방전한다. VIN 3.3 V에서 내부 방전 저항 전형 25 Ω을 적용하면, R15를 통한 12.7 µA 전부가 주 전원으로 유입된다고 가정해도 방전 후 전압 기여분은 약 1.6 mV다. 이 경로가 워치독의 전원 차단을 방해할 가능성은 낮다. GPIO1 핀 전압이나 차단 직후 C17 방전 피크, 다른 역급전 경로, 상시 전원까지 꺼진 상태는 이 계산에 포함되지 않는다. 다음 시제품은 별도 차단 소자 없이 분압 직결을 먼저 시험하고 차단 파형과 재기동을 평가하는 안을 제안한다. 추가 소자 채택은 미정이다.
+- **보호 다이오드를 가정한 조건별 계산** 경기정에서 U5를 제거하고 R21 없이 직결하는 후보에 한정한다. 4.2 V 완충에서 분압기 등가는 0.9767 V와 76.74 kΩ이다. GPIO1에서 주 전원으로만 전류가 흐르는 다이오드가 있다고 가정하고 U27 방전 경로 약 125 Ω을 포함하면 정상상태 전류는 max(0, 0.9767 V − Vf) ÷ (76.74 kΩ + 0.125 kΩ)이다. Vf를 0.3 / 0.5 / 0.7 V로 각각 가정하면 8.80 / 6.20 / 3.60 µA다. 이 전압들은 비교용 가정이며 실제 다이오드의 존재나 정격을 뜻하지 않는다. 회로가 안정된 뒤 분압점 전압 V분압을 측정하면 (VBAT − V분압) / R15 − V분압 / R16으로 측정기 부하를 포함한 분압점의 추가 유출 전류를 추정할 수 있다. 이 값 전부가 주 전원에 도달한다고 단정할 수 없다. C17의 차단 순간 방전 전류는 별도다.
+- **ESP32 계열 입력 보호 근거 보강** [ESP32-S3 데이터시트 v2.2 69쪽 표 5-13](https://documentation.espressif.com/esp32-s3_datasheet_en.pdf#page=69)은 정전기 HBM ±2 kV, CDM ±1 kV 및 JESD78 래치업 시험 전류 ±200 mA를 명시한다. 무전원 GPIO의 연속 주입 허용 전류로 쓸 수 없다. [S3 기술 매뉴얼 v1.8 473~474쪽 그림 6.3-2](https://www.espressif.com/sites/default/files/documentation/esp32-s3_technical_reference_manual_en.pdf#page=474)는 45개 GPIO의 입력·출력 제어와 풀업·풀다운을 그렸다. 다이오드 표기가 없어도 부재를 입증하지 않는다. [Espressif FAQ의 GPIO 내압 항목](https://github.com/espressif/esp-faq/blob/master/docs/en/hardware-related/hardware-design.rst)은 3.6 V를 안내하며 무전원 특성은 별도로 제시하지 않는다.
+- **사례와 한계** [XREG-010 보드의 S3 설계 설명](https://docs.xengineering.net/hardware/digital-inputs/#esp32-s3-internal-protection-specifications)은 접지 방향 스냅백 보호를 언급한다. 인용한 포럼 원문과 S3 제조사 자료에서 해당 구조를 독립 확인하지 못했고 전원 방향 경로의 유무도 알 수 없다. [2020년 ESP32 개발보드의 무전원 사례](https://electronics.stackexchange.com/questions/517344/what-happens-to-esp32-module-io-pins-when-it-is-connected-to-ground-but-not-to-p)에서는 외부 신호가 약 3 V에서 1 V로 내려갔다. S3의 보호 다이오드나 해당 전원선의 전류를 직접 측정한 결과는 아니다.
+- **일반론과 설계 판단** [TI SLAA689B 2쪽](https://www.ti.com/lit/an/slaa689b/slaa689b.pdf#page=2)은 전원 방향 보호 다이오드를 통한 역급전과 무전원에서의 적용 제한을 설명한다. [ST AN4899 Rev 4 12쪽 그림 2](https://www.st.com/resource/en/application_note/an4899-stm32-microcontroller-gpio-hardware-settings-and-low-power-consumption-stmicroelectronics.pdf#page=12)와 [TI SPMA053 4쪽 §3.1.4](https://www.ti.com/lit/an/spma053/spma053.pdf#page=4)는 전원 방향 보호 다이오드 없이 정전기를 보호하는 핀도 보여 준다. 두 구조 모두 S3에 그대로 대입하지 않는다. 배터리형 직결 시제품에서 주 전원 차단 전후 GPIO1과 주 전원 전압을 함께 측정하고 분압기에서 빠지는 전류를 계산한다. 보호 구조나 부품 선택에 대한 추가 확정은 없다.
+- **분압기에서 전달 가능한 정상상태 전력** 4.2 V, R15·R16 명목값에서 분압기 출력의 부하 전력은 V핀 × (0.9767 V − V핀) / 76.74 kΩ이다. V핀이 약 0.488 V일 때 최대 3.11 µW다. 이 경로의 지속 전류로 인한 보호소자 과열 위험은 낮다고 판단한다. 무전원 핀의 허용 정격을 판정한 결과는 아니다. 차단 직전 C17 100 nF가 0.977 V로 충전된 경우 저장 에너지는 약 47.7 nJ이며 방전 순간의 전류는 이 전력 계산에 포함하지 않았다.
+
+<a id="c42-product-design-cost"></a>
+#### C42 · 이후 개정 공통 원칙과 경기정 배터리 전압 측정
+
+- **사용자 결정** 제품을 설계할 때 실제 사용 조건과 위험에 맞춰 회로를 단순화한다. 추가 기능의 효과와 부품·실장 비용, 면적, 조립과 검증 난이도, 수리 부담과 추가 고장 지점을 함께 판단한다. [업데이트 목록](pending-changes.md#c42-product-design-cost)에 공통 원칙으로 기록했다.
+- **적용 판단** [경기정 배터리 측정](#c42-vbat-no-u5)은 U5를 제거하고 별도 차단 소자 없이 분압 직결을 먼저 시험한다. 전원 차단과 재기동, 측정 정확도, 대기 전류, 정격을 확인하고 필요할 때만 대안을 비교한다. 현행 기판이나 실장표를 변경하지 않는다.
+
+<a id="c42-j13-u25-dnp"></a>
+#### C42 · J13 Qwiic 정전기 보호 U25의 기본 미실장 근거
+
+- **원문과 적용 사례** [ST USBLC6-2 DS4260 Rev 7 1~2쪽](../sources/support-circuits-2026-12-06/USBLC6-2.pdf#page=1), [C38 설계 검토](C38/standards-review.md), [C42 조립표 24쪽](C42/C42-hand-assembly.pdf#page=24)과 54쪽, 경기정·코치보트 네 실장표를 대조했다. U25는 J13의 UI_SDA와 UI_SCL에 병렬로 붙는 선택 정전기 보호소자다. 두 신호는 U25를 비워도 U1·U15·U30과 연결된다.
+- **기존 판단** 밀폐 케이스 내부 개발 포트로 사용하는 조건에서 네 구성 모두 U25 미실장이다. J13 자체는 조립표 27단계 대상이다. 사용자가 외부에서 접근하는 포트로 바꾸면 U25 실장과 실제 케이블 방전 시험을 검토한다. 이번에는 미실장 이유만 확인했으며 변경 결정은 없다.
+- **후속 사용자 결정** J13을 외부 인터페이스로 사용하거나 케이스 밖에서 케이블을 탈착할 일이 없으므로 [다음 개정에서 U25 삭제](pending-changes.md#c42-remove-u25)를 확정했다. 회로도와 PCB에서 U25만 제거하고 내부 개발용 J13과 공유 I²C 배선은 유지한다. 현행 C42의 U25 미실장 지침은 그대로다.
+
+<a id="c42-piezo-two-gpio-review"></a>
+#### C42 · 부저 드라이버 간소화 검토
+
+- **현행** [4장](../preview/main-circuits.pdf#page=4)과 C42 코치보트 실장표에서 GPIO45 한 개가 U3을 구동한다. R127·R130 실장으로 1배다. [Diodes DS41667 Rev 4-2 4~5쪽](../sources/antenna-c16/Diodes_PAM8904E_DS41667_Rev4-2.pdf#page=5) 및 [Mallory PT-2040PQ Rev F 1쪽](../sources/selected-parts-2026-12-06/PT-2040PQ-revF.pdf#page=1) 기준 BZ1은 외부 구동식이며 공진 4 kHz ±500 Hz, 25 nF ±30%, 정격 5 Vpp에서 10 cm 음압 최소 90 dB이다.
+- **원문과 적용 사례** [ESP32-S3 TRM v1.8 477쪽 §6.5.2](https://documentation.espressif.com/esp32-s3_technical_reference_manual_en.pdf#page=477)는 한 주변장치 출력을 여러 핀에 동시에 보내고 핀별로 반전할 수 있음을 명시한다. [Murata 그림 3](https://www.murata.com/en-eu/products/sound/library/basic/circuit)은 두 출력 역상 구동을, [외부 구동 FAQ](https://www.murata.com/en-global/support/faqs/sound/diaphragm/char/sch0001)는 직렬 전류 제한과 지속 직류 방지를 안내한다.
+- **판단** D1 REC를 U15 예비 P06으로 옮겨 확보한 GPIO42와 GPIO45에 동일 PWM을 서로 반대 위상으로 내보내면 3.4 V 전원에서 이상적인 차동 전압은 6.8 Vpp다. U3·C12~15·R127~130 없이 현재 1배와 유사한 구동을 목표로 한다. 2·3배 승압 기능과 I²C 오류 시 REC 독립 표시는 잃는다. R11·R12는 현행 U15 예비 포트의 풀다운이다. 직렬저항과 피에조의 과도 전류·역기전력, 무음 시 양단 동전위, [GPIO45 부트 설정 32~34쪽](../sources/ui-can-2026-12-06/ESP32-S3.pdf#page=32), 실제 케이스 안 음압을 확인해야 한다.
+- **사용자 요청 범위** 간소화 가능성 검토다. 핀 재배정과 부품 변경은 미확정이며 현행 설계와 조립표는 유지한다.
+- **부저 직렬저항과 GPIO 구동 전류** [ESP32-S3 TRM v1.8 494쪽](https://www.espressif.com/sites/default/files/documentation/esp32-s3_technical_reference_manual_en.pdf#page=494)에서 GPIO42·45의 리셋 후 구동 세기 설정은 모두 DRV=2(약 20 mA)다. [데이터시트 v2.2 65쪽 표 5-4](../sources/ui-can-2026-12-06/ESP32-S3.pdf#page=65)의 소스 40 mA·싱크 28 mA는 3.3 V, 25 °C, DRV=3 조건의 전형값이다. 두 자료의 값 모두 절대최대 허용 전류가 아니다.
+- **계산과 판단** 부저 양단에 각각 470 Ω을 직렬로 넣는 시험안을 검토했다. 3.4 V 전원에서 두 출력을 동시에 반전할 때, 피에조를 커패시터로 근사하면 전압 변화량 6.8 V ÷ 940 Ω ≈ 7.23 mA다. 한 핀이 공급하고 다른 핀이 같은 전류를 흡수한다. 25 nF 기준 시정수 23.5 µs, 4 kHz의 반주기 125 µs다. PT-2040PQ의 1.5 mA는 정격 5 Vpp에서의 소비전류이고 25 nF는 120 Hz 측정값이다. 전류 구동 여유는 있어 보이나 공진 시 전류·역기전력 및 음압은 별도 실측한다. 저항값과 배선 변경은 확정하지 않았다.
+
+<a id="c42-buzzer-2x-10k"></a>
+#### C42 · U3 배율 선택 저항 정정
+
+- **원문** [PAM8904E DS41667 Rev 4-2 2~5쪽](../sources/antenna-c16/Diodes_PAM8904E_DS41667_Rev4-2.pdf#page=4)에서 EN1·EN2는 모드 선택 입력이다. HIGH는 VIN의 50% 이상, LOW는 0.4 V 이하다. 3.0 V, 25 °C, 두 EN과 DIN이 HIGH일 때 IIH2 최대 5 µA다. LOW 입력 전류의 별도 한계는 표에 없다. [제조사 평가보드 2쪽](../sources/selected-parts-2026-12-06/PAM8904E-EVB-guide.pdf#page=2)는 점퍼 또는 외부 신호로 설정한다.
+- **정정과 판단** 0 Ω만 사용해야 한다는 답을 정정한다. 구동 전류는 VIN에서 공급하며 모드 선택 핀은 논리 전압으로 제어한다. C42에서 2배는 R127·R130을 비우고 R128로 EN1을 전원에, R129로 EN2를 접지에 연결한다. 0 Ω은 표준 점퍼이며 다른 저항으로도 전압 조건을 만족할 수 있다. 예를 들어 10 kΩ 풀업에서 5 µA 가정 시 전압 강하는 0.05 V다. 3.4 V에서는 EN1 ≥ 1.7 V, EN2 ≤ 0.4 V를 확인한다. 실장표의 기본 1배와 부품값 변경은 확정하지 않았다.
+- **후속 사용자 결정 · 시제품 부저 2배·10 kΩ** 이번 코치보트 시제품은 R128(EN1 풀업)과 R129(EN2 풀다운)에 각각 10 kΩ을 적용하고 R127·R130은 비운다. 조립표 26쪽의 기본 1배 구성과 구분한다. 실장 및 동작 확인 전이며 3.4 V에서 EN1 ≥ 1.7 V, EN2 ≤ 0.4 V를 확인한다. 회로 원본과 기본 실장표 변경 지시는 없다.
+
+<a id="c42-buzzer-alternatives"></a>
+#### C42 · 부저 음압 비교와 외부 승압 회로 간소화 검토
+
+- **원문** [Mallory PT-2040PQ Rev F 1쪽](../sources/selected-parts-2026-12-06/PT-2040PQ-revF.pdf#page=1)은 5 Vpp에서 10 cm 최소 90 dB, [PUI AI-3035-TWT-3V-R Rev F 1~2쪽](https://api.puiaudio.com/filename/AI-3035-TWT-3V-R.pdf#page=1)은 DC 3 V에서 10 cm 최소 100 dBA, 최대 9 mA, 3.5 kHz ±500 Hz 연속음이다. [Diodes PAM8904E DS41667 Rev 4-2 4~5쪽](../sources/antenna-c16/Diodes_PAM8904E_DS41667_Rev4-2.pdf#page=4)은 부하 조건에 따른 승압 출력을 제시한다.
+- **적용 사례** [HobbyKing BX100](https://hobbyking.com/en_us/hobbykingtm-bx100-1-8s-twin-buzzer-lipo-life-li-ion-voltage-checker-black.html)의 피에조 2개 합산 최대 100 dB 표기는 측정 거리가 없어 직접 비교하지 않는다. [Same Sky 공진 구동 그림 5](https://www.digikey.co.uk/en/articles/design-techniques-to-increase-a-piezo-transducer-buzzer-audio-output)는 코일과 피에조로 특정 주파수에서 승압하는 방식이다. 주파수와 부품 편차에 따라 이득이 달라진다.
+- **계산과 설계 판단** [CUI Buzzer Basics 6쪽](https://media.digikey.com/pdf/Application%20Notes/CUI%20Application%20Notes/Buzzer_Basics.pdf#page=6)의 전압 2배당 약 6 dB 근사를 썼다. 3.4 V에 U3 2배 차동 구동의 이상값은 13.6 Vpp이다. 같은 주파수·파형·거리에서 음압이 전압에 비례한다고 보면 90 + 20 log₁₀(13.6/5) ≈ 98.7 dB다. 정격 하한에서 출발한 예시 계산이며 실제 보장치가 아니다. 드라이버 손실, 부저 편차, 가중치, 케이스가 달라 우열은 동일 거리·가중치로 비교한다.
+- **대안과 사용자 결정 범위** 단일 경고음이면 GPIO45로 N채널 MOSFET을 켜서 3.4 V 능동 부저를 구동할 수 있다. 반복 패턴은 바꾸되 음높이는 고정된다. 지름 30 mm라 기존 22 mm 자리와 기구 적합성을 다시 확인한다. 대안 비교 요청이며 교체 결정은 없다. 이번 시제품의 [2배 시험안](#c42-buzzer-2x-10k)을 유지한다.
+
+<a id="c42-vario-piezo"></a>
+#### C42 · 고도 알림음용 수동 부저와 구동 방식 구분
+
+- **원문과 정정** [Mallory PT-2040PQ Rev F 1쪽](../sources/selected-parts-2026-12-06/PT-2040PQ-revF.pdf#page=1) 및 [Same Sky의 부저 구조 설명](https://www.arrow.com/en/resources/articles/2021/01/buzzer-basics-technologies-tones-and-drive-circuits.html)에 따라 외부에서 주파수를 인가하는 수동형과 소리를 만드는 압전식·전자기식은 별도 구분이다. C42 BZ1은 수동 압전식으로 자석을 구동에 쓰지 않는다. [BNO08X v1.17 38쪽](../sources/selected-parts-2026-12-06/BNO08X-v1.17.pdf#page=38)의 스피커·자석에 의한 방위 오차는 전자기식 대안의 검토 사항이다.
+- **적용 사례** [BlueFlyVario v10 제작자 설명](https://blueflyvario.blogspot.com/2015/05/using-external-speaker.html)은 3.0~3.3 V에서 트랜지스터로 전자기식 소자를 구동하고 연속음에 최대 70 mA를 보고한다. [ESP8266 바리오의 압전식 제안](https://github.com/har-in-air/ESP8266_MPU9250_MS5611_VARIO)은 반전 소자 두 개를 써서 양단을 역상으로 구동한다. 두 사례 모두 현재 BZ1의 음압 측정 근거로 쓰지 않는다.
+- **설계 판단과 사용자 요청** 기존 사양서의 고도 안내처럼 음높이를 바꾸는 목적을 유지한다. 앞서 검토한 두 GPIO 역상 구동은 최대 6.8 Vpp가 이상값이다. 현재 2배 대비 같은 조건에서 약 6 dB 감소하는 단순 근사다. 케이스 장착 상태에서 같은 음역을 재생해 판단한다. 이번 요청은 구동 간소화 탐색이며 자석이 있는 부품으로 변경하거나 회로를 바꾸는 결정은 없다.
+
+<a id="c42-current-adc-speed"></a>
+#### C42 · 전류 측정 대역폭과 U5B
+
+- **원문** [TI INA190-Q1 SBOS871A 5쪽](https://www.ti.com/lit/ds/symlink/ina190-q1.pdf#page=5)의 A2 소신호 대역폭은 10 pF 부하에서 전형 37 kHz, 전류 계단 입력에 대한 1% 정착 시간 전형 30 µs다. [Microchip MCP6042 DS20001669E 3쪽](https://ww1.microchip.com/downloads/en/DeviceDoc/20001669e.pdf#page=3)은 GBWP 전형 14 kHz, 출력 변화율 전형 3 V/ms다. 각 수치는 제조사 시험 조건이며 보드 실측값은 아니다.
+- **적용 이력** [C35 경기정 7장](C35/Race_I2C.pdf#page=7)에서 U29를 넣을 때 U5B는 충전 입력을 감지했다. [C36](C36/README.md#L64)부터 U5B는 미사용 팔로워다. C42 경기정·코치보트 실장표와 네트리스트에서 R117 20 mΩ 양단 → U29 INA190A2(50 V/V) → TP13과 같은 출력 → R118 499 Ω → GPIO10, C87 100 nF 접지를 확인했다. 코치보트는 U5 자체를 비운다.
+- **설계 판단** 변환비 1 V/A에서 1 A 변화에 해당하는 1 V를 U5B가 따라가려면 변화율만으로 약 333 µs가 필요해 빠른 측정에 불리하다. 현행 RC 단독의 시정수는 49.9 µs, 차단 주파수 약 3.19 kHz, 계단 입력에 대한 1% 정착 시간 약 230 µs다. C87을 10 nF로 바꾼 비교안에서는 각각 4.99 µs, 31.9 kHz, 약 23 µs다. 전체 신호 대역폭은 증폭기와 ADC 동작을 포함해 측정해야 한다. TP13과 GPIO10에서 동일 펄스에 대한 피크와 잡음을 비교하고 ADC 샘플링 주기와 앨리어싱을 확인한다.
+- **사용자 요청 범위** 빠른 전류 변화 측정이 선정 목적이라고 확인했다. C87 변경은 비교 제안이며 회로와 실장표를 유지한다.
+
+<a id="c35-current-selection-history"></a>
+#### C35 · 전류 센서 선정 대화 재확인
+
+- **원문과 사용자 요구** 2026-12-14 ‘경기정 모듈 부품 구성 확정’ 대화. 08:06 소비전류와 IMU 보정 용도를 제안했고 08:23 빠른 전류 변화 대응을 요구했다. 08:56 비용을 줄이기 위해 외부 측정만 하는 안을 제시했으나 13:24 사용자가 실제 운항 중 전류·IMU 동시 기록이 필요하다고 명시했다.
+- **당시 검토와 사용자 결정** 13:27 당시 펌웨어의 ADC 전체 연속 표본 상한을 83.33 kS/s로 보고 INA293의 전체 대역폭 활용에는 외부 계측기가 필요하다고 설명했다. 13:32 사용자가 내장 ADC 속도에 맞는 저소비전류 센서를 요청했다. INA186A2와 INA190A2의 동작 전류와 대역폭이 비슷하고 작은 전류에서는 INA190A2가 오프셋 측면에서 유리하다고 비교한 뒤, 사용자가 13:35 INA190A2, 13:45 Q1형을 선택했다. 15:44 배터리용 MCP6002를 MCP6042로 바꿨다. 전류 측정 속도 요구를 철회한 기록은 없다.
+- **적용과 판단** [C35 7장](C35/Race_I2C.pdf#page=7), [검증 계획](C35/README.md#L60), [TI SBOS871A 5쪽](https://www.ti.com/lit/ds/symlink/ina190-q1.pdf#page=5)을 대조했다. ADC는 채널당 20 kS/s로 시험을 시작하고 IMU와 시간축을 공유한다. 빠른 피크는 필터 앞 TP13에서 비교한다. 기존 RC의 정확한 값이 특정 펄스 폭에 맞춰 정해졌다는 근거는 확인되지 않았다. 이 표본율에서 나이퀴스트 주파수는 10 kHz로, 앞서 언급한 10 nF 비교안은 31.9 kHz까지 통과대역이 넓어져 앨리어싱을 검토해야 한다. C87 변경 결정은 없다.
+
+<a id="c42-vbat-direct-rc-trial"></a>
+#### C42 · 경기정 배터리 ADC 버퍼 생략 시 분압 및 필터 시험값
+
+- **원문** [ESP32-S3 v2.2 66쪽 표 5-5·5-6](../sources/ui-can-2026-12-06/ESP32-S3.pdf#page=66)에서 보정 후 유효 범위는 ATTEN0 0~850 mV, ATTEN1 0~1100 mV다. [ESP-IDF v6.1.1 ADC 감쇠](https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/api-reference/peripherals/adc/index.html#adc-attenuation), [보정과 잡음 대책](https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/api-reference/peripherals/adc/adc_calibration.html#minimize-noise)은 입력 100 nF와 여러 표본 평균을 검토한다.
+- **적용 대상** [7장](../preview/main-circuits.pdf#page=7), [경기정](C42/main-Race_I2C.csv) 및 [코치보트](C42/main-Coach_I2C.csv) 실장표와 네트리스트를 대조했다. 경기정에서 R72 미실장, U5 미실장 상태로 전원을 분리하고 빈 U5.3(BAT_DIV)과 U5.2(VBAT_BUF)를 임시 연결하는 시험안이다. VBAT → R15 330 kΩ → 분압점(R16 100 kΩ으로 접지) → R21 1 kΩ → GPIO1(C17 100 nF로 접지). R15·R16은 0.1% 유지, C19·C20은 생략한다. 코치보트는 R72 경유 CAN RX를 사용하므로 적용하지 않는다.
+- **계산과 설계 판단** 4.2 V에서 무부하 0.9767 V와 약 9.77 µA다. 배터리 단독 시험은 2.5 dB 감쇠에서 보정 전압에 4.3을 곱한다. (330 kΩ ∥ 100 kΩ + 직렬 1 kΩ) × 100 nF의 명목 시정수는 7.77 ms다. 초기 계단 입력 후 0.1%까지 약 54 ms이므로 60 ms 이후부터 비교한다. 이 시간은 매 변환마다 기다리는 시간이 아니며 부품 공차와 ADC의 반복 샘플링 부하는 별도다. [채널당 20 kS/s 계획](C35/README.md#L66)에서 두 채널을 번갈아 읽으면 높은 분압 저항 때문에 오차가 생길 수 있다. 완충·저전압에서 단독 저속과 전류 채널 동시 기록을 배터리 실측값에 비교하고, 주전원 차단 시 GPIO1 잔류 전압과 재기동을 확인한다.
+- **사용자 결정과 범위** 다음 개정의 버퍼 삭제 결정은 유지한다. 위 수동소자 값과 임시 점퍼는 이번 질의에 대한 시험 제안이다. 현재 회로 및 조립표의 변경 지시가 아니다.
+- **후속 사용자 결정 · 이번 경기정 시제품** U5 MCP6042의 유니티 게인 버퍼를 이번 실장에서도 생략한다. [조립표 24R](C42/C42-hand-assembly.html)의 기본 U5 실장과 구분한다. 위 분압 직결 시험 구성을 적용하고, 빈 U5 2번과 3번만 잇는다. 1번은 VBAT_BUF, 4번은 GND이므로 1번과 4번을 잇지 않는다. 코치보트는 U5 자리 점퍼 없이 기존 CAN RX 구성을 쓴다. 실장 및 측정 완료를 뜻하지 않는다.
+- **기존 시험기와 C42 구분** 기존 lora-range-test/firmware-idf/main/app_main.cpp 232~247·2578~2584행은 정상 루프에서 약 1초마다 2 ms 간격으로 보정된 단발 변환을 16회 시도해 성공분을 평균하고, 이전 표시값 80%와 새 값 20%를 합친다. firmware-rak/include/board_rak.h 209~211행의 분압비 0.6은 구형 시험기용이다. 경기정 C42의 명목 분압비는 100/430이므로 보정된 핀 전압에 4.3을 곱한다. [채널당 20 kS/s](C35/README.md#L66)는 검증 계획이며 기존 시험기의 동작 주기가 아니다. 일정 전압에서 멀티미터와 대조하고 교대 측정 영향도 분리해 본다. 펌웨어 변경 및 새 기판 측정 전이다.
+
+<a id="c42-u15-io-review"></a>
+#### C42 · U15 실사용 입출력과 소형 패키지 검토
+
+- **원문** [TI TCA9535 SCPS201F 1·3쪽](../sources/ui-can-2026-12-06/TCA9535.pdf#page=1)에서 현재 PW 24핀은 리드 포함 7.8 × 6.4 mm이며 RTW(WQFN)와 RGE(VQFN)는 4 × 4 mm다. [TI TCA9534 SCPS197D 1쪽](https://www.ti.com/lit/ds/symlink/tca9534.pdf#page=1)은 8포트 TSSOP 16핀, [TI TCA6408A SCPS192E 1·3~4쪽](https://www.ti.com/lit/ds/symlink/tca6408a.pdf#page=1)은 8포트 VQFN 3 × 3 mm 또는 UQFN 2.6 × 1.8 mm를 제공한다.
+- **적용 현황** [U15 핀표](module-pinmap.md#L157), C42 넷리스트 및 [경기정](C42/main-Race_I2C.csv)·[코치보트](C42/main-Coach_I2C.csv) 대조. P00~02 표시등 3개, P10·11 리셋 2개, P16 전류 측정 활성화 1개가 공통이다. 경기정은 P04·05 충전 입력 2개를 추가로 써서 총 8개, 코치보트는 두 입력의 고정 상태를 제외하면 총 6개다. P03·12~15·17은 J12 확장용, P06·07은 예비다.
+- **설계 판단** 확장 6개와 예비 2개를 전부 없애면 8포트로 줄이고 R11·12·47·54·55·56·57·84를 줄일 수 있다. 경기정은 추가 포트가 남지 않아 앞서 검토한 D1을 P06에 옮기는 안과 병행할 수 없다. 16포트 유지 시 같은 칩의 QFN을 검토한다. 패키지 변경은 풋프린트와 핀 재배선이 필요하며 8포트 대안은 주소, 전원, 기동 상태, 표시등 구동 및 펌웨어 레지스터를 다시 확인한다.
+- **사용자 요청 범위** 사용 수와 소형화 가능성 확인이다. 포트 삭제·부품 변경은 결정하지 않았다.
+
+<a id="c42-u15-qwiic-8bit"></a>
+#### C42 · U15 축소 시 8포트 개발 보드 사례
+
+- **공개 원문과 적용 사례** [SparkFun Qwiic GPIO 회로도 1쪽 U3](https://cdn.sparkfun.com/assets/2/e/4/6/c/SparkFun_Qwiic_GPIO_Schematic.pdf#page=1)와 [제품 설명](https://www.sparkfun.com/sparkfun-qwiic-gpio.html)은 TI TCA9534다. [Adafruit PCF8574 보드 설명, Overview](https://learn.adafruit.com/adafruit-pcf8574)는 약한 풀업과 LOW 구동을 사용하며 LED 양극을 전원에 저항으로 연결한다. 비교한 두 제품에서 TCA6408A 채택은 확인되지 않았다.
+- **판단과 요청 범위** C42 D2~D4는 U15에서 470 Ω을 거쳐 LED 양극을 구동하고 음극은 GND다. 현행 점등 방식을 유지하려면 TCA9534를 먼저 비교한다. 사용 사례 조사이며 U15 교체나 핀 변경은 결정하지 않았다.
+- **출력 방식 비교** [TI TCA9534 SCPS197D 6쪽](https://www.ti.com/lit/ds/symlink/tca9534.pdf#page=6)은 P 포트가 8 mA를 공급할 때의 HIGH 전압을 규정한다. D2~D4의 HIGH 점등 배선 유지에 유리하다. [Adafruit PCF8574 안내](https://learn.adafruit.com/adafruit-pcf8574)에서 HIGH는 약한 풀업이므로 LED 양극을 전원에 저항으로 연결하고 LOW로 켠다. [TI TCA6408A SCPS192E 1·4쪽](https://www.ti.com/lit/ds/symlink/tca6408a.pdf#page=4)은 버스와 포트 전원을 분리해 전압 변환을 지원하고 외부 리셋 입력이 있다. 기존 U15와 같은 단일 전압으로 사용할 때는 이 전압 변환 기능이 필요하지 않다. 부품 선정은 미확정이다.
+- **충전 입력 보호 검토** [TI TCA9534 SCPS197D 5~6쪽](https://www.ti.com/lit/ds/symlink/tca9534.pdf#page=5)에서 P0~P7은 동작 중 5.5 V까지 입력할 수 있다. 입력 절대최대 6 V, 입출력 클램프 절대최대 ±20 mA, VIK 최솟값 −1.2 V(−18 mA), HBM ±2 kV, CDM ±1 kV는 TCA9535와 같다. SCL·SDA의 권장 입력 상한은 VCC다. 전원 0 V에서 Ioff는 별도 명시되지 않았다. 경기정 CHRG의 직렬 100 kΩ 시험안은 5 V 기준 유입 전류 상한 50 µA이며 전원 차단 시험은 별도다. U15 교체 결정은 없다.
+- **후속 사용자 결정** [다음 개정에서 U15를 TCA9534로 교체](pending-changes.md#c42-u15-tca9534)한다. 8포트 전환을 확정하며 세부 패키지와 핀 배정은 후속 설계에서 정한다. 현행 C42 회로도, 기판, 실장표와 펌웨어는 유지한다.
+
+<a id="c42-u28-p04-ioff"></a>
+#### C42 · 경기정 U28과 U15 P04의 충전 상태 입력
+
+- **원문** [TI TCA9535 SCPS201F 5~7·17쪽](../sources/ui-can-2026-12-06/TCA9535.pdf#page=5). 동작 중 P04는 5.5 V까지 입력할 수 있다. 입력 절대최대는 6 V다. VIK 시험은 음전류 −18 mA, 전원 1.65~5.5 V 조건이다. IIOK ±20 mA는 절대최대이며 양의 입력에서 전원으로 향하는 다이오드의 유무나 무전원 누설을 명시하지 않는다. [TI SN74LVC1G34 SCES519O 6·10쪽](../sources/usb-bias-sense-c22/sn74lvc1g34.pdf#page=6)은 VCC=0 V, 입력 또는 출력 5.5 V에서 Ioff 최대 ±10 µA를 규정한다. [UMW TP4054 2025년 5월판 3·11쪽](https://www.umw-ic.com/static/pdf/eb3610588054f57e6e6a0d4a4c0d470b.pdf#page=3)의 CHRG는 충전 중 LOW, 충전 완료 시 고임피던스인 오픈드레인이다.
+- **적용** C42 넷리스트와 [경기정](C42/main-Race_I2C.csv)·[코치보트](C42/main-Coach_I2C.csv) 대조. 경기정은 VEXT_CHG에서 R60 10 kΩ과 D12·R28 1 kΩ 두 경로가 U7.1과 U28.2에 닿고 U28.4가 U15.8(P04)에 연결된다. R106은 비운다. 코치보트는 U28을 비우고 R106으로 P04를 접지 쪽에 고정한다.
+- **설계 판단** 경기정의 논리 레벨 변환에는 U28이 필수적이지 않다. P04는 입력 전용으로 유지하고 P05가 LOW일 때만 읽는다. 단순 미실장 시 신호가 끊긴다. 저비용 시험 후보는 U28 대신 입력과 출력 사이에 10 kΩ 직렬 저항을 넣는 방식이다. VEXT_CHG 5 V와 명목 저항 기준 해당 경로의 정상상태 전류 상한은 0.5 mA다. 실제 역급전 전류는 미측정이다. 충전 완료 후 외부 전원 유지 상태에서 주 전원 차단 시 잔류 전압과 재기동, 충전 중·완료 판독을 확인한다.
+- **사용자 요청 범위** 입력 보호와 버퍼 필요성 조사다. 삭제나 대체는 미결이다.
+
+- **전기 특성 추가 대조** [TI SCPS201F 5·7·16쪽](../sources/ui-can-2026-12-06/TCA9535.pdf#page=5). VIK 최솟값 −1.2 V는 II=−18 mA, VCC=1.65~5.5 V에서의 음전압 클램프 시험이다. P 포트 누설은 입력이 VCC일 때 최대 +1 µA, GND일 때 한계 −1 µA다. HBM ±2 kV·CDM ±1 kV는 정전기 시험이다. [TI TCA9535 SCPM040 IBIS 모델](https://www.ti.com/lit/zip/scpm040) Rev 1.0, 2016-11-16의 PW 8번 P04는 io 모델을 쓴다. io_3p3의 GND Clamp 및 POWER Clamp 표에서 전원 3.3 V·핀 5 V 부근 양의 입력에 따른 급격한 도통은 보이지 않는다. 이 표는 등가 동작 모델이며 내부 다이오드 실물의 회로도가 아니다. 모델 주석의 Rpullup은 데이터시트 16쪽의 내부 풀업 제거 설명과 차이가 있고 전원 0 V 모델도 없어 직류 역급전량 산정에는 쓰지 않았다. U28 삭제 결정 없음.
+
+- **직렬 저항 시험안** [UMW TP4054 2025년 5월판 6·11쪽](https://www.umw-ic.com/static/pdf/eb3610588054f57e6e6a0d4a4c0d470b.pdf#page=6)에서 CHRG는 5 mA일 때 0.35 V이며 충전 종료 시 고임피던스다. 경기정 C42 앞면 USB 아래 기준, 중심 간격이 약 2.77 mm인 U28 패드 2(왼쪽 가운데)와 4(오른쪽 아래) 사이에 10 kΩ을 넣고 U28·C85·R106을 비우는 대안이다. R60·D12·R28은 유지한다. 신호 입력 전류가 1 µA라면 직렬 전압 강하는 10 mV다. 입력 5 V에서의 누설 보증값은 아니다.
+- **산정 조건** VEXT_CHG=5 V에서 충전 완료 시 P04가 고임피던스이면 약 5 V에 접근한다. 주 전원 차단 시 가상의 P04 클램프 0.3 V와 D12 순방향 강하 1.8 V를 적용해 (5−V₂)/10k + (5−1.8−V₂)/1k = (V₂−0.3)/10k를 풀면 V₂≈3.11 V, 직렬 저항 양단 약 2.81 V, 입력 방향 약 0.28 mA다. 클램프 유무와 두 전압은 실측값이 아니다. 명목 10 kΩ에 5 V 전부가 걸리는 상한은 0.5 mA다. 배선도와 예상치 검토만 진행했고 설계·실장 변경은 미결이다.
+- **충전 표시 D12 영향** 위의 C42 경기정과 동일한 5 V 가정에서 D12와 R28은 U28 대체 직렬 저항의 앞쪽에서 분기한다. 충전 중 CHRG를 0.35 V로 가정하면 D12 전류는 (5−1.8−0.35)/1k ≈ 2.85 mA다. 완충 후 P04가 고임피던스이면 D12는 꺼진다. 주 전원 차단 때 P04가 0.3 V에 잡히는 가정에서는 R60으로 약 189 µA, D12·R28로 약 92 µA가 흘러 희미하게 켜질 수 있다. [Lite-On LTST-C190KRKT DS-22-99-0151 5쪽](https://optoelectronics.liteon.com/upload/download/DS-22-99-0151/LTST-C190KRKT.PDF#page=5)의 전압 정격은 20 mA 시험값이며 위 1.8 V는 저전류 가정이다. 전류와 밝기는 실측 전이다. 직렬 저항을 100 kΩ으로 높이면 동일한 가정에서 LED 가지에 걸리는 전압이 약 0.43 V로 줄어든다. 저항 변경은 미결이다.
+- **100 kΩ 직렬 판독 검토** [TI TCA9535 SCPS201F 6~7쪽](../sources/ui-can-2026-12-06/TCA9535.pdf#page=6) 및 위 UMW 자료 기준. 경기정 R106 미실장, U15 P04 입력, VCC 3.4 V에서 LOW 기준 ≤1.02 V, HIGH 기준 ≥2.38 V다. VEXT_CHG 5 V에서 각 방향 불리한 누설 1 µA를 예로 들면 충전 중 0.35+0.10=0.45 V, 완충 후 R60을 포함해 5−0.11=4.89 V로 정적 판독이 예상된다. 1 µA는 데이터시트의 입력 0 V 또는 VCC 시험 수치여서 실제 5 V 입력 보증치는 아니다. 완충 시 R60만으로도 문턱까지 허용되는 총 전류는 약 23.8 µA다. 사용자 질문에 따른 계산이며 실장 변경 결정은 없다.
+- **후속 사용자 결정** [경기정 U28을 100 kΩ 직렬저항으로 대체하는 안](pending-changes.md#c42-u28-100k-series)을 다음 개정 목록에 등록한다. 현행 회로도와 실장표는 유지하며, 위 계산값은 실측 전이다.
+
+<a id="c42-red-led-comparison"></a>
+#### C42 · 적색 상태등과 충전등의 정면 밝기 비교
+
+- **원문** [Kingbright APTD1608LSURCK DSAO7433 V.6A 1~2쪽](../sources/led-c40/APTD1608LSURCK.pdf#page=1)은 반치 전각 60°이고 광도 시험은 2 mA다. [Lite-On LTST-C190KRKT DS-22-99-0151 5쪽](https://optoelectronics.liteon.com/upload/download/DS-22-99-0151/LTST-C190KRKT.PDF#page=5)은 반치 전각 130°이고 광도 시험은 20 mA다. 두 표의 광도 수치를 그대로 나눈 값은 실제 밝기 비율로 쓸 수 없다.
+- **적용·판단** [경기정 실장표](C42/main-Race_I2C.csv)와 C42 넷리스트에서 D1~D4는 Kingbright와 470 Ω 조합이다. 출력 전압 3.4 V와 LED 전압 1.75 V를 가정하면 약 3.51 mA다. 실제 출력 강하와 LED 동작점은 다를 수 있다. D12는 Lite-On에 R28 1 kΩ을 사용하며 위 조건에서 약 2.85 mA다. 모두 적색이지만 충전등은 빛이 더 넓게 퍼져 정면에서 상대적으로 어둡게 보일 가능성이 높다. 실측 전이며 [D20 전원등은 시제품 미실장](#c42-power-led-open)이다.
+- **사용자 요청 범위** 상대 밝기 비교다. 저항과 LED 변경은 결정하지 않았다.
+- **사용자 정정 · 동일 LED 실물 기준** 사용자가 실제 조립에는 D1~D4와 D12에 같은 적색 LED를 쓴다고 확인했다. 위 품번과 배광 차이는 설계 실장표에 한정하며 이번 실물 밝기 비교에서는 제외한다. 공통 Vf=1.8 V, 상태등 출력 3.4 V, 충전부 VEXT_CHG=5 V, CHRG LOW=0.35 V 가정에서 상태등 각 470 Ω은 3.40 mA, 충전등 R28 1 kΩ은 2.85 mA로 약 16% 적다. 시감 밝기 차이는 이 비율로 단정할 수 없다. 전류를 맞추면 837 Ω, 근접한 820 Ω은 약 3.48 mA다. 실제 전압과 광도는 미측정이며 품번 확정·저항 변경 지시는 없다.
+- **후속 사용자 결정** 이번 경기정 시제품은 충전 표시등 D12의 직렬저항 R28에 1 kΩ을 실장한다. [다음 개정에서 R28을 820 Ω으로 변경](pending-changes.md#c42-r28-820)해 같은 적색 LED를 쓰는 D1~D4와 밝기 차이를 줄인다. 현행 회로도와 실장표는 유지한다.
+
+<a id="c42-d9-band"></a>
+#### C42 · 경기정 D9의 극성 표시
+
+- **원문** [onsemi MBR140SFT1/D Rev. 7, 2023년 4월, 1쪽](../sources/tp4054-rak19007-20261208/mbr140sf.pdf#page=1). MBR140SFT1G의 L4F는 소자 코드, M은 날짜 코드다. 작은 점은 무연 패키지 표시이며 도면의 두 위치 중 어디든 올 수 있다. 몸체 끝을 가로지르는 띠가 캐소드다.
+- **적용** [경기정 실장표](C42/main-Race_I2C.csv), C42 넷리스트와 B.Cu·B.SilkS 대조. 뒷면을 바라보고 USB 입구를 아래로 두면 D9 오른쪽 1번(K)은 VEXT_CHG, 왼쪽 2번(A)은 J6.1 SOLAR_5V다. 띠를 오른쪽 실크의 막힌 변에 맞춘다. [코치보트](C42/main-Coach_I2C.csv)는 미실장이다.
+- **사용자 요청 범위** 조립 방향 확인이며 설계나 실장값 변경은 없다.

@@ -1,0 +1,13 @@
+# ESP32 local secrets, caches and generated builds
+**/secrets.h
+**/.pio/
+**/.vscode/
+**/.cache/
+**/compile_commands.json
+**/build/
+**/build-*/
+**/managed_components/
+**/sdkconfig.old
+firmware/tools/sim_test
+firmware/src/idf_component.yml
+firmware-rak/src/idf_component.yml
