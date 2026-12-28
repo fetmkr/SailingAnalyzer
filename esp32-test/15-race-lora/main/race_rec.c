@@ -17,6 +17,7 @@
 #endif
 #include "race_ring.h"
 #include "race_intent.h"
+#include <math.h>
 #include <stdatomic.h>
 #include <string.h>
 
@@ -39,6 +40,11 @@ static capture_stats_t reported;
 static sensor_extras_t vectors,latest;
 typedef struct {
     axis_t axis[2];
+    struct {
+        float temp,hpa,vb,ma;
+        uint32_t at;
+        bool seen;
+    } slow;
     gnss_diag_t gps;
     bno_diag_t bno;
     display_data_t data;
@@ -447,8 +453,22 @@ const c42_module_t race_log={.start=probe,.report=report};
 // Single owner on core 1. UI and BLE may skip frames without affecting SD.
 static uint32_t last_button;
 static bool first;
-void race_copy_vectors(void)
+static uint32_t env_epoch;
+static float held_voltage;
+
+// The slow task already read ADC and BMP581. Never wait for either bus in
+// the sample clock. The fast sensor task owns inputs.data, not inputs.slow.
+void race_exchange_frame(const display_data_t *data)
 {
+    uint32_t now=ticks();
+    portENTER_CRITICAL(&input_lock);
+    inputs.slow.temp=data->temp;
+    inputs.slow.hpa=data->hpa;
+    inputs.slow.vb=data->vb;
+    inputs.slow.ma=data->ma;
+    inputs.slow.at=now;
+    inputs.slow.seen=true;
+    portEXIT_CRITICAL(&input_lock);
     portENTER_CRITICAL(&lock);
     radio_input=latest;
     portEXIT_CRITICAL(&lock);
@@ -544,7 +564,21 @@ static void sample_once(void)
         if(age>2500 || x.gps.rmc_age_ms>2500-age) x.data.fix=false;
         unsigned mark=button_presses(1);
         race_row_t row={0};
+        // Use the scheduled second, never the number of successful writes.
+        // A missed first NAV slot is covered by the next NAV of that second.
+        bool one_hz=first || env_epoch!=capture.epoch;
+        uint32_t frame_age=now-x.slow.at;
+        bool fresh=x.slow.seen && frame_age<1000;
+        if(one_hz) {
+            env_epoch=capture.epoch;
+            held_voltage=fresh ? x.slow.vb : NAN;
+        }
+        x.data.vb=held_voltage;
         race_nav(&row,due,&x.data,&x.gps,age<500 && x.bno.field_age_ms<500-age?x.mag:NULL,first,mark!=last_button);
+        if(one_hz) {
+            row.env=(race_env_t){.temp=x.slow.temp,.hpa=x.slow.hpa,.ma=x.slow.ma,
+                .age_ms=fresh ? (uint16_t)frame_age : UINT16_MAX,.due=true};
+        }
         first=false;
         last_button=mark;
         enqueue(&row);

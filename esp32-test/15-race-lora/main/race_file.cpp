@@ -87,6 +87,7 @@ void race_nav(race_row_t *r,uint32_t ms,const display_data_t *d,const gnss_diag_
     for(int i=0;i<3;i++) w16(p+30+2*i,mag && std::isfinite(mag[i]) ? scaled(mag[i],10):0);
     w16(p+36,a.hdg); seal(p,NAV_SIZE);
     r->heel=d->heel; r->pitch=d->pitch;
+    r->env={};
 }
 void race_imu(race_row_t *r,uint32_t ms,const float *acc,const float *gyro)
 {
@@ -110,6 +111,22 @@ void race_count(race_meta_t *m,const race_row_t *r)
         m->fraction=tow%1000u;
     }
 }
+// slot_ms matches the paired HLG row, even across a delayed write or remount.
+int race_env_text(char *out,size_t cap,const race_meta_t *m,const race_row_t *r)
+{
+    const auto &e=r->env;
+    char temp[16]="NA",pressure[16]="NA",current[16]="NA",volts[16]="NA",age[8]="NA";
+    if(e.age_ms!=UINT16_MAX) {
+        snprintf(age,sizeof age,"%u",unsigned(e.age_ms));
+        if(std::isfinite(e.temp)) snprintf(temp,sizeof temp,"%.2f",e.temp);
+        if(std::isfinite(e.hpa)) snprintf(pressure,sizeof pressure,"%.2f",e.hpa);
+        if(std::isfinite(e.ma)) snprintf(current,sizeof current,"%.2f",e.ma);
+        if(auto mv=u16(r->bytes+27)) snprintf(volts,sizeof volts,"%.3f",mv*0.001);
+    }
+    return snprintf(out,cap,"ENV,%u,%u,%s,%s,%s,%s,%s\n",
+        unsigned(m->nav),unsigned(u32(r->bytes+1)),temp,pressure,volts,current,age);
+}
+
 int race_text(char *out,size_t cap,const race_meta_t *m,const race_row_t *r)
 {
     auto p=r->bytes;

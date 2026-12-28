@@ -16,7 +16,7 @@ static const c42_module_t *const probes[]={ &button_probe, &race_log, NULL };
 
 static void publish(const display_data_t *data)
 {
-    race_copy_vectors();
+    race_exchange_frame(data);
     wireless_publish(data);
 }
 

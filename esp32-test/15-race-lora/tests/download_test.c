@@ -84,6 +84,8 @@ int main(void){
     FILE *f=fopen("copy.hlg","wb");assert(f);
     assert(fwrite(response,1,92528,f)==92528 && fclose(f)==0);
     assert(get("/file/S00001.TXT",200)>0);
+    assert(strstr(response,"ENV,1,100,-1.25,1017.50,3.920,41.50,0\n"));
+    assert(strstr(response,"ENV,591,59100,"));
     get("/file/S99999.HLG",404);
     get("/api/wifi/off",200);get("/api/files",403);
     race_desktop_command("wifi ap macos-test",reply,sizeof reply);

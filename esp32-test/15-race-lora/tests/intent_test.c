@@ -154,7 +154,9 @@ int main(void){
     uint8_t old=v.revision;
     read_errors=1;simulate_boot(true); // cut after commit, before first sample
     assert(approved==SD_START && revision!=old && !writer_msg);
-    feed();sample_once();assert(race_busy() && ring_used(&ring)==67);
+    display_data_t slow={.temp=24.5f,.hpa=1018.25f,.ma=125.25f,.vb=4.1f};
+    race_exchange_frame(&slow);
+    feed();sample_once();assert(race_busy() && ring_used(&ring)==sizeof(race_row_t)+IMU_SIZE);
     assert(!command(SD_STOP,old) && !command(SD_START,revision));
     assert(!race_read_files(allow_read,NULL));
     // No BLE calls during acquisition. The same pending bytes survive an
@@ -163,11 +165,44 @@ int main(void){
     absent=1;assert(attempt(&session)==SD_NO_CARD);
     medium.cid.serial=138;assert(attempt(&session)==SD_NO_CARD);
     medium.cid.serial=137;mac_error=true;assert(attempt(&session)==SD_OPEN_ERROR);
-    mac_error=false;assert(!saved_session && ring_used(&ring)==67);
-    for(int i=1;i<210;i++){now_ms=next_slot(&capture);feed();sample_once();}
+    mac_error=false;assert(!saved_session && ring_used(&ring)==sizeof(race_row_t)+IMU_SIZE);
+    for(int i=1;i<210;i++){
+        now_ms=next_slot(&capture);
+        if(i==30) {
+            slow=(display_data_t){.temp=-2.5f,.hpa=920.0f,.vb=4.0f,.ma=0.0f};
+            race_exchange_frame(&slow);
+        }
+        if(i==180) {
+            slow=(display_data_t){.temp=0,.hpa=NAN,.vb=4.15f,.ma=NAN};
+            race_exchange_frame(&slow);
+        }
+        feed();sample_once();
+    }
+    // Delayed writer must see historical values. An intervening update
+    // must not change the held NAV voltage for the rest of its second.
+    unsigned cursor=0,navs=0;
+    race_row_t row;
+    while(ring_read(&ring,&cursor,&row)) {
+        if(row.bytes[0]!=0xa1) continue;
+        unsigned mv=row.bytes[27]+256u*row.bytes[28];
+        assert(mv==(navs<10 ? 4100u : navs<20 ? 4000u : navs<30 ? 0u : 4150u));
+        assert(row.env.due==(navs%10==0));
+        ++navs;
+    }
+    assert(navs==35);
     assert(current(now_ms)==SD_STALLED && !atomic_load(&dropped));
     on_delay=stop_after_sync;run_writer();
     assert(phase==SD_CLOSED && nav_ok==35 && imu_ok==210 && !ring_used(&ring));
+    FILE *txt=fopen("CONTROL/S00001.TXT","r");assert(txt);
+    char line[400];unsigned count=0;
+    const char *expected[]={"24.50,1018.25,4.100,125.25,0","-2.50,920.00,4.000,0.00,500",
+                            "NA,NA,NA,NA,NA","0.00,NA,4.150,NA,0"};
+    while(fgets(line,sizeof line,txt)) if(!strncmp(line,"ENV,",4)) {
+        assert(count<4 && strstr(line,expected[count]));
+        count++;
+    }
+    assert(count==4 && !fclose(txt));
+    puts("PASS 1 Hz live frame capture, battery hold, zero, negative, stale and missing values");
     assert(intent_load(&v) && !v.wanted);
     simulate_boot(true);run_writer();assert(phase==SD_READY);
     assert(command(SD_START,revision));apply_request();sample_once();

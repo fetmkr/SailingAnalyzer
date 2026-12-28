@@ -70,3 +70,24 @@ for(const [key,size,step] of [['nav',25210,100],['imu',151260,1000/60]]){
     for(const [i,row] of pre[key].entries()) assert.equal(row.ms,Math.round(i*step));
 }
 console.log('PASS desktop replay: every timestamp in 25210 NAV + 151260 IMU, including 2520s pending');
+
+// Sidecar rows use the NAV clock, not the time of the eventual SD write.
+for(const [dir,file,session,total] of [['LOGS',1,s,60],['GAP',3,resumed,2521]]) {
+    const txt=readFileSync(dir+'/S0000'+file+'.TXT','utf8');
+    assert.ok(txt.startsWith('# C42 BNO086, HLG 1.2,'));
+    assert.ok(txt.includes('# 세션 '+file+'\n'));
+    const lines=txt.split('\n');
+    const env=lines.filter(line=>line.startsWith('ENV,'));
+    assert.equal(env.length,total);
+    assert.equal(lines.filter(line=>/^\d+:\d+:\d+.*방위.*\| NAV/.test(line)).length,Math.ceil(total/10));
+    for(const [i,line] of env.entries()){
+        const row=line.split(',');
+        assert.equal(row.length,8);
+        assert.equal(+row[1],i*10+1);
+        assert.equal(+row[2],session.nav[i*10].ms);
+        assert.equal(+row[2]-session.nav[0].ms,i*1000);
+        if(file===1) assert.deepEqual(row.slice(3),['-1.25','1017.50','3.920','41.50','0']);
+        else assert.deepEqual(row.slice(3),['3.50','950.25','NA','47.00','0']);
+    }
+}
+console.log('PASS 1 Hz ENV time, temperature, pressure, voltage and rail current for 60 s and 42 min replay');

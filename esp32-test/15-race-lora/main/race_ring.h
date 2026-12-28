@@ -24,8 +24,10 @@ static inline bool ring_init(race_ring_t *q,uint8_t *bytes,unsigned n)
 }
 static inline unsigned ring_length(uint8_t tag)
 {
-    // Keep heel and pitch with NAV only, for the diagnostic TXT.
-    return tag==0xa1 ? sizeof(race_row_t) : IMU_SIZE;
+    // 0xa2 exists only inside this ring. Restore the original NAV tag
+    // before the writer sees the row, preserving its checksum and size.
+    if(tag==0xa2) return sizeof(race_row_t);
+    return tag==0xa1 ? offsetof(race_row_t,env) : IMU_SIZE;
 }
 static inline unsigned ring_used(const race_ring_t *q)
 {
@@ -35,11 +37,13 @@ static inline unsigned ring_used(const race_ring_t *q)
 static inline bool ring_push(race_ring_t *q,const race_row_t *r)
 {
     unsigned h=atomic_load_explicit(&q->head,memory_order_relaxed);
-    unsigned n=ring_length(r->bytes[0]);
+    uint8_t tag=r->bytes[0]==0xa1 && r->env.due ? 0xa2 : r->bytes[0];
+    unsigned n=ring_length(tag);
     if(h-atomic_load_explicit(&q->tail,memory_order_acquire)>q->size-n) return false;
     unsigned i=h&(q->size-1), first=q->size-i<n?q->size-i:n;
     memcpy(q->bytes+i,r,first);
     if(n>first) memcpy(q->bytes,(const uint8_t*)r+first,n-first);
+    q->bytes[i]=tag;
     atomic_store_explicit(&q->head,h+n,memory_order_release);
     return true;
 }
@@ -51,6 +55,7 @@ static inline bool ring_read(const race_ring_t *q,unsigned *cursor,race_row_t *r
     *r=(race_row_t){0};
     memcpy(r,q->bytes+i,first);
     if(n>first) memcpy((uint8_t*)r+first,q->bytes,n-first);
+    if(r->bytes[0]==0xa2) r->bytes[0]=0xa1;
     *cursor+=n;
     return true;
 }

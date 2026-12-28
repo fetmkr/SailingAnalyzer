@@ -40,6 +40,7 @@ int main(void)
             data.cog=i==18?0:1;
             data.sog=i==18?0:1.943844f;
             race_nav(&r,ms,&data,&g,mag,i==0,i==30);
+            if(i%60==0) r.env=(race_env_t){.temp=-1.25f,.hpa=1017.5f,.ma=41.5f,.due=true};
             assert(race_append(&f,&r));
             g.utc_ms+=100;
         }

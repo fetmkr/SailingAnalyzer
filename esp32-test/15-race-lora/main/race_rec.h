@@ -4,7 +4,7 @@
 extern const c42_module_t race_log;
 extern const sd_link_t race_control;
 void race_poll(void);
-void race_copy_vectors(void);
+void race_exchange_frame(const display_data_t *data);
 void race_vector(uint32_t ms,const uint8_t *p);
 bool race_blink(void);
 bool race_busy(void);

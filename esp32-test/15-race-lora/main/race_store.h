@@ -4,6 +4,7 @@ typedef struct {
     race_meta_t meta;
     int fd, text;
     uint32_t next_text, retries;
+    bool text_dirty;
     size_t used;
     uint8_t buffer[4096];
 } race_store_t;

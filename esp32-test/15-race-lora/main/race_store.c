@@ -13,12 +13,12 @@
 
 // Continue at the first unwritten byte after a short write. Never retry a
 // failed fsync in-place: on-card state is then uncertain.
-static bool write_all(race_store_t *s,const void *data,size_t count)
+static bool write_all(race_store_t *s,int fd,const void *data,size_t count)
 {
     const uint8_t *p=data;
     unsigned failures=0;
     while(count) {
-        ssize_t n=write(s->fd,p,count);
+        ssize_t n=write(fd,p,count);
         if(n>0) {
             p+=n;
             count-=(size_t)n;
@@ -77,35 +77,37 @@ bool race_continue(race_store_t *s,const char *dir,const uint8_t mac[6],uint32_t
     memcpy(s->meta.mac,mac,6);
     uint8_t head[HEADER_SIZE];
     race_header(head,&s->meta,now,false);
-    if(!write_all(s,head,sizeof head) || fsync(s->fd)) {
+    if(!write_all(s,s->fd,head,sizeof head) || fsync(s->fd)) {
         close(s->fd);s->fd=-1;
         return false;
     }
     memcpy(path+len-3,"TXT",3);
     s->text=open(path,O_CREAT|O_EXCL|O_WRONLY,0644);
-    const char note[]="# C42 BNO086, HLG 1.2, NAV 10 Hz, IMU 60 Hz latest values, hold <=100 ms, EHPE in cm, magnetic HDG\n";
-    if(s->text>=0 && write(s->text,note,sizeof note-1)!=sizeof note-1) {
-        close(s->text);s->text=-1;
-    }
-    if(s->text>=0) {
-        char msg[156];
-        int len=snprintf(msg,sizeof msg,"# SE868SY-D rate_readback=%u Hz enabled=%s\n",gnss_rate,gnss_bands);
-        if(len<0 || (size_t)len>=sizeof msg || write(s->text,msg,len)!=len) {
-            close(s->text);s->text=-1;
-        }
-    }
-    if(previous && s->text>=0) {
-        char msg[96];
+    char msg[448];
+    int len_txt=snprintf(msg,sizeof msg,
+        "# C42 BNO086, HLG 1.2, NAV 10 Hz, IMU 60 Hz latest values, hold <=100 ms, EHPE in cm, magnetic HDG\n"
+        "# 세션 %u\n# SE868SY-D rate_readback=%u Hz enabled=%s\n"
+        "# 1 Hz, NA=unavailable\n# ENV,nav_index,slot_ms,bmp581_C,pressure_hPa,battery_V,rail_3V3_mA,frame_age_ms\n",
+        n,gnss_rate,gnss_bands);
+    bool ok=s->text>=0 && len_txt>0 && (size_t)len_txt<sizeof msg && write_all(s,s->text,msg,len_txt);
+    if(ok && previous) {
         int size=snprintf(msg,sizeof msg,"# resumed after S%05u, unsynced tail may overlap\n",(unsigned)previous);
-        if(write(s->text,msg,size)!=size) { close(s->text);s->text=-1; }
+        ok=size>0 && (size_t)size<sizeof msg && write_all(s,s->text,msg,size);
     }
+    if(!ok) {
+        if(s->text>=0) close(s->text);
+        close(s->fd);
+        s->text=s->fd=-1;
+        return false;
+    }
+    s->text_dirty=true;
     return true;
 }
 
 bool race_flush(race_store_t *s)
 {
     if(!s->used) return true;
-    if(!write_all(s,s->buffer,s->used)) return false;
+    if(!write_all(s,s->fd,s->buffer,s->used)) return false;
     s->used=0;
     return true;
 }
@@ -118,20 +120,33 @@ bool race_append(race_store_t *s,const race_row_t *r)
     memcpy(s->buffer+s->used,r->bytes,size);
     s->used+=size;
     race_count(&s->meta,r);
-    if(nav && s->text>=0 && s->meta.nav>=s->next_text) {
-        char line[256];
-        int len=race_text(line,sizeof line,&s->meta,r);
-        if(len<=0 || len>=(int)sizeof line || write(s->text,line,len)!=len) {
-            close(s->text);s->text=-1;
+    if(nav && (r->env.due || s->meta.nav>=s->next_text)) {
+        char line[384];
+        size_t used=0;
+        if(s->meta.nav>=s->next_text) {
+            int len=race_text(line,sizeof line,&s->meta,r);
+            if(len<=0 || (size_t)len>=sizeof line) return false;
+            used=(size_t)len;
+            s->next_text=s->meta.nav+100;
         }
-        s->next_text=s->meta.nav+100;
+        if(r->env.due) {
+            int len=race_env_text(line+used,sizeof line-used,&s->meta,r);
+            if(len<=0 || (size_t)len>=sizeof line-used) return false;
+            used+=(size_t)len;
+        }
+        if(!write_all(s,s->text,line,used)) return false;
+        s->text_dirty=true;
     }
     return true;
 }
 
 bool race_sync(race_store_t *s)
 {
-    return race_flush(s) && fsync(s->fd)==0;
+    if(!race_flush(s) || fsync(s->fd)) return false;
+    // The ring owns the data until BOTH files are durable.
+    if(s->text_dirty && fsync(s->text)) return false;
+    s->text_dirty=false;
+    return true;
 }
 
 bool race_close(race_store_t *s,uint32_t now,bool complete)
@@ -140,10 +155,10 @@ bool race_close(race_store_t *s,uint32_t now,bool complete)
     if(ok) {
         uint8_t head[HEADER_SIZE];
         race_header(head,&s->meta,now,true);
-        ok=lseek(s->fd,0,SEEK_SET)==0 && write_all(s,head,sizeof head) && fsync(s->fd)==0;
+        ok=lseek(s->fd,0,SEEK_SET)==0 && write_all(s,s->fd,head,sizeof head) && fsync(s->fd)==0;
     }
     if(close(s->fd)) ok=false;
-    if(s->text>=0 && close(s->text)) puts("LOG TXT close failed");
+    if(s->text>=0 && close(s->text)) ok=false;
     s->fd=s->text=-1;
     return ok;
 }
