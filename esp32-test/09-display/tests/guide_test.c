@@ -1,4 +1,4 @@
-// Run with: cc -std=c11 -Imain tests/guide_test.c main/guide.c -lm -o /tmp/test_guide && /tmp/test_guide
+// Run with: cc -std=c11 -I../common/bringup tests/guide_test.c ../common/bringup/guide.c -lm -o /tmp/test_guide && /tmp/test_guide
 #include "guide.h"
 #include <assert.h>
 #include <math.h>

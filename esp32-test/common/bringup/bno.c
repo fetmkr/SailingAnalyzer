@@ -48,7 +48,8 @@ enum { FIELD=3, ROTATION=5, GAME=8, SAVE_DCD=6, ME_CAL=7 };
 static guide_t guide;
 static bool guiding;
 static bool cal_ack, have_attitude;
-static compass_cue_t cue;
+static compass_startup_t cue;
+static coach_heading_t manual;
 static float field_ut;
 static unsigned field_count, bus_errors, header_errors, mismatches;
 static uint32_t field_ms;
@@ -92,6 +93,11 @@ static void reports(const uint8_t *p, unsigned n)
             guide_motion(&guide,millis(),(quat_t){q14(p+4),q14(p+6),q14(p+8),q14(p+10)});
         if (p[0]==ROTATION && !guiding) {
             heading_report(&data_now,p);
+            if (manual.phase==HC_MOVE && isfinite(data_now.pitch)) {
+                float x=q14(p+4),y=q14(p+6),z=q14(p+8),w=q14(p+10);
+                float norm=x*x+y*y+z*z+w*w;
+                hc_motion(&manual,2*(x*z-w*y)/norm,2*(y*z+w*x)/norm,1-2*(x*x+y*y)/norm);
+            }
             last_attitude = xTaskGetTickCount();
             have_attitude = true;
         }
@@ -321,8 +327,9 @@ void run_guide(void)
 
 void start_heading(void)
 {
+    cue=cue_begin(plan.check_heading_first,millis());
     if (!live_imu) return;
-    if (plan.compass_probe) cal_ack=command(ME_CAL);
+    if (plan.compass_probe && !plan.manual_heading && !plan.check_heading_first) cal_ack=command(ME_CAL);
     if (!feature(ROTATION,100000)) ++failures;
     if (!plan.vector) return;
     // Calibrated acceleration, gyro and field for the app, independent of HDG.
@@ -340,20 +347,55 @@ void monitor_bno(void)
         heading_expire(&data_now);
 }
 
-bool compass_complete(bool log_status)
+static bool coach_enable(void)
+{
+    cal_ack=live_imu && command(ME_CAL);
+    return cal_ack;
+}
+
+static bool coach_save(void)
+{
+    return live_imu && command(SAVE_DCD);
+}
+
+cue_event_t compass_complete(bool log_status)
 {
     uint32_t now=millis(), age=now-field_ms;
     bool fresh=field_count && age<500;
-    bool rotation_ok=(xTaskGetTickCount()-last_attitude<=pdMS_TO_TICKS(400)) &&
-                     data_now.accuracy==3 && isfinite(data_now.hdg) &&
+    bool attitude=have_attitude && xTaskGetTickCount()-last_attitude<=pdMS_TO_TICKS(400);
+    bool rotation_ok=attitude && data_now.accuracy==3 && isfinite(data_now.hdg) &&
                      data_now.heading_error_deg<=10.0f;
-    bool completed=cue_update(&cue,now,rotation_ok,fresh && field_status>=2);
-    if (log_status || completed)
+    if (plan.manual_heading) {
+        bool start=plan.manual_heading->take();
+        cue_event_t result=hc_tick(&manual,now,start,rotation_ok,fresh && field_status>=2,
+                                   coach_enable,coach_save);
+        float err=data_now.heading_error_deg;
+        const uint8_t status[HC_BYTES]={HC_VERSION,manual.phase,manual.run,
+            attitude?data_now.accuracy:HC_UNKNOWN,fresh?field_status:HC_UNKNOWN,
+            attitude && isfinite(err) && err>=0 && err<=254?(uint8_t)ceilf(err):HC_UNKNOWN};
+        plan.manual_heading->publish(status);
+        if (log_status || start || result==CUE_FINISH || result==CUE_SKIP)
+            printf("COMPASS manual run=%u phase=%u rv=%u mag=%u err=%u calAck=%d\n",
+                   manual.run,manual.phase,status[3],status[4],status[5],cal_ack);
+        return result;
+    }
+    cue_event_t event=cue_sample(&cue,now,rotation_ok,fresh && field_status>=2);
+    if (event==CUE_CHECK || event==CUE_START || event==CUE_SKIP)
+        printf("COMPASS check ms=%u rv_ok=%d field_ok=%d held=%u count=%u\n",
+               (unsigned)(now-cue.start_ms),rotation_ok,fresh && field_status>=2,
+               cue.quality.count?(unsigned)(now-cue.quality.since):0u,(unsigned)cue.quality.count);
+    if (event==CUE_START) {
+        printf("COMPASS precheck insufficient, requesting calibration\n");
+        if (live_imu) cal_ack=command(ME_CAL);
+    } else if (event==CUE_SKIP) {
+        printf("COMPASS precheck passed, no calibration request\n");
+    }
+    if (log_status || event==CUE_SKIP || event==CUE_FINISH)
         printf("MAG calAck=%d quality=%d uT=%.2f samples=%u age=%u rv=%d ready=%d rxErr=%u bus=%u hdr=%u mismatch=%u\n",
                cal_ack, fresh?(int)field_status:-1, fresh?field_ut:NAN,
-               field_count,(unsigned)age,data_now.accuracy,cue.complete,failures,
+               field_count,(unsigned)age,data_now.accuracy,cue.quality.complete,failures,
                bus_errors,header_errors,mismatches);
-    return completed;
+    return event;
 }
 
 bno_diag_t bno_diag(uint32_t now)
@@ -363,6 +405,6 @@ bno_diag_t bno_diag(uint32_t now)
         .field_age_ms=field_count ? now-field_ms : UINT32_MAX,
         .field_quality=field_count ? (int)field_status : -1,
         .bus_errors=bus_errors, .header_errors=header_errors, .mismatches=mismatches,
-        .cal_ack=cal_ack, .cal_done=cue.complete,
+        .cal_ack=cal_ack, .cal_done=plan.manual_heading ? manual.phase==HC_SAVED : cue.quality.complete,
     };
 }

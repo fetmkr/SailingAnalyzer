@@ -2,6 +2,8 @@
 #include "driver/uart.h"
 #include "telit_epe.h"
 #include "nav_diag.h"
+#include "rmc_position.h"
+static double lat_deg=NAN, lon_deg=NAN;
 #include <string.h>
 #include <stdlib.h>
 static bool connected;
@@ -76,6 +78,7 @@ static void parse(void)
     if (is_rmc) ++rmc;
     if(is_rmc) {
         valid='-';
+        lat_deg=lon_deg=NAN;
         rmc_time_ms=utc_millis(line+7);
         fix_utc=rmc_time_ms<0 ? -1 : rmc_time_ms/1000;
         data_now.sog=data_now.cog=NAN;
@@ -85,7 +88,9 @@ static void parse(void)
     for (char *p = line; *p; ++p) {
         if (*p != ',') continue;
         ++field;
-        if (is_rmc && field == 2 && (p[1] == 'A' || p[1] == 'V')) valid = p[1];
+        if (is_rmc && field == 2 && (p[1] == 'A' || p[1] == 'V') && p[2]==',') valid = p[1];
+        if (is_rmc && valid=='A' && field==3) lat_deg=rmc_degrees(p+1,true);
+        if (is_rmc && valid=='A' && field==5) lon_deg=rmc_degrees(p+1,false);
         if (is_rmc && valid=='A' && field==7) data_now.sog=decimal_field(p+1,999);
         if (is_rmc && valid=='A' && field==8) data_now.cog=decimal_field(p+1,360);
         if (is_rmc && field==12 && p[1]=='N') {valid='V';data_now.sog=data_now.cog=NAN;}
@@ -161,6 +166,7 @@ gnss_diag_t gnss_diag(uint32_t now)
 {
     return (gnss_diag_t) {
         .rmc_seq=rmc, .utc_ms=rmc_time_ms,
+        .lat_deg=data_now.fix ? lat_deg:NAN, .lon_deg=data_now.fix ? lon_deg:NAN,
         .rmc_age_ms=rmc ? now-last_rmc*portTICK_PERIOD_MS : UINT32_MAX,
         .gga_age_ms=gga ? now-last_gga*portTICK_PERIOD_MS : UINT32_MAX,
     };

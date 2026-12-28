@@ -28,7 +28,8 @@ void monitor_gnss(void);
 void monitor_bmp(void);
 void monitor_bno(void);
 void start_heading(void);
-bool compass_complete(bool log_status);
+#include "compass_cue.h"
+cue_event_t compass_complete(bool log_status);
 
 #include "guide.h"
 bool draw_guide(const guide_t *g, uint32_t now);

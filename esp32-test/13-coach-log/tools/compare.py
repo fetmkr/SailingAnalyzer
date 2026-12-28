@@ -28,7 +28,7 @@ def read_rows(path, stats):
                     "rv_quality", "hdg_error_deg", "mag_age_ms", "mag_quality",
                     "cal_done", "imu_mismatch", "nmea_bad"}
         if not required.issubset(header):
-            raise ValueError("코치보트 SD 기록 형식이 아닙니다.")
+            raise ValueError("C42 SD 기록 형식이 아닙니다.")
         for line in source:
             # A power cut can leave a torn final sector, even with a valid header.
             cells = line.rstrip("\r\n").split(",")
@@ -108,7 +108,7 @@ def summarize(leg, declination):
 
 
 def main():
-    parser = argparse.ArgumentParser(description="코치보트 보행 기록에서 직진 구간의 헤딩과 침로를 비교합니다.")
+    parser = argparse.ArgumentParser(description="C42 보행 기록에서 직진 구간의 헤딩과 침로를 비교합니다.")
     parser.add_argument("file")
     parser.add_argument("--declination", type=float, help="현지 편각(도), 동쪽 양수, 서쪽 음수")
     parser.add_argument("--min-kn", type=float, default=2.0, help="최소 대지속력(노트), 기본 2")

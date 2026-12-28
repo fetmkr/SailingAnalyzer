@@ -80,9 +80,12 @@ void compass_beep(bool end)
     if (!setup_pwm()) return;
     unsigned hz=end?3000:2000, duration=end?90:280;
     guide_tone(hz);
+    TickType_t start=xTaskGetTickCount();
+    // A frequency update can wait for the initial 500 Hz timer rollover.
+    // Observe the running waveform instead of only the first 1.6 ms.
+    vTaskDelay(pdMS_TO_TICKS(5));
     int previous=gpio_get_level(C42_BUZZ_PWM);
     unsigned changes=0;
-    TickType_t start=xTaskGetTickCount();
     for (unsigned i=0;i<64;i++) {
         esp_rom_delay_us(25);
         int next=gpio_get_level(C42_BUZZ_PWM);

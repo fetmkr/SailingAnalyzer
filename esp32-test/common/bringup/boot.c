@@ -97,9 +97,18 @@ static void pps_rising(void *arg)
 
 static void pps_led(void *arg)
 {
+    bool radio_lit=false;
     for (;;) {
-        pps_edges += ulTaskNotifyTake(pdTRUE, portMAX_DELAY);
-        if (atomic_load(&chasing)) continue; // count PPS without interrupting calibration
+        uint32_t pulses=ulTaskNotifyTake(pdTRUE,plan.lora_led?pdMS_TO_TICKS(40):portMAX_DELAY);
+        pps_edges += pulses;
+        if (atomic_load(&chasing)) { radio_lit=false; continue; } // count PPS without interrupting calibration
+        // Keep ownership of OUT0 with one task after the calibration chase.
+        if (plan.lora_led) {
+            bool wanted=plan.lora_led();
+            if (wanted!=radio_lit && update_led_bits(OUT0,0x02,wanted?0x02:0))
+                radio_lit=wanted;
+        }
+        if (!pulses) continue;
         bool lit = update_led_bits(OUT0, GPS_LED, GPS_LED);
         if (lit) vTaskDelay(pdMS_TO_TICKS(PPS_BLINK_MS));
         else ++pps_errors;
@@ -163,10 +172,13 @@ void app_main(void)
         plan.start_stream(&data_now);
     }
     if (plan.guide) plan.guide();
-    if (plan.compass_probe) compass_beep(false);
+    if (plan.manual_heading) {
+        if (leds && !update_led_bits(OUT0,LED_MASK,0x04)) ++pps_errors;
+        atomic_store(&chasing,false);
+    } else if (plan.compass_probe && !plan.check_heading_first) compass_beep(false);
     start_heading();
     TickType_t refresh=xTaskGetTickCount();
-    unsigned frame=0;
+    unsigned frame=0, chase_frame=0;
     for (;;) {
         if (plan.board->sample) plan.board->sample();
         for (const c42_module_t *const *m=plan.extras; m && *m; ++m)
@@ -175,14 +187,19 @@ void app_main(void)
         monitor_bno();
         monitor_gnss();
         if (plan.compass_probe) {
-            bool completed=compass_complete(frame%4==0);
-            if (completed) {
+            cue_event_t event=compass_complete(frame%4==0);
+            if (event==CUE_SKIP || event==CUE_FINISH) {
                 gpio_set_level(C42_REC_LED,0);
                 if (leds && !update_led_bits(OUT0,LED_MASK,0x04)) ++pps_errors;
                 atomic_store(&chasing,false);
-                compass_beep(true);
-            } else if (atomic_load(&chasing)) {
-                uint8_t bit=cue_led(frame);
+                if (event==CUE_FINISH) compass_beep(true);
+            } else if (event==CUE_START || event==CUE_CHASE) {
+                if (event==CUE_START) {
+                    atomic_store(&chasing,true);
+                    chase_frame=0;
+                    compass_beep(false);
+                }
+                uint8_t bit=cue_led(chase_frame++);
                 if (bit!=1) gpio_set_level(C42_REC_LED,0);
                 if (leds && !update_led_bits(OUT0,LED_MASK,bit>>1)) ++pps_errors;
                 if (bit==1) gpio_set_level(C42_REC_LED,1);

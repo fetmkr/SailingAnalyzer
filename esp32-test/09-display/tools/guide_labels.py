@@ -36,4 +36,4 @@ for a,b in prompts:
             out.append('            '+','.join(str(x) for x in raw[n:n+20])+',')
         out.append('        },')
     out.append('    },')
-Path('main/guide_labels.h').write_text('\n'.join(out+['};','']),encoding='utf-8')
+Path('../common/bringup/guide_labels.h').write_text('\n'.join(out+['};','']),encoding='utf-8')

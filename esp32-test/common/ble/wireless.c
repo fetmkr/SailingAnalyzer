@@ -1,4 +1,5 @@
 #include "wireless.h"
+#include "plan.h"
 #include <stdio.h>
 #include <string.h>
 #include <stdatomic.h>
@@ -17,8 +18,9 @@
 #define PEERS CONFIG_BT_NIMBLE_MAX_CONNECTIONS
 // B0A7000x-0000-4000-8000-000000000001, little-endian BLE wire order.
 #define SAIL_UUID(x) BLE_UUID128_INIT(1,0,0,0,0,0,0,0x80,0,0x40,0,0,x,0,0xa7,0xb0)
-static const ble_uuid128_t service=SAIL_UUID(1), live=SAIL_UUID(2), water=SAIL_UUID(5);
-static uint16_t live_handle, water_handle;
+static const ble_uuid128_t service=SAIL_UUID(1), live=SAIL_UUID(2), water=SAIL_UUID(5), range=SAIL_UUID(6), heading=SAIL_UUID(7);
+static uint16_t live_handle, water_handle, range_handle, heading_handle;
+static range_provider_t range_packet;
 static char name[BLE_NAME_SIZE];
 static uint8_t addr_type;
 static atomic_bool synced;
@@ -26,9 +28,9 @@ static bool wifi_ok;
 static portMUX_TYPE lock=portMUX_INITIALIZER_UNLOCKED;
 static wireless_frame_t current;
 sensor_extras_t radio_input;
-typedef struct { uint16_t handle; bool connected, subscribed, water_sub; } peer_t;
+typedef struct { uint16_t handle; bool connected, subscribed, water_sub, range_sub, heading_sub; } peer_t;
 static peer_t peers[PEERS];
-static unsigned sent, missed, water_sent, water_dropped;
+static unsigned sent, missed, water_sent, water_dropped, range_sent, range_dropped;
 
 static uint32_t ms(void) { return xTaskGetTickCount()*portTICK_PERIOD_MS; }
 
@@ -54,8 +56,72 @@ static int read_water(uint16_t conn, uint16_t handle, struct ble_gatt_access_ctx
     return os_mbuf_append(ctx->om, packet, sizeof packet) == 0 ? 0 : BLE_ATT_ERR_INSUFFICIENT_RES;
 }
 
-// No writable commands. In particular the watch cannot turn on LoRa or recording.
-static struct ble_gatt_chr_def chars[3]={
+static int read_range(uint16_t conn, uint16_t handle, struct ble_gatt_access_ctxt *ctx, void *arg)
+{
+    uint8_t packet[EXTRA_BYTES];
+    range_packet(packet);
+    return os_mbuf_append(ctx->om,packet,sizeof packet)==0 ? 0 : BLE_ATT_ERR_INSUFFICIENT_RES;
+}
+
+// GATT enqueues at most one request. Only app_main touches I2C. Hold the
+// reservation until the first status of this run, even during the sensor ACK.
+static uint8_t heading_status[HC_BYTES];
+static bool queued, starting;
+static uint16_t requester;
+
+static bool take_heading(void)
+{
+    portENTER_CRITICAL(&lock);
+    bool take=queued;
+    queued=false;
+    starting=take;
+    portEXIT_CRITICAL(&lock);
+    return take;
+}
+
+static void publish_heading(const uint8_t status[HC_BYTES])
+{
+    portENTER_CRITICAL(&lock);
+    memcpy(heading_status,status,HC_BYTES);
+    starting=false;
+    portEXIT_CRITICAL(&lock);
+}
+
+const coach_heading_link_t wireless_heading={.take=take_heading,.publish=publish_heading};
+
+static int access_heading(uint16_t conn, uint16_t attr, struct ble_gatt_access_ctxt *ctx, void *arg)
+{
+    if (ctx->op==BLE_GATT_ACCESS_OP_READ_CHR) {
+        uint8_t status[HC_BYTES];
+        portENTER_CRITICAL(&lock);
+        memcpy(status,heading_status,sizeof status);
+        portEXIT_CRITICAL(&lock);
+        return os_mbuf_append(ctx->om,status,sizeof status)==0 ? 0 : BLE_ATT_ERR_INSUFFICIENT_RES;
+    }
+    if (ctx->op!=BLE_GATT_ACCESS_OP_WRITE_CHR) return BLE_ATT_ERR_WRITE_NOT_PERMITTED;
+    uint8_t cmd[2];
+    if (OS_MBUF_PKTLEN(ctx->om)!=sizeof cmd ||
+        ble_hs_mbuf_to_flat(ctx->om,cmd,sizeof cmd,NULL)!=0)
+        return BLE_ATT_ERR_INVALID_ATTR_VALUE_LEN;
+    int rc=BLE_ATT_ERR_WRITE_NOT_PERMITTED;
+    portENTER_CRITICAL(&lock);
+    for (unsigned i=0;i<PEERS;i++) {
+        peer_t *p=&peers[i];
+        if (p->connected && p->handle==conn && p->heading_sub && p->subscribed &&
+            !queued && !starting && hc_accept(heading_status,cmd)) {
+            queued=true;
+            requester=conn;
+            rc=0;
+            break;
+        }
+    }
+    portEXIT_CRITICAL(&lock);
+    printf("COMPASS request run=%u accepted=%d\n",cmd[1],rc==0);
+    return rc;
+}
+
+// Only the field transmitter and receiver opt into a writable heading control.
+static struct ble_gatt_chr_def chars[5]={
     {.uuid=&live.u, .access_cb=read_live, .flags=BLE_GATT_CHR_F_READ|BLE_GATT_CHR_F_NOTIFY,
      .val_handle=&live_handle},
     {0}
@@ -79,14 +145,20 @@ static int gap_event(struct ble_gap_event *event, void *arg)
             break;
         }
         if (!p->connected) continue;
-        if (type==BLE_GAP_EVENT_DISCONNECT && p->handle==event->disconnect.conn.conn_handle)
+        if (type==BLE_GAP_EVENT_DISCONNECT && p->handle==event->disconnect.conn.conn_handle) {
+            if (queued && requester==p->handle) queued=false;
             *p=(peer_t){0};
+        }
         if (type==BLE_GAP_EVENT_SUBSCRIBE && p->connected &&
             p->handle==event->subscribe.conn_handle) {
             if (event->subscribe.attr_handle==live_handle)
                 p->subscribed=event->subscribe.cur_notify;
             if (water_handle && event->subscribe.attr_handle==water_handle)
                 p->water_sub=event->subscribe.cur_notify;
+            if (range_handle && event->subscribe.attr_handle==range_handle)
+                p->range_sub=event->subscribe.cur_notify;
+            if (heading_handle && event->subscribe.attr_handle==heading_handle)
+                p->heading_sub=event->subscribe.cur_notify;
         }
     }
     portEXIT_CRITICAL(&lock);
@@ -130,6 +202,7 @@ static void on_reset(int reason)
     atomic_store(&synced,false);
     portENTER_CRITICAL(&lock);
     memset(peers,0,sizeof peers);
+    queued=false;
     portEXIT_CRITICAL(&lock);
 }
 static void on_sync(void)
@@ -147,6 +220,12 @@ static void host(void *arg)
 
 void wireless_start(const display_data_t *d)
 {
+    wireless_start_range(d,NULL);
+}
+
+void wireless_start_range(const display_data_t *d,range_provider_t provider)
+{
+    range_packet=provider;
     // Never erase settings on an NVS error.
     uint8_t mac[6];
     if (nvs_flash_init()!=ESP_OK || esp_read_mac(mac,ESP_MAC_WIFI_STA)!=ESP_OK) {
@@ -161,6 +240,18 @@ void wireless_start(const display_data_t *d)
         chars[1]=(struct ble_gatt_chr_def){
             .uuid=&water.u, .access_cb=read_water, .val_handle=&water_handle,
             .flags=BLE_GATT_CHR_F_READ|BLE_GATT_CHR_F_NOTIFY
+        };
+    }
+    if (range_packet) {
+        chars[link_config.water_packet?2:1]=(struct ble_gatt_chr_def){
+            .uuid=&range.u, .access_cb=read_range, .val_handle=&range_handle,
+            .flags=BLE_GATT_CHR_F_READ|BLE_GATT_CHR_F_NOTIFY
+        };
+    }
+    if (plan.manual_heading) {
+        chars[1+(link_config.water_packet!=NULL)+(range_packet!=NULL)]=(struct ble_gatt_chr_def){
+            .uuid=&heading.u, .access_cb=access_heading, .val_handle=&heading_handle,
+            .flags=BLE_GATT_CHR_F_READ|BLE_GATT_CHR_F_NOTIFY|BLE_GATT_CHR_F_WRITE
         };
     }
     wireless_publish(d);
@@ -219,6 +310,14 @@ void wireless_publish(const display_data_t *d)
             if (notify_packet(c,water_handle,payload,sizeof payload)) ++water_sent;
             else ++water_dropped;
         }
+        if (snapshot[i].heading_sub && heading_handle && heading_status[0]==HC_VERSION)
+            notify_packet(c,heading_handle,heading_status,HC_BYTES); // app_main owns every update
+        if (snapshot[i].range_sub && range_packet) {
+            uint8_t report[EXTRA_BYTES];
+            range_packet(report);
+            if (notify_packet(c,range_handle,report,sizeof report)) ++range_sent;
+            else ++range_dropped;
+        }
     }
     // Restart after each connection so the second device can also join.
     advertise(&f,clients);
@@ -228,15 +327,20 @@ void wireless_status(void)
 {
     peer_t snapshot[PEERS];
     copy_peers(snapshot);
-    unsigned links=0, subs=0, water_subs=0;
+    unsigned links=0, subs=0, water_subs=0, range_subs=0, heading_subs=0;
     for (int i=0;i<PEERS;++i) {
         links+=snapshot[i].connected;
         subs+=snapshot[i].subscribed;
         water_subs+=snapshot[i].water_sub;
+        range_subs+=snapshot[i].range_sub;
+        heading_subs+=snapshot[i].heading_sub;
     }
     printf("LINK name=%s adv=%d peers=%u subs=%u sent=%u drops=%u bytes=%u ap=%d heap=%u\n",
            name,atomic_load(&synced) && ble_gap_adv_active(),links,subs,sent,missed,
            current.length,wifi_ok,(unsigned)esp_get_free_heap_size());
+    if (heading_handle) printf("COMPASS BLE subs=%u\n",heading_subs);
+    if (range_packet)
+        printf("FIELD BLE subs=%u sent=%u drops=%u\n",range_subs,range_sent,range_dropped);
     if (link_config.water_packet)
         printf("WATER BLE subs=%u sent=%u drops=%u\n",water_subs,water_sent,water_dropped);
 }

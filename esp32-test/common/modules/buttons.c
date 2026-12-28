@@ -41,6 +41,11 @@ unsigned buttons_held(void)
     return atomic_load(&held);
 }
 
+unsigned button_presses(unsigned index)
+{
+    return index<2 ? atomic_load(&presses[index]) : 0;
+}
+
 static void report(void)
 {
     if (!ready) { puts("BUTTON INIT_FAIL"); return; }

@@ -1,4 +1,4 @@
-// Build with main/packet.cpp and the same include paths as the wireless target.
+// Build with ../common/ble/packet.cpp and the same include paths as the wireless target.
 #include "wireless.h"
 #include <assert.h>
 #include <math.h>
@@ -10,6 +10,12 @@ static void dump(const uint8_t *p, unsigned n) {
 }
 int main()
 {
+    const uint8_t mac[6]={0,1,2,3,0x83,0xc4};
+    char adv[BLE_NAME_SIZE];
+    assert(radio_name(adv,"COACH",mac) && !strcmp(adv,"SAIL-COACH-83C4"));
+    assert(strlen(adv)+2+MFG_BYTES+2==31);
+    assert(radio_name(adv,"C42",mac) && !strcmp(adv,"SAIL-C42-83C4"));
+    assert(!radio_name(adv,"TOOLONG",mac) && !adv[0]);
     sensor_extras_t s={};
     wireless_frame_t f={};
     display_data_t d={};

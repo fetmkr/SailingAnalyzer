@@ -5,8 +5,8 @@ root=$PWD
 tmp=$(mktemp -d)
 trap 'rm -f "$tmp/log_test" "$tmp/CB000001.CSV" "$tmp/CB000002.CSV"; rmdir "$tmp"' EXIT
 cc -std=c11 -Wall -Wextra -Werror -Icommon/modules -Icommon/bringup \
-    -I12-coach-ble/main -I13-coach-log/main 12-coach-ble/main/water.c \
-    13-coach-log/main/log_file.c 13-coach-log/tests/log_test.c -lm -o "$tmp/log_test"
+    -I12-coach-ble/main -I13-coach-log/main -Icommon/recording 12-coach-ble/main/water.c \
+    common/recording/log_file.c 13-coach-log/tests/log_test.c -lm -o "$tmp/log_test"
 cd "$tmp"
 echo preserve > CB000001.CSV
 ./log_test

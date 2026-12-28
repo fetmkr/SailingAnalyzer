@@ -7,6 +7,7 @@
 typedef struct {
     uint32_t rmc_seq, rmc_age_ms, gga_age_ms;
     int utc_ms; // RMC milliseconds since UTC midnight or -1
+    double lat_deg, lon_deg; // NAN unless the latest validated RMC has a fix
 } gnss_diag_t;
 typedef struct {
     uint32_t rotation_age_ms, field_age_ms;

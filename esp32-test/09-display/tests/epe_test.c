@@ -1,4 +1,4 @@
-// cc -std=c11 -Imain tests/epe_test.c -lm -o /tmp/epe_test && /tmp/epe_test
+// cc -std=c11 -I../common/bringup tests/epe_test.c -lm -o /tmp/epe_test && /tmp/epe_test
 #include "telit_epe.h"
 #include <assert.h>
 #include <stdio.h>

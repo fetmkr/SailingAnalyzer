@@ -1,4 +1,4 @@
-// cc -std=c11 -Imain tests/heading_test.c main/screen.c -lm -o /tmp/heading_test && /tmp/heading_test
+// cc -std=c11 -I../common/bringup tests/heading_test.c ../common/bringup/screen.c -lm -o /tmp/heading_test && /tmp/heading_test
 #include "heading.h"
 #include <assert.h>
 #include <stdio.h>

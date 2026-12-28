@@ -1,5 +1,9 @@
 #pragma once
 #include "screen.h"
+#ifndef __cplusplus
+#include "coach_heading.h"
+extern const coach_heading_link_t wireless_heading;
+#endif
 
 #ifdef __cplusplus
 extern "C" {
@@ -36,6 +40,8 @@ typedef struct {
 } link_config_t;
 extern const link_config_t link_config;
 bool radio_name(char out[BLE_NAME_SIZE], const char *role, const uint8_t mac[6]);
+typedef void (*range_provider_t)(uint8_t out[EXTRA_BYTES]);
+void wireless_start_range(const display_data_t *d, range_provider_t provider);
 void wireless_start(const display_data_t *d);
 void wireless_publish(const display_data_t *d);
 void wireless_status(void);

@@ -26,6 +26,8 @@ for folder, name, radio, coach in (
     assert ('esp_wifi_start' in symbols) == (radio and not coach)
     if coach and radio:
         assert 'water_ingest' in symbols and 'water_encode' in symbols
+        for forbidden in ('sdspi_host_init', 'sdmmc_card_init', 'sdmmc_read_sectors', 'sdmmc_write_sectors', 'esp_vfs_fat_sdspi_mount'):
+            assert forbidden not in symbols, (folder,forbidden)
         assert 'wifi_dashboard_start' not in symbols and 'esp_wifi_init' not in symbols
     # Race-only legacy builds predate plan.c and call their ADC object adc.c.
     legacy = not coach and not (root/folder/'main/plan.c').exists()
@@ -33,7 +35,7 @@ for folder, name, radio, coach in (
     for src in ('bno.c','gnss.c','oled.c','bmp.c','buzzer.c','boot.c','screen.c'):
         assert src+'.obj' in linked, (folder,src)
     for src, enabled in [('adc.c' if legacy else 'race_adc.c',not coach), ('coach_can.c',coach),
-                         ('sd_read.c',coach),('buttons.c',coach),
+                         ('sd_read.c',folder == '11-coach'),('buttons.c',coach),
                          ('water.c',coach and radio),('wireless.c',radio),('packet.cpp',radio)]:
         assert (src in sources)==enabled and ((src+'.obj') in linked)==enabled, (folder,src)
     if coach:
