@@ -153,13 +153,15 @@ int setup()
 
 void send_loop()
 {
-    TickType_t wake=xTaskGetTickCount();
+    // Start channel assessment ahead of each fixed one-second deadline.
+    constexpr TickType_t period=pdMS_TO_TICKS(1000), lead=pdMS_TO_TICKS(10);
+    TickType_t slot=xTaskGetTickCount()+period;
     unsigned count=0;
     for(;;) {
-        if(xTaskDelayUntil(&wake,pdMS_TO_TICKS(1000))==pdFALSE) {
-            wake=xTaskGetTickCount();
-            continue; // Never send a burst to make up for missed slots.
-        }
+        unsigned missed=field_skip(xTaskGetTickCount(),slot-lead,period);
+        slot+=missed*period;
+        TickType_t wake=slot-period;
+        xTaskDelayUntil(&wake,period-lead);
         uint8_t bytes[FIELD_LEN]={};
         int rc=rf.startReceive();
         bool busy=false;
@@ -168,18 +170,25 @@ void send_loop()
             if(rf.getRSSI(false)>-65.0f) busy=true;
             vTaskDelay(pdMS_TO_TICKS(1));
         }
+        // Keep listening through the last scheduled tick. No catch-up burst.
+        while(!rc && (int32_t)(slot-xTaskGetTickCount())>0) {
+            if(rf.getRSSI(false)>-65.0f) busy=true;
+            vTaskDelay(1);
+        }
         if(!rc) rc=rf.standby();
+        TickType_t requested=xTaskGetTickCount();
         if(!rc && !busy) {
             // A busy channel does not consume a transmission number.
             field_next(bytes,count);
+            requested=xTaskGetTickCount();
             rc=rf.transmit(bytes,FIELD_LEN);
             if(!rc) {
                 ++count;
                 field_sent();
             }
         }
-        printf("FIELD TX n=%u busy=%d rc=%d\n",count,busy,rc);
-        if(xTaskGetTickCount()-wake>pdMS_TO_TICKS(500)) wake=xTaskGetTickCount();
+        field_tx_result(count,busy,rc,(requested-slot)*portTICK_PERIOD_MS,missed);
+        slot+=period;
     }
 }
 
@@ -214,5 +223,6 @@ void run(void *arg)
 }
 bool field_worker_start(bool sender)
 {
-    return xTaskCreate(run,"field_radio",8192,sender?&rf:nullptr,4,nullptr)==pdPASS;
+    if(sender) return xTaskCreatePinnedToCore(run,"field_radio",8192,&rf,6,nullptr,0)==pdPASS;
+    return xTaskCreate(run,"field_radio",8192,nullptr,4,nullptr)==pdPASS;
 }

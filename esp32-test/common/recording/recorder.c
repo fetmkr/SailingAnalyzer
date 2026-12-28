@@ -1,6 +1,7 @@
 #include "selftest.h"
 #include "buttons.h"
 #include "record_key.h"
+#include "record_light.h"
 #include "log_file.h"
 #include "recorder.h"
 #include "wireless.h"
@@ -140,6 +141,16 @@ bool recording_led(void)
     int st=atomic_load(&state);
     if (st==CLOSING || (st==WRITING && atomic_load(&stop_requested))) return true;
     return st==WRITING && atomic_load(&saved) && ticks_ms()-atomic_load(&last_sync)<3000;
+}
+
+bool recording_pulse(void)
+{
+    static record_light_t led;
+    int st=atomic_load(&state);
+    unsigned count=atomic_load(&saved);
+    uint32_t sync_ms=atomic_load(&last_sync);
+    return record_light_step(&led,st==WRITING && !atomic_load(&stop_requested),
+                             count,ticks_ms()-sync_ms);
 }
 
 static void report(void)

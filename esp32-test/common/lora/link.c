@@ -85,3 +85,33 @@ void field_report(uint8_t out[FIELD_REPORT])
     portEXIT_CRITICAL(&lock);
     range_encode(out,&s,&own,clock_ms());
 }
+
+// USB output belongs to the low priority status loop, never the transmitter.
+typedef struct {
+    unsigned count,busy_count,errors,max_late,skips,slots,last_late;
+    int rc;
+    bool busy;
+} tx_stats_t;
+static tx_stats_t tx;
+void field_tx_result(unsigned count,bool busy,int rc,unsigned late_ms,unsigned missed)
+{
+    portENTER_CRITICAL(&lock);
+    tx.count=count;
+    tx.busy=busy;
+    tx.rc=rc;
+    tx.busy_count+=busy;
+    tx.errors+=rc!=0;
+    tx.skips+=missed;
+    ++tx.slots;
+    tx.last_late=late_ms;
+    if(late_ms>tx.max_late) tx.max_late=late_ms;
+    portEXIT_CRITICAL(&lock);
+}
+void field_tx_diagnostics(void)
+{
+    portENTER_CRITICAL(&lock);
+    tx_stats_t t=tx;
+    portEXIT_CRITICAL(&lock);
+    printf("FIELD TX n=%u busy=%d rc=%d slots=%u skipped=%u occupied=%u errors=%u late=%u maxLate=%ums\n",
+       t.count,t.busy,t.rc,t.slots,t.skips,t.busy_count,t.errors,t.last_late,t.max_late);
+}

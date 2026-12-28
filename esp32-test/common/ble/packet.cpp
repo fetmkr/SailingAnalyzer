@@ -44,7 +44,8 @@ void encode_frame(wireless_frame_t *f, const display_data_t *d, const sensor_ext
     t.cogValid=s->fix && isfinite(d->cog) && d->cog>=0 && d->cog<=360;
     t.heelValid=isfinite(d->heel) && fabsf(d->heel)<=127;
     t.sogKn=d->sog; t.cogDeg=d->cog; t.heelDeg=d->heel;
-    sail::encodeManufacturerData(t,(uint8_t)(ms/1000),f->mfg);
+    sail::encodeManufacturerData(t,(uint8_t)(ms/1000),f->mfg,
+        sail::manufacturerStatus(s->recording,s->rec_failed,255));
     // The Swift decoder has no missing-value sentinel for pitch or XYZ.
     // Until all axes are fresh use the standard 12-byte packet.
     if (s->seen!=7 || ms-s->axis_ms[0]>1000 || ms-s->axis_ms[1]>1000 ||
@@ -54,6 +55,8 @@ void encode_frame(wireless_frame_t *f, const display_data_t *d, const sensor_ext
         return;
     }
     sail::TelemetryExtra e;
+    e.recording=s->recording;
+    e.recFailed=s->rec_failed;
     e.gpsFix=s->fix;
     e.satellites=s->satellites;
     e.hdop=s->fix && isfinite(s->hdop) ? s->hdop : -1;

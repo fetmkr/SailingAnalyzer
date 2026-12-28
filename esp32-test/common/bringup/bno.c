@@ -1,5 +1,7 @@
 #include "selftest.h"
 #include "heading.h"
+#include <stdatomic.h>
+#include <string.h>
 #include "compass_cue.h"
 #include "nav_diag.h"
 
@@ -28,7 +30,7 @@ static bool setup_imu(void)
         const i2c_device_config_t dev = {
             .dev_addr_length = I2C_ADDR_BIT_LEN_7,
             .device_address = C42_BNO086_ADDR + i,
-            .scl_speed_hz = 100000, .scl_wait_us = 15000,
+            .scl_speed_hz = plan.fast_sample ? 400000:100000, .scl_wait_us = 15000,
         };
         if (i2c_master_bus_add_device(imu_bus, &dev, &bno[i]) != ESP_OK) return false;
     }
@@ -41,6 +43,14 @@ static int last_channel = -1, last_report = -1;
 
 static esp_err_t last_rx;
 static unsigned last_length;
+// H_INT_N and acquisition use the same ms clock as HLG. Consume one
+// interrupt edge per cargo, before beginning the bus transfer.
+static atomic_uint irq_stamp;
+static unsigned no_edge,max_read_delay;
+static void bno_ready(void *arg)
+{
+    atomic_store_explicit(&irq_stamp,xTaskGetTickCountFromISR()*portTICK_PERIOD_MS+1,memory_order_release);
+}
 
 static i2c_master_dev_handle_t live_imu;
 static TickType_t last_attitude;
@@ -51,7 +61,7 @@ static bool cal_ack, have_attitude;
 static compass_startup_t cue;
 static coach_heading_t manual;
 static float field_ut;
-static unsigned field_count, bus_errors, header_errors, mismatches;
+static unsigned rotation_count,field_count, bus_errors, header_errors, mismatches;
 static uint32_t field_ms;
 static uint8_t field_status;
 static uint8_t ctrl_seq=1, cmd_seq, pending_cmd, pending_seq;
@@ -64,8 +74,9 @@ static uint32_t millis(void)
 
 // CEVA SH-2 v1.9 sections 6.5.16/18/19. A single input can contain several
 // reports after its base timestamp. Never guess the length of an unknown ID.
-static void reports(const uint8_t *p, unsigned n)
+static void reports(const uint8_t *p, unsigned n, uint32_t host_ms)
 {
+    int64_t base=0;
     while(n) {
         unsigned size;
         switch (p[0]) {
@@ -76,7 +87,19 @@ static void reports(const uint8_t *p, unsigned n)
         default: return;
         }
         if (size>n) return;
-        if (plan.vector && !guiding && p[0]>=1 && p[0]<=FIELD) plan.vector(millis(),p);
+        // CEVA SH-2 normal input timing in units of 100 us, relative to
+        // the host interrupt. Account for multiple reports in a single frame.
+        if(p[0]==0xfb || p[0]==0xfa) {
+            uint32_t t=(uint32_t)p[1]|(uint32_t)p[2]<<8|(uint32_t)p[3]<<16|(uint32_t)p[4]<<24;
+            if(p[0]==0xfb) base=-(int64_t)t;
+            else base+=(int32_t)t;
+        }
+        if(plan.vector && !guiding && p[0]>=1 && p[0]<=FIELD) {
+            int64_t dt=base+((p[2]&0xfc)<<6)+p[3];
+            uint32_t stamp=plan.fast_sample && dt>=-20000 && dt<=20000
+                ? host_ms+(int32_t)((dt+(dt<0?-5:5))/10):millis();
+            plan.vector(stamp,p);
+        }
         if (p[0]==FIELD && plan.compass_probe) {
             float sum=0;
             for (unsigned i=4;i<10;i+=2) {
@@ -92,8 +115,9 @@ static void reports(const uint8_t *p, unsigned n)
         if (p[0]==GAME && guiding)
             guide_motion(&guide,millis(),(quat_t){q14(p+4),q14(p+6),q14(p+8),q14(p+10)});
         if (p[0]==ROTATION && !guiding) {
-            heading_report(&data_now,p);
-            if (manual.phase==HC_MOVE && isfinite(data_now.pitch)) {
+            ++rotation_count;
+            heading_report(sensor_data,p);
+            if (manual.phase==HC_MOVE && isfinite(sensor_data->pitch)) {
                 float x=q14(p+4),y=q14(p+6),z=q14(p+8),w=q14(p+10);
                 float norm=x*x+y*y+z*z+w*w;
                 hc_motion(&manual,2*(x*z-w*y)/norm,2*(y*z+w*x)/norm,1-2*(x*x+y*y)/norm);
@@ -115,27 +139,70 @@ static void response(const uint8_t *p, unsigned n)
     if (pending_cmd==ME_CAL && (!p[6] || !p[8])) reply=256;
 }
 
+// CEVA SHTP 1.10 §2.3.1: reading past the cargo yields padding.
+// At high report rates avoid the gap between a header-only request and
+// its payload. The common accel+gyro+field+rotation frame fits in 53 bytes.
+// A longer cargo must be reassembled before any of its reports are emitted.
+static bool live_read(i2c_master_dev_handle_t dev,unsigned *length)
+{
+    enum { WINDOW=56 };
+    last_rx=i2c_master_receive(dev,packet,WINDOW,20);
+    if(last_rx!=ESP_OK) { ++bus_errors; return false; }
+    unsigned len=packet[0]|((packet[1]&0x7f)<<8);
+    *length=last_length=len;
+    if(!len) return true;
+    if(len<=4 || len>sizeof packet || packet[2]>5 || (packet[1]&0x80)) {
+        ++header_errors;
+        return false;
+    }
+    if(len<=WINDOW) return true;
+    uint8_t more[sizeof packet];
+    unsigned remaining=len-WINDOW;
+    last_rx=i2c_master_receive(dev,more,remaining+4,40);
+    if(last_rx!=ESP_OK) { ++bus_errors; return false; }
+    if((more[0]|((more[1]&0x7f)<<8))!=(int)(remaining+4) || !(more[1]&0x80) ||
+       more[2]!=packet[2] || more[3]!=(uint8_t)(packet[3]+1)) {
+        ++mismatches;
+        return false;
+    }
+    memcpy(packet+WINDOW,more+4,remaining);
+    return true;
+}
+
 static bool receive_frame(i2c_master_dev_handle_t dev)
 {
-    uint8_t header[4];
-    last_rx = i2c_master_receive(dev, header, 4, 100);
-    if (last_rx != ESP_OK) { ++bus_errors; return false; }
-    unsigned len = header[0] | ((header[1] & 0x7F) << 8);
-    last_length = len;
-    if (len == 0) return true; // BNO086 returns zero length when polled with no pending data.
-    if (len <= 4 || len > sizeof packet || header[2] > 5) { ++header_errors; return false; }
-    // A header-only read may advance the sequence. Validate the complete
-    // transfer independently, including its announced size and report channel.
-    last_rx = i2c_master_receive(dev, packet, len, 200);
-    if (last_rx != ESP_OK) { ++bus_errors; return false; }
-    unsigned actual = packet[0] | ((packet[1] & 0x7F) << 8);
-    if (frames < 6 || (actual != len && failures < 10)) {
-        printf("BNO086 header=%02x%02x/%u/%u full=%02x%02x/%u/%u report=%02x\n",
-               header[0], header[1], header[2], header[3],
-               packet[0], packet[1], packet[2], packet[3], packet[4]);
+    uint32_t host_ms=millis();
+    unsigned len;
+    if(plan.fast_sample && live_imu) {
+        unsigned stamp=atomic_exchange_explicit(&irq_stamp,0,memory_order_acq_rel);
+        uint32_t delay=millis()-(stamp-1);
+        if(!live_read(dev,&len)) return false;
+        if(len==0) return true;
+        if(stamp && delay<2000) {
+            host_ms=stamp-1;
+            if(delay>max_read_delay) max_read_delay=delay;
+        } else ++no_edge;
+    } else {
+        uint8_t header[4];
+        last_rx = i2c_master_receive(dev, header, 4, 100);
+        if (last_rx != ESP_OK) { ++bus_errors; return false; }
+        len = header[0] | ((header[1] & 0x7F) << 8);
+        last_length = len;
+        if (len == 0) return true; // BNO086 returns zero length when polled with no pending data.
+        if (len <= 4 || len > sizeof packet || header[2] > 5) { ++header_errors; return false; }
+        // A header-only read may advance the sequence. Validate the complete
+        // transfer independently, including its announced size and report channel.
+        last_rx = i2c_master_receive(dev, packet, len, 200);
+        if (last_rx != ESP_OK) { ++bus_errors; return false; }
+        unsigned actual = packet[0] | ((packet[1] & 0x7F) << 8);
+        if ((!plan.fast_sample || !live_imu) && (frames < 6 || (actual != len && failures < 10))) {
+            printf("BNO086 header=%02x%02x/%u/%u full=%02x%02x/%u/%u report=%02x\n",
+                   header[0], header[1], header[2], header[3],
+                   packet[0], packet[1], packet[2], packet[3], packet[4]);
+        }
+        if (actual != len || packet[2] != header[2] || packet[2] > 5) { ++mismatches; return false; }
     }
-    if (actual != len || packet[2] != header[2] || packet[2] > 5) { ++mismatches; return false; }
-    if(packet[2]==3 && live_imu) reports(packet+4,len-4);
+    if(packet[2]==3 && live_imu) reports(packet+4,len-4,host_ms);
     if(packet[2]==2 && live_imu) response(packet+4,len-4);
     ++frames;
     last_channel = packet[2];
@@ -219,7 +286,7 @@ static void poll_imu(unsigned budget)
         if(i && gpio_get_level(C42_BNO_INT_N)) break;
         if(!receive_frame(live_imu)){++failures;break;}
         if(!last_length) break;
-        vTaskDelay(pdMS_TO_TICKS(1));
+        if(!plan.fast_sample) vTaskDelay(pdMS_TO_TICKS(1));
     }
 }
 
@@ -235,11 +302,12 @@ static bool command(uint8_t id)
         while (reply<0 && millis()-t<2000) {
             poll_imu(6);
             monitor_gnss();
+            if(plan.fast_sample) plan.fast_sample();
             vTaskDelay(pdMS_TO_TICKS(3));
         }
     }
     pending_cmd=0;
-    printf("CAL command=%u seq=%u result=%d\n",id,pending_seq,reply);
+    if (!plan.fast_sample) printf("CAL command=%u seq=%u result=%d\n",id,pending_seq,reply);
     return reply==0;
 }
 
@@ -263,7 +331,7 @@ void run_guide(void)
         monitor_gnss();
         uint32_t now=millis();
         if (plan.publish && now-published>=250) {
-            plan.publish(&data_now);
+            plan.publish(sensor_data);
             published=now;
         }
         guide_tick(&guide,now);
@@ -330,11 +398,19 @@ void start_heading(void)
     cue=cue_begin(plan.check_heading_first,millis());
     if (!live_imu) return;
     if (plan.compass_probe && !plan.manual_heading && !plan.check_heading_first) cal_ack=command(ME_CAL);
+    if (plan.fast_sample) {
+        esp_err_t rc=gpio_install_isr_service(0);
+        if((rc!=ESP_OK && rc!=ESP_ERR_INVALID_STATE) ||
+           gpio_set_intr_type(C42_BNO_INT_N,GPIO_INTR_NEGEDGE)!=ESP_OK ||
+           gpio_isr_handler_add(C42_BNO_INT_N,bno_ready,NULL)!=ESP_OK) ++failures;
+    }
     if (!feature(ROTATION,100000)) ++failures;
     if (!plan.vector) return;
     // Calibrated acceleration, gyro and field for the app, independent of HDG.
     for (int id=1;id<=3;++id) {
-        if (!feature(id,(id==FIELD && plan.compass_probe)?20000:200000)) ++failures;
+        uint32_t period=(id==FIELD && plan.compass_probe)?20000:200000;
+        if(plan.fast_sample && id<=2) period=10000;
+        if (!feature(id,period)) ++failures;
         vTaskDelay(pdMS_TO_TICKS(5));
     }
 }
@@ -344,7 +420,7 @@ void monitor_bno(void)
     if (!live_imu) return;
     poll_imu(16);
     if (xTaskGetTickCount()-last_attitude>pdMS_TO_TICKS(1000))
-        heading_expire(&data_now);
+        heading_expire(sensor_data);
 }
 
 static bool coach_enable(void)
@@ -363,18 +439,18 @@ cue_event_t compass_complete(bool log_status)
     uint32_t now=millis(), age=now-field_ms;
     bool fresh=field_count && age<500;
     bool attitude=have_attitude && xTaskGetTickCount()-last_attitude<=pdMS_TO_TICKS(400);
-    bool rotation_ok=attitude && data_now.accuracy==3 && isfinite(data_now.hdg) &&
-                     data_now.heading_error_deg<=10.0f;
+    bool rotation_ok=attitude && sensor_data->accuracy==3 && isfinite(sensor_data->hdg) &&
+                     sensor_data->heading_error_deg<=10.0f;
     if (plan.manual_heading) {
         bool start=plan.manual_heading->take();
         cue_event_t result=hc_tick(&manual,now,start,rotation_ok,fresh && field_status>=2,
                                    coach_enable,coach_save);
-        float err=data_now.heading_error_deg;
+        float err=sensor_data->heading_error_deg;
         const uint8_t status[HC_BYTES]={HC_VERSION,manual.phase,manual.run,
-            attitude?data_now.accuracy:HC_UNKNOWN,fresh?field_status:HC_UNKNOWN,
+            attitude?sensor_data->accuracy:HC_UNKNOWN,fresh?field_status:HC_UNKNOWN,
             attitude && isfinite(err) && err>=0 && err<=254?(uint8_t)ceilf(err):HC_UNKNOWN};
         plan.manual_heading->publish(status);
-        if (log_status || start || result==CUE_FINISH || result==CUE_SKIP)
+        if (!plan.fast_sample && (log_status || start || result==CUE_FINISH || result==CUE_SKIP))
             printf("COMPASS manual run=%u phase=%u rv=%u mag=%u err=%u calAck=%d\n",
                    manual.run,manual.phase,status[3],status[4],status[5],cal_ack);
         return result;
@@ -393,7 +469,7 @@ cue_event_t compass_complete(bool log_status)
     if (log_status || event==CUE_SKIP || event==CUE_FINISH)
         printf("MAG calAck=%d quality=%d uT=%.2f samples=%u age=%u rv=%d ready=%d rxErr=%u bus=%u hdr=%u mismatch=%u\n",
                cal_ack, fresh?(int)field_status:-1, fresh?field_ut:NAN,
-               field_count,(unsigned)age,data_now.accuracy,cue.quality.complete,failures,
+               field_count,(unsigned)age,sensor_data->accuracy,cue.quality.complete,failures,
                bus_errors,header_errors,mismatches);
     return event;
 }
@@ -401,9 +477,11 @@ cue_event_t compass_complete(bool log_status)
 bno_diag_t bno_diag(uint32_t now)
 {
     return (bno_diag_t) {
+        .rotations=rotation_count,.fields=field_count,
         .rotation_age_ms=have_attitude ? now-last_attitude*portTICK_PERIOD_MS : UINT32_MAX,
         .field_age_ms=field_count ? now-field_ms : UINT32_MAX,
         .field_quality=field_count ? (int)field_status : -1,
+        .no_edge=no_edge, .max_read_delay=max_read_delay,
         .bus_errors=bus_errors, .header_errors=header_errors, .mismatches=mismatches,
         .cal_ack=cal_ack, .cal_done=plan.manual_heading ? manual.phase==HC_SAVED : cue.quality.complete,
     };

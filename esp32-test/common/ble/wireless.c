@@ -18,8 +18,9 @@
 #define PEERS CONFIG_BT_NIMBLE_MAX_CONNECTIONS
 // B0A7000x-0000-4000-8000-000000000001, little-endian BLE wire order.
 #define SAIL_UUID(x) BLE_UUID128_INIT(1,0,0,0,0,0,0,0x80,0,0x40,0,0,x,0,0xa7,0xb0)
-static const ble_uuid128_t service=SAIL_UUID(1), live=SAIL_UUID(2), water=SAIL_UUID(5), range=SAIL_UUID(6), heading=SAIL_UUID(7);
-static uint16_t live_handle, water_handle, range_handle, heading_handle;
+static const ble_uuid128_t service=SAIL_UUID(1), live=SAIL_UUID(2), water=SAIL_UUID(5), range=SAIL_UUID(6), heading=SAIL_UUID(7), wind=SAIL_UUID(8), sd_control=SAIL_UUID(9);
+static uint16_t live_handle, water_handle, range_handle, heading_handle, wind_handle, sd_handle;
+static const wind_link_t *wind_link;
 static range_provider_t range_packet;
 static char name[BLE_NAME_SIZE];
 static uint8_t addr_type;
@@ -28,8 +29,9 @@ static bool wifi_ok;
 static portMUX_TYPE lock=portMUX_INITIALIZER_UNLOCKED;
 static wireless_frame_t current;
 sensor_extras_t radio_input;
-typedef struct { uint16_t handle; bool connected, subscribed, water_sub, range_sub, heading_sub; } peer_t;
+typedef struct { uint16_t handle; bool connected, subscribed, water_sub, range_sub, heading_sub, wind_sub, sd_sub; } peer_t;
 static peer_t peers[PEERS];
+static unsigned sd_sent, sd_missed;
 static unsigned sent, missed, water_sent, water_dropped, range_sent, range_dropped;
 
 static uint32_t ms(void) { return xTaskGetTickCount()*portTICK_PERIOD_MS; }
@@ -63,7 +65,7 @@ static int read_range(uint16_t conn, uint16_t handle, struct ble_gatt_access_ctx
     return os_mbuf_append(ctx->om,packet,sizeof packet)==0 ? 0 : BLE_ATT_ERR_INSUFFICIENT_RES;
 }
 
-// GATT enqueues at most one request. Only app_main touches I2C. Hold the
+// GATT enqueues at most one request. Only the sensor owner touches the IMU. Hold the
 // reservation until the first status of this run, even during the sensor ACK.
 static uint8_t heading_status[HC_BYTES];
 static bool queued, starting;
@@ -120,8 +122,67 @@ static int access_heading(uint16_t conn, uint16_t attr, struct ble_gatt_access_c
     return rc;
 }
 
-// Only the field transmitter and receiver opt into a writable heading control.
-static struct ble_gatt_chr_def chars[5]={
+bool wireless_connected(void)
+{
+    bool connected=false;
+    portENTER_CRITICAL(&lock);
+    for (int i=0;i<PEERS;i++) connected|=peers[i].connected;
+    portEXIT_CRITICAL(&lock);
+    return connected;
+}
+
+void wireless_enable_wind(const wind_link_t *link)
+{
+    if (link && link->length && link->length<=EXTRA_BYTES) wind_link=link;
+}
+
+static int access_wind(uint16_t conn, uint16_t attr, struct ble_gatt_access_ctxt *ctx, void *arg)
+{
+    if (ctx->op==BLE_GATT_ACCESS_OP_READ_CHR) {
+        uint8_t out[EXTRA_BYTES];
+        wind_link->read(out);
+        return os_mbuf_append(ctx->om,out,wind_link->length)==0 ? 0 : BLE_ATT_ERR_INSUFFICIENT_RES;
+    }
+    if (ctx->op!=BLE_GATT_ACCESS_OP_WRITE_CHR) return BLE_ATT_ERR_WRITE_NOT_PERMITTED;
+    uint8_t cmd[2];
+    if (OS_MBUF_PKTLEN(ctx->om)!=sizeof cmd || ble_hs_mbuf_to_flat(ctx->om,cmd,sizeof cmd,NULL))
+        return BLE_ATT_ERR_INVALID_ATTR_VALUE_LEN;
+    if (cmd[0]!=1 || cmd[1]>1) return BLE_ATT_ERR_VALUE_NOT_ALLOWED;
+    bool allowed=false;
+    portENTER_CRITICAL(&lock);
+    for (int i=0;i<PEERS;i++) {
+        const peer_t *p=&peers[i];
+        if (p->connected && p->handle==conn && p->subscribed && p->wind_sub) allowed=true;
+    }
+    portEXIT_CRITICAL(&lock);
+    if (!allowed) return BLE_ATT_ERR_WRITE_NOT_PERMITTED;
+    return wind_link->set(cmd[1]!=0) ? 0 : BLE_ATT_ERR_VALUE_NOT_ALLOWED;
+}
+
+// An SD command is tied to a subscribed peer. Recording survives disconnect.
+static int access_sd(uint16_t conn, uint16_t attr, struct ble_gatt_access_ctxt *ctx, void *arg)
+{
+    if (ctx->op==BLE_GATT_ACCESS_OP_READ_CHR) {
+        uint8_t out[SD_BYTES];
+        link_config.sd->snapshot(out);
+        return os_mbuf_append(ctx->om,out,sizeof out)==0 ? 0 : BLE_ATT_ERR_INSUFFICIENT_RES;
+    }
+    if (ctx->op!=BLE_GATT_ACCESS_OP_WRITE_CHR) return BLE_ATT_ERR_WRITE_NOT_PERMITTED;
+    uint8_t cmd[SD_CMD_BYTES];
+    if (OS_MBUF_PKTLEN(ctx->om)!=sizeof cmd || ble_hs_mbuf_to_flat(ctx->om,cmd,sizeof cmd,NULL))
+        return BLE_ATT_ERR_INVALID_ATTR_VALUE_LEN;
+    bool allowed=false;
+    portENTER_CRITICAL(&lock);
+    for (int i=0;i<PEERS;i++) {
+        const peer_t *p=&peers[i];
+        if (p->connected && p->handle==conn && p->subscribed && p->sd_sub) allowed=true;
+    }
+    portEXIT_CRITICAL(&lock);
+    if (!allowed) return BLE_ATT_ERR_WRITE_NOT_PERMITTED;
+    return link_config.sd->request(cmd) ? 0 : BLE_ATT_ERR_VALUE_NOT_ALLOWED;
+}
+
+static struct ble_gatt_chr_def chars[7]={
     {.uuid=&live.u, .access_cb=read_live, .flags=BLE_GATT_CHR_F_READ|BLE_GATT_CHR_F_NOTIFY,
      .val_handle=&live_handle},
     {0}
@@ -159,9 +220,16 @@ static int gap_event(struct ble_gap_event *event, void *arg)
                 p->range_sub=event->subscribe.cur_notify;
             if (heading_handle && event->subscribe.attr_handle==heading_handle)
                 p->heading_sub=event->subscribe.cur_notify;
+            if (sd_handle && event->subscribe.attr_handle==sd_handle)
+                p->sd_sub=event->subscribe.cur_notify;
+            if (wind_handle && event->subscribe.attr_handle==wind_handle)
+                p->wind_sub=event->subscribe.cur_notify;
         }
     }
+    bool watching=false;
+    for (int i=0;i<PEERS;i++) watching|=peers[i].wind_sub;
     portEXIT_CRITICAL(&lock);
+    if (wind_link && !watching) wind_link->set(false);
     return 0;
 }
 
@@ -204,6 +272,7 @@ static void on_reset(int reason)
     memset(peers,0,sizeof peers);
     queued=false;
     portEXIT_CRITICAL(&lock);
+    if (wind_link) wind_link->set(false);
 }
 static void on_sync(void)
 {
@@ -254,6 +323,18 @@ void wireless_start_range(const display_data_t *d,range_provider_t provider)
             .flags=BLE_GATT_CHR_F_READ|BLE_GATT_CHR_F_NOTIFY|BLE_GATT_CHR_F_WRITE
         };
     }
+    if (wind_link) {
+        chars[1+(link_config.water_packet!=NULL)+(range_packet!=NULL)+(plan.manual_heading!=NULL)]=(struct ble_gatt_chr_def){
+            .uuid=&wind.u, .access_cb=access_wind, .val_handle=&wind_handle,
+            .flags=BLE_GATT_CHR_F_READ|BLE_GATT_CHR_F_NOTIFY|BLE_GATT_CHR_F_WRITE
+        };
+    }
+    if (link_config.sd) {
+        chars[1+(link_config.water_packet!=NULL)+(range_packet!=NULL)+(plan.manual_heading!=NULL)+(wind_link!=NULL)]=(struct ble_gatt_chr_def){
+            .uuid=&sd_control.u, .access_cb=access_sd, .val_handle=&sd_handle,
+            .flags=BLE_GATT_CHR_F_READ|BLE_GATT_CHR_F_NOTIFY|BLE_GATT_CHR_F_WRITE
+        };
+    }
     wireless_publish(d);
     int rc=nimble_port_init();
     if (!rc) {
@@ -283,8 +364,16 @@ void wireless_publish(const display_data_t *d)
     radio_input.fix=d->fix;
     radio_input.satellites=d->satellites;
     radio_input.hdop=d->hdop;
+    uint8_t sd[SD_BYTES]={0};
+    if (link_config.sd) {
+        link_config.sd->snapshot(sd);
+        radio_input.recording=sd[1]==SD_ACTIVE;
+        radio_input.rec_failed=sd[1]==SD_WRITE_ERROR || sd[1]==SD_STALLED || sd[1]==SD_OPEN_ERROR;
+    }
     encode_frame(&f,d,&radio_input,name,ms());
+    uint8_t hc[HC_BYTES];
     portENTER_CRITICAL(&lock);
+    memcpy(hc,heading_status,sizeof hc);
     current=f;
     portEXIT_CRITICAL(&lock);
     if (!atomic_load(&synced)) return;
@@ -293,6 +382,13 @@ void wireless_publish(const display_data_t *d)
     unsigned clients=0;
     uint8_t payload[EXTRA_BYTES];
     bool water_ready=false;
+    static uint32_t wind_due;
+    bool send_wind=wind_link && (int32_t)(f.ms-wind_due)>=0;
+    uint8_t wind_data[EXTRA_BYTES];
+    if (send_wind) {
+        wind_link->read(wind_data);
+        wind_due=f.ms+500-(f.ms%500);
+    }
     for (int i=0;i<PEERS;++i) {
         if (!snapshot[i].connected) continue;
         ++clients;
@@ -310,8 +406,14 @@ void wireless_publish(const display_data_t *d)
             if (notify_packet(c,water_handle,payload,sizeof payload)) ++water_sent;
             else ++water_dropped;
         }
-        if (snapshot[i].heading_sub && heading_handle && heading_status[0]==HC_VERSION)
-            notify_packet(c,heading_handle,heading_status,HC_BYTES); // app_main owns every update
+        if (snapshot[i].heading_sub && heading_handle && hc[0]==HC_VERSION)
+            notify_packet(c,heading_handle,hc,sizeof hc);
+        if (snapshot[i].sd_sub && link_config.sd) {
+            if (notify_packet(c,sd_handle,sd,sizeof sd)) ++sd_sent;
+            else ++sd_missed;
+        }
+        if (snapshot[i].wind_sub && send_wind)
+            notify_packet(c,wind_handle,wind_data,wind_link->length);
         if (snapshot[i].range_sub && range_packet) {
             uint8_t report[EXTRA_BYTES];
             range_packet(report);
@@ -338,6 +440,7 @@ void wireless_status(void)
     printf("LINK name=%s adv=%d peers=%u subs=%u sent=%u drops=%u bytes=%u ap=%d heap=%u\n",
            name,atomic_load(&synced) && ble_gap_adv_active(),links,subs,sent,missed,
            current.length,wifi_ok,(unsigned)esp_get_free_heap_size());
+    if (sd_handle) printf("LOG BLE posts=%u skipped=%u\n",sd_sent,sd_missed);
     if (heading_handle) printf("COMPASS BLE subs=%u\n",heading_subs);
     if (range_packet)
         printf("FIELD BLE subs=%u sent=%u drops=%u\n",range_subs,range_sent,range_dropped);

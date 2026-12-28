@@ -20,7 +20,10 @@ extern char tone_result[120], imu_result[160], gps_result[100], bmp_result[160];
 #include "screen.h"
 #include "plan.h"
 #include <math.h>
+// data_now belongs to app_main. After task handoff only the sensor owner
+// accesses sensor_data and the GNSS / BNO diagnostic state.
 extern display_data_t data_now;
+extern display_data_t *sensor_data;
 void oled_start(i2c_master_bus_handle_t bus);
 bool draw_oled(void);
 extern unsigned panel_addr;

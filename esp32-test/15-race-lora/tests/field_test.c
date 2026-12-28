@@ -1,7 +1,70 @@
 #include <assert.h>
 #include <stdio.h>
 #include "field_nav.h"
+#include "field_link.h"
+#include "record_light.h"
 #include "rmc_position.h"
+#include "telit_status.h"
+
+static void check_query(const char *s)
+{
+    unsigned crc=0;
+    assert(*s=='$');
+    while(*++s && *s!='*') crc^=(unsigned char)*s;
+    char expected[8];
+    snprintf(expected,sizeof expected,"*%02X\r\n",crc);
+    assert(!strcmp(s,expected));
+}
+static void check_telit(void)
+{
+    check_query(TELIT_BANDS_GET);
+    check_query(TELIT_VERSION_GET);
+    check_query(TELIT_RATE_GET);
+    check_query(TELIT_RATE_10);
+    telit_status_t cold={0};
+    assert(!strcmp(telit_probe(&cold,4,true),TELIT_VERSION_GET));
+    telit_status_line(&cold,"$PTWSVER,TELIT,V50-1.6.0-N115-0104",0);
+    telit_status_line(&cold,"$PTWSMODE,CONST,GPS,GPSL5",1);
+    telit_status_line(&cold,"$PTWSMODE,NAVRATE,1",2);
+    for(unsigned i=0;i<11;i++) assert(!telit_probe(&cold,i,false));
+    assert(cold.hz==1 && cold.bands[0]);
+    assert(!strcmp(telit_probe(&cold,4,true),TELIT_RATE_10));
+    telit_status_line(&cold,"$PTWSMODE,OK",3);
+    assert(!cold.hz && !cold.bands[0]);
+    assert(!strcmp(telit_probe(&cold,5,true),TELIT_RATE_GET));
+    assert(!strcmp(telit_probe(&cold,6,true),TELIT_BANDS_GET));
+    telit_status_line(&cold,"$PTWSMODE,CONST,GPS,GPSL5",4);
+    telit_status_line(&cold,"$PTWSMODE,NAVRATE,10",5);
+    assert(!telit_probe(&cold,7,true) && !telit_probe(&cold,4,true));
+    telit_status_line(&cold,"$PTWSMODE,NAVRATE,1",6);
+    assert(!strcmp(telit_probe(&cold,7,true),TELIT_RATE_10));
+    telit_status_line(&cold,"$PTWSNOSUPPORT",7);
+    assert(cold.rejected==1 && !cold.hz);
+    assert(!strcmp(telit_probe(&cold,8,true),TELIT_RATE_GET));
+    assert(!strcmp(telit_probe(&cold,9,true),TELIT_BANDS_GET));
+    telit_status_line(&cold,"$PTWSMODE,NAVRATE,1",8);
+    telit_status_line(&cold,"$PTWSMODE,CONST,GPS,GLO,GAL,BDSB1C,QZS,GPSL5,GALE5,BDSB2,QZSL5",9);
+    assert(cold.hz==1 && !telit_probe(&cold,10,true));
+    telit_status_line(&cold,"$PTWSVER,TELIT,V48-1.0.0",10);
+    assert(!telit_probe(&cold,4,true) && !telit_probe(&cold,7,true));
+    telit_status_line(&cold,"$PTWSVER,TELIT,V50-1.6.0-N115-0104",11);
+    telit_status_line(&cold,"$PTWSMODE,NAVRATE,25",12);
+    assert(!strcmp(telit_probe(&cold,4,true),TELIT_RATE_10));
+    telit_status_t t={0};
+    telit_status_line(&t,"$PTWSVER,TELIT,V50-1.0.0",1);
+    telit_status_line(&t,"$PTWSMODE,CONST,GPS,GPSL5,GAL,GALE5",2);
+    telit_status_line(&t,"$PTWSMODE,NAVRATE,10",3);
+    assert(!strcmp(t.version,"V50-1.0.0") && t.hz==10);
+    assert(!strcmp(t.bands,"GPS,GPSL5,GAL,GALE5") && !t.l1 && !t.l5);
+    telit_status_line(&t,"$GPGSV,1,1,01,22,15,001,08",4);
+    telit_status_line(&t,"$GPGSV,1,1,01,22,15,001,,8",5);
+    assert(!t.l1 && !t.l5 && t.seen==2 && t.identified==1);
+    telit_status_line(&t,"$GPGSV,1,1,01,22,15,001,28,1",6);
+    assert(t.l1 && !t.l5 && t.last_l1==6);
+    telit_status_line(&t,"$GPGSV,1,1,02,03,20,345,,22,15,001,21,8",7);
+    assert(t.l5 && t.last_l5==7);
+    fprintf(stderr,"PASS Telit queries, configured bands and per-signal tracking separated\n");
+}
 
 static unsigned u16(const uint8_t *b) { return b[0]+256u*b[1]; }
 static void emit(const uint8_t *b)
@@ -11,6 +74,24 @@ static void emit(const uint8_t *b)
 }
 int main(void)
 {
+    check_telit();
+    assert(field_skip(1000,1000,1000)==0);
+    assert(field_skip(1001,1000,1000)==1);
+    assert(field_skip(4802,1000,1000)==4);
+    assert(field_skip(UINT32_MAX-1,6,1000)==0);
+    assert(field_skip(7,UINT32_MAX-2,1000)==1);
+    record_light_t led={0};
+    assert(!record_light_step(&led,true,0,0));
+    assert(record_light_step(&led,true,4,300));
+    assert(!record_light_step(&led,true,4,800));
+    assert(!record_light_step(&led,true,4,1300));
+    assert(record_light_step(&led,true,8,10));
+    assert(!record_light_step(&led,true,9,20));
+    assert(record_light_step(&led,true,12,25));
+    assert(!record_light_step(&led,false,12,90));
+    assert(!record_light_step(&led,true,16,1600));
+    assert(!record_light_step(&led,false,0,0));
+    assert(record_light_step(&led,true,4,100));
     assert(fabs(rmc_degrees("3723.2475,N,",true)-37.38745833333)<1e-8);
     assert(fabs(rmc_degrees("12158.3416,W,",false)+121.97236)<1e-8);
     assert(isnan(rmc_degrees("123.2475,N,",true)));

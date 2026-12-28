@@ -98,15 +98,23 @@ static void pps_rising(void *arg)
 static void pps_led(void *arg)
 {
     bool radio_lit=false;
+    int ble_lit=-1;
     for (;;) {
-        uint32_t pulses=ulTaskNotifyTake(pdTRUE,plan.lora_led?pdMS_TO_TICKS(40):portMAX_DELAY);
+        uint32_t pulses=ulTaskNotifyTake(pdTRUE,(plan.lora_led || plan.ble_led)?pdMS_TO_TICKS(40):portMAX_DELAY);
         pps_edges += pulses;
-        if (atomic_load(&chasing)) { radio_lit=false; continue; } // count PPS without interrupting calibration
+        if (atomic_load(&chasing)) { radio_lit=false; ble_lit=-1; continue; } // count PPS without interrupting calibration
         // Keep ownership of OUT0 with one task after the calibration chase.
         if (plan.lora_led) {
             bool wanted=plan.lora_led();
             if (wanted!=radio_lit && update_led_bits(OUT0,0x02,wanted?0x02:0))
                 radio_lit=wanted;
+        }
+        if (plan.ble_led) {
+            int wanted=plan.ble_led();
+            if (wanted!=ble_lit && update_led_bits(OUT0,0x04,wanted?0x04:0)) {
+                ble_lit=wanted;
+                printf("D4 BLE connected=%d\n",wanted);
+            }
         }
         if (!pulses) continue;
         bool lit = update_led_bits(OUT0, GPS_LED, GPS_LED);
@@ -141,6 +149,55 @@ static bool start_pps(void)
     return true;
 }
 
+// app_main retains the slow UI, power measurement, BLE and console. The
+// independent I2C1/UART reader never waits for screen I/O, SD or BLE.
+display_data_t *sensor_data=&data_now;
+static display_data_t capture, latest;
+static float battery;
+static cue_event_t pending_cue=CUE_IDLE;
+static portMUX_TYPE frame_lock=portMUX_INITIALIZER_UNLOCKED;
+
+static void acquire(void *arg)
+{
+    TickType_t last_imu=xTaskGetTickCount(), last_cue=last_imu-pdMS_TO_TICKS(250);
+    for (;;) {
+        TickType_t now=xTaskGetTickCount();
+        if (!gpio_get_level(C42_BNO_INT_N) || now-last_imu>=pdMS_TO_TICKS(12)) {
+            monitor_bno();
+            last_imu=now;
+        }
+        plan.fast_sample();
+        if (now-last_cue>=pdMS_TO_TICKS(250)) {
+            last_cue=now;
+            cue_event_t event=plan.compass_probe ? compass_complete(false) : CUE_IDLE;
+            portENTER_CRITICAL(&frame_lock);
+            capture.vb=battery;
+            latest=capture;
+            // An edge (beep or end) must survive a slow UI frame.
+            if (event!=CUE_IDLE && (event!=CUE_CHASE || pending_cue==CUE_IDLE))
+                pending_cue=event;
+            portEXIT_CRITICAL(&frame_lock);
+        }
+        vTaskDelay(1);
+    }
+}
+
+static cue_event_t take_frame(void)
+{
+    display_data_t slow=data_now;
+    portENTER_CRITICAL(&frame_lock);
+    battery=slow.vb;
+    data_now=latest;
+    cue_event_t event=pending_cue;
+    pending_cue=CUE_IDLE;
+    portEXIT_CRITICAL(&frame_lock);
+    data_now.vb=slow.vb;
+    data_now.ma=slow.ma;
+    data_now.temp=slow.temp;
+    data_now.hpa=slow.hpa;
+    return event;
+}
+
 void app_main(void)
 {
     printf("START C42 %s\n",plan.name);
@@ -173,10 +230,20 @@ void app_main(void)
     }
     if (plan.guide) plan.guide();
     if (plan.manual_heading) {
-        if (leds && !update_led_bits(OUT0,LED_MASK,0x04)) ++pps_errors;
+        if (leds && !update_led_bits(OUT0,LED_MASK,plan.ble_led?0:0x04)) ++pps_errors;
         atomic_store(&chasing,false);
     } else if (plan.compass_probe && !plan.check_heading_first) compass_beep(false);
     start_heading();
+    if (plan.fast_sample) {
+        capture=latest=data_now;
+        battery=data_now.vb;
+        sensor_data=&capture;
+        // Never advertise a recording-capable build running the slow fallback.
+        if (xTaskCreatePinnedToCore(acquire,"race_sensors",8192,NULL,7,NULL,1)!=pdPASS) {
+            puts("FATAL no sensor task");
+            abort();
+        }
+    }
     TickType_t refresh=xTaskGetTickCount();
     unsigned frame=0, chase_frame=0;
     for (;;) {
@@ -184,13 +251,17 @@ void app_main(void)
         for (const c42_module_t *const *m=plan.extras; m && *m; ++m)
             if ((*m)->sample) (*m)->sample();
         monitor_bmp();
-        monitor_bno();
-        monitor_gnss();
+        cue_event_t event=CUE_IDLE;
+        if (plan.fast_sample) event=take_frame();
+        else {
+            monitor_bno();
+            monitor_gnss();
+            if (plan.compass_probe) event=compass_complete(frame%4==0);
+        }
         if (plan.compass_probe) {
-            cue_event_t event=compass_complete(frame%4==0);
             if (event==CUE_SKIP || event==CUE_FINISH) {
                 gpio_set_level(C42_REC_LED,0);
-                if (leds && !update_led_bits(OUT0,LED_MASK,0x04)) ++pps_errors;
+                if (leds && !update_led_bits(OUT0,LED_MASK,plan.ble_led?0:0x04)) ++pps_errors;
                 atomic_store(&chasing,false);
                 if (event==CUE_FINISH) compass_beep(true);
             } else if (event==CUE_START || event==CUE_CHASE) {
@@ -207,7 +278,9 @@ void app_main(void)
         }
         if (plan.publish) plan.publish(&data_now);
         if (plan.link_status && frame%4==0) plan.link_status();
-        bool drawn=draw_oled();
+        // Skip only redraws. BLE and the calibration chase keep their cadence.
+        bool refresh_panel=!plan.record_busy || frame%4==0 || !plan.record_busy();
+        bool drawn=refresh_panel && draw_oled();
         if(frame%4==0){
             char power[48] = "";
             if (isfinite(data_now.vb) || isfinite(data_now.ma))
@@ -228,10 +301,11 @@ void app_main(void)
             fflush(stdout);
         }
         frame++;
-        // Drain short SH-2 reports during the display interval. Keep BLE at 4 Hz.
-        while (plan.compass_probe && xTaskGetTickCount()-refresh<pdMS_TO_TICKS(240)) {
+        // Other bring-up targets have no dedicated sensor owner.
+        while (!plan.fast_sample && plan.compass_probe && xTaskGetTickCount()-refresh<pdMS_TO_TICKS(240)) {
             vTaskDelay(pdMS_TO_TICKS(8));
             if (!gpio_get_level(C42_BNO_INT_N)) monitor_bno();
+            if (plan.telit_10hz) monitor_gnss();
         }
         if(xTaskGetTickCount()-refresh>=pdMS_TO_TICKS(250)) refresh=xTaskGetTickCount();
         xTaskDelayUntil(&refresh,pdMS_TO_TICKS(250));

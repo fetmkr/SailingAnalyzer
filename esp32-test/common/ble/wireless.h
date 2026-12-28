@@ -1,5 +1,6 @@
 #pragma once
 #include "screen.h"
+#include "record_control.h"
 #ifndef __cplusplus
 #include "coach_heading.h"
 extern const coach_heading_link_t wireless_heading;
@@ -17,6 +18,7 @@ typedef struct {
     float xyz[3][3]; // SH-2 calibrated acceleration (g), gyro (deg/s), field (uT)
     uint32_t axis_ms[3];
     unsigned seen;
+    bool recording, rec_failed;
 } sensor_extras_t;
 
 typedef struct {
@@ -25,7 +27,7 @@ typedef struct {
     uint8_t gatt[LIVE_BYTES], mfg[MFG_BYTES], length;
 } wireless_frame_t;
 
-// Producers and the packer run together in app_main. Consumers get a copy.
+// Owned by the BLE publisher. Separate acquisition tasks supply copies.
 extern sensor_extras_t radio_input;
 void radio_vector(sensor_extras_t *s, uint32_t ms, const uint8_t *report);
 void encode_frame(wireless_frame_t *frame, const display_data_t *d,
@@ -37,10 +39,18 @@ typedef struct {
     const char *role;
     bool (*start_dashboard)(const char *name);
     void (*water_packet)(uint8_t out[EXTRA_BYTES]);
+    const sd_link_t *sd;
 } link_config_t;
 extern const link_config_t link_config;
 bool radio_name(char out[BLE_NAME_SIZE], const char *role, const uint8_t mac[6]);
 typedef void (*range_provider_t)(uint8_t out[EXTRA_BYTES]);
+bool wireless_connected(void);
+typedef struct {
+    bool (*set)(bool on);
+    void (*read)(uint8_t *out);
+    uint8_t length;
+} wind_link_t;
+void wireless_enable_wind(const wind_link_t *link);
 void wireless_start_range(const display_data_t *d, range_provider_t provider);
 void wireless_start(const display_data_t *d);
 void wireless_publish(const display_data_t *d);

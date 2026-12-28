@@ -1,25 +1,18 @@
 #include "field_link.h"
 #include "selftest.h"
 #include "wireless.h"
-#include "recorder.h"
+#include "race_rec.h"
 #if !CONFIG_BT_NIMBLE_ENABLED || !CONFIG_ESP_WIFI_ENABLED
 #error "The wireless test requires Wi-Fi and NimBLE"
 #endif
 
-const link_config_t link_config = { .role = "C42", .start_dashboard = wifi_dashboard_start };
+const link_config_t link_config = { .role = "C42", .start_dashboard = wifi_dashboard_start, .sd=&race_control };
 
-static void vector(uint32_t ms, const uint8_t *report)
-{
-    radio_vector(&radio_input, ms, report);
-}
-
-const recording_config_t recording_config={ .prefix="RC" };
-static const c42_module_t *const probes[]={ &button_probe, &sd_log, NULL };
+static const c42_module_t *const probes[]={ &button_probe, &race_log, NULL };
 
 static void publish(const display_data_t *data)
 {
-    field_publish(data);
-    record_sample(data);
+    race_copy_vectors();
     wireless_publish(data);
 }
 
@@ -32,14 +25,18 @@ static void start(const display_data_t *d)
 const c42_plan_t plan = {
     .name = "RACE-LORA",
     .quiet_start = true,
+    .telit_10hz = true,
     .compass_probe = true,
     .manual_heading = &wireless_heading,
     .board = &race_adc,
     .extras = probes,
-    .rec_led = recording_led,
-    .vector = vector,
+    .record_busy = race_busy,
+    .rec_led = race_blink,
+    .vector = race_vector,
+    .fast_sample = race_poll,
     .start_stream = start,
     .lora_led = field_light,
+    .ble_led = wireless_connected,
     .publish = publish,
     .link_status = wireless_status,
 };
