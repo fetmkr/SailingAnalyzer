@@ -44,13 +44,20 @@ static esp_err_t sample(httpd_req_t *req)
 
 bool wifi_dashboard_start(const char *name)
 {
+    return wifi_dashboard_with_files(name,SAIL_AP_PASS,NULL);
+}
+
+bool wifi_dashboard_with_files(const char *name,const char *password,bool (*routes)(void *))
+{
+    if(!name || !*name || strlen(name)>32 || !password ||
+       strlen(password)<8 || strlen(password)>63) return false;
     if (esp_netif_init()!=ESP_OK || esp_event_loop_create_default()!=ESP_OK ||
         !esp_netif_create_default_wifi_ap()) return false;
     wifi_init_config_t cfg=WIFI_INIT_CONFIG_DEFAULT();
     wifi_config_t settings={0};
     memcpy(settings.ap.ssid,name,strlen(name));
     settings.ap.ssid_len=strlen(name);
-    memcpy(settings.ap.password,SAIL_AP_PASS,sizeof(SAIL_AP_PASS));
+    memcpy(settings.ap.password,password,strlen(password)+1);
     settings.ap.channel=6;
     settings.ap.authmode=WIFI_AUTH_WPA2_PSK;
     settings.ap.max_connection=3;
@@ -61,11 +68,18 @@ bool wifi_dashboard_start(const char *name)
     httpd_config_t conf=HTTPD_DEFAULT_CONFIG();
     conf.stack_size=6144;
     conf.lru_purge_enable=true;
+    if(routes) {
+        conf.uri_match_fn=httpd_uri_match_wildcard;
+        conf.stack_size=12288;
+        conf.task_priority=3;
+        conf.core_id=0;
+        conf.send_wait_timeout=2;
+    }
     const httpd_uri_t root={.uri="/",.method=HTTP_GET,.handler=page};
     const httpd_uri_t live={.uri="/live",.method=HTTP_GET,.handler=sample};
     if (httpd_start(&server,&conf)==ESP_OK &&
         httpd_register_uri_handler(server,&root)==ESP_OK &&
-        httpd_register_uri_handler(server,&live)==ESP_OK) return true;
+        httpd_register_uri_handler(server,&live)==ESP_OK && (!routes || routes(server))) return true;
     if (server) httpd_stop(server);
     esp_wifi_stop();
     return false;

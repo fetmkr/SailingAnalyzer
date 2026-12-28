@@ -1,4 +1,5 @@
 #pragma once
+#include <stddef.h>
 #include "screen.h"
 #include "record_control.h"
 #ifndef __cplusplus
@@ -40,6 +41,7 @@ typedef struct {
     bool (*start_dashboard)(const char *name);
     void (*water_packet)(uint8_t out[EXTRA_BYTES]);
     const sd_link_t *sd;
+    int (*desktop_command)(const char *command,char *reply,size_t capacity);
 } link_config_t;
 extern const link_config_t link_config;
 bool radio_name(char out[BLE_NAME_SIZE], const char *role, const uint8_t mac[6]);
@@ -56,6 +58,7 @@ void wireless_start(const display_data_t *d);
 void wireless_publish(const display_data_t *d);
 void wireless_status(void);
 bool wifi_dashboard_start(const char *name);
+bool wifi_dashboard_with_files(const char *name,const char *password,bool (*routes)(void *));
 
 #ifdef __cplusplus
 }

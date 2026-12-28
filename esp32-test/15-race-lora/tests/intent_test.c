@@ -114,6 +114,13 @@ static void run_writer(void){
     else {assert(op==WRITE_SESSION);run_session();}
 }
 static bool command(uint8_t op,uint8_t rev){return submit((uint8_t[]){1,op,rev});}
+static bool allow_read(void *arg){return true;}
+static bool interrupt_read(void *arg){
+    assert(!race_read_files(allow_read,NULL));
+    assert(command(SD_START,revision) && race_busy());
+    assert(!command(SD_START,revision));
+    return false;
+}
 static void pending_stop_check(void){
     assert(!atomic_load(&stop) && race_busy());
     assert(!command(SD_START,revision) && !command(SD_STOP,revision));
@@ -134,7 +141,12 @@ int main(void){
     absent=1;run_writer();assert(phase==SD_NO_CARD);
     assert(!command(SD_START,revision) && command(SD_RECHECK,revision));
     apply_request();run_writer();assert(phase==SD_READY);
-    assert(command(SD_START,revision) && !command(SD_START,revision));
+    assert(race_read_files(allow_read,NULL));
+    medium.cid.serial++;
+    assert(!race_read_files(allow_read,NULL));
+    medium.cid.serial--;
+    assert(!race_read_files(interrupt_read,NULL));
+    assert(!atomic_load(&reading) && !race_read_files(allow_read,NULL));
     simulate_boot(true);run_writer();assert(phase==SD_READY && !present); // cut before commit
     assert(command(SD_START,revision));
     commit_errors=1;read_errors=1;apply_request();
@@ -144,6 +156,7 @@ int main(void){
     assert(approved==SD_START && revision!=old && !writer_msg);
     feed();sample_once();assert(race_busy() && ring_used(&ring)==67);
     assert(!command(SD_STOP,old) && !command(SD_START,revision));
+    assert(!race_read_files(allow_read,NULL));
     // No BLE calls during acquisition. The same pending bytes survive an
     // absent card, a wrong card and an open failure.
     session_t session={.cid=selected_cid};

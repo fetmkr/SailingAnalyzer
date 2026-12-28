@@ -24,7 +24,7 @@ static portMUX_TYPE lock=portMUX_INITIALIZER_UNLOCKED;
 static uint8_t phase=SD_CHECKING, revision, request, approved;
 static TaskHandle_t controller_task, writer_task;
 static uint32_t selected_cid;
-static atomic_bool intent_error;
+static atomic_bool intent_error,reading;
 enum { PROBE_MEDIA=1, WRITE_SESSION=2 };
 static uint32_t nav_ok,imu_ok,synced_at;
 static atomic_uint dropped;
@@ -174,7 +174,7 @@ static uint8_t write_log(session_t *session)
     return closed?SD_CLOSED:SD_WRITE_ERROR;
 }
 
-static uint8_t attempt(session_t *session)
+static uint8_t access_media(session_t *session,bool (*reader)(void *),void *arg)
 {
     const spi_bus_config_t bus={
         .mosi_io_num=C42_SD_MOSI,.miso_io_num=C42_SD_MISO,.sclk_io_num=C42_SD_SCK,
@@ -193,7 +193,10 @@ static uint8_t attempt(session_t *session)
     if(rc==ESP_OK) {
         rc=esp_vfs_fat_sdspi_mount("/sd",&host,&dev,&cfg,&card);
         if(rc==ESP_OK) {
-            if(!session) {
+            if(reader) {
+                if(card->cid.serial==selected_cid && !race_busy())
+                    result=reader(arg)?SD_READY:SD_OPEN_ERROR;
+            } else if(!session) {
                 portENTER_CRITICAL(&lock);
                 selected_cid=card->cid.serial;
                 portEXIT_CRITICAL(&lock);
@@ -208,11 +211,33 @@ static uint8_t attempt(session_t *session)
     return result;
 }
 
+static uint8_t attempt(session_t *session)
+{
+    return access_media(session,NULL,NULL);
+}
+
+bool race_read_files(bool (*reader)(void *),void *arg)
+{
+    // Take the lease under the same lock as submit(). START is never
+    // refused due to a download. The sampler can fill its ring at once.
+    portENTER_CRITICAL(&lock);
+    bool idle=reader && !request && !approved && !atomic_load(&reading) &&
+              (phase==SD_READY || phase==SD_CLOSED);
+    if(idle) atomic_store(&reading,true);
+    portEXIT_CRITICAL(&lock);
+    if(!idle) return false;
+    uint8_t result=access_media(NULL,reader,arg);
+    atomic_store(&reading,false);
+    return result==SD_READY;
+}
+
 static void run_session(void)
 {
     portENTER_CRITICAL(&lock);
     session_t session={.first_ms=started,.cid=selected_cid};
     portEXIT_CRITICAL(&lock);
+    // START has already made phase non-idle, so no new reader can enter.
+    while(atomic_load(&reading)) vTaskDelay(1);
     unsigned attempts=0;
     for(;;) {
         uint8_t state=attempt(&session);

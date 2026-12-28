@@ -18,18 +18,18 @@
 #define PEERS CONFIG_BT_NIMBLE_MAX_CONNECTIONS
 // B0A7000x-0000-4000-8000-000000000001, little-endian BLE wire order.
 #define SAIL_UUID(x) BLE_UUID128_INIT(1,0,0,0,0,0,0,0x80,0,0x40,0,0,x,0,0xa7,0xb0)
-static const ble_uuid128_t service=SAIL_UUID(1), live=SAIL_UUID(2), water=SAIL_UUID(5), range=SAIL_UUID(6), heading=SAIL_UUID(7), wind=SAIL_UUID(8), sd_control=SAIL_UUID(9);
-static uint16_t live_handle, water_handle, range_handle, heading_handle, wind_handle, sd_handle;
+static const ble_uuid128_t service=SAIL_UUID(1), live=SAIL_UUID(2), water=SAIL_UUID(5), range=SAIL_UUID(6), heading=SAIL_UUID(7), wind=SAIL_UUID(8), sd_control=SAIL_UUID(9), desktop=SAIL_UUID(3);
+static uint16_t live_handle, water_handle, range_handle, heading_handle, wind_handle, sd_handle, desktop_handle;
 static const wind_link_t *wind_link;
 static range_provider_t range_packet;
 static char name[BLE_NAME_SIZE];
 static uint8_t addr_type;
 static atomic_bool synced;
-static bool wifi_ok;
+static atomic_bool wifi_ok;
 static portMUX_TYPE lock=portMUX_INITIALIZER_UNLOCKED;
 static wireless_frame_t current;
 sensor_extras_t radio_input;
-typedef struct { uint16_t handle; bool connected, subscribed, water_sub, range_sub, heading_sub, wind_sub, sd_sub; } peer_t;
+typedef struct { uint16_t handle; bool connected, subscribed, water_sub, range_sub, heading_sub, wind_sub, sd_sub, desktop_sub; } peer_t;
 static peer_t peers[PEERS];
 static unsigned sd_sent, sd_missed;
 static unsigned sent, missed, water_sent, water_dropped, range_sent, range_dropped;
@@ -182,7 +182,34 @@ static int access_sd(uint16_t conn, uint16_t attr, struct ble_gatt_access_ctxt *
     return link_config.sd->request(cmd) ? 0 : BLE_ATT_ERR_VALUE_NOT_ALLOWED;
 }
 
-static struct ble_gatt_chr_def chars[7]={
+static bool notify_packet(uint16_t peer, uint16_t attr, const uint8_t *data, size_t len);
+
+// Sail Analyzer subscribes only to control. Replies go to that peer alone.
+// No card I/O or Wi-Fi restarts on the NimBLE host task.
+static int access_desktop(uint16_t conn,uint16_t attr,struct ble_gatt_access_ctxt *ctx,void *arg)
+{
+    if(ctx->op!=BLE_GATT_ACCESS_OP_WRITE_CHR) return BLE_ATT_ERR_WRITE_NOT_PERMITTED;
+    bool allowed=false;
+    portENTER_CRITICAL(&lock);
+    for(int i=0;i<PEERS;i++)
+        if(peers[i].connected && peers[i].handle==conn && peers[i].desktop_sub) allowed=true;
+    portEXIT_CRITICAL(&lock);
+    if(!allowed) return BLE_ATT_ERR_WRITE_NOT_PERMITTED;
+    char cmd[64],reply[144];
+    int size=OS_MBUF_PKTLEN(ctx->om);
+    if(size<=0 || size>=(int)sizeof cmd || ble_hs_mbuf_to_flat(ctx->om,cmd,size,NULL))
+        return BLE_ATT_ERR_INVALID_ATTR_VALUE_LEN;
+    while(size && (cmd[size-1]=='\r' || cmd[size-1]=='\n')) --size;
+    for(int i=0;i<size;i++) if(cmd[i]<' ' || cmd[i]>'~') return BLE_ATT_ERR_VALUE_NOT_ALLOWED;
+    cmd[size]=0;
+    if(!atomic_load(&wifi_ok) || ble_att_mtu(conn)<128) return BLE_ATT_ERR_INSUFFICIENT_RES;
+    int n=link_config.desktop_command(cmd,reply,sizeof reply);
+    return n>0 && n<(int)sizeof reply && n<=ble_att_mtu(conn)-3 &&
+           notify_packet(conn,desktop_handle,(const uint8_t *)reply,n)
+           ? 0:BLE_ATT_ERR_INSUFFICIENT_RES;
+}
+
+static struct ble_gatt_chr_def chars[8]={
     {.uuid=&live.u, .access_cb=read_live, .flags=BLE_GATT_CHR_F_READ|BLE_GATT_CHR_F_NOTIFY,
      .val_handle=&live_handle},
     {0}
@@ -222,6 +249,8 @@ static int gap_event(struct ble_gap_event *event, void *arg)
                 p->heading_sub=event->subscribe.cur_notify;
             if (sd_handle && event->subscribe.attr_handle==sd_handle)
                 p->sd_sub=event->subscribe.cur_notify;
+            if (desktop_handle && event->subscribe.attr_handle==desktop_handle)
+                p->desktop_sub=event->subscribe.cur_notify;
             if (wind_handle && event->subscribe.attr_handle==wind_handle)
                 p->wind_sub=event->subscribe.cur_notify;
         }
@@ -333,6 +362,14 @@ void wireless_start_range(const display_data_t *d,range_provider_t provider)
         chars[1+(link_config.water_packet!=NULL)+(range_packet!=NULL)+(plan.manual_heading!=NULL)+(wind_link!=NULL)]=(struct ble_gatt_chr_def){
             .uuid=&sd_control.u, .access_cb=access_sd, .val_handle=&sd_handle,
             .flags=BLE_GATT_CHR_F_READ|BLE_GATT_CHR_F_NOTIFY|BLE_GATT_CHR_F_WRITE
+        };
+    }
+    if (link_config.desktop_command) {
+        unsigned slot=1+(link_config.water_packet!=NULL)+(range_packet!=NULL)+
+            (plan.manual_heading!=NULL)+(wind_link!=NULL)+(link_config.sd!=NULL);
+        chars[slot]=(struct ble_gatt_chr_def){
+            .uuid=&desktop.u,.access_cb=access_desktop,.val_handle=&desktop_handle,
+            .flags=BLE_GATT_CHR_F_NOTIFY|BLE_GATT_CHR_F_WRITE
         };
     }
     wireless_publish(d);

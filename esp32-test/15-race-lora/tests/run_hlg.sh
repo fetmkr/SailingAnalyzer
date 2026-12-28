@@ -14,10 +14,14 @@ cc "${inc[@]}" -std=c11 -c "$testdir/ring_test.c" -o "$tmp/ring.o"
 c++ "${inc[@]}" -std=c++17 15-race-lora/main/race_file.cpp "$tmp/ring.o" -o "$tmp/ring"
 cc "${inc[@]}" -std=c11 -Wno-unused-parameter -Icommon/ble -Icommon/recording -Icommon/modules -Icommon/lora -c "$testdir/intent_test.c" -o "$tmp/intent.o"
 c++ "${inc[@]}" -std=c++17 15-race-lora/main/race_file.cpp "$tmp/intent.o" "$tmp/store.o" -o "$tmp/intent"
+cc "${inc[@]}" -std=c11 -Wno-unused-parameter -Icommon/ble "$testdir/download_test.c" -o "$tmp/download"
 cd "$tmp"
 ./intent
 ./ring
 ./test > report.bin
+./download
+cmp LOGS/S00001.HLG copy.hlg
+python3 -c 'import json; files=json.load(open("test-list.json"))["files"]; assert {f["session"] for f in files} == {1,2,3,4,5}'
 if [[ -n "${DESKTOP_HLOG:-}" ]]; then
     node --experimental-strip-types "$testdir/check_hlg.mjs" "$DESKTOP_HLOG"
 fi

@@ -8,3 +8,6 @@ void race_copy_vectors(void);
 void race_vector(uint32_t ms,const uint8_t *p);
 bool race_blink(void);
 bool race_busy(void);
+// Mount the selected card for one synchronous, read-only operation.
+// The callback must yield between chunks if race_busy() becomes true.
+bool race_read_files(bool (*reader)(void *),void *arg);
