@@ -52,6 +52,7 @@ typedef struct {
     void (*read)(uint8_t *out);
     uint8_t length;
 } wind_link_t;
+void wireless_enable_p39(range_provider_t provider);
 void wireless_enable_wind(const wind_link_t *link);
 void wireless_start_range(const display_data_t *d, range_provider_t provider);
 void wireless_start(const display_data_t *d);

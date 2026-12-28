@@ -5,14 +5,39 @@
 #include "can_rx.h"
 #include "wind.h"
 #include "nav_diag.h"
+#include "pgn_tap.h"
 
 static portMUX_TYPE wind_lock=portMUX_INITIALIZER_UNLOCKED;
 static wind_state_t wind;
 _Static_assert((int)WIND_SIZE<=(int)EXTRA_BYTES,"Wind packet exceeds minimum MTU");
 
+// USB diagnostics: count all target PGNs, even when the sensor reports NA.
+// Only this field receiver counts them. No printing from the CAN interrupt.
+static portMUX_TYPE pgn_lock=portMUX_INITIALIZER_UNLOCKED;
+typedef struct { uint32_t speed,depth,env310,env311,temp312; } pgn_counts_t;
+static pgn_counts_t pgn_counts;
+
+static void count_water(uint32_t pgn)
+{
+    uint32_t *counter;
+    switch (pgn) {
+        case 128259: counter=&pgn_counts.speed; break;
+        case 128267: counter=&pgn_counts.depth; break;
+        case 130310: counter=&pgn_counts.env310; break;
+        case 130311: counter=&pgn_counts.env311; break;
+        case 130312: counter=&pgn_counts.temp312; break;
+        default: return;
+    }
+    portENTER_CRITICAL_ISR(&pgn_lock);
+    ++*counter;
+    portEXIT_CRITICAL_ISR(&pgn_lock);
+}
+
 static void receive(uint32_t tick, uint32_t id, const uint8_t bytes[8])
 {
-    if (can_pgn(id)!=WIND_PGN) {
+    uint32_t pgn=can_pgn(id);
+    if (pgn!=WIND_PGN) {
+        if ((uint8_t)id<254) count_water(pgn);
         coach_receive(tick,id,bytes);
         return;
     }
@@ -52,6 +77,13 @@ static bool recording_off(void) { return false; }
 static void report(void)
 {
     coach_report();
+    pgn_status();
+    portENTER_CRITICAL(&pgn_lock);
+    pgn_counts_t counts=pgn_counts;
+    portEXIT_CRITICAL(&pgn_lock);
+    printf("WATER PGN 128259=%u 128267=%u 130310=%u 130311=%u 130312=%u\n",
+           (unsigned)counts.speed,(unsigned)counts.depth,(unsigned)counts.env310,
+           (unsigned)counts.env311,(unsigned)counts.temp312);
     uint32_t now=xTaskGetTickCount()*portTICK_PERIOD_MS;
     gnss_diag_t gps=gnss_diag(now);
     printf("COACH GNSS ms=%u hz=%u rmc=%u utc=%u delta100=%u fixed=%u bands=%s\n",
@@ -68,6 +100,7 @@ _Static_assert((int)FIELD_REPORT==(int)EXTRA_BYTES,"BLE report length");
 static void start(const display_data_t *d)
 {
     field_start(false);
+    wireless_enable_p39(p39_packet);
     wireless_enable_wind(&wind_link);
     wireless_start_range(d,field_report);
 }
@@ -85,7 +118,9 @@ const c42_plan_t plan = {
     .compass_probe = true,
     .manual_heading = &wireless_heading,
     .board = &coach_can,
+    .can_ack = true,
     .extras = probes,
+    .can_tap = pgn_tap,
     .rx_isr = receive,
     .vector = coach_vector,
     .start_stream = start,

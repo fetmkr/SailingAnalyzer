@@ -17,6 +17,10 @@ typedef struct {
     bool compass_probe; // headless heading reports and LED cues
     const coach_heading_link_t *manual_heading; // opt-in for the field transmitter and receiver
     bool check_heading_first; // silent startup check before requesting calibration
+    bool can_ack; // Participate in CAN acknowledgement only on an explicitly enabled board.
+    // Optional length-aware decoder. Accept short NMEA data frames, but never route
+    // them into existing decoders which require eight bytes.
+    void (*can_tap)(uint32_t tick, uint32_t id, const uint8_t *payload, uint8_t length);
     void (*rx_isr)(uint32_t tick, uint32_t id, const uint8_t payload[8]);
     const c42_module_t *board;
     const c42_module_t *const *extras; // optional, NULL-terminated
