@@ -24,3 +24,7 @@
 #define C42_SD_CS         GPIO_NUM_12
 #define C42_CURRENT_ADC   GPIO_NUM_10
 #define C42_WDT_DONE      GPIO_NUM_9   // R114 open during bring-up. Never use as SDA.
+
+// R21 (race) and R72 (coach) select mutually exclusive uses of this pad.
+#define C42_BAT_OR_CAN_RX GPIO_NUM_1
+#define C42_CAN_TX        GPIO_NUM_38
