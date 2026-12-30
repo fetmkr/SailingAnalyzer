@@ -1,0 +1,82 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites>
+  <testsuite name="Footprint KLC Checks" id="klc-fp" tests="6" failures="7">
+    <testcase classname="Footprint KLC Checks" name="CJT_A2001WR-S-2P_1x02_P2.00mm_Horizontal - Warnings" type="Warnings">
+      <failure message="F9.3: Footprint 3D model requirements" type="WARNING">F9.3: Footprint 3D model requirements
+    https://klc.kicad.org/footprint/f9/f9.3/
+    Model path should start with '${KICAD10_3DMODEL_DIR}/'</failure>
+    </testcase>
+    <testcase classname="Footprint KLC Checks" name="CJT_A2001WR-S-2P_1x02_P2.00mm_Horizontal - Errors" type="Errors">
+      <failure message="F9.3: Footprint 3D model requirements" type="FAILURE">F9.3: Footprint 3D model requirements
+    https://klc.kicad.org/footprint/f9/f9.3/
+    3D model directory is different from footprint directory (found '${KIPRJMOD}/libs/3dmodels/sailing_device_reference.3dshapes', should be 'sailing_device_reference.3dshapes')
+       - 3D model path: ${KIPRJMOD}/libs/3dmodels/sailing_device_reference.3dshapes/CJT_A2001WR-S-2P_1x02_P2.00mm_Horizontal.step</failure>
+    </testcase>
+    <testcase classname="Footprint KLC Checks" name="ServicePads_2x03_P1.27mm_D0.8mm - Warnings" type="Warnings">
+      <failure message="F6.3: Pad requirements for SMD footprints" type="WARNING">F6.3: Pad requirements for SMD footprints
+    https://klc.kicad.org/footprint/f6/f6.3/
+    Rectangular SMD pad
+       - Pads 1 are rectangular. If possible, change to rounded-rectangle.
+    Pad(s) potentially missing layers
+       - Pad '1' missing layer 'Paste'
+       - Pad '2' missing layer 'Paste'
+       - Pad '3' missing layer 'Paste'
+       - Pad '4' missing layer 'Paste'
+       - Pad '5' missing layer 'Paste'
+       - Pad '6' missing layer 'Paste'</failure>
+      <failure message="F9.3: Footprint 3D model requirements" type="WARNING">F9.3: Footprint 3D model requirements
+    https://klc.kicad.org/footprint/f9/f9.3/
+    Optional 3D model file path missing from the 3D model settings of the virtual footprint</failure>
+    </testcase>
+    <testcase classname="Footprint KLC Checks" name="ServicePads_2x03_P1.27mm_D0.8mm - Errors" type="Errors">
+      <failure message="F9.1: Footprint meta-data is filled in as appropriate" type="FAILURE">F9.1: Footprint meta-data is filled in as appropriate
+    https://klc.kicad.org/footprint/f9/f9.1/
+    Description field does not contain a URL - add the URL to the datasheet</failure>
+    </testcase>
+    <testcase classname="Footprint KLC Checks" name="TI_RSV0016A_UQFN16_ManufacturerLand - Warnings" type="Warnings">
+      <failure message="F9.3: Footprint 3D model requirements" type="WARNING">F9.3: Footprint 3D model requirements
+    https://klc.kicad.org/footprint/f9/f9.3/
+    Model path should start with '${KICAD10_3DMODEL_DIR}/'</failure>
+    </testcase>
+    <testcase classname="Footprint KLC Checks" name="TI_RSV0016A_UQFN16_ManufacturerLand - Errors" type="Errors">
+      <failure message="F9.3: Footprint 3D model requirements" type="FAILURE">F9.3: Footprint 3D model requirements
+    https://klc.kicad.org/footprint/f9/f9.3/
+    3D model directory is different from footprint directory (found '${KIPRJMOD}/libs/3dmodels/sailing_device_reference.3dshapes', should be 'sailing_device_reference.3dshapes')
+       - 3D model path: ${KIPRJMOD}/libs/3dmodels/sailing_device_reference.3dshapes/TI_RSV0016A_UQFN16_ManufacturerLand.step</failure>
+    </testcase>
+  </testsuite>
+  <testsuite name="Footprint KLC Checks" id="klc-fp" tests="6" failures="6">
+    <testcase classname="Footprint KLC Checks" name="CJT_A2001WR-S-2P_1x02_P2.00mm_Horizontal - Warnings" type="Warnings">
+      <failure message="F9.3: Footprint 3D model requirements" type="WARNING">F9.3: Footprint 3D model requirements
+    https://klc.kicad.org/footprint/f9/f9.3/
+    Model path should start with '${KICAD10_3DMODEL_DIR}/'</failure>
+    </testcase>
+    <testcase classname="Footprint KLC Checks" name="CJT_A2001WR-S-2P_1x02_P2.00mm_Horizontal - Errors" type="Errors">
+      <failure message="F9.3: Footprint 3D model requirements" type="FAILURE">F9.3: Footprint 3D model requirements
+    https://klc.kicad.org/footprint/f9/f9.3/
+    3D model directory is different from footprint directory (found '${KIPRJMOD}/libs/3dmodels/sailing_device_reference.3dshapes', should be 'sailing_device_reference.3dshapes')
+       - 3D model path: ${KIPRJMOD}/libs/3dmodels/sailing_device_reference.3dshapes/CJT_A2001WR-S-2P_1x02_P2.00mm_Horizontal.step</failure>
+    </testcase>
+    <testcase classname="Footprint KLC Checks" name="ServicePads_2x03_P1.27mm_D0.8mm - Errors" type="Errors">
+      <failure message="F9.1: Footprint meta-data is filled in as appropriate" type="FAILURE">F9.1: Footprint meta-data is filled in as appropriate
+    https://klc.kicad.org/footprint/f9/f9.1/
+    Description field does not contain a URL - add the URL to the datasheet</failure>
+    </testcase>
+    <testcase classname="Footprint KLC Checks" name="ServicePads_2x03_P1.27mm_D0.8mm - Warnings" type="Warnings">
+      <failure message="F9.3: Footprint 3D model requirements" type="WARNING">F9.3: Footprint 3D model requirements
+    https://klc.kicad.org/footprint/f9/f9.3/
+    Optional 3D model file path missing from the 3D model settings of the virtual footprint</failure>
+    </testcase>
+    <testcase classname="Footprint KLC Checks" name="TI_RSV0016A_UQFN16_ManufacturerLand - Warnings" type="Warnings">
+      <failure message="F9.3: Footprint 3D model requirements" type="WARNING">F9.3: Footprint 3D model requirements
+    https://klc.kicad.org/footprint/f9/f9.3/
+    Model path should start with '${KICAD10_3DMODEL_DIR}/'</failure>
+    </testcase>
+    <testcase classname="Footprint KLC Checks" name="TI_RSV0016A_UQFN16_ManufacturerLand - Errors" type="Errors">
+      <failure message="F9.3: Footprint 3D model requirements" type="FAILURE">F9.3: Footprint 3D model requirements
+    https://klc.kicad.org/footprint/f9/f9.3/
+    3D model directory is different from footprint directory (found '${KIPRJMOD}/libs/3dmodels/sailing_device_reference.3dshapes', should be 'sailing_device_reference.3dshapes')
+       - 3D model path: ${KIPRJMOD}/libs/3dmodels/sailing_device_reference.3dshapes/TI_RSV0016A_UQFN16_ManufacturerLand.step</failure>
+    </testcase>
+  </testsuite>
+</testsuites>

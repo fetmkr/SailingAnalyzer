@@ -1,0 +1,24 @@
+Checking footprint 'CJT_A2001WR-S-2P_1x02_P2.00mm_Horizontal':
+  Violating F9.3 - https://klc.kicad.org/footprint/f9/f9.3/
+  Violating F9.3 - https://klc.kicad.org/footprint/f9/f9.3/
+    Footprint 3D model requirements - F9.3 - https://klc.kicad.org/footprint/f9/f9.3/
+    Model path should start with '${KICAD10_3DMODEL_DIR}/'
+    3D model directory is different from footprint directory (found '${KIPRJMOD}/libs/3dmodels/sailing_device_reference.3dshapes', should be 'sailing_device_reference.3dshapes')
+      - 3D model path: ${KIPRJMOD}/libs/3dmodels/sailing_device_reference.3dshapes/CJT_A2001WR-S-2P_1x02_P2.00mm_Horizontal.step
+Checking footprint 'ServicePads_2x03_P1.27mm_D0.8mm':
+  Violating F9.1 - https://klc.kicad.org/footprint/f9/f9.1/
+  Violating F9.1 - https://klc.kicad.org/footprint/f9/f9.1/
+    Footprint meta-data is filled in as appropriate - F9.1 - https://klc.kicad.org/footprint/f9/f9.1/
+    Description field does not contain a URL - add the URL to the datasheet
+  Violating F9.3 - https://klc.kicad.org/footprint/f9/f9.3/
+  Violating F9.3 - https://klc.kicad.org/footprint/f9/f9.3/
+    Footprint 3D model requirements - F9.3 - https://klc.kicad.org/footprint/f9/f9.3/
+    Optional 3D model file path missing from the 3D model settings of the virtual footprint
+Checking footprint 'TI_RSV0016A_UQFN16_ManufacturerLand':
+  Violating F9.3 - https://klc.kicad.org/footprint/f9/f9.3/
+  Violating F9.3 - https://klc.kicad.org/footprint/f9/f9.3/
+    Footprint 3D model requirements - F9.3 - https://klc.kicad.org/footprint/f9/f9.3/
+    Model path should start with '${KICAD10_3DMODEL_DIR}/'
+    3D model directory is different from footprint directory (found '${KIPRJMOD}/libs/3dmodels/sailing_device_reference.3dshapes', should be 'sailing_device_reference.3dshapes')
+      - 3D model path: ${KIPRJMOD}/libs/3dmodels/sailing_device_reference.3dshapes/TI_RSV0016A_UQFN16_ManufacturerLand.step
+Creating JUnit report: check/new/fp.xml

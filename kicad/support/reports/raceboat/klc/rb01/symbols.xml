@@ -1,0 +1,119 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites>
+  <testsuite name="Symbol KLC Checks" id="klc-sym" tests="7" failures="12">
+    <testcase classname="Symbol KLC Checks" name="sailing_device_reference:CJT_A2001WR-S-2P - Warnings" type="Warnings">
+      <failure message="S6.2: Symbol fields and metadata filled out as required" type="WARNING">S6.2: Symbol fields and metadata filled out as required
+    https://klc.kicad.org/symbol/s6/s6.2/
+    Found a unexpected property with the name MPN
+    Found a unexpected property with the name Manufacturer</failure>
+    </testcase>
+    <testcase classname="Symbol KLC Checks" name="sailing_device_reference:INA190A2QDDFRQ1_Raceboat - Warnings" type="Warnings">
+      <failure message="S4.6: Hidden pins" type="WARNING">S4.6: Hidden pins
+    https://klc.kicad.org/symbol/s4/s4.6/
+    NC pins are VISIBLE (should be INVISIBLE):
+       - Pin NC (6) @ (500,-200) should be INVISIBLE</failure>
+      <failure message="S6.2: Symbol fields and metadata filled out as required" type="WARNING">S6.2: Symbol fields and metadata filled out as required
+    https://klc.kicad.org/symbol/s6/s6.2/
+    Found a unexpected property with the name MPN
+    Found a unexpected property with the name Manufacturer</failure>
+    </testcase>
+    <testcase classname="Symbol KLC Checks" name="sailing_device_reference:SN74AXC4T245RSVR_1AB_2BA - Warnings" type="Warnings">
+      <failure message="S6.2: Symbol fields and metadata filled out as required" type="WARNING">S6.2: Symbol fields and metadata filled out as required
+    https://klc.kicad.org/symbol/s6/s6.2/
+    Found a unexpected property with the name Manufacturer
+    Found a unexpected property with the name MPN</failure>
+    </testcase>
+    <testcase classname="Symbol KLC Checks" name="sailing_device_reference:ServicePads_6_P1.27mm - Warnings" type="Warnings">
+      <failure message="S4.2: Pins should be grouped by function" type="WARNING">S4.2: Pins should be grouped by function
+    https://klc.kicad.org/symbol/s4/s4.2/
+    Ground and negative power pins should be placed at bottom of symbol
+       - Pin GND (2) @ (-600,300)</failure>
+      <failure message="S5.2: Footprint filters should match all appropriate footprints" type="WARNING">S5.2: Footprint filters should match all appropriate footprints
+    https://klc.kicad.org/symbol/s5/s5.2/
+    Minuses and underscores in footprint filter 'ServicePads_2x03_P1.27mm_D0.8mm' should be escaped with '?' or '*'.</failure>
+      <failure message="S6.2: Symbol fields and metadata filled out as required" type="WARNING">S6.2: Symbol fields and metadata filled out as required
+    https://klc.kicad.org/symbol/s6/s6.2/
+    Found a unexpected property with the name Manufacturer
+    Found a unexpected property with the name MPN
+    Found a unexpected property with the name Mating_Part
+    Found a unexpected property with the name Design_Note
+    Found a unexpected property with the name Selection_Status</failure>
+    </testcase>
+    <testcase classname="Symbol KLC Checks" name="sailing_device_reference:ServicePads_6_P1.27mm - Errors" type="Errors">
+      <failure message="S4.4: Pin electrical type should match pin function" type="FAILURE">S4.4: Pin electrical type should match pin function
+    https://klc.kicad.org/symbol/s4/s4.4/
+    Power pins should be of type POWER INPUT
+       - Pin GND (2) @ (-600,300) is of type passive</failure>
+      <failure message="S5.2: Footprint filters should match all appropriate footprints" type="FAILURE">S5.2: Footprint filters should match all appropriate footprints
+    https://klc.kicad.org/symbol/s5/s5.2/
+    Footprint filter 'ServicePads_2x03_P1.27mm_D0.8mm' not correctly formatted
+       - Does not contain wildcard ('*') character</failure>
+      <failure message="S6.2: Symbol fields and metadata filled out as required" type="FAILURE">S6.2: Symbol fields and metadata filled out as required
+    https://klc.kicad.org/symbol/s6/s6.2/
+    Datasheet field must not be EMPTY</failure>
+    </testcase>
+    <testcase classname="Symbol KLC Checks" name="sailing_device_reference:TCA9534PWR - Warnings" type="Warnings">
+      <failure message="S6.2: Symbol fields and metadata filled out as required" type="WARNING">S6.2: Symbol fields and metadata filled out as required
+    https://klc.kicad.org/symbol/s6/s6.2/
+    Found a unexpected property with the name MPN
+    Found a unexpected property with the name Manufacturer</failure>
+    </testcase>
+    <testcase classname="Symbol KLC Checks" name="sailing_device_reference:UMW_TP4054_Raceboat - Warnings" type="Warnings">
+      <failure message="S6.2: Symbol fields and metadata filled out as required" type="WARNING">S6.2: Symbol fields and metadata filled out as required
+    https://klc.kicad.org/symbol/s6/s6.2/
+    Found a unexpected property with the name MPN
+    Found a unexpected property with the name Manufacturer</failure>
+    </testcase>
+  </testsuite>
+  <testsuite name="Symbol KLC Checks" id="klc-sym" tests="7" failures="9">
+    <testcase classname="Symbol KLC Checks" name="sailing_device_reference:CJT_A2001WR-S-2P - Warnings" type="Warnings">
+      <failure message="S6.2: Symbol fields and metadata filled out as required" type="WARNING">S6.2: Symbol fields and metadata filled out as required
+    https://klc.kicad.org/symbol/s6/s6.2/
+    Found a unexpected property with the name MPN
+    Found a unexpected property with the name Manufacturer</failure>
+    </testcase>
+    <testcase classname="Symbol KLC Checks" name="sailing_device_reference:INA190A2QDDFRQ1_Raceboat - Warnings" type="Warnings">
+      <failure message="S4.6: Hidden pins" type="WARNING">S4.6: Hidden pins
+    https://klc.kicad.org/symbol/s4/s4.6/
+    NC pins are VISIBLE (should be INVISIBLE):
+       - Pin NC (6) @ (500,-200) should be INVISIBLE</failure>
+      <failure message="S6.2: Symbol fields and metadata filled out as required" type="WARNING">S6.2: Symbol fields and metadata filled out as required
+    https://klc.kicad.org/symbol/s6/s6.2/
+    Found a unexpected property with the name MPN
+    Found a unexpected property with the name Manufacturer</failure>
+    </testcase>
+    <testcase classname="Symbol KLC Checks" name="sailing_device_reference:SN74AXC4T245RSVR_1AB_2BA - Warnings" type="Warnings">
+      <failure message="S6.2: Symbol fields and metadata filled out as required" type="WARNING">S6.2: Symbol fields and metadata filled out as required
+    https://klc.kicad.org/symbol/s6/s6.2/
+    Found a unexpected property with the name Manufacturer
+    Found a unexpected property with the name MPN</failure>
+    </testcase>
+    <testcase classname="Symbol KLC Checks" name="sailing_device_reference:ServicePads_6_P1.27mm - Warnings" type="Warnings">
+      <failure message="S4.2: Pins should be grouped by function" type="WARNING">S4.2: Pins should be grouped by function
+    https://klc.kicad.org/symbol/s4/s4.2/
+    Ground and negative power pins should be placed at bottom of symbol
+       - Pin GND (2) @ (-600,300)</failure>
+    </testcase>
+    <testcase classname="Symbol KLC Checks" name="sailing_device_reference:ServicePads_6_P1.27mm - Errors" type="Errors">
+      <failure message="S4.4: Pin electrical type should match pin function" type="FAILURE">S4.4: Pin electrical type should match pin function
+    https://klc.kicad.org/symbol/s4/s4.4/
+    Power pins should be of type POWER INPUT
+       - Pin GND (2) @ (-600,300) is of type passive</failure>
+      <failure message="S6.2: Symbol fields and metadata filled out as required" type="FAILURE">S6.2: Symbol fields and metadata filled out as required
+    https://klc.kicad.org/symbol/s6/s6.2/
+    Datasheet field must not be EMPTY</failure>
+    </testcase>
+    <testcase classname="Symbol KLC Checks" name="sailing_device_reference:TCA9534PWR - Warnings" type="Warnings">
+      <failure message="S6.2: Symbol fields and metadata filled out as required" type="WARNING">S6.2: Symbol fields and metadata filled out as required
+    https://klc.kicad.org/symbol/s6/s6.2/
+    Found a unexpected property with the name MPN
+    Found a unexpected property with the name Manufacturer</failure>
+    </testcase>
+    <testcase classname="Symbol KLC Checks" name="sailing_device_reference:UMW_TP4054_Raceboat - Warnings" type="Warnings">
+      <failure message="S6.2: Symbol fields and metadata filled out as required" type="WARNING">S6.2: Symbol fields and metadata filled out as required
+    https://klc.kicad.org/symbol/s6/s6.2/
+    Found a unexpected property with the name MPN
+    Found a unexpected property with the name Manufacturer</failure>
+    </testcase>
+  </testsuite>
+</testsuites>

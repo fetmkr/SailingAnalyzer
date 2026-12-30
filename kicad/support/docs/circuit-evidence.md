@@ -1,6 +1,8 @@
 # 회로 검토 근거와 결정 기록
 
-현재 설계는 [C42 통합 PCB](C42/README.md)와 [9장 NMEA 회로](../preview/main-circuits.pdf#page=9)를 먼저 확인한다. 분리형 NMEA 자료는 C41까지의 이력이다.
+경기정 전용은 [W70 R2 비아와 기준면](#rb01-w70-r2), [W70 R1 전원면과 배선](#rb01-w70-r1), [W70과 P6 배치](#rb01-p6), [70 mm 배치](../../raceboat-w70/README.md), [75 mm 배치](raceboat/placement.md)를 먼저 확인한다.
+
+기존 공통 설계는 [C42 통합 PCB](C42/README.md)와 [9장 NMEA 회로](../preview/main-circuits.pdf#page=9)를 먼저 확인한다. 분리형 NMEA 자료는 C41까지의 이력이다.
 
 검토를 시작할 때 품번, 참조번호, 핀 이름, 넷 이름으로 이 문서부터 찾는다. [저장된 원문](../sources/)과 [C38 메인 J2와 거버](C38/routing-13/README.md), [C38 메인과 분리형 NMEA의 DRC·거버·리턴패스](C38/routing-12/README.md), [이전 제조 DRC](C38/routing-11/README.md), [메인 C38 RF 배선](C38/routing-10/README.md)과 [NMEA C36 및 직전 메인 배선](C38/routing-09/README.md)을 먼저 대조한다. 이전 자료의 설계 결론은 해당 리비전에만 적용한다.
 
@@ -2312,3 +2314,289 @@ R64 이동안은 주변 비아 간격 때문에 철회했다. R66 위치를 유�
 - **근거** [CANboat PGN 128259](https://canboat.github.io/canboat/canboat.html#pgn-128259)의 5번 필드는 방향 4비트이며 [128275](https://canboat.github.io/canboat/canboat.html#pgn-128275)는 거리 14바이트, [130316](https://canboat.github.io/canboat/canboat.html#pgn-130316)은 확장 수온, [126993](https://canboat.github.io/canboat/canboat.html#pgn-126993)은 상태 신호다. 2026-12-29 열람한 웹 문서이며 쪽수 대신 PGN별 표를 참조한다.
 - **실측** 직결 장치 주소 35에서 825프레임 연속 확인. 128259 속력 356건 중 0 초과 210건 모두 방향 0xF. 구두로 구분한 두 구간의 최고 속력은 각각 3.69 kn, 6.78 kn이다. 128267 수심 72건, 130311 수온 143건, 128275 거리 216프레임에서 72건 조립, 130316 확장 수온 36건, 126993 상태 신호 2건을 확인했다. 손으로 돌리는 동안 누적 338→406 m, 구간 126→194 m다. 역회전에도 거리계가 증가했으며 실제 이동 거리로 해석하지 않는다.
 - **판단과 확인** 속력 부호를 추정하지 않는다. 상태 신호는 수신해도 장치 상태 코드 자체는 미제공이다. 코치보트 16번 수정판 쓰기 검증 후 CAN 1,178프레임까지 읽기·버스 오류 0, 맥에서 아이폰과 같은 코드로 물 정보 177건과 패들휠 상세 176건을 확인했다. 아이폰 무선 설치 버전 20261229.2까지 확인했다. 아이폰 직접 표시와 수중 실측은 미확인이다.
+
+### 2026-12-30 · C42 경기정 839C · BNO086 보정 저장과 센서 리셋 후 자력계 보정량 비교
+
+- **제조사 근거** [CEVA BNO08X 1000-3927 v1.17 24·39쪽](../sources/selected-parts-2026-12-06/BNO08X-v1.17.pdf#page=39), [SH-2 1000-3625 v1.9 42~43·51~52·70~73쪽](https://www.ceva-ip.com/wp-content/uploads/SH-2-Reference-Manual.pdf#page=42). 동적 보정 기록은 FRS 0x1F1F다. 전원이 유지된 리셋에서는 RAM의 최근 보정 데이터가 FRS로 다시 저장될 수 있다. 명령 0x06의 성공 응답, FRS 읽기, 0x0F의 자력계 바이어스(Q4 µT), 0x05의 회전 벡터 신뢰도를 따로 확인했다.
+- **사용자 시험과 펌웨어** 사용자가 15시 41분에 직접 보정했다. 경기정 15번 펌웨어에서 요청 승인과 15시 41분 59초 COMPASS DONE 로그를 확인했다. [저장 함수](../../../esp32-test/common/bringup/bno.c)와 [완료 판정](../../../esp32-test/common/bringup/coach_heading.h)상 저장 응답의 명령과 순번이 일치하고 상태가 0이어야 완료음이 난다. 이 실행에서 응답 패킷 원문은 기록하지 않았다. 첫 보드 리셋 직전 헤딩 323.9°, 회전 벡터 신뢰도 3, 자력계 2. 리셋 뒤 부팅 58.5초까지 유효한 자세를 받은 51회 모두 1·2, 헤딩 미출력.
+- **실물 재검증** USB 전원 유지. 16시 1분 USB 로그를 열 때 재부팅이 관측됐다. 경기정 펌웨어를 교체하지 않고 ESP32-S3 RAM에서 진단했다. 첫 판독은 전송 오류가 있었고 두 번째 시도는 주소 확인에 실패했다. 마지막 시도에서 센서를 초기화한 뒤 보정 기록과 자력계 출력을 읽고, P11로 센서만 다시 리셋한 뒤 같은 검사를 반복했다. 양쪽 모두 초기화 성공, 통신 오류 0, 읽기 종료 상태 3. 두 기록 모두 65워드(260바이트)로 전부 일치했다. SHA-256 7712876e86b3fe0c92965b55a52d348c572d44daf135c191cc319504468b7888. 양쪽 첫 보고부터 바이어스 X +4.8125, Y −13.3125, Z +29.1875 µT였다. 각 12회 유효 표본에서 보정 전후 자기장 차이와 바이어스의 최대 차이는 0.0625 µT였다. 신뢰도는 회전 벡터 1, 자력계 2였다. 기존 경기정 앱 재기동과 BLE 구독을 확인했다.
+- **판단과 한계** 자력계 바이어스는 리셋 직후부터 적용됐다. 최초 예비 판독과 최종 판독은 105바이트 차이가 있어 모든 시점의 보정 기록이 같았다고 볼 수 없다. 보정 직후의 전체 기록과 동일한지, 전원을 완전히 끊었을 때도 복원되는지, 헤딩 신뢰도가 낮아지는 원인은 미확정이다. 보정 저장·삭제 명령은 진단 중 보내지 않았다. 펌웨어와 회로는 변경하지 않았다.
+
+### 2026-12-30 · 경기정 C42 839C 헤딩 신뢰도와 보조 헤딩 시험
+
+- **제조사 근거** [CEVA 1000-3927 v1.17, 31~32·38~39·50쪽](https://www.ceva-ip.com/wp-content/uploads/BNO080_085-Datasheet.pdf#page=32). 0x05는 가속도·자이로·자력계를 융합하며 자력계로 방위 누적 오차를 줄인다. 0x09는 가속도와 자력계를 쓴다. 급회전이나 변하는 자기장에 더 취약하다. [SH-2 1000-3625 v1.9, 51~54·63·72~73쪽](https://www.ceva-ip.com/wp-content/uploads/SH-2-Reference-Manual.pdf#page=72). 신뢰도는 각 보고의 2비트 상태이고 예상 방위 오차는 별도 Q12 라디안 값이다. 이 문서에서 등급 전환식은 확인되지 않았다. 저장한 DCD와 현재 등급을 구분한다.
+- **보정 절차** [CEVA 1000-4044 v1.6, 2~5쪽](https://www.ceva-ip.com/wp-content/uploads/BNO080-BNO085-Sesnor-Calibration-Procedure.pdf#page=3). 최종 조립체에서 자기장 환경을 고려하고 자력계 50 Hz 보고를 사용한다. 손에 든 기기를 전제로 하는 자이로 동적 보정과 정지 영점 보정은 별개다. [1000-4045 v1.3, 2쪽](https://www.ceva-ip.com/wp-content/uploads/BNO080-BNO085-Tare-Function-Usage-Guide.pdf#page=2)의 최초 설정 예는 8자 동작 후 주 회전 벡터의 예상 오차 10° 미만을 확인한다. 이는 상태 3의 공식 기준으로 제시되지 않았다. 이번 시험에서는 Tare를 보내지 않았다.
+- **BNO085 사례** [Adafruit 사용 사례](https://forums.adafruit.com/viewtopic.php?t=212451)에서 0x05만 보면 정지 중 2, 동작 중 3이 관측됐고, [SparkFun 사례](https://community.sparkfun.com/t/inaccurate-heading-and-calibration-issues-with-bno085-imu/47544)에서는 전원 재인가마다 초기 헤딩이 달라졌다. 두 사용자의 현상만으로 839C의 원인을 특정할 수 없다. C42에는 BNO086을 유지했다.
+- **관측과 해석** 앞선 리셋 시험에서 자력계 바이어스 복원을 확인했다. 15시 41분 39초부터 움직이면서 주 헤딩 신뢰도가 2에서 3으로 바뀌었다. 41초에 3과 예상 오차 5.5°가 나왔고 수동 보정 명령 접수는 44.935초였다. 정지 재시작에서는 처음부터 1이었다. 16시 26분 38초에는 보드를 움직일 때 주 방향 0.7°와 보조 방향 328.3°가 32.4° 벌어졌다. 단순히 움직일 때마다 등급이 회복된다고 볼 수 없다. 12월 29일 27분 시점은 사용자가 직접 보정했다. 그날의 원본 신뢰도와 예상 오차가 없어 동일 원인으로 단정할 수 없다.
+- **자동보정 시험** USB 전원 유지, P11 센서 리셋 후 RAM 진단으로 ME_CAL 설정을 바꾸고 응답과 재조회를 확인했다. 정지 영점 보정은 유지하고 가속도·자이로·자력계 동적 보정을 각각 101, 100, 111, 110, 000, 101 순으로 구성했다. 매회 약 9.5초에 19회, 114회 모두 가속도 2, 자이로 3, 자력계 2, 주 헤딩 1이었다. 자이로 동적 보정을 켠 두 경우에는 예상 오차 증가가 작아졌으나 신뢰도는 1이었다. 짧은 정지 시험에서 단일 스위치로 해소되지 않았다. 이 실험은 저장·삭제 명령을 보내지 않았다.
+- **펌웨어 변경** 수동 보정 명령에서 정지 영점 보정 P5를 유지하고 응답 R5도 확인한다. 경기정 15번은 주 벡터 2·3을 우선하고 1에서만 0x09를 검사한다. 자력계와 0x09 신뢰도 2 이상, 보조 예상 오차 25° 이하, 두 방향 차이와 연속 변화 10° 이내, 3개 안정 표본, 수신 350 ms 이내 조건을 둔다. 한 번 안정된 뒤 100 ms 안에 3° 이내의 새 유효값이 오면 재개할 수 있다. 무효값은 버린다. 이 수치는 자체 시험 기준이다. 보조값은 수동 보정 완료에 쓰지 않는다. 장비 화면에는 ~, USB 로그에는 출처와 양쪽 원본을 남긴다. 기존 BLE·LoRa·HLG의 헤딩 필드에는 출처 구분이 없다. 두 방식 모두 같은 자력계를 써서 공통 오차를 검출하지 못할 수 있다.
+- **검증** 보조 보고 추가 후 1 ms 폴링에서 가속도 52.8 Hz가 관측돼 경기정의 주기를 4 ms로 바꾸고 첫 읽기를 88바이트로 늘렸다. 설치한 앱 파티션을 전부 읽어 1,163,072바이트 일치를 확인했다. SHA-256 d4fa1aedb70e11945e24da544ab42ddcf88f68490cda5da5a7c0ca656e92b2fc. USB 리셋 두 번 모두 수동 보정 없이 8.53초, 8.52초에 처음 표시됐다. 그때부터 1초 간격 51회와 77회 모두 보조 신뢰도 2, 주 신뢰도 1이었다. 두 번째 주 방향은 340.8° 그대로였고 예상 오차는 46.5°에서 64.7°로 증가했다. 보조 예상 오차 중앙값은 각각 20.0°, 20.1°였다. 실제 오차는 독립 기준으로 검증하지 않았다.
+- **한계와 후속** 가속도·자이로는 두 시험 모두 약 95 Hz로 수신했다. 두 번째 시험에서 헤더 오류 1건과 조립 불일치 1건, 가속도와 자이로 순번 공백 각 1개가 남았다. 1초 표본의 헤딩 공백은 없었다. 무선 송신 로그와 패킷 테스트를 확인했다. 최종판 시험 중 BLE 연결 기기는 없었다. 실제 코치보트 수신, 앱 표시, SD 실기 기록, 전원 완전 차단 및 선상 정확도는 이번 결과에서 제외한다. 조립체를 고정한 뒤 실외에서 자북 기준과 대조하고 동일 조건의 정지·회전 시험을 반복한다. 코치보트 16번은 빌드만 했고 보조 헤딩 옵션을 켜지 않았다.
+
+### 2026-12-30 · 경기정 C42 839C 헤딩 신뢰도와 부팅 순서 대조
+
+- **제조사 근거** [CEVA BNO08X 1000-3927 v1.17, 13~15·23·37~39·43~44·47쪽](https://www.ceva-ip.com/wp-content/uploads/BNO080_085-Datasheet.pdf#page=43), [SH-2 1000-3625 v1.9, 50~55쪽](https://www.ceva-ip.com/wp-content/uploads/SH-2-Reference-Manual.pdf#page=51), [CEVA SH-2 호스트 코드](https://github.com/ceva-dsp/sh2/blob/main/sh2.c#L1769-L1778). NRST 제어는 허용된다. H_INTN 이후 처음에 채널 안내와 리셋 및 초기화 통지가 온다. 동적 보정 설정과 보정 데이터는 구별해야 한다. 전원 유지 리셋 시 센서가 최근 RAM 보정 데이터를 자체 저장할 수 있다. 별도 삭제 명령과 구분한다.
+- **경기정 15번** 부팅 때 TCA9535 P11로 NRST 10 ms, 400 ms 대기 후 주소 확인, 초기 메시지 읽기, 제품 조회, 보고 설정. 준비와 초기화 성공을 명시적으로 확인하지 않고 제품 응답으로 판정한다. 출고 상태 초기화·DCD 삭제·저장·보정 시작·영점 명령은 일반 부팅에 없다. 설치 펌웨어 6회에서 최초 유효한 초 단위 출력은 모두 주 헤딩 등급 1, 예상 오차 46.5~46.6°였다. 정지 상태의 동일 센서에서 재시작 반복 전부터 등급이 1이었다.
+- **임시 RAM 진단** 센서 리셋을 생략하고 호스트만 재시작한 구간에서 등급 1이 유지됐다. 조회 및 보고 재요청 때도 1이나 해당 구간 수신 오류 2건이 있어 별도로 본다. 지연 방식 센서 리셋 4회에서 주 헤딩 단독 및 복수 보고 모두 초기화 성공 후 1. 준비 신호에 맞춘 추가 비교 시험에서 초기 진단 2회는 메시지 순서·수신이 완전하지 않아 헤딩 비교에서 제외했다. 첫 안내를 한 번에 읽도록 진단 수신 길이를 늘린 뒤 4회 모두 H_INTN 115~122 ms, 안내·리셋·초기화 성공 확인 176~179 ms. 주 헤딩만 요청 2회, 제품 조회와 복수 보고 2회 모두 최초 0x05 신뢰도 1, 예상 오차 46.27°. 네 구간의 보고 50·40·50·40개 모두 1. 첫 출력의 각도는 실제 방위 오차가 아닌 센서의 오차 추정치다.
+- **판단과 한계** 최초 15시 41분에는 움직이는 동안 수동 보정 시작 요청 3.64초 전에 이미 3이었으며 보정 완료 후 리셋 전까지 3을 유지했다. 3에서 리셋 후 1이 확인된 것은 한 차례다. 저등급에서 리셋을 반복한 시험만으로 고등급 소실을 반복 입증할 수 없다. 시작 순서만 바꾸어도 정지 상태의 초기 저등급은 재현된다. 외부 기준 방위와 대조하지 않아 실제 보정 정확도는 미확정이다. 부팅 순서 비교용 진단에서는 보정 저장·삭제·설정 명령을 보내지 않았고 설치 펌웨어와 회로 변경 없이 기존 프로그램 복귀를 확인했다.
+- **추가 실측으로 정정** 16:58:21.786 앱 보정 요청 후 회전 중 주 등급 1→2→3. 16:58:46.683 완료. 16:58:49.671 보조 지자기 방향 2, 16:58:50.670 보조 방향 0과 예상 오차 180°, 자력계 자체는 2. 16:58:58.670 주 등급 2와 예상 오차 16.3°, 17:00:09.668 주 등급 1과 예상 오차 45.1° 및 표시 중단. 완료 후 약 12초와 83초다. 가동 시간과 보고 횟수가 계속 증가했으며 이 구간에 보드 재시작은 없었다. 센서가 보고한 방위 투영값은 정지 후 약 316.7°였고 기준 방향은 미측정이다. 연속 등급 저하는 재부팅 없이도 발생했다. 통신 순번 공백과 재조립 오류 카운터 증가도 관측했으며 단일 원인 미확정. 16시 58분 수동 보정은 앞선 부팅 시험과 별개로 앱에서 시작해 정상 저장 판정까지 진행됐다.
+
+### 2026-12-30 · C42 경기정 839C 무선 8조합 비교
+
+- **판정 근거** [CEVA 1000-3927 v1.17, 31~32·38·49쪽](https://www.ceva-ip.com/wp-content/uploads/BNO080_085-Datasheet.pdf#page=38) 그림 3-1의 상태 하위 두 비트에서 0은 신뢰 불가, 1은 낮음이다. 0x05와 0x03은 별도 등급이다. 펌웨어 heading.h는 정상 자세 보고의 상태 비트를 그대로 사용하며 만료 시 예상 오차를 비운다.
+- **방식** 사용자 요청으로 839C 기존 프로그램을 백업하고 시험판을 잠시 적용했다. LoRa는 송수신 작업 중지 및 SX1262 수면, BLE는 광고 중지 및 연결 해제, Wi-Fi는 AP 중지 및 이벤트 확인이다. 통신 중지이며 회로 전원을 제거하는 시험은 아니다. 같은 부팅에서 전부 끔, LoRa, LoRa+BLE, BLE, BLE+Wi-Fi, 전부 켬, LoRa+Wi-Fi, Wi-Fi, 전부 끔 순서와 역순을 이어서 실행했다. 각 6초 중 초반 1초와 상태 불일치 표본을 제외하고 마지막 복귀용 전부 켬은 제외했다. 송신·연결·AP 상태를 대조했다. Wi-Fi는 AP 동작이며 부하 전송 시험은 없었다.
+- **실측** 교체 전 마지막 주 등급 1, 자기장 등급 2, 주 예상 오차 77.9°. 시험판 재부팅 후 첫 1초 주기 유효 표본에서 주 보고 누계 10, 주 등급 0, 자기장 등급 1, 주 예상 오차 82.7°. 비교 구간 85개 헤딩 상태 표본이 전부 0/1, 보정 자기장 4,214개. 0.5초 구간 평균의 조합별 평균 65.99~66.18 µT, 전부 끔 66.09 µT, 전부 켬 66.05 µT. 측정 구간의 자세가 거의 일정했다. 명시적 재보정 없이 비교. 무선 조합에 따라 등급이 회복되거나 큰 자기장 변화가 반복되는 현상은 확인되지 않았다. 시험 시작 시 이미 주 등급 0이라 높은 등급에서의 저하 유발 여부와 순간 간섭은 미판정이다. 재부팅 직전과 직후를 무선 단독 차이로 해석하지 않는다.
+- **복구** 경기정 원래 앱 영역 1,167,360바이트 백업과 복원 후 전체 재판독이 일치했다. 로라 6회 송신 오류 0, BLE 연결 및 구독 1, Wi-Fi AP 1, 기록 READY. 원래 펌웨어에서도 복구 후 주 등급 0과 자력계 1이 유지됐다. 수동 보정 저장과 비교할 방위 기준값이나 해당 시점의 자력계 바이어스는 측정하지 않았다.
+
+### 2026-12-30 · 경기정 C42 839C 헤딩과 자이로 동적 보정, 실내 이동 비교
+
+- **제조사 근거** [CEVA BNO08X 1000-3927 v1.17 32·37~39쪽](https://www.ceva-ip.com/wp-content/uploads/BNO080_085-Datasheet.pdf#page=32)에서 주 회전 벡터는 자북·중력 기준이고 자력계가 방위 드리프트를 보정한다. 동적 자이로 보정은 실제 움직임 조건에서 검증해야 한다. [SH-2 1000-3625 v1.9 52~54·67~73쪽](https://www.ceva-ip.com/wp-content/uploads/SH-2-Reference-Manual.pdf#page=71) 기준으로 이번에 기록한 자기장은 0x03 보정 보고다. 0x0F 미보정 보고와 바이어스는 미수집이다.
+- **실기 비교** 사용자 요청으로 센서 리셋 없이 RAM에서 자이로 동적 보정 켬·끔·끔·켬을 각 120초 실행했다. 첫 켬 87초 부근에 사용자가 보드를 옮겨 정지 비교에서 제외했다. 이어진 세 구간 주 헤딩 각 999·989·997개가 모두 3등급, 평균 334.68°·334.77°·334.80°, 예상 오차 중앙값 9.06°·9.05°·3.34°였다. 주 헤딩 순번 누락은 없었고 첫 끔 직후 전환 경계에 다른 네 보고가 각 두 개 빠졌다. 옮기기 전후 자이로 회전을 반영한 수평 자기장 방향 변화 약 8.9°, 이동 후 25초 동안 주 헤딩 −3.13°, 자이로 적분 방위 변화 약 −0.01°. 국소 자기장과 내부 보정 변화를 분리하지 못했다.
+- **모델 대조** [NOAA WMM2025](https://www.ncei.noaa.gov/products/world-magnetic-model) 서울 서부 예시 좌표에서 편각 −9.02°, 복각 54.67°, 수평 29.76 µT. 마지막 켬의 수평 35.11 µT와 복각 44.75°. [자북에서 진북으로 바꿀 때 편각을 더한다](https://www.ncei.noaa.gov/products/magnetic-declination). 사용자가 본 별도 컴퍼스 345°와 센서 약 335°가 둘 다 자북이면 동일 편각 적용으로 차이는 줄지 않는다. 동기화된 절대 방위는 확보하지 않았다.
+- **복귀와 판단** 원래 설정 재조회 뒤 설치 펌웨어로 복귀했다. 17:36:27 주 헤딩 335.6° 1등급, 보조 334.6° 2등급 화면 선택. BLE 연결·구독, LoRa 송신 36회 오류 0, 기록 대기. 센서 저장·삭제 명령을 보내지 않았고 기본 설정과 표시 정책 변경은 결정하지 않았다. [분석과 원자료](/Users/hojunsong/Documents/ChatGPT/sailing%20analyzer/output/monitor/1.0.12/heading-839C-20261230/heading-boot/gyro/result.md)
+
+### 2026-12-30 · 경기정 C42 839C 헤딩 · 자력계 자동 보정과 하락 시점
+
+- **제조사 근거** [CEVA SH-2 1000-3625 v1.9 53~54쪽](https://www.ceva-ip.com/wp-content/uploads/SH-2-Reference-Manual.pdf#page=53)의 ME Calibration 설정·조회, [71쪽](https://www.ceva-ip.com/wp-content/uploads/SH-2-Reference-Manual.pdf#page=71)의 0x0F 자력계 보고와 바이어스, [BNO08X 1000-3927 v1.17 31~32쪽](https://www.ceva-ip.com/wp-content/uploads/BNO080_085-Datasheet.pdf#page=32)의 자북 회전 벡터를 사용했다. 0x0F에는 연자성체 보정이 이미 적용된다. 0x0F에서 바이어스를 뺀 결과와 0x03을 순번과 시간으로 짝지은 20,748쌍의 축별 차이는 최대 0.0625 µT였다.
+- **실기 측정** 첫 책상 위치에서 지자기 회전 벡터가 0등급으로 내려간 뒤 주 헤딩이 17시 42분 46.22초에 3에서 2로 하락했다. 그때 주 헤딩 350.39°, 직접 계산 316.13°, 자기장 64.45 µT는 약 10.8초 구간 평균이다. 하드 아이언 보정량의 다음 변화는 하락 12.845초 뒤였다. 상자에서 얻은 보정량으로 첫 위치 데이터를 다시 계산해도 주 헤딩과 33.71° 차이가 남았다.
+- **설정 비교** 종이 상자 위에 놓고 자이로 동적 보정 끔·정지 중 보정 켬·가속도 보정 켬을 유지하면서 자력계 자동 보정만 끔·켬 각 120초 실행했다. 주 헤딩 수신 1,022건과 1,021건 모두 3등급이다. 번호 누락 2건과 3건은 제외했다. 방위 평균 341.13°와 340.96°, 자기장 47.65 µT와 47.64 µT, 보정량 9,921건 모두 동일했다. 후속 105초간 두 위치 왕복을 구분할 이동이 관측되지 않아 외부 간섭 요인 확정과 절대 정확도 검증은 보류했다.
+- **판단과 복귀** 설정 변경만으로 하락을 재현하지 못했다. 자동 보정 설정을 복원해 재조회했고 저장·삭제 명령을 보내지 않았다. 진단 중 센서 리셋 0회, 읽기 오류 누계 31건이었다. 원래 펌웨어 부팅 때 센서가 초기화된 뒤 첫 유효 주 헤딩 341.1° 3등급, 17시 51분 43초 주 헤딩 341.2° 3등급, 화면 갱신 정상, BLE 구독 1대 송신 33건 누락 3건, LoRa 송신 118회 오류 0이었다. [측정과 분석](/Users/hojunsong/Documents/ChatGPT/sailing%20analyzer/output/monitor/1.0.12/heading-839C-20261230/heading-boot/mag/result.md)
+
+### 2026-12-30 · 경기정 C42 839C 헤딩 · 사용자 확인으로 실내 시험 위치 정정
+
+- **실제 조건** 직전 시험 기록의 ‘책상’은 태블릿과 기타 장비 옆 바닥으로, ‘종이 상자’는 약 10cm 높이의 플라스틱 받침으로 정정한다. 사용자 설명에 따른 구분이며 높이와 장비별 거리는 따로 계측하지 않았다.
+- **실측** 자동 보정이 켜진 구간끼리 비교했다. 바닥에 놓아 신뢰도가 떨어진 약 10.8초와 받침 위 약 2분의 평균 가속도 벡터 크기는 각각 10.102, 10.101 m/s²였다. 보정된 자기장 벡터 크기는 각각 64.45, 47.64 µT이며 주 헤딩과 직접 계산 방향 차이는 각각 34.27°, 0.02°였다. 17시 56분 16~20초 원래 펌웨어 재확인 5건에서 주 헤딩 340.9~341.1° 모두 3등급이었다.
+- **판단** 두 위치 사이의 회전과 보정 이력도 달라 높이나 태블릿의 영향을 따로 확정할 수 없다. 다음에는 보드 위치·방향을 고정하고 태블릿만 멀리했다 되돌려 비교한다. 자동 보정 설정은 그대로 유지했다. [정정된 기록](/Users/hojunsong/Documents/ChatGPT/sailing%20analyzer/output/monitor/1.0.12/heading-839C-20261230/heading-boot/mag/result.md)
+
+### 2026-12-30 · 경기정 C42 839C 헤딩 · 장착 상태 보정 검토
+
+- **사용 환경** 사용자는 배에 고정한 상태로 주변 장비의 자기장 영향을 반영하는 보정을 원한다.
+- **제조사** [CEVA BNO08X 1000-3927 v1.17 37~39쪽](https://www.ceva-ip.com/wp-content/uploads/BNO080_085-Datasheet.pdf#page=37)에서 동작 중 자기장 왜곡을 추정·보상하며 자력계의 권장 보정은 세 축별 약 180° 왕복이다. [SH-2 1000-3625 v1.9 53~54쪽](https://www.ceva-ip.com/wp-content/uploads/SH-2-Reference-Manual.pdf#page=53)의 평면 옵션은 가속도계용이다. 선체 수평 선회만으로 BNO086의 3차원 자력계 보정을 완료한다는 근거는 확인되지 않았다.
+- **선박 적용 예** [Garmin SteadyCast 설치설명서 2~3쪽](https://static.garmin.com/pumac/SteadyCast_Heading_Sensor_Install_EN.pdf#page=3)은 장착한 채 선회 보정과 선수 방향 정렬을 구분한다. [Raymarine Evolution 가이드](https://docs.raymarine.com/81402/en-US/latest/Compasslinearization-E987BA3E.html)는 여러 방위에서 독립적인 기준과 대조할 것을 권한다. 해당 제품의 성공 조건을 BNO086에 그대로 적용하지 않는다.
+- **현행 구현과 검토안** 경기정·코치보트의 공통 [수동 보정](../../../esp32-test/common/bringup/coach_heading.h#L31)은 시작시 중력 방향 대비 60° 이상 기울어야 저장 판정을 시작한다. 수평 선회로 충족할 수 없다. 장착 상태에서 선회 중 방향별 편차를 측정하고 별도 기준 방위와 대조하여 재현되는 편차만 반영하는 절차를 검토한다. 움직이는 장비나 부하에 따라 변하는 간섭은 설치 위치 조정이 우선이다. 구현·실선 검증 전이다.
+
+<a id="c42-heading-v2"></a>
+### 2026-12-30 · C42 두 보드와 앱 1.0.13 · 헤딩 보정 구분
+
+- **사용자 결정** 장착 후 보정을 우선 배치한다. 장착 전 헤딩 보정, 수동 방위 정렬을 각각 제공한다. 자동 편차표나 수동 정렬각을 ESP32에 저장하지 않는다. 기존 60° 기울임 조건과 별도 편차표 검토안은 이번 소스에 적용하지 않는다.
+- **제조사** [CEVA 1000-4044 v1.6 본문 1~5쪽](https://www.ceva-ip.com/wp-content/uploads/BNO080-BNO085-Sesnor-Calibration-Procedure.pdf#page=2)은 최종 조립과 환경 변경 시 보정, 가속도계·자력계 동적 보정, 자기장 50 Hz와 2~3등급 확인 후 DCD 저장을 설명한다. [1000-3927 v1.17 37~42쪽](https://www.ceva-ip.com/wp-content/uploads/BNO080_085-Datasheet.pdf#page=37)과 [SH-2 1000-3625 v1.9 14~15, 40~43, 48~57쪽](https://www.ceva-ip.com/wp-content/uploads/SH-2-Reference-Manual.pdf#page=15)은 동적 보정과 방향 설정을 구별한다. [1000-4045 v1.3 1~4쪽](https://www.ceva-ip.com/wp-content/uploads/BNO080-BNO085-Tare-Function-Usage-Guide.pdf)은 영점 정렬 예시다. [문서별 적용 기준](/Users/hojunsong/Documents/ChatGPT/sailing%20analyzer/lora-range-test/docs/imu/BNO086.md)
+- **구현 판단** 장착 전에는 네 자세와 세 축 왕복, 장착 후에는 Game 회전 벡터로 순선회량 360°를 측정한다. 두 모드 모두 자력계 등급을 확인하고 사용자의 완료 요청으로 센서에 Save DCD를 보낸다. 수평 선회는 현장 시험용이다. CEVA의 세 축 권장 절차와 동등하다는 보장은 없다. Simple Calibration은 회전대용으로 기술돼 있다. 수동 정렬은 사용자 확인 후 +Y축 회전으로 변환해 BNO086의 0x2D3E만 쓰고 전체를 재조회한다. 재시작 후 적용한다.
+- **검증 범위** C42 경기정·코치보트 펌웨어와 iOS·Android 앱 빌드 및 모의 동작 시험 통과. 기존 실물의 보정 성공 이력은 이전 시험판에 해당한다. 새 버전의 실물 장착 후 보정, 재시작, 수동 정렬 부호와 방위 정확도는 미검증이다. 회로·PCB·실장 변경 없음.
+
+<a id="c42-heading-v3"></a>
+## C42 BNO086 · 장착 전 3단계와 장착 후 자력계 단독 보정 · 2026-12-30
+
+- **사용자 결정** C42 경기정 15번과 코치보트 16번에서 장착 전에는 가속도계, 자이로, 자력계를 차례대로 확인한다. 장착 후 선회 중에는 자력계 보정만 켠다. 수동 방위 정렬은 별도다.
+- **제조사** [CEVA 1000-4044 v1.6 §2.2, 본문 2~4쪽](https://www.ceva-ip.com/wp-content/uploads/BNO080-BNO085-Sesnor-Calibration-Procedure.pdf#page=3)은 가속도계 4~6자세 각 1초, 자이로 바닥 정지 2~3초, 자력계 세 축별 180° 왕복과 자기장 상태 2 또는 3, Save DCD를 안내한다. [1000-3927 v1.17, 33~34쪽과 37~38쪽](https://www.ceva-ip.com/wp-content/uploads/BNO080_085-Datasheet.pdf#page=33), [SH-2 1000-3625 v1.9, 51~53쪽과 77~78쪽](https://www.ceva-ip.com/wp-content/uploads/SH-2-Reference-Manual.pdf#page=78)에 따르면 0x13의 바닥 정지 상태 1은 손에 들고 있는 안정 상태 3과 구분된다. ME 설정 0x07의 다섯 항목은 저장 0x06과 구분한다.
+- **1.0.14 구현** 1.0.13의 마지막 가속도계 자세와 자이로 시간을 합산하던 조건을 폐기했다. 세 단계의 통과를 펌웨어가 관리한다. 가속도계와 자이로 각각 2등급 이상, 바닥 정지 분류와 함께 3초간 연속 자세 유지, 자력계 2등급 이상 0.8초 유지가 프로젝트의 추가 확인 조건이다. 자이로 영점 보정 자체의 완료 신호로 해석하지 않는다. 장착 전 설정 1·0·1·0·1, 장착 후 0·0·1·0·0을 재조회하고 종료 시 원래 설정을 복원한 뒤 다시 확인한다. 수평 360°는 현장 시험 조건이다. 사용자 완료 요청으로 센서가 최신 DCD 전체를 저장한다. 보드 메모리에 정렬값을 쓰지 않는다.
+- **검증** 펌웨어 2종과 iOS·Android 빌드, 모의 센서의 단계 순서와 중단·정지·오래된 보고 차단, ME 설정 32가지 복원과 응답 실패, 앱의 양쪽 역할·저장 제한 및 구버전 호환을 확인했다. 실물 업데이트 및 장착 후 방위 검증은 남아 있다. 회로·실장 변경은 없다.
+
+<a id="c42-heading-839c-v3"></a>
+## C42 경기정 839C 실물 · 장착 전 보정 1회 · 2026-12-30
+
+- 아이폰 16 Pro(12301906)와 안드로이드 mdt865(14)에서 세일링 모니터 1.0.14 설치를 확인했다. 코치보트는 이번에 변경하지 않았다.
+- 경기정은 앱 영역을 백업하고 활성 app0에 단계별 USB 출력이 추가된 펌웨어를 적용했다. 플래시 검증이 일치했다. 사용자 동작 1회에서 가속도계 네 자세 각 1.017, 1.021, 1.038, 1.026초, 마지막 3등급을 확인했다. 자이로는 On Table과 3등급, 연속 3.014초 후 통과했다. 세 축의 왕복 6동작 모두 확인했다.
+- 19시 22분 21초 저장 대기 중 주 헤딩 3등급, 자력계 0등급에서 저장 가능 표시가 해제됐다. 자력계 3등급 회복 후 사용자의 완료 요청을 받았다. 19시 22분 25초 Save DCD 명령 6, 순번 3, 응답 0과 저장 확인 상태 3을 읽었다. ME 설정은 전후 모두 21로 같았다. [단계 원본](/Users/hojunsong/Documents/ChatGPT/sailing%20analyzer/output/monitor/1.0.14/verify-839C/checkpoints.log)
+- 장착 후 자력계 단독 설정에서 원래 설정으로의 실제 변경, 전원 재인가 후 DCD 복원, 정지 도중 고의로 들어 올리는 경우와 절대 방위 오차는 이번 시험에서 검증하지 않았다.
+
+<a id="c42-heading-mounted-839c-v3"></a>
+## C42 경기정 839C · 장착 후 보정 결과 조회 · 2026-12-30
+
+- **사용자 결정** 장착 후 자력계 보정은 한 방향 360° 선회를 유지한다. 장착 자세 자동 인식은 추가하지 않는다. 앱 1.0.15에서 세 보정 버튼은 장착 전, 장착 후, 수동 순으로 같은 크기의 한 줄에 두었다.
+- **제조사 근거** [CEVA SH-2 1000-3625 v1.9 §6.4.5, 51쪽](https://www.ceva-ip.com/wp-content/uploads/SH-2-Reference-Manual.pdf#page=52)은 저장 응답 0을 성공으로 정의한다. §6.5.17, 70~71쪽의 0x0F는 고정 자기장 편향을 축별로 보고한다.
+- **실물** 19시 42분에 마지막 결과 한 건(모드 2, 처리 번호 8)을 BLE로 세 번 읽었다. 선회량 360°, 저장 성공 상태 3, 고정 편향 크기 33.8 µT, 최초 대비 변화량 0.0 µT, 벡터 변화 비트 0이었다. USB 수집 전에 끝나서 선회 중간값과 명령 응답 원본은 확인하지 못했다. [결과와 원본](/Users/hojunsong/Documents/ChatGPT/sailing%20analyzer/output/monitor/1.0.15/verify-839C/result.md)
+- **판단** 센서 저장 성공은 확인했다. 철제 마스트 영향의 신규 학습, 연철 보정 계수 변경, 실제 방위 정확도, 전원 재인가 후 복원은 미검증이다. 이번 조회에서 보드와 앱은 수정하지 않았다.
+
+<a id="raceboat-rb01"></a>
+## 2026-12-30 · 경기정 전용 Raceboat RB01 회로도
+
+- **사용자 결정** 기존 KiCad 폴더에 경기정 전용 프로젝트를 추가하고 NMEA 2000 전체를 제외한다. 회로도를 먼저 만들며 PCB 제작은 후속이다. [12장과 검토표](raceboat/README.md) · [보류와 시험](pending-changes.md#raceboat-rb01)
+- **비교 기준** C42 메인 회로도 5ca0afd7, PCB 9457184d, 기존 경기정 I²C·UART 구성 및 각 시제품 정정 기록. C43 폴더의 메인·하위 회로도는 바이트 대조에서 C42와 같았다. 새 파일과 하위 11장을 분리하고 기존 심벌은 그대로 유지했다. 이전 코치 전용 구성과 경기정 손실장 임시 점퍼는 이월하지 않았다.
+- **U15 원문** [TI TCA9534 SCPS197D 3, 5~6, 19~20쪽과 PDF 40쪽](../sources/raceboat/tca9534.pdf#page=3). TCA9534PWR은 PW0016A를 사용한다. 3.3 V에서 보수적으로 P 포트 LOW ≤0.66 V, HIGH ≥2.31 V로 검토한다. 동작 중 입력 상한 5.5 V와 전원 차단 시 특성을 구분한다. 누설 규격은 시험 전압 조건이 있어 무전원 Ioff로 해석할 수 없다.
+- **U15 적용** P0~P2는 상태등, P3은 GNSS 리셋, P4·P5는 충전·외부 전원 입력, P6은 BNO 리셋, P7은 전류 측정으로 배정했다. 8포트 선택은 사용자 결정이며 세부 핀 배정은 RB01 설계다. 이전 U15 8번 P04 지시는 새 U15 9번 P4로 정정한다. R131은 U7.1과 U15.9 사이 100 kΩ이다. R60·Q8·R82는 유지하며 R106은 삭제했다. 3.3 V가 꺼진 상태의 역급전, 전원 복구와 충전 표시를 실물로 검증한다.
+- **U12 원문과 적용** [TI SN74AXC4T245 SCES877B 표 4-1, PDF 4쪽](../sources/raceboat/sn74axc4t245.pdf#page=4) · [RSV0016A 4220314/C, PDF 32쪽](../sources/raceboat/sn74axc4t245.pdf#page=32). RSV 핀 3/2는 VCCA/VCCB, 4/5는 HIGH/LOW, 1·16은 LOW다. 6→15, 7→14, 13→8과 미사용 9 NC·12 GND를 대조했다. 0.4 mm 피치 전용 랜드와 새 심벌을 연결했다. 기존 PW 부품의 핀 번호를 재사용하지 않는다.
+- **J5 원문과 잠정 적용** [CJT A2001 Series 2018 PDF 1~3, 5쪽의 WR-S 도면](../sources/raceboat/A2001.pdf#page=5)과 [C225233 공개 부품 데이터](https://easyeda.com/api/products/C225233/components?version=6.4.19.5)를 대조했다. 신호 패드 1.0 × 3.5 mm, 피치 2 mm, 고정 패드 1.5 × 3.4 mm다. 공개 부품의 고정단 두 곳은 라이브러리에서 비전기 MP로 유지했다. 접속 방향이 도면 아래일 때 기판 부품면 기준 왼쪽 1번 VBAT, 오른쪽 2번 GND로 설계했다. 기존 PHR-2 교차 체결·극성·외형은 실물 미검증이다. [기존 결정](#c42-next-j5-ph-smt)
+- **저항과 전원** R33은 [Panasonic ERA-3KEB3003V](https://industrial.panasonic.com/ww/products/pt/high-precision-chip-resistors/models/ERA3KEB3003V), R27은 [ERJ-3EKF2701V](https://industrial.panasonic.com/ww/products/pt/general-purpose-chip-resistors/models/ERJ3EKF2701V), R28은 [ERJ-3EKF8200V](https://industrial.panasonic.com/ww/products/pt/general-purpose-chip-resistors/models/ERJ3EKF8200V)를 설계 품번으로 잡았다. 명목값은 기존 결정이다. [충전 전류의 UMW 2025년 5월판 3·10~11쪽](https://www.umw-ic.com/static/pdf/eb3610588054f57e6e6a0d4a4c0d470b.pdf#page=3) 기준 약 370 mA, [EN 분압](#c42-r33-en-300k)은 3.20/2.80 V 전형치다. R34·35와 C71은 기본 도면값을 유지했다. 실제 발주·실장·측정값은 별도다.
+- **검사** [기존 대비 삭제·추가 및 U12·U15 핀 매핑](../reports/raceboat/verification.json), [연결표](../reports/raceboat/connections.csv), [ERC](../reports/raceboat/erc.json). 기존 249개에서 48개 삭제·1개 추가, 202개 참조, 604개 핀, 의도한 연결 대비 차이 0, ERC 0건. 펌웨어·실기·PCB 검증을 포함하지 않는다.
+- **라이브러리 대조** [TI INA190-Q1 SBOS871A 표 5-1, 3쪽](https://www.ti.com/lit/ds/symlink/ina190-q1.pdf#page=3)에서 DDF 6번은 내부 미접속이다. 새 U29 심벌의 6번 타입을 NC로 정하고 프로젝트 지침대로 번호와 ×를 보인다. U7·U29는 공용 원본의 핀 번호를 유지하면서 기호와 전원 핀 위치를 정리했다. CJT 랜드는 프로젝트 내부 JST PH의 공통 치수를 CJT 도면과 대조해 별도 이름으로 정리했고 기존 JST 3D 참조는 제거했다. 외부 CAD 모델은 가져오지 않았다. [부품 규칙 검사 결과와 예외](raceboat/README.md#rb01-klc).
+
+<a id="c42-rak3112-ocp"></a>
+## 2026-12-30 · C42 경기정과 코치보트의 RAK3112 RF 스위치 및 송신 전류 제한
+
+- **사용자 관측** 경기정 VSWR 1.8은 전원 전후 동일, 코치 1.12. 측정면, 모듈 분리 여부, 당시 출력 설정과 실제 전도 전력은 미확인이다. VSWR만으로 전원 잡음, 급전 손실이나 방사 효율을 판단할 수 없다.
+- **회로** [C42 패드](C42/pin-review/pads.csv)와 [경기정 실장표](C42/main-Race_I2C.csv), [RF 시트](../../sheets/main_service_options.kicad_sch)에서 U1 RAK3112-9-SM-NI의 29번은 NC, 내부 GPIO4는 ANT_SW 전원이다. 37번 RF_LORA → R69 0 Ω → J10과 J16 공통 신호이며 C57·58은 기본 개방이다. [RAK 데이터시트 웹판](https://docs.rakwireless.com/product-categories/wisduo/rak3112-module/datasheet/)의 Block Diagram, Internal Connections, Pin Definition과 Minimal Schematic 및 [FCC 공개 자료 목록](https://fccid.io/2AF6B-3112)에서 스위치 품번과 내부 정합 소자값까지 표시한 상세 회로는 확인하지 못했다.
+- **제조사와 구현 예** [RAK 기술지원 답변](https://forum.rakwireless.com/t/rak3112-and-radiolib/16676/2) 및 [RAK P2P 예제 124행](https://github.com/RAKWireless/WisBlock/blob/d589095bdd383a4068feec8b6ff13e00366c1efe/examples/RAK3112/communications/LoRa/RAK3112_P2P-PingPong/RAK3112_P2P-PingPong.ino#L124)의 [드라이버 425–440행](https://github.com/beegee-tokyo/SX126x-Arduino/blob/7ca3000496ca5364dfa4014c0a5bc5de18743079/src/boards/mcu/board.cpp#L425-L440)에서 DIO2 자동 전환과 GPIO4 스위치 전원을 구별한다. TXEN 별도 할당 없음. DIO3 TCXO 전압은 포럼 예시 1.6 V, [RAK 핀 정의 72–81행](https://github.com/RAKWireless/WisBlock/blob/d589095bdd383a4068feec8b6ff13e00366c1efe/examples/RAK3112/IDE-Patches/Arduino/WisDuo_RAK3112/pins_arduino.h#L72-L81) 1.8 V다. 우리 코드는 후자와 일치한다.
+- **전류 제한** Semtech DS.SX1261-2.W.APP Rev 2.2 (2024-12) [18쪽 표 3-6](https://w2.electrodragon.com/Chip-dat/SemTech-dat/SX1262-dat/DS_SX1261_2%20V2-2.pdf#page=18), [34쪽 표 5-2](https://w2.electrodragon.com/Chip-dat/SemTech-dat/SX1262-dat/DS_SX1261_2%20V2-2.pdf#page=34), [86쪽 표 13-32](https://w2.electrodragon.com/Chip-dat/SemTech-dat/SX1262-dat/DS_SX1261_2%20V2-2.pdf#page=86). SX1262의 OCP 0x08E7은 기동 시 0x18(60 mA), SetPaConfig에서 SX1262 선택 후 0x38(140 mA)이다. RAK 예제의 [SX126x-Arduino 송신 설정](https://github.com/beegee-tokyo/SX126x-Arduino/blob/7ca3000496ca5364dfa4014c0a5bc5de18743079/src/radio/sx126x/sx126x.cpp#L503-L523)은 0x38을 쓴다. 코드 주석의 전류와 차이가 있어 제조사 표의 단위로 해석했다.
+- **빌드 대조** 1.0.16 경기정 84ca2d5d와 코치 dfad9532(SHA-256 앞 8자리)의 빌드와 배포 파일이 각각 일치하며 [839C 기록](/Users/hojunsong/Documents/ChatGPT/sailing%20analyzer/output/monitor/1.0.16/verify-839C/flash.log)에서 경기정 설치 해시가 일치했다. [공통 코드](../../../esp32-test/common/lora/radio.cpp#L140)와 빌드 ELF에서 GPIO4 HIGH와 DIO2 활성화를 확인했다. RadioLib 7.7.1은 [초기화 54행](https://github.com/jgromes/RadioLib/blob/7.7.1/src/modules/SX126x/SX126x.cpp#L54)에서 60 mA를 설정하고 [출력 변경 723–738행](https://github.com/jgromes/RadioLib/blob/7.7.1/src/modules/SX126x/SX126x_config.cpp#L723-L738)에서 PA 설정 뒤 이전 OCP를 복원한다. C42에서 별도 상향 코드는 없다. 실기 레지스터 값은 읽지 않았다.
+- **판단과 미확인 사항** [RadioLib #829 타 기기 보고](https://github.com/jgromes/RadioLib/discussions/829)에서 +22 dBm 요청 시 60 mA에서 16–17 dBm, 140 mA에서 21.5 dBm이 보고됐다. 경기정 고출력 저하의 후보로만 본다. 기본 +8 dBm의 장애나 코치 수신 감도 저하를 설명하는 근거는 없다. 검증 시 동일 보드·전원·주파수·부하에서 0x08E7을 읽고, 50 Ω 정합 감쇠기를 거쳐 +8 및 +22 dBm의 송신 중 전도 전력과 전원 강하를 비교한다. J16 선은 J10 측정 시 분리한다. 보드 설정 변경 결정 및 RF 실측 없음.
+
+<a id="rb01-p1"></a>
+## 2026-12-30 · 경기정 RB01 P1 · 윗면 실장 및 내장 안테나 전용화
+
+- **사용자 결정** 경기정 PCB는 75 × 75 mm, 모든 부품 윗면 실장으로 변경한다. 이전 폭 80 mm·양면 검토안은 이 보드에서 대체한다. C42의 GPS 상단 중앙, BLE 왼쪽 위와 LoRa 왼쪽 가장자리 배치를 따른다. BLE·GPS 외장 U.FL은 제외한다. 코치보트와 C42 원본은 유지한다.
+- **회로 정정** 기존 RB01 9장의 Wi-Fi/BLE J15·R93과 10장의 GPS J14·R81을 제거했다. 외장으로 향하던 두 분기 배선과 전용 네트 규칙도 삭제했다. R70과 R43은 내장 급전 직렬 0 Ω으로 유지했다. R43 뒤 네트는 GNSS_RF_FEED다. LoRa는 J10 U.FL 한 개와 J16 직납 패드를 유지하며 동시에 안테나를 연결하지 않는다. [회로도 9~10장](raceboat/raceboat.pdf#page=9) · [실장별 수량](raceboat/parts.csv)
+- **안테나 근거** [Taoglas GGBLA.125.A SPE-19-8-045-N §7.6~7.7, 인쇄 25~26쪽](../sources/antenna-c16/Taoglas_GGBLA.125.A_RevN.pdf#page=26)은 15 × 9.8 mm 구리 제한과 가장자리 중앙 배치를 제시한다. 설계는 C42의 15 × 10.3 mm 영역을 X 30~45 mm에 옮겼다. [Johanson 2450AT18B0100001E Rev.5 3쪽](../sources/antenna-c16/Johanson_2450AT18B0100001E_Rev5.pdf#page=3)과 기존 보드의 왼쪽 위 배치를 대조했다. [평가판 비교](#next-main-width-80)의 80 × 40 mm 성능을 75 × 75 mm로 환산하지 않는다. 50 Ω 목표와 최종 케이스 성능은 실측 전이다.
+- **부품과 선로** [Hirose DM3D-SF EDC3-156814 Rev.3, PDF 3쪽](../sources/connectors-2026-12-08/Hirose_DM3D-SF.pdf#page=3)의 부품면 도면에 맞춰 J9를 윗면 0°로 놓고 하단 출입 공간을 확보했다. [기존 SD 검토](C38/routing-16/README.md)와 달리 SD_SCK가 층을 전환하지 않는다. C21은 U1 옆 +3V3–GND에 둔다. [TI TPS63070 SLVSC58B §11, 32쪽](../sources/support-circuits-2026-12-06/TPS63070.pdf#page=32), [C42 보완 기록의 Würth 74438356015 Rev.003.002 1쪽 및 Telit 1VV0301705 Rev.5 25~26쪽](C42/dfm-fix/README.md)을 반영해 전원 루프와 L1 하부 제한, GNSS 입력 직선과 접지 비아를 유지했다.
+- **검증 범위** [배치 검토와 좌표](raceboat/placement.md). 198개 참조, 기판 197개 풋프린트, 157개 네트다. 12장 ERC와 회로도·PCB 불일치 0건, 미배선 251건 외 DRC 위반 0건이다. 고정홀은 임시 위치다. 신규 기판의 실물 동작, RF 성능과 케이스 조립은 검증 전이고 제작은 보류한다.
+- **J1 사용자 결정 및 설계 선택** [기존 2.54 mm 정비 패드](j1-service-pads.md)를 경기정에 한해 축소했다. [새 접점](../../libs/sailing_device_reference.pretty/ServicePads_2x03_P1.27mm_D0.8mm.kicad_mod)은 자체 도형으로 1.27 mm 피치, 0.80 mm 접점 6개를 택했다. 배치 여유 포함 면적은 32.66 → 10.80 mm²다. 1번은 전압 감지용이다. 정비 전 R108·109 분리 조건과 신호 순서는 [12장](raceboat/raceboat.pdf#page=12)에 유지했다. 기존 지그와 호환되지 않아 접점 접근성은 검증 전이다.
+- **U12와 J5 기구 보완** [TI SN74AXC4T245 SCES877B 표 4-1, 4쪽 및 RSV0016A 4220314/C PDF 31~32쪽](../sources/raceboat/sn74axc4t245.pdf#page=31)과 [CJT A2001 Series WR-S PDF 5쪽](../sources/raceboat/A2001.pdf#page=5)을 대조했다. [U12](raceboat/raceboat.pdf#page=11)는 3번 VCCA 1.8 V, 2번 VCCB 3.3 V, GNSS TX·RX·PPS를 변환한다. 기존 랜드는 유지했다. [간이 외형 생성 원본](../../libs/3dmodels/source/build_rb01_envelopes.py)에서 U12는 1.8 × 2.6 mm, 높이 최대 0.55 mm, J5 하우징은 8 × 7.65 × 5.50 mm로 모델링했다. 핀을 포함한 J5 전체 깊이는 모델 기준 8.65 mm다. J5의 보호 팩 극성과 PHR-2 체결 적합성은 미확인이다.
+- **버튼 커넥터 검토, 미적용** [JST GH 3쪽](../sources/connectors-2026-12-08/JST_GH.pdf#page=3)의 SM02B-GHS-TB 두 개를 SM04B-GHS-TB 한 개로 통합하면 몸체 폭은 5.75 × 2 → 8.25 mm, 프로젝트 풋프린트의 F.CrtYd 폭 합계는 6.96 × 2 → 9.46 mm다. 두 단자 사이 여유를 제외해도 4.46 mm 절약한다. 두 스위치의 신호와 접지선을 모두 유지할 수 있다. GHR-04V-S로 배선을 바꿔야 하므로 이번 CAD와 부품표에는 기존 J3·J4를 유지했다.
+
+<a id="rb01-p2"></a>
+## 2026-12-30 · 경기정 RB01 P2 · 전류 및 기압 측정 삭제와 번호 재부여
+
+- **사용자 결정** 전류센서와 BMP581을 완전히 삭제한다. 버튼 단자는 4핀 한 개로 통합하고 홀은 두 곳으로 줄인다. 전 참조를 다시 매기고 선택 실장 부품을 포함한 모든 기판 자리에 실크를 넣는다. C42와 코치보트의 회로, 제조 자료와 실장 이력은 그대로 둔다. [이전·현재 번호](raceboat/references.csv)
+- **전원 변경** P1 U29 INA190A2, R117 20 mΩ, R118, R83, C86, C87, TP13과 CURRENT_ADC·CURRENT_EN을 삭제했다. P2 [6장](raceboat/raceboat.pdf#page=6) U10.6이 +3V3을 직접 구동한다. U10 전원 차단과 QOD 경로, [7장](raceboat/raceboat.pdf#page=7) GPIO1 분압·충전 상태는 유지한다. P1 U30 BMP581과 전용 C88·C89 및 해당 배치 규칙을 제거했다. [8장](raceboat/raceboat.pdf#page=8)의 J6 내부 Qwiic과 U4 UI 버스는 유지한다. GPIO10과 U4 P7은 NC다. 부품 교체나 펌웨어 적용은 없었다.
+- **제조사 원문과 적용** [JST GH 도면 3쪽](../sources/connectors-2026-12-08/JST_GH.pdf#page=3)과 기존 프로젝트의 GH 4핀 풋프린트를 대조했다. P1의 검토안을 채택해 [3장](raceboat/raceboat.pdf#page=3)에 SM04B-GHS-TB(LF)(SN) 한 개를 사용한다. P1 J3 1·2번은 P2 J2 1·2번, P1 J4 1·2번은 J2 3·4번으로 연결한다. 양쪽 접지를 유지한다. 새 하우징은 GHR-04V-S다. 두 배치 영역 폭 합계 13.92 mm에서 9.46 mm로 4.46 mm를 확보했다.
+- **실크 기준** [한샘디지텍 작업사양 §3 Marking](https://www.hsdgt.com/order/information.html)은 높이 0.8 mm 이상, 식자 폭·간격 0.125 mm 이상, SMD 패드와 0.1 mm 이상이다. [JLCPCB의 2026-12-08 개정 사양 §1·2](https://jlcpcb.com/blog/character-design-specifications)는 일반 인쇄 높이 1.0 mm·획 0.15 mm, 고정밀 높이 0.8 mm·획 0.10 mm다. [KiCad KLC F5.1](https://klc.kicad.org/footprint/f5/f5.1/)의 일반 관행과 제조사 공정별 한계를 구분했다. C42는 높이 1.00 mm·획 0.15 mm였다. 이번 P2는 한샘디지텍 식자 기준에 맞춰 참조번호 높이 0.84 mm·획 0.13 mm, KiCad 실크 간격 설정 0.15 mm를 사용한다. JLCPCB 일반 인쇄로 옮길 때는 재검토한다. 공유 라이브러리의 기호 외곽선은 유지했다.
+- **기구 판단** P1 H1과 H4를 선택해 P2 H1 (3.90, 26.00) mm, H2 (71.10, 70.60) mm로 배치했다. Ø2.9 mm 비도금 홀, Ø7 mm 체결 공간이다. J2와 H2의 배치 경계 사이 좌우 여유는 0.37 mm다. 플러그·공구 간섭과 USB·SD 쪽 지지는 외함과 검토해야 한다.
+- **검사** [검증 결과](raceboat/placement-checks.json)에서 184개 자리 전부 윗면, 참조번호는 앞 140개·뒤 44개다. 실크 SVG와 마스크 개구를 제외한 Gerber 사이에 글자 7,409획의 좌표 차이가 없었다. ERC 및 회로도와 PCB 불일치 0건, 미배선 외 DRC 위반 0건이다. [두 구성의 실장표](raceboat/README.md)와 핀을 대조했다. 미배선 214건이며 실물 검증 전이다. 제작 보류.
+
+<a id="rb01-p3"></a>
+## 2026-12-30 · 경기정 RB01 P3 · 회로도 연결과 배치 검토
+
+- **사용자 결정** 앞면에 참조번호를 표시하고 뒷면 실크를 없앤다. 같은 장에서 연결을 도선과 분기점으로 읽도록 하고 안테나, 전원 및 모듈별 배치를 다시 검토한다. 기존 75 × 75 mm, 4층, 윗면 실장, 내장 GNSS·BLE, LoRa J7/J8 한 쪽만 사용, 전류 센서와 BMP581 제외는 유지한다. R37·R38은 470 kΩ과 150 kΩ, C44는 3.9 pF다. C42 시험용 대체값과 부품 번호를 사용하지 않는다.
+- **회로도와 실크** [12장 PDF](raceboat/raceboat.pdf) 중 1~8장과 10~11장에서 도선 87구간 순증. 5장의 두 입력과 Q1·충전기 분기, 6장의 SYS_RAW·3V3_AON, 10장의 U12·U11 및 바이패스·시험점 연결을 직접 그렸다. 전역 전원·접지 및 장 간 라벨은 유지하고 [장별 핀 검색표](raceboat/signals.md)를 추가했다. P2와 563개 핀의 소속 네트가 같다. H1·H2는 경기정 전용 앞면 원만 남긴 풋프린트로 분리했다. 기존 홀과 C42는 그대로다. [P2 인쇄 사양](#rb01-p2) 유지. 앞 184개, 뒤 0개. 앞면 문자 6,269획이 솔더마스크 개구를 제외한 Gerber와 일치한다. 뒷면 양각 인쇄 도형 0개.
+
+### 안테나와 GNSS
+
+- **원문** [Taoglas GGBLA.125.A SPE-19-8-045-N §7, 인쇄 20쪽](../sources/antenna-c16/Taoglas_GGBLA.125.A_RevN.pdf#page=21), [§7.6·7.7, 인쇄 25~26쪽](../sources/antenna-c16/Taoglas_GGBLA.125.A_RevN.pdf#page=26), [§10.1, 인쇄 30쪽](../sources/antenna-c16/Taoglas_GGBLA.125.A_RevN.pdf#page=31). 긴 변 중앙, 전층 구리 제한 15 × 9.8 mm, 기판 가장자리 최소 여유 0.1 mm, 제한 영역 둘레 GND 비아, 50 Ω 급전과 π 정합이다. 최적 성능 권장 기준 80 × 40 mm와 달리 RB01은 75 × 75 mm다. 면적만으로 동등하다고 판단하지 않는다.
+- **P3 적용** [윗면 동박 비교](raceboat/gnss-l1.png). AE1 중심 X=37.5 mm. 가장자리에서부터 폭 15 mm, 깊이 10.3 mm에 전층 구리 제한을 유지했다. 윗면에는 필요한 안테나 랜드와 급전 도체가 있다. GNSS 급전 양옆 접지 폭을 확보하고 모서리로 좁아지던 부분을 정리했다. 직렬 소자 R58·R60·C44·C56 패드 틈을 파고들던 접지 영역을 막았다. FTE2·3의 분리된 조정 경로를 유지했다. C56.2 → U11.8은 3.755 mm 직선이다.
+- **모듈 원문** [Telit SE868SY-D Hardware Design Guide 1VV0301705 Rev.5, 17~18쪽과 §7.2.3, 25~26쪽](https://manualzz.com/doc/77923850/telit-wireless-solutions-se868sy-d-hw-design-manual). 급전선 가까이의 양측 접지와 비아 간격 2 mm 기준을 적용했다. 왼쪽 11개와 오른쪽 12개 열의 연속 비아 최대 중심 거리는 2.00과 1.75 mm다. 같은 층에 급전 신호 비아는 없다. C51·52·53과 U11.25·27·32의 패드 중심 거리는 각각 5.59 → 3.63, 5.03 → 3.63, 6.02 → 3.85 mm다. 전원선은 0.40 mm로 직접 연결했다. 이 거리는 제조사 한계가 아닌 배치 비교값이다.
+- **무선과 선행 이슈** [Johanson 2450AT18B0100001E Rev.5, 3쪽](../sources/antenna-c16/Johanson_2450AT18B0100001E_Rev5.pdf#page=3), [RAK3112 제조사 랜드](../sources/selected-parts-2026-12-06/pcb_footprint.png), [RAK 데이터시트](https://docs.rakwireless.com/product-categories/wisduo/rak3112-module/datasheet/). AE2 왼쪽 위 6.6 × 6.5 mm 제한과 R55·C46·L2·L3를 유지하고 R55 틈의 접지 돌출을 막았다. U1.15와 U1.37의 RF 배치, R54의 틈과 C42의 LoRa 급전 경로 유지. RF 13개 네트는 모두 앞면, 신호 비아 0개다. 0.30 mm 폭과 0.20 mm 접지 간격은 [기존 적층 가정](C38/routing-10/README.md) 기준이다. FTE 두 도체 폭은 0.40 mm. 완성 케이스에서 정합과 감도, LoRa 송신·수신을 따로 검증한다.
+
+### 전원과 모듈
+
+- **전원 변환** [TPS63070 SLVSC58B §11, 32쪽](../sources/support-circuits-2026-12-06/TPS63070.pdf#page=32)과 [C42 검토](C42/dfm-fix/README.md). U8 입력·출력 커패시터, 짧은 전력 루프와 R37·R38 피드백 배치를 보존했다. U8.5와 R37.2의 중심 거리 2.66 mm. L1 본체 4.30 mm 사각 안에 비아를 두지 않았다. 완성 후에는 전력·제어 귀환 전류와 발열, 유효 용량을 검토한다.
+- **전원 스위치** [TPS22918 §11, 21쪽](https://www.ti.com/lit/ds/symlink/tps22918.pdf#page=21), [TPL5010, 18쪽](https://www.ti.com/lit/ds/symlink/tpl5010.pdf#page=18). U10 입력 앞 3V3_AON의 가는 구간을 0.8 mm로 넓히고 C33·C37, U9의 C35와 DELAY 저항 근접 배치를 유지했다. R46은 DONE을 검증할 때까지 개방한다. 션트는 없고 U10.6과 +3V3이 직결된다.
+- **충전 및 ADC** [UMW TP4054 2025년 5월판 3·10~12쪽](https://www.umw-ic.com/static/pdf/eb3610588054f57e6e6a0d4a4c0d470b.pdf#page=3). U6 VCC와 BAT에 C21·C22를 연결했다. PROG 쪽으로 R31 방향을 바꾸고 U6 GND 구리를 보강했다. R31 2.7 kΩ, 명목 약 370 mA. 전원·충전 중 발열과 충전 종료, CHRG 펄스, 전압 입력 역급전은 실물 검증 전이다. GPIO1 필터 C38을 U1.26으로 옮겨 패드 중심 거리 14.93 → 2.525 mm. R48의 VBAT 분기는 미배선이다.
+- **1.8 V** [TPS7A20 SBVS338H §7.4, 31쪽](../sources/TI_TPS7A20.pdf#page=31), [SN74AXC4T245 SCES877B §8.4, 23쪽](../sources/raceboat/sn74axc4t245.pdf#page=23). U12의 C48·49는 전원 핀과 각각 1.76 mm 거리다. U12 접지 구리 보강, U13.3·2 쪽의 C57·58은 각각 1.61·1.59 mm. 1.8 V와 3.3 V 전원은 분리한다.
+- **자세와 I/O** [CEVA BNO08X 1000-3927 v1.17, 11쪽 그림 1-7](../sources/selected-parts-2026-12-06/BNO08X-v1.17.pdf#page=11)과 [54쪽 그림 7-2](../sources/selected-parts-2026-12-06/BNO08X-v1.17.pdf#page=54), [TCA9534 SCPS197D §11, 29쪽](../sources/raceboat/tca9534.pdf#page=29). U2와 Y1 위치 유지. C7·C9와 전원, C12·C13의 접지를 연결했다. U2 아래 L2 GND 유지. U4 주소 000과 C16 전원·접지 연결. 장착 금속·충전 전류·부저 영향은 실측 대상이다.
+- **보호·오디오·SD** [ST USBLC6-2 DS4260 Rev.7 §2.3, 6쪽](../sources/support-circuits-2026-12-06/USBLC6-2.pdf#page=6), [GCT USB4105 B4 1쪽](../sources/usb-bias-sense-c22/usb4105.pdf#page=1), [Hirose DM3D-SF Rev.3, 3쪽](../sources/connectors-2026-12-08/Hirose_DM3D-SF.pdf#page=3), [Diodes PAM8904E DS41667 Rev.4-2 5~6쪽](../sources/antenna-c16/Diodes_PAM8904E_DS41667_Rev4-2.pdf#page=5). U7 회전과 C24 배치 조정 후 J3의 두 방향 D±, CC와 보호 전원, 접지 경로를 연결했다. USB 신호는 J3~U7에서 앞면으로 이어진다. 주 차동선 0.30/0.21 mm 목표와 커넥터 탈출 구간의 별도 허용치 유지. U7 이후는 미배선이다. J1 카드 출입 공간과 앞면 SCK 63.75 mm 유지. U5 EP와 5번은 GND, 피에조는 차동 구동한다.
+
+### 검증 및 보류
+
+P3 당시 검사 · ERC 0건, 회로도와 PCB 불일치 0건, 미배선 외 DRC 위반 0건이다. **미배선 92건으로 제작 보류.** [전원·RF 위치 고정 비교](raceboat/placement-options.md)는 별도 사본에서 검사했으며 P3에 적용하지 않았다.
+
+<a id="rb01-p4"></a>
+## 2026-12-30 · 경기정 RB01 P4 · 모듈 간 배선과 RF 기생 성분
+
+- **사용자 결정** 전원과 RF의 위치를 유지하고 모듈 안의 부품은 모아서 배치한다. 모듈 사이에 선로가 지나갈 여유를 둔다. 저속선의 교차는 자유롭게 하고 주기적으로 전환하는 신호와 RF의 간섭을 우선 확인한다. 0603에 문제가 있으면 제조사 권장품으로 검토한다.
+- **근거와 적용** [TI SCAA082A §1.4, 8쪽](https://www.ti.com/lit/an/scaa082a/scaa082a.pdf#page=8)의 평행 배선 결합 및 [Espressif ESP32-S3 PCB Layout Design, RF·USB 절, 웹판](https://docs.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32s3/pcb-layout-design.html#usb)의 길이 일치, 비아 최소화, 연속 기준면, 90 Ω ±10% 지침을 참고했다. [P4 실제 경로와 RAK3112 회전 대안](raceboat/placement.md). USB의 U1~U7 구간은 양면 전환 없이 각 42.30 mm다. SD는 SPI를 사용한다. 충전 감지선이 SD·USB를 가로지르는 12곳은 서로 다른 층이다. 직교를 전 저속선에 강제하지 않는다. 실제 임피던스, 외층 GND 보강, 기준면 전환과 실기 시험이 남았다.
+- **안테나 평가판** [Taoglas SPE-19-8-045-N §7.2, 인쇄 22쪽](../sources/antenna-c16/Taoglas_GGBLA.125.A_RevN.pdf#page=23)과 [Johanson 36S0021A Rev 5.0, 3쪽](../sources/antenna-c16/Johanson_2450AT18B0100001E_Rev5.pdf#page=3)의 0402 적용 사례를 대조했다. [분기 길이, 계산법과 제조사 대체 품번](raceboat/rf-review.md). J8 직납 사용 시 J7에 남는 1.45 mm 갈래와 C45·C54·C55 미실장 분기가 우선 검토 대상이다. C42·C43은 본선 패드다. 개방 분기 계산은 패드와 단자 부하를 제외했다.
+- **부품 근거** [Murata GRM·GQM V79, S2P 직렬 25 °C·0 V](https://www.murata.com/tool/data/sparameterdata/sparameter-mlcc), [Coilcraft 1605-1, 1쪽](https://www.coilcraft.com/getmedia/f3d98f97-cbe2-41fa-b3a9-518f674e881e/0603dc.pdf), [Coilcraft 158, 1~2쪽](https://www.coilcraft.com/getmedia/9c0c540c-1001-4706-a81a-e45fbfd579ca/spice_0603dc.pdf). L1에서 C44의 리액턴스가 Taoglas 예시와 약 0.009 Ω 차이다. C56은 L1에서 유도성이며 단품 직렬 삽입손실은 0.033 dB로 계산했다. L2와 L3의 전형 자기공진은 11.4 GHz와 9.3 GHz다. 이 수치는 제조사 소자 모델과 사양에 따른다. 0 Ω의 개별 RF 모델 및 조립 상태의 성능은 미확정이다.
+- **설계 판단** U1 방향과 RF 구성, 0603 및 실장 선택 유지. 0402 일괄 변경 근거가 충분하지 않다. 조립품 평가 전이다. [검사](raceboat/placement-checks.json)에서 P3 회로 연결 유지, 앞면 참조 184개·뒷면 인쇄 0개, ERC·회로도 불일치 및 미배선 외 DRC 위반 0건. **미배선은 92 → 78건이며 제작 보류.**
+
+
+<a id="rb01-p5"></a>
+## 2026-12-30 · 경기정 RB01 P5 · 뒷면 부저와 윗면 배선
+
+- **사용자 결정** 경기정의 BZ1은 뒷면에 끼워 마지막에 손납땜한다. 뒷면에 두는 유일한 부품이다. 부저 바로 아래는 배선에 사용한다. U11을 위로, U2를 아래로 옮겨 우측 상단에 로고와 글씨를 넣는다. C42는 유지한다.
+- **제조사 근거** [Mallory PT-2040PQ Rev F 1쪽](../sources/selected-parts-2026-12-06/PT-2040PQ-revF.pdf#page=1)의 지름 22 ±0.5 mm, 몸체 7 ±0.5 mm, 받침 1.5 ±0.3 mm, 핀 간격 10 ±0.5 mm, 리드 Ø0.8 mm, 손납땜 350 ±20 °C에서 5초 이내를 확인했다. [PAM8904E DS41667 Rev.4-2 1쪽 및 5~6쪽](../sources/antenna-c16/Diodes_PAM8904E_DS41667_Rev4-2.pdf#page=1)과 회로도 4장의 VO1·VO2를 대조했다. 두 핀 모두 구동 출력이다.
+- **설계 적용** BZ1 전용 풋프린트로 뒤 실크를 없애고 자동 실장 좌표에서 제외했다. 두 핀 위치와 Ø1.2 mm 드릴, 2.2 mm 패드는 이전과 같다. 회로도와 두 실장표에는 유지했다. BZ1.1과 C18 배치 경계 사이 1.50 mm, 부저와 우측 기판 끝 사이 공칭 1.10 mm다. 최대 치수 합 9.3 mm에 조립 여유와 음향 공간이 추가로 필요하다. 케이스와 배터리 간섭 및 리드 공차는 기구 검토와 실물 확인 전이다.
+- **배선과 배치** U5는 (51.45, 51.75)다. U5의 국부 배선과 BZ1 두 출력을 연결했다. U1.23의 구동 신호는 미배선이다. USB 옆 D7과 R27·R29의 배치 경계 간 X 방향 여유는 2.17 → 5.62 mm다. U4와 J6 사이 UI 버스는 앞면에서 부저 핀 사이를 지난다. UI와 부저 패드 사이 최소 1.55 mm다. [배선 그림](raceboat/routes-p5.png)
+- **안테나와 센서** [Telit SE868SY-D 1VV0301705 Rev.5, 17~18쪽과 §7.2.3, 25~26쪽](https://manualzz.com/doc/77923850/telit-wireless-solutions-se868sy-d-hw-design-manual)의 급전부 양측 비아 간격과 [CEVA BNO08X 1000-3927 v1.17, 11쪽 그림 1-7](../sources/selected-parts-2026-12-06/BNO08X-v1.17.pdf#page=11)의 주변 부품 배치를 기준으로 P3의 검토를 이어갔다. U11과 주변 회로를 1.5 mm 위로 옮겨 R58~R60 급전과 1.8 V 영역을 조정했다. C56.2~U11.8 직선 3.755 mm와 양쪽 비아 최대 피치 2.00·1.75 mm를 유지했다. U2와 주변 18개를 5.5 mm 아래로 옮기고 C42의 10 mm 정사각 FETM 로고를 앞면에 복사했다. RF 성능과 장착 상태의 자기 간섭은 실측 전이다.
+- **검증** [P5 검사](raceboat/placement-checks.json). 좌표 변경 48개와 BZ1 면 변경 1개. 회로도 핀 563개 연결 변화 0건. 윗면 실크 참조 184개, 뒷면 실크와 페이스트 출력 0개. ERC·회로도 불일치·미배선 이외 DRC 위반 0건. **미배선 78 → 51건으로 제작 보류.**
+
+
+<a id="rb01-p6"></a>
+## 2026-12-31 · RB01 W70 소형 배치와 P6
+
+- **사용자 결정** 폭 70 mm 검토에 고정홀을 제외하고 U1과 부저는 왼쪽으로, GNSS는 가로 중앙에 둔다. BLE·LoRa 회로를 모으고 J9 확대, R1 이동, LED와 저항 평행 배치, U5 주위 밀집 배치와 수동소자 중심 정렬을 반영한다. 전원 및 RF는 전기적 요구를 우선한다. 뒷면은 BZ1만 허용한다.
+- **근거** [P5 회로·기구 원문 근거](#rb01-p5)와 [RF 검토](raceboat/rf-review.md)를 유지한다. [Diodes PAM8904E DS41667 Rev.4-2 1쪽 및 5~6쪽](../sources/antenna-c16/Diodes_PAM8904E_DS41667_Rev4-2.pdf#page=1) 및 경기정 회로 4장에 따라 펌프 두 쌍, VOUT, 전원 입력과 출력 두 개를 구분했다. 손납땜 부저는 [Mallory PT-2040PQ Rev F 1쪽](../sources/selected-parts-2026-12-06/PT-2040PQ-revF.pdf#page=1) 기준. U13은 동일한 RSV0016A 랜드, J9는 기존 프로젝트의 ServicePads_2x03_P2.54mm_D1.5mm를 사용한다.
+- **설계 판단** 0603 단축 1.65 mm와 장축 3.20 mm, 0805 단축 2.10 mm는 이번 배치에서 선택한 중심 간격이다. RF 소자와 전원 루프, 크리스털, USB 직렬 저항은 그 간격을 강제하지 않는다. W70의 R1은 MCU_RESET_N 풀업으로 U13 위에 두고 C4는 U1.17 인근에 유지했다. R1과 U13은 전기적으로 연결되지 않는다. U13과 U1의 배치 경계 여유는 0.10 → 0.45 mm다. 정비 패드 6번으로 가는 리셋과 U13의 신호 일부는 미배선이다.
+- **적용 비교** W70 정렬 전후 U5 및 C17~C20·R26~R30의 배치 경계 외접 직사각형은 14.61 × 10.23 → 9.21 × 10.23 mm, 네 펌프 배선 합은 23.284 → 21.843 mm다. CP1·CP2는 길어지고 CN1·CN2는 짧아졌다. 루프 면적이나 방사량의 측정치는 없다. L3의 VEXT_CHG 두 구간은 총 8.047 mm이고 L2의 접지는 유지했다. J7과 J8은 동시에 안테나를 연결하지 않는다.
+- **검증** [W70 검사](../../raceboat-w70/checks.json)와 [P6 검사](raceboat/placement-checks.json). 전기 핀 561개의 네트 차이 0, 두 안 모두 ERC·회로도 대조·미배선 외 DRC 위반 0. W70 윗면 참조 182개, 뒷면 실크·페이스트 0. P6는 P5의 외곽·홀·회로를 보존하고 44개 배치를 변경했다. 두 판본 모두 부분 배선이며 실제 제작·검증 전이다.
+
+<a id="c42-920-dipole-ufl"></a>
+## 2026-12-31 · C42 J10에 직접 체결하는 920 MHz 내장 다이폴 후보
+
+- **기존 보드와 적용 사례** C42 PCB 9457184d, [패드](C42/pin-review/pads.csv), [경기정 실장표](C42/main-Race_I2C.csv), [코치 실장표](C42/main-Coach_I2C.csv)에서 RAK3112 U1.37 → R69 0 Ω → J10 U.FL-R-SMT-1(80)과 J16 공통 신호를 확인했다. J10 사용 시 J16 선은 제거한다. C57·C58은 기본 개방이다. [RAK3112 제조사 RF 항목](https://docs.rakwireless.com/product-categories/wisduo/rak3112-module/datasheet/)은 50 Ω 선로를 요구한다. RB01과 별도 검토다.
+- **제조사 원문** [Molex PS-2067640100 Rev B 2·4·5·7쪽](https://www.molex.com/content/dam/molex/molex-dot-com/products/automated/en-us/productspecificationpdf/206/206764/2067640100-PS.pdf) 206764-0100은 902~928 MHz 포함, 87.4 × 12.4 mm, 100 mm 케이블, U.FL 호환 평형 다이폴이다. 제조사 2 mm PC/ABS 시험편의 최대 이득은 1.2 dBi다. [Ezurio FlexDIPOLE 2024년 8월판 1쪽](https://connectivity-staging.s3.us-east-2.amazonaws.com/2024-08/EZ-ANT-DS-FlexDIPOLE%200824.pdf#page=1)의 EFH8631A3S-10MHF1은 75.8 × 13.75 mm, MHF1(U.FL) 100 mm, 902~928 MHz 최대 2.4 dBi다. 제조사가 급전부 DC 단락이라고 명시한다. C42의 외부 직렬 R69는 DC를 차단하지 않는다. RAK 내부 DC 차단 여부는 미확인이다.
+- **설계 판단** [동축선과 평형 급전 설명, 웹판 그림 1](https://www.antenna-theory.com/definitions/balun.php)에서 일반 동축선은 실드 외면의 공통모드 전류를 자동 차단하지 않는다. 동축 급전용 완제품에 별도 보드 발룬을 기본 추가하지 않는다. 두 제품에 발룬이 내장됐다고 단정하지 않는다. 우선 시험 후보는 Molex다. 플라스틱 케이스를 닫고 배터리·기판·동축 위치에 따른 정합과 실제 수신율을 확인한다. Ezurio는 DC 단락 허용 여부부터 확인한다.
+- **사용자 요청 및 상태** 직결 후보와 동축선의 역할을 조사했다. 제품 선정·구매·보드 변경·실물 시험은 미확정이다.
+
+
+<a id="c42-dipole-application"></a>
+## 2026-12-31 · C42 J10과 900 MHz 다이폴 사용 사례 및 측벽 배치 근거 보완
+
+- **제조사 자료** [RAK3112/3312 설명서 15쪽](https://device.report/m/7832e2194e96a0b3e6a0b868cd5fa565f1db6b1e8e5d99d0e9677572118056fb_optim.pdf#page=15) 및 [FCC ID 2AF6B-3112 목록](https://fccid.io/2AF6B-3112)에서 LoRa용 50 Ω 다이폴 81800V294·81800V296, 최대 2.37 dBi와 915 MHz 다이폴 자료를 확인했다. C42 NI형 호스트 PCB와 특정 안테나 조합의 실측 근거는 아니다.
+- **직결과 배치** [Molex AS-2067640100 Rev B, 2019-10-23, 2·13~20쪽](https://www.molex.com/content/dam/molex/molex-dot-com/products/automated/en-us/applicationspecificationspdf/206/206764/2067640100-AS.pdf?inline=#page=13)은 동축을 포함한 완제품을 호스트 PCB에 직접 연결하도록 설명한다. 206764-0100의 100 mm 케이블 기준 920 MHz 효율 예시는 72.35%다. 플라스틱 벽에 접착하고 케이블은 안테나 패턴에서 5 mm 이상 분리한다. 90 × 90 mm 접지면과의 평행·수직 시험에서 권장한 최소 간격은 20 mm다. 내장 발룬 명시나 별도 외부 발룬 요구는 확인되지 않았다. 50 Ω 정합과 실드 외면 전류 억제는 별개다.
+- **적용 사례** [Cysca WS4LVL, Nemko 454338-3TRFWL 9쪽](https://fcc.report/FCC-ID/2A2IF-WS4LVL/7346829.pdf#page=9)은 902~928 MHz 2-GFSK 센서에 Molex 206764-0100을 명시한다. [LoRa MER 4주차, Shore base 및 DIY Dipole Antenna](https://community.element14.com/products/arduino/arduino-projects/b/blog/posts/lora-mer-week-4-boat-afloat-and-new-antenna)는 보트와 통신하는 육상 기지국에 915 MHz U.FL 동축 급전 다이폴을 장착했다. [SparkFun LoRaSerial 915 MHz 제품 구성](https://www.sparkfun.com/sparkfun-loraserial-kit-915mhz-enclosed.html)은 외장 반파장 2 dBi 다이폴이다.
+- **설계 판단** [한국정보기술학회지 20권 2호, 2022, 105~116쪽, 그림 2·10·16·32](https://ki-it.com/_PR/view/?aidx=32247&bidx=2859)에서 PCB 옆 인쇄 슬리브 다이폴의 915 MHz 수평 이득은 보정 전 −2.14~+3.85 dBi다. CST 시뮬레이션으로, 앞서 확인 중에 실측이라고 소개한 표현을 정정한다. C42는 측벽 세로 부착을 시험 후보로 두고 밀폐 상태의 방향별 수신율로 판단한다.
+- **사용자 요청과 상태** 비슷한 사용 사례 조사다. 안테나 확정, 회로·실장·펌웨어 변경, 해상 시험은 하지 않았다.
+
+<a id="c42-monopole-feed"></a>
+## 2026-12-31 · C42 싱글엔디드 급전 근거와 내장 모노폴 비교
+
+- **제조사 원문** [Molex AS-2067640100 Rev B 2~8·14쪽](https://www.molex.com/content/dam/molex/molex-dot-com/products/automated/en-us/applicationspecificationspdf/206/206764/2067640100-AS.pdf?inline=#page=2)과 [2067640100 도면 A1 1쪽](https://www.molex.com/content/dam/molex/molex-dot-com/products/automated/en-us/salesdrawingpdf/206/206764/2067640100_sd.pdf?inline=)은 호스트 PCB 직결용 U.FL 동축 하나와 100 mm 케이블, 2 mm PC/ABS 시험편, E5071C의 50 Ω 임피던스 측정 및 별도 OTA 시험을 명시한다. [J10 규격](https://www.hirose.com/product/p/CL0331-0472-2-80) 및 [C42 패드](C42/pin-review/pads.csv) 기준 1번 RF와 2번 GND로 연결하는 싱글엔디드 포트에 맞는 인터페이스다. Molex가 C42나 RAK3112를 사용했다거나 발룬 내장 여부, 시험 지그의 부가 회로 유무를 명시한 근거는 없다.
+- **비교** [Molex AS-2111400100 Rev A 2·6·14~19쪽](https://www.molex.com/content/dam/molex/molex-dot-com/products/automated/en-us/applicationspecificationspdf/211/211140/2111400100-000.pdf#page=6)과 [PS-2111400100 Rev A 2·4~5쪽](https://www.molex.com/content/dam/molex/molex-dot-com/products/automated/en-us/productspecificationpdf/211/211140/2111400100-001.pdf#page=2)에서 2111400100은 38 × 10 mm 모노폴, U.FL 호환 100 mm, 902~928 MHz 대역 평균 총효율 60% 초과, 최대 1 dBi, 접지면 최소 권장 간격 5 mm다. 922.55 MHz 단일 주파수 값은 아니다. [Taoglas HA.31.A SPE-16-8-017-E 1~4·18·23쪽](https://www.taoglas.com/datasheets/HA.31.A.pdf#page=4)은 PCB 실장형이며 제조사 정합 보드에서 915 MHz 직각 장착 시 2.09 dBi·68.94%, 평행 장착 시 0.05 dBi·46.73%다. C42에 그대로 적용할 수치가 아니다.
+- **설계 판단과 사용자 요청** 현재 C42 측벽 접착형은 J10에 2111400100을 시험 후보로 둔다. J16 선은 제거한다. [기존 J16 비교 방법](C38/rf-review-e916421/README.md)에 따라 동일 조건에서 개별 안테나를 비교한다. 이번 요청은 연결 근거와 후보 조사이며 선정·회로 변경·실측은 하지 않았다.
+
+<a id="c42-rak3112-37-dc"></a>
+## 2026-12-31 · C42 U1.37 RF_LoRa와 Ezurio EFH8631A3S-10MHF1의 DC 조건
+
+- **제조사 자료** [RAK3112 데이터시트 웹판 Figure 1, Pin Definition 36~38 및 표 아래 경고](https://docs.rakwireless.com/product-categories/wisduo/rak3112-module/datasheet/)에서 NO-IPEX형은 단일 37번 신호와 GND 귀환, 50 Ω RF 배선을 사용한다. [제조사 최소 회로도](../sources/support-circuits-2026-12-06/RAK3112-minimal-schematic.png)는 모듈 외부 연결도다. 37번 내부 직렬 커패시터 유무나 DC 접지 안테나 허용 여부는 확인되지 않았다. [FCC 2AF6B-3112 제출물, 2026-03-09](https://fccid.io/2AF6B-3112)는 회로도 메타데이터만 공개한다. 미확인을 DC 차단 부품이 없다는 증거로 쓰지 않는다.
+- **적용 사례** [Ezurio FlexDIPOLE 2024-08판 1쪽 각주](https://connectivity-staging.s3.us-east-2.amazonaws.com/2024-08/EZ-ANT-DS-FlexDIPOLE%200824.pdf#page=1) 및 [제품표](https://www.ezurio.com/product/868-915-mhz-flexdipole)에서 EFH8631A3S-10MHF1은 50 Ω MHF1(U.FL) 100 mm이고 급전점은 DC 단락이다. 무선기에서 요구할 때 AC 결합 또는 DC 차단을 확보한다. 50 Ω 싱글엔디드 RF 인터페이스 호환과 DC 단락 허용은 별개다.
+- **C42 설계 판단** [패드](C42/pin-review/pads.csv), [경기정](C42/main-Race_I2C.csv) 및 [코치](C42/main-Coach_I2C.csv) 기본 실장 기준 U1.37 → R69 0 Ω → J10.1, J10.2는 GND다. C57·C58은 병렬 미실장 자리다. C42 외부에 직렬 DC 차단은 없다. RAK의 37번 송수신 DC 단락 허용 답변 전에는 Ezurio 직결 송신을 확정하지 않는다. 차단이 필요하면 [직렬 차단 원리, Mini-Circuits 그림 2](https://blog.minicircuits.com/rf-microwave-bias-tee-basics/)에 따라 R69 자리에 922.55 MHz용 RF 커패시터를 검토하고 정합 및 손실을 확인한다. 발룬은 별개 기능이다.
+- **사용자 요청과 상태** 내부 DC 차단 및 싱글엔디드 연결 여부 확인 요청. 부품값과 보드 변경 결정 없음. 실물 측정과 제조사 직접 회신은 없다.
+
+<a id="rb01-w70-r1"></a>
+## 2026-12-31 · 경기정 RB01 W70 R1의 4층 배선과 전원면 검토
+
+- **사용자 요청** 70 × 75 mm에서 나머지 38건 연결 및 네 층 확인. L3 우측의 얇은 동박, 중앙을 둘러싼 전원면과 RF 방사 가능성을 검토했다. [PCB](../../raceboat-w70/raceboat.kicad_pcb) · [L3 구분도](../../raceboat-w70/power.png) · [배선 결과](../../raceboat-w70/checks.json)
+- **제조사 지침** [TI SWRA367A §3.3~3.5, 4~5쪽](https://www.ti.com/lit/an/swra367a/swra367a.pdf#page=4)의 L1 RF·L2 접지·L3 전원·L4 접지와 신호 구성, [SBAA405B 25쪽 그림 10-5](https://www.ti.com/lit/an/sbaa405b/sbaa405b.pdf#page=25)의 기준면 분할, [ADI AN-0971 그림 2·3](https://www.analog.com/en/resources/app-notes/an-0971.html)의 전원면 가장자리 방사를 대조했다. 이 자료들에서 중앙 전원 영역을 둘러싼 도형 자체를 금지하는 규칙은 확인하지 못했다.
+- **설계 판단** L3 외곽 접지 우측의 직선부를 약 0.5에서 2.3~4.3 mm로 넓혀 기존 상태등 GND 비아 4개와 연결했다. U12가 공급하는 1.8 V 면과 U10의 3.3 V 면 경계를 조정했다. L4의 GNSS·정비 UART는 경계 통과를 피했고 부저 PWM도 LoRa 급전선 아래를 피했다. L4의 별도 접지 채움은 검토 대상으로 남겼다.
+- **계산과 적용 사례** [RF 검토의 문헌과 조건](../../raceboat-w70/rf-review.md)을 참조한다. 3.3 V 동박의 2차원 무부하 근사로 두 번째 모드가 약 934 MHz였다. 상단 1 mm 절개 가상안에서도 약 936 MHz여서 절개를 적용하지 않았다. 실제 부품·다른 층과의 결합·잡음원 영향이 포함되지 않는다. C42 통신 불량 원인이나 W70 실측 결과로 해석하지 않는다.
+- **검사** W70 R1의 KiCad 10.0.8 ERC·미배선·회로도 대조·DRC 위반 각각 0건. 배치 중심과 실장면 유지, R67·R72만 180° 회전. 실장·전원·방사·기구는 검증 전이다. 75 mm P6와 기존 C42 CAD는 수정하지 않았다.
+
+### C42 J10 무전원 저항 측정의 범위
+
+- **측정 근거** [Fluke 233 사용자 설명서 PDF 27쪽](https://media.fluke.com/c967a2c9-42e3-43de-a945-b10800c16718_original%20file.pdf#page=27)은 전원을 분리하고 저항을 재며, 프로브 사이의 모든 경로가 반영된다고 설명한다. [TI SWRA726, 2022-03, 13쪽 그림 4-4](https://www.ti.com/lit/an/swra726/swra726.pdf#page=13)는 직렬 커패시터와 접지 방향 인덕터가 공존하는 정합망의 예다. RAK3112의 내부 회로라고 해석하지 않는다.
+- **적용과 판단** [C42 패드](C42/pin-review/pads.csv)에서 빈 J16 신호 패드와 J10 바깥쪽 GND 납땜부는 J10의 중심 신호와 접지를 대신해 측정할 수 있다. 무전원·외부 안테나 분리 상태의 낮은 저항은 DC 경로 존재만, OL은 해당 범위에서 도통 미검출만 뜻한다. [RAK3112 데이터시트 Internal Connections](https://docs.rakwireless.com/product-categories/wisduo/rak3112-module/datasheet/)의 ANT_SW 전원 상태도 송수신 때와 다르므로 이 측정으로 직렬 차단 유무나 DC 단락 안테나 사용 가능 여부를 확정하지 않는다.
+- **사용자 요청** 멀티미터 판별 가능성 검토다. 실측 및 변경 없음.
+
+### C42 송신 중 안테나 포트의 DC 전압을 확인하는 방법
+
+- **원문과 적용** [Keithley Low Level Measurements Handbook 웹판 §3.2.5](https://www.tek.com/en/documents/product-article/keithley-low-level-measurements-handbook---eighth-edition)는 RF 유입 및 입력 정류에 따른 DC 오차를 설명한다. [Fluke 87V MAX 설명서 PDF 35쪽](https://media.fluke.com/d6882a66-83b2-4309-9ea7-b10800c2b791_original%20file.pdf#page=35)은 짧은 변화의 검출이 계기 응답 시간에 의존하는 예다. 사용 계기가 해당 기종이라는 의미는 없다.
+- **검토 결론** [C42 패드](C42/pin-review/pads.csv)에서 J16은 별도 DC 측정점이 아니라 J10.1과 같은 RF 노드다. 송신 중 프로브 직결은 정합 변화와 DC 오차 우려가 있다. [Mini-Circuits 그림 2 웹판](https://blog.minicircuits.com/rf-microwave-bias-tee-basics/)을 응용하면 922.55 MHz 및 실제 송신 전력을 지원하는 50 Ω 수동 바이어스 티의 RF+DC에 J10을 연결하고 RF에는 정격 50 Ω 더미로드를 단다. J16 선을 제거하고 외부 DC 주입 없이 DC 포트와 GND 사이를 확인한다. 짧은 송신은 시간 분해능이 충분한 계기로 확인한다. 0 V 관측만으로 모듈 내부 차단 소자나 DC 단락 허용 여부를 확정할 수 없다.
+- **사용자 제안** 전원 인가 후 송신 중 DC 전압 측정 가능성을 검토했다. 실제 측정 또는 회로 변경 없음.
+
+### RB01 W70 R1 · 4층 RF 예제와 L4 접지 시험
+
+- **사용자 요청** 도넛 모양의 3.3 V 면과 실제 제조사 레이아웃 비교. W70 원본과 C42 설계 변경 없음.
+- **원문·적용 사례** [Semtech AN1200.40 Rev 1.1, 10~12쪽](https://cdn-reichelt.de/documents/datenblatt/A200/SX1262REFERENCE.pdf#page=10)의 SX1262 E428V03A는 L3 제어 배선, L4 접지다. [TI SWRA629A Rev A, 11~13쪽](https://www.ti.com/lit/an/swra629a/swra629a.pdf#page=12)는 L3 전원과 L4 신호를 배선한 뒤 빈 곳에 접지를 넣는다. [ST AN5407 Rev 4, 25~28쪽](https://www.st.com/resource/en/application_note/an5407-optimized-rf-board-layout-for-stm32wl-series-stmicroelectronics.pdf#page=27)은 전원면 외곽에 접지를 두고 층간 접지 비아를 분산한다.
+- **설계 판단** [비교와 검토 그림](../../raceboat-w70/layout-guides.md) 참조. 1.8 V 영역 위 L4 신호 다섯 개를 고려해 일괄 축소나 3.3 V 절개는 보류한다. 기존 배선에 L4 접지만 채운 사본에서 채움 다각형 면적 약 74.6%, 15구역 중 5곳은 접지 비아 1개다. KiCad 10.0.8 사본 DRC·미연결·회로도 불일치 각 0건. 추가 비아·배선 변경·RF 실측은 하지 않았다.
+
+<a id="fit07-dipole-jig"></a>
+## 2026-12-31 · C42 Fit 07 경기정 다이폴 측면 부착 시험안
+
+- **사용자 요청** Molex와 Ezurio의 동축 배선 및 측면 부착 방법이다. [실제 크기 도면](/Users/hojunsong/Documents/ChatGPT/sailing%20analyzer/output/race-enclosure/C42-Fit-07-Dipole/C42-Fit07-Guide.pdf)과 [별도 지그 및 조립도](/Users/hojunsong/Documents/ChatGPT/sailing%20analyzer/output/race-enclosure/C42-Fit-07-Dipole/C42-Fit07-Dipole.zip)는 검토안이다. C42와 Fit 07 원본 및 실장표의 변경은 없다.
+- **제조사 원문** [Molex 2067640100 도면 A1 1쪽](https://www.molex.com/content/dam/molex/molex-dot-com/products/automated/en-us/salesdrawingpdf/206/206764/2067640100_sd.pdf?inline=)은 L1 93.3, L2 100 mm다. [AS-2067640100 Rev B 13·15~20쪽](https://www.molex.com/content/dam/molex/molex-dot-com/products/automated/en-us/applicationspecificationspdf/206/206764/2067640100-AS.pdf?inline=#page=13)에서 케이블과 패턴은 5 mm 이상, 평가 접지면에서 20 mm 이상 권장이다. [Ezurio 2024-08 1~2쪽](https://connectivity-staging.s3.us-east-2.amazonaws.com/2024-08/EZ-ANT-DS-FlexDIPOLE%200824.pdf#page=2)에서 중앙 출선과 직류 단락을 확인했다. [Hirose U.FL 2025-08 취급 주의 1](../sources/expansion-selection-20261208/hirose-ufl.pdf) 기준 축 방향으로 체결한다.
+- **적용 판단** C42 PCB 9457184d와 Fit 07 CAD를 대조했다. J10 중심은 기판 좌상단에서 (4.70,39.575), 케이스에서 (14.70,44.575) mm다. J16은 같은 신호이므로 선을 제거한다. 내벽과 기판 거리는 10−2.4=7.6 mm이며 나사 기둥이 필름과 간섭한다. 세워 쓰는 실내 테스트에는 왼쪽 외면에 비금속 100 × 21 × 14 mm 받침 양끝을 접착하고 90 mm 평면에 필름 하나를 부착한다. 필름에서 기판까지 약 22 mm다. 중앙 선은 열린 앞면으로 나오며 임시 지지 후 U자로 되돌린다. 실제 방수 덮개의 패킹을 넘겨 배선하지 않는다.
+- **검증 범위** 받침 STL 단일 폐곡면 및 STEP 유효 솔리드를 확인했다. Fit 07 본체와 받침, 두 후보의 개별 필름 외곽에 공칭 간섭 없음. 급전점 이외의 선을 지름 1.3 mm로 가정한 배선 예시에서 CAD 부품과의 여유를 점검했다. 케이블 허용 굽힘과 플러그 공차·접착·실물 장착·수밀·고주파 성능은 미검증이다. Ezurio는 직류 조건을 확인한 후 송신한다.
+
+<a id="w70-r1-fpc-concept"></a>
+## 2026-12-31 · RB01 W70 R1 소형 내장 안테나 검토
+
+- **사용자 정정** 현재 검토 대상은 70 × 75 mm 경기정 기판이다. C42 100 × 78 mm와 Fit 07 케이스용 외부 받침 및 J10·J16 표기를 W70에 사용하지 않는다. 사용자가 확정한 것은 기판 크기이며 안테나·케이스 선택은 미확정이다.
+- **실제 회로** [W70 R1](../../raceboat-w70/README.md) PCB 4c893a84, [좌표표](../../raceboat-w70/placement.csv) 및 [경기정 I²C 표](../../raceboat-w70/Race_I2C.csv)를 확인했다. U1.37 → R54 0 Ω → J7 U.FL 중심 (3.65,39.545) 또는 J8 직납 패드 (1.5,36.6) 택일이다. J7 플러그를 쓰면 같은 신호인 J8 전선은 비운다. C42·C43은 정합 전이라 미실장한다.
+- **근거와 제안** [Molex PS-2111400100 Rev A 2·4~5쪽](https://www.molex.com/content/dam/molex/molex-dot-com/products/automated/en-us/productspecificationpdf/211/211140/2111400100-001.pdf#page=2), [AS-2111400100 Rev A 14~18쪽](https://www.molex.com/content/dam/molex/molex-dot-com/products/automated/en-us/applicationspecificationspdf/211/211140/2111400100-000.pdf#page=17)에서 38 × 10 mm 모노폴, 케이블 100 mm, 접지면 권장 이격 5 mm, 케이블은 필름 모서리로부터 5 mm 이상 띄운다. [배치 그림](/Users/hojunsong/Documents/ChatGPT/sailing%20analyzer/output/race-enclosure/RB01-W70-antenna/W70-compact.png)은 기판 상단을 Y=0으로 좌측 내벽 Y=12~50에 부착한다. 기판 70, 왼쪽 6, 오른쪽 1, 양쪽 벽 각 1.5로 시험 단면의 외폭 80 mm를 가정했다. 윗면 쪽에 두고 선을 아래로 뺀다. 이 간격은 206764 다이폴의 권장값과 다르다.
+- **검토 한계** I²C 실장 STEP으로 동축선 Ø1.13 mm의 예시 경로를 확인했다. 플러그 체결부 반경 4.2 mm를 제외한 선 중심 표본에서 보드 표면과의 외피 간격은 약 1.3 mm 이상이다. 틀과 선은 배치 예시다. 실제 플러그·배터리·하네스·고정부 및 방수·RF 성능은 검증 전이다. 보드·실장표 변경 없음.
+
+### W70 소형 모노폴의 부착 조건과 구매 기록
+
+- **적용 근거** [2026-12-17 구매표 5번](/Users/hojunsong/Downloads/2026-12-17T065351.csv)의 WM25681-ND 2개는 Molex 2111400100이다. [보관 사양서 PS-2111400100 2쪽](/Users/hojunsong/Downloads/2111400100-001.pdf#page=2)에서 모노폴 38 × 10 × 0.1 mm, 동축 100 mm를 대조했다. 개별 시험기의 장착 사진으로 확인한 품번은 아니다.
+- **제조사 지침과 설계 판단** [AS-2111400100 Rev A 13~19쪽](https://www.molex.com/content/dam/molex/molex-dot-com/products/automated/en-us/applicationspecificationspdf/211/211140/2111400100-000.pdf#page=13)은 매끈하고 깨끗한 플라스틱 벽에 부착하고 금속면 부착을 금한다. 필름 가장자리에서 케이블을 5 mm 이상 떨어뜨리는 조건과 90 × 90 mm 시험 접지면의 최소 권장 이격 5 mm는 다른 항목이다. W70 안의 왼쪽 벽 간격 6 mm와 선을 아래로 6 mm 뺀 후 돌리는 경로는 배치 제안이다. 사용자 질문은 설치 원칙 확인이다. 실장 확정 또는 통신 성능 실측은 없다.
+
+
+<a id="rb01-w70-r2"></a>
+## 2026-12-31 · 경기정 RB01 W70 R2 전원과 접지 비아
+
+- **사용자 결정** RF 제조사 예제를 참고해 W70을 개선하고 비아 배치 원칙 및 BNO_INT_N의 경계 통과 필요성을 재검토한다. 간격과 개수는 이번 설계 판단이다.
+- [TI Precision Labs, Crosstalk on PCB Layouts, 공개 PDF 20쪽](https://www.ti.com/content/dam/videos/external-videos/en-us/9/3816841626001/6307563213112.mp4/subassets/crosstalk-on-pcb-layouts-presentation-quiz.pdf#page=20)는 접지되지 않은 동박을 피하고 가늘게 뻗은 끝을 비아로 연결하는 예를 든다. [ST AN5407 Rev 4 §11.6~7, 27~28쪽](https://www.st.com/resource/en/application_note/an5407-optimized-rf-board-layout-for-stm32wl-series-stmicroelectronics.pdf#page=28)은 전원면 바깥에 접지를 두고 외곽 비아 간격을 기판 내 파장의 1/10 이내로 권한다. STM32WL 예제다.
+- [TI SLLA414A 2026년 1월 개정, 8쪽 그림 3-6~8](https://www.ti.com/lit/an/slla414a/slla414a.pdf#page=8)은 기준면 분할을 피하고 같은 전위의 접지면을 비아로 잇도록 한다. 서로 다른 전원·접지 사이의 고주파 귀환에는 커패시터 경로를 검토한다. 고속 인터페이스 지침을 귀환 경로 판단에 참고했다.
+- [CEVA BNO08X v1.17 §6.5.4 그림 6-10, 48쪽](https://www.ceva-ip.com/wp-content/uploads/BNO080_085-Datasheet.pdf#page=48)은 I²C에서 H_INTN으로 호스트에 데이터 준비를 알리는 동작을 설명한다. [C42 경기정 설정](/Users/hojunsong/Desktop/SailingAnalyzer/esp32-test/15-race-lora/main/plan.c#L29)과 [인터럽트 및 보고 주기 설정](/Users/hojunsong/Desktop/SailingAnalyzer/esp32-test/common/bringup/bno.c#L543)을 대조했다.
+- **실제 적용** [R2 기판](../../raceboat-w70/raceboat.kicad_pcb)에서 L2 연속 접지를 유지하고 L3 3.3 V를 분기했다. L4 시험에서 비아가 하나인 다섯 조각 중 세 곳을 보강하고 두 곳의 채움을 제거했다. 외곽 포함 접지 비아 98개, LED_GPIO42 전환 2개 추가. 접지 동박 12곳 모두 L2에 2개 이상으로 연결. 여유 있는 외곽의 목표 4.5 mm, 안테나·로고·배터리 인입 등은 예외다. [비아 위치](../../raceboat-w70/ground.png) · [검토 근거](../../raceboat-w70/rf-review.md)
+- **신호** C42는 가속도와 자이로를 각각 100 Hz로 요청한다. W70의 실측 에지 및 빈도는 미확인이다. BNO_INT_N의 기존 신호 비아 6개를 유지하고 L4의 SYS_RAW 경계 2회 통과를 해소했다. 인접한 BUZZ_PWM·BNO_SCL을 조정했다. 두 버튼 입력의 경계 통과는 남겼다.
+- **검증** KiCad 10.0.8 ERC·DRC·미배선·회로도 불일치 0건. R1 대비 561핀 네트, 실장면과 부품 위치·각도, RF·USB·SD의 배선 형상 유지. [검사 결과](../../raceboat-w70/checks.json). 실측 전으로 제작 보류. [이전 R1 자료](../reports/raceboat-w70-r1-before-r2.zip)

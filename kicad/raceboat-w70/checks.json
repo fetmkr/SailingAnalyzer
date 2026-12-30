@@ -1,0 +1,1927 @@
+{
+  "revision": "RB01 W70 R2",
+  "status": "검토용, 미배선 0, RF 검증 및 제작 보류",
+  "kicad": "10.0.8",
+  "sha256": "93c0d27c2e1500839f05538c49c1903e42bfb52d8acaa88ca7395c0a050d9c83",
+  "size_mm": [
+    70,
+    75
+  ],
+  "layers": 4,
+  "pcb_component_refs": 182,
+  "mounting_holes": 0,
+  "variants": {
+    "Race_I2C": {
+      "front_smt": 158,
+      "rear_manual": [
+        "BZ1"
+      ]
+    },
+    "Race_UART": {
+      "front_smt": 155,
+      "rear_manual": [
+        "BZ1"
+      ]
+    }
+  },
+  "origin": "top left, +x right +y down",
+  "J9_pitch_mm": 2.54,
+  "changed_pin_nets": 0,
+  "checked_pin_nets": 561,
+  "test_groups": [
+    {
+      "refs": [
+        "R7",
+        "R6",
+        "R5",
+        "R4",
+        "R3"
+      ],
+      "axis": "X",
+      "center_pitch_mm": 1.65,
+      "fixed": "Y",
+      "coordinate_mm": 55.65
+    },
+    {
+      "refs": [
+        "R28",
+        "R27",
+        "R30",
+        "R29",
+        "R26"
+      ],
+      "axis": "X",
+      "center_pitch_mm": 1.65,
+      "fixed": "Y",
+      "coordinate_mm": 57.7
+    },
+    {
+      "refs": [
+        "R2",
+        "R72"
+      ],
+      "axis": "X",
+      "center_pitch_mm": 1.65,
+      "fixed": "Y",
+      "coordinate_mm": 13.22
+    },
+    {
+      "refs": [
+        "R50",
+        "R49"
+      ],
+      "axis": "X",
+      "center_pitch_mm": 1.65,
+      "fixed": "Y",
+      "coordinate_mm": 22.82
+    },
+    {
+      "refs": [
+        "C58",
+        "C57"
+      ],
+      "axis": "X",
+      "center_pitch_mm": 1.65,
+      "fixed": "Y",
+      "coordinate_mm": 21.8
+    },
+    {
+      "refs": [
+        "C11",
+        "R9"
+      ],
+      "axis": "X",
+      "center_pitch_mm": 1.65,
+      "fixed": "Y",
+      "coordinate_mm": 27.9
+    },
+    {
+      "refs": [
+        "R24",
+        "R25"
+      ],
+      "axis": "X",
+      "center_pitch_mm": 1.65,
+      "fixed": "Y",
+      "coordinate_mm": 42.4
+    },
+    {
+      "refs": [
+        "C9",
+        "C7"
+      ],
+      "axis": "Y",
+      "center_pitch_mm": 1.65,
+      "fixed": "X",
+      "coordinate_mm": 55.15
+    },
+    {
+      "refs": [
+        "C10",
+        "C8"
+      ],
+      "axis": "Y",
+      "center_pitch_mm": 1.65,
+      "fixed": "X",
+      "coordinate_mm": 51.95
+    },
+    {
+      "refs": [
+        "R1",
+        "R61"
+      ],
+      "axis": "Y",
+      "center_pitch_mm": 1.65,
+      "fixed": "X",
+      "coordinate_mm": 25.9
+    },
+    {
+      "refs": [
+        "R69",
+        "R67",
+        "R70",
+        "R66"
+      ],
+      "axis": "Y",
+      "center_pitch_mm": 1.65,
+      "fixed": "X",
+      "coordinate_mm": 25.5
+    },
+    {
+      "refs": [
+        "R13",
+        "R12",
+        "R16",
+        "R10",
+        "R11"
+      ],
+      "axis": "Y",
+      "center_pitch_mm": 1.65,
+      "fixed": "X",
+      "coordinate_mm": 65.4
+    },
+    {
+      "refs": [
+        "R14",
+        "R15"
+      ],
+      "axis": "Y",
+      "center_pitch_mm": 1.65,
+      "fixed": "X",
+      "coordinate_mm": 55.15
+    },
+    {
+      "refs": [
+        "C40",
+        "C41"
+      ],
+      "axis": "Y",
+      "center_pitch_mm": 1.65,
+      "fixed": "X",
+      "coordinate_mm": 51.5
+    },
+    {
+      "refs": [
+        "C14",
+        "R17",
+        "R18"
+      ],
+      "axis": "Y",
+      "center_pitch_mm": 1.65,
+      "fixed": "X",
+      "coordinate_mm": 58.0
+    },
+    {
+      "refs": [
+        "C15",
+        "R19",
+        "R20"
+      ],
+      "axis": "Y",
+      "center_pitch_mm": 1.65,
+      "fixed": "X",
+      "coordinate_mm": 65.7
+    },
+    {
+      "refs": [
+        "D1",
+        "R21"
+      ],
+      "axis": "Y",
+      "center_pitch_mm": 1.65,
+      "fixed": "X",
+      "coordinate_mm": 67.45
+    },
+    {
+      "refs": [
+        "D2",
+        "R22"
+      ],
+      "axis": "Y",
+      "center_pitch_mm": 1.65,
+      "fixed": "X",
+      "coordinate_mm": 67.45
+    },
+    {
+      "refs": [
+        "D3",
+        "R23"
+      ],
+      "axis": "Y",
+      "center_pitch_mm": 1.65,
+      "fixed": "X",
+      "coordinate_mm": 67.45
+    },
+    {
+      "refs": [
+        "D10",
+        "R71"
+      ],
+      "axis": "Y",
+      "center_pitch_mm": 1.65,
+      "fixed": "X",
+      "coordinate_mm": 67.45
+    },
+    {
+      "refs": [
+        "D8",
+        "R32"
+      ],
+      "axis": "Y",
+      "center_pitch_mm": 1.65,
+      "fixed": "X",
+      "coordinate_mm": 3.25
+    },
+    {
+      "refs": [
+        "C10",
+        "C9"
+      ],
+      "axis": "X",
+      "center_pitch_mm": 3.2,
+      "fixed": "Y",
+      "coordinate_mm": 20.9
+    },
+    {
+      "refs": [
+        "C8",
+        "C7"
+      ],
+      "axis": "X",
+      "center_pitch_mm": 3.2,
+      "fixed": "Y",
+      "coordinate_mm": 22.55
+    },
+    {
+      "refs": [
+        "R63",
+        "R62"
+      ],
+      "axis": "X",
+      "center_pitch_mm": 3.2,
+      "fixed": "Y",
+      "coordinate_mm": 20.65
+    },
+    {
+      "refs": [
+        "R72",
+        "C39",
+        "C38",
+        "R49",
+        "R48"
+      ],
+      "axis": "Y",
+      "center_pitch_mm": 3.2,
+      "fixed": "X",
+      "coordinate_mm": 5.35
+    },
+    {
+      "refs": [
+        "C6",
+        "C5"
+      ],
+      "axis": "Y",
+      "center_pitch_mm": 3.2,
+      "fixed": "X",
+      "coordinate_mm": 19.45
+    },
+    {
+      "refs": [
+        "C20",
+        "C19",
+        "C18"
+      ],
+      "axis": "X",
+      "center_pitch_mm": 2.1,
+      "fixed": "Y",
+      "coordinate_mm": 50.65
+    },
+    {
+      "refs": [
+        "D1",
+        "D2",
+        "D3",
+        "D10"
+      ],
+      "axis": "Y",
+      "center_pitch_mm": 4.95,
+      "fixed": "X",
+      "coordinate_mm": 67.45
+    }
+  ],
+  "piezo_before": {
+    "extent_mm": [
+      14.61,
+      10.23
+    ],
+    "xy": {
+      "U5": [
+        48.02,
+        51.75
+      ],
+      "C17": [
+        44.47,
+        48.8
+      ],
+      "C18": [
+        53.17,
+        52.45
+      ],
+      "C19": [
+        50.82,
+        50.7
+      ],
+      "C20": [
+        48.42,
+        47.75
+      ],
+      "R26": [
+        44.92,
+        55.55
+      ],
+      "R27": [
+        41.02,
+        51.35
+      ],
+      "R28": [
+        41.02,
+        49.75
+      ],
+      "R29": [
+        41.02,
+        54.8
+      ],
+      "R30": [
+        41.02,
+        53.15
+      ]
+    },
+    "traces_mm": {
+      "CP1": 4.85061,
+      "CN1": 8.71938,
+      "CP2": 7.77294,
+      "CN2": 1.94142
+    }
+  },
+  "piezo_now": {
+    "extent_mm": [
+      9.21,
+      10.23
+    ],
+    "xy": {
+      "U5": [
+        46.95,
+        54.25
+      ],
+      "C17": [
+        42.75,
+        54.25
+      ],
+      "C18": [
+        49.05,
+        50.65
+      ],
+      "C19": [
+        46.95,
+        50.65
+      ],
+      "C20": [
+        44.85,
+        50.65
+      ],
+      "R26": [
+        50.25,
+        57.7
+      ],
+      "R27": [
+        45.3,
+        57.7
+      ],
+      "R28": [
+        43.65,
+        57.7
+      ],
+      "R29": [
+        48.6,
+        57.7
+      ],
+      "R30": [
+        46.95,
+        57.7
+      ]
+    },
+    "traces_mm": {
+      "CP1": 6.27843,
+      "CN1": 5.62203,
+      "CP2": 8.19264,
+      "CN2": 1.75
+    }
+  },
+  "model_references": 170,
+  "silk": {
+    "F": {
+      "count": 182,
+      "all_text_strokes_checked": 6273,
+      "missing_or_changed": 0,
+      "closest_via_drill_to_text_mm": 0.1557
+    }
+  },
+  "back_silk_marks": 0,
+  "signal_plane_samples": {
+    "/Buttons and LEDs/LORA_ON": {
+      "via_count": 0,
+      "uncovered_samples": 0,
+      "F.Cu_mm": 13.85833
+    },
+    "/SD_CS_N": {
+      "via_count": 3,
+      "uncovered_samples": 0,
+      "F.Cu_mm": 7.445,
+      "B.Cu_mm": 52.66351
+    },
+    "/SD_DAT1": {
+      "via_count": 2,
+      "uncovered_samples": 0,
+      "F.Cu_mm": 2.325,
+      "B.Cu_mm": 11.41599
+    },
+    "/SD_DAT2": {
+      "via_count": 0,
+      "uncovered_samples": 0,
+      "F.Cu_mm": 14.07236
+    },
+    "/SD_MISO": {
+      "via_count": 3,
+      "uncovered_samples": 0,
+      "F.Cu_mm": 3.995,
+      "B.Cu_mm": 50.68275
+    },
+    "/SD_MOSI": {
+      "via_count": 3,
+      "uncovered_samples": 0,
+      "F.Cu_mm": 5.645,
+      "B.Cu_mm": 53.05096
+    },
+    "/SD_SCK": {
+      "via_count": 0,
+      "uncovered_samples": 0,
+      "F.Cu_mm": 64.94633
+    },
+    "BNO_RST_N": {
+      "via_count": 2,
+      "uncovered_samples": 0,
+      "F.Cu_mm": 6.45674,
+      "B.Cu_mm": 11.19043
+    },
+    "CHG_IN_N": {
+      "via_count": 2,
+      "uncovered_samples": 0,
+      "F.Cu_mm": 15.9468,
+      "B.Cu_mm": 41.03307
+    },
+    "CHRG_N": {
+      "via_count": 2,
+      "uncovered_samples": 0,
+      "F.Cu_mm": 12.15624,
+      "B.Cu_mm": 40.34613
+    },
+    "HOST_TX_3V3": {
+      "via_count": 2,
+      "uncovered_samples": 0,
+      "F.Cu_mm": 3.37457,
+      "B.Cu_mm": 9.72696
+    },
+    "MCU_DN": {
+      "via_count": 0,
+      "uncovered_samples": 0,
+      "F.Cu_mm": 2.69791
+    },
+    "MCU_DP": {
+      "via_count": 0,
+      "uncovered_samples": 0,
+      "F.Cu_mm": 2.4701
+    },
+    "MCU_RESET_N": {
+      "via_count": 3,
+      "uncovered_samples": 0,
+      "F.Cu_mm": 6.60578,
+      "B.Cu_mm": 32.43693
+    },
+    "UI_SCL": {
+      "via_count": 2,
+      "uncovered_samples": 0,
+      "F.Cu_mm": 41.03031,
+      "B.Cu_mm": 49.54949
+    },
+    "UI_SDA": {
+      "via_count": 3,
+      "uncovered_samples": 0,
+      "F.Cu_mm": 35.56772,
+      "B.Cu_mm": 58.54317
+    },
+    "USB_DN": {
+      "via_count": 0,
+      "uncovered_samples": 0,
+      "F.Cu_mm": 47.43662
+    },
+    "USB_DP": {
+      "via_count": 0,
+      "uncovered_samples": 0,
+      "F.Cu_mm": 48.47507
+    }
+  },
+  "rf_signal_vias": 0,
+  "rf_nets": [
+    "/GNSS receiver/GNSS_RF_FEED",
+    "/GNSS receiver/RF_IN",
+    "/RF and antennas/LORA_RF_ANT",
+    "/RF and antennas/WIFI_ONBOARD_RF",
+    "GNSS_ANT_MATCHED",
+    "LORA_RF",
+    "Net-(AE1-FTE2)",
+    "Net-(AE1-FTE3)",
+    "Net-(AE1-RF)",
+    "Net-(AE2-RF)",
+    "Net-(C44-Pad2)",
+    "Net-(C46-Pad2)",
+    "WIFI_RF"
+  ],
+  "drc_excluding_unconnected": 0,
+  "erc": 0,
+  "parity": 0,
+  "unconnected": 0,
+  "unconnected_by_net": {},
+  "previous_unconnected_by_net": {},
+  "layer_tracks": {
+    "F.Cu": {
+      "sections": 887,
+      "mm": 1410.01006
+    },
+    "In1.Cu": {
+      "sections": 0,
+      "mm": 0
+    },
+    "In2.Cu": {
+      "sections": 2,
+      "mm": 8.04727
+    },
+    "B.Cu": {
+      "sections": 244,
+      "mm": 1121.50505
+    }
+  },
+  "via_count": 455,
+  "via_count_before": 355,
+  "rotation_change_deg": {},
+  "same_footprint_centres_and_sides": true,
+  "RF_SD_USB_track_geometry_unchanged": true,
+  "RF_centerline_vs_L2_GND": {
+    "/GNSS receiver/GNSS_RF_FEED": {
+      "missing_L2_GND_samples": 0
+    },
+    "/GNSS receiver/RF_IN": {
+      "missing_L2_GND_samples": 0
+    },
+    "/RF and antennas/LORA_RF_ANT": {
+      "missing_L2_GND_samples": 0
+    },
+    "/RF and antennas/WIFI_ONBOARD_RF": {
+      "missing_L2_GND_samples": 0
+    },
+    "GNSS_ANT_MATCHED": {
+      "missing_L2_GND_samples": 0
+    },
+    "LORA_RF": {
+      "missing_L2_GND_samples": 0
+    },
+    "Net-(AE1-FTE2)": {
+      "missing_L2_GND_samples": 94
+    },
+    "Net-(AE1-FTE3)": {
+      "missing_L2_GND_samples": 94
+    },
+    "Net-(AE1-RF)": {
+      "missing_L2_GND_samples": 3
+    },
+    "Net-(AE2-RF)": {
+      "missing_L2_GND_samples": 139
+    },
+    "Net-(C44-Pad2)": {
+      "missing_L2_GND_samples": 0
+    },
+    "Net-(C46-Pad2)": {
+      "missing_L2_GND_samples": 0
+    },
+    "WIFI_RF": {
+      "missing_L2_GND_samples": 0
+    }
+  },
+  "other_samples": {
+    "/Audio/PIEZO_VO1": {
+      "B.Cu": {
+        "samples_by_reference": {
+          "+3V3": 358,
+          "-": 106
+        },
+        "gap_samples_mm": [
+          [
+            52.29,
+            47.11
+          ]
+        ]
+      },
+      "F.Cu": {
+        "samples_by_reference": {
+          "GND": 23
+        },
+        "gap_samples_mm": []
+      }
+    },
+    "/Audio/PIEZO_VO2": {
+      "B.Cu": {
+        "samples_by_reference": {
+          "+3V3": 909,
+          "-": 78
+        },
+        "gap_samples_mm": [
+          [
+            62.45,
+            46.95
+          ]
+        ]
+      },
+      "F.Cu": {
+        "samples_by_reference": {
+          "GND": 37
+        },
+        "gap_samples_mm": []
+      }
+    },
+    "/Battery and charging/VBUS_5V": {
+      "B.Cu": {
+        "samples_by_reference": {
+          "+3V3": 774
+        },
+        "gap_samples_mm": []
+      },
+      "F.Cu": {
+        "samples_by_reference": {
+          "GND": 271
+        },
+        "gap_samples_mm": []
+      }
+    },
+    "/SD_CS_N": {
+      "B.Cu": {
+        "samples_by_reference": {
+          "+3V3": 3043
+        },
+        "gap_samples_mm": []
+      },
+      "F.Cu": {
+        "samples_by_reference": {
+          "GND": 349
+        },
+        "gap_samples_mm": []
+      }
+    },
+    "/SD_DAT1": {
+      "B.Cu": {
+        "samples_by_reference": {
+          "+3V3": 622
+        },
+        "gap_samples_mm": []
+      },
+      "F.Cu": {
+        "samples_by_reference": {
+          "GND": 74
+        },
+        "gap_samples_mm": []
+      }
+    },
+    "/SD_MISO": {
+      "B.Cu": {
+        "samples_by_reference": {
+          "+3V3": 2921
+        },
+        "gap_samples_mm": []
+      },
+      "F.Cu": {
+        "samples_by_reference": {
+          "GND": 142
+        },
+        "gap_samples_mm": []
+      }
+    },
+    "/SD_MOSI": {
+      "B.Cu": {
+        "samples_by_reference": {
+          "+3V3": 3070
+        },
+        "gap_samples_mm": []
+      },
+      "F.Cu": {
+        "samples_by_reference": {
+          "GND": 241
+        },
+        "gap_samples_mm": []
+      }
+    },
+    "/Service and REC/SVC_BOOT_N": {
+      "B.Cu": {
+        "samples_by_reference": {
+          "+3V3": 2485
+        },
+        "gap_samples_mm": []
+      },
+      "F.Cu": {
+        "samples_by_reference": {
+          "GND": 65
+        },
+        "gap_samples_mm": []
+      }
+    },
+    "/Service and REC/SVC_RX": {
+      "B.Cu": {
+        "samples_by_reference": {
+          "+1V8_GNSS": 825
+        },
+        "gap_samples_mm": []
+      },
+      "F.Cu": {
+        "samples_by_reference": {
+          "GND": 732
+        },
+        "gap_samples_mm": []
+      }
+    },
+    "/Service and REC/SVC_TX": {
+      "B.Cu": {
+        "samples_by_reference": {
+          "+1V8_GNSS": 787
+        },
+        "gap_samples_mm": []
+      },
+      "F.Cu": {
+        "samples_by_reference": {
+          "GND": 649
+        },
+        "gap_samples_mm": []
+      }
+    },
+    "3V3_AON": {
+      "B.Cu": {
+        "samples_by_reference": {
+          "-": 2,
+          "+3V3": 192
+        },
+        "gap_samples_mm": [
+          [
+            19.66,
+            54.8
+          ],
+          [
+            21.95,
+            52.6
+          ]
+        ]
+      },
+      "F.Cu": {
+        "samples_by_reference": {
+          "GND": 2483,
+          "-": 2
+        },
+        "gap_samples_mm": [
+          [
+            18.54,
+            54.8
+          ],
+          [
+            22.91,
+            52.2
+          ]
+        ]
+      }
+    },
+    "BNO_INT_N": {
+      "B.Cu": {
+        "samples_by_reference": {
+          "+3V3": 4484
+        },
+        "gap_samples_mm": []
+      },
+      "F.Cu": {
+        "samples_by_reference": {
+          "GND": 1193
+        },
+        "gap_samples_mm": []
+      }
+    },
+    "BNO_RST_N": {
+      "B.Cu": {
+        "samples_by_reference": {
+          "+3V3": 606
+        },
+        "gap_samples_mm": []
+      },
+      "F.Cu": {
+        "samples_by_reference": {
+          "GND": 329
+        },
+        "gap_samples_mm": []
+      }
+    },
+    "BNO_SCL": {
+      "B.Cu": {
+        "samples_by_reference": {
+          "+3V3": 2671
+        },
+        "gap_samples_mm": []
+      },
+      "F.Cu": {
+        "samples_by_reference": {
+          "GND": 2108
+        },
+        "gap_samples_mm": []
+      }
+    },
+    "BNO_SDA": {
+      "B.Cu": {
+        "samples_by_reference": {
+          "+3V3": 1413
+        },
+        "gap_samples_mm": []
+      },
+      "F.Cu": {
+        "samples_by_reference": {
+          "GND": 2185
+        },
+        "gap_samples_mm": []
+      }
+    },
+    "BUZZ_PWM": {
+      "B.Cu": {
+        "samples_by_reference": {
+          "+3V3": 3686
+        },
+        "gap_samples_mm": []
+      },
+      "F.Cu": {
+        "samples_by_reference": {
+          "GND": 1287
+        },
+        "gap_samples_mm": []
+      }
+    },
+    "CHG_IN_N": {
+      "B.Cu": {
+        "samples_by_reference": {
+          "+3V3": 2407
+        },
+        "gap_samples_mm": []
+      },
+      "F.Cu": {
+        "samples_by_reference": {
+          "GND": 899
+        },
+        "gap_samples_mm": []
+      }
+    },
+    "CHRG_N": {
+      "B.Cu": {
+        "samples_by_reference": {
+          "+3V3": 2362
+        },
+        "gap_samples_mm": []
+      },
+      "F.Cu": {
+        "samples_by_reference": {
+          "GND": 669
+        },
+        "gap_samples_mm": []
+      }
+    },
+    "CHRG_RAW_N": {
+      "B.Cu": {
+        "samples_by_reference": {
+          "SYS_RAW": 124,
+          "GND": 425
+        },
+        "gap_samples_mm": []
+      },
+      "F.Cu": {
+        "samples_by_reference": {
+          "GND": 983
+        },
+        "gap_samples_mm": []
+      }
+    },
+    "GNSS_PPS_1V8": {
+      "B.Cu": {
+        "samples_by_reference": {
+          "+1V8_GNSS": 488
+        },
+        "gap_samples_mm": []
+      },
+      "F.Cu": {
+        "samples_by_reference": {
+          "GND": 1018
+        },
+        "gap_samples_mm": []
+      }
+    },
+    "GNSS_RX_1V8": {
+      "B.Cu": {
+        "samples_by_reference": {
+          "+1V8_GNSS": 1092
+        },
+        "gap_samples_mm": []
+      },
+      "F.Cu": {
+        "samples_by_reference": {
+          "GND": 171
+        },
+        "gap_samples_mm": []
+      }
+    },
+    "GNSS_TX_1V8": {
+      "B.Cu": {
+        "samples_by_reference": {
+          "+1V8_GNSS": 1069
+        },
+        "gap_samples_mm": []
+      },
+      "F.Cu": {
+        "samples_by_reference": {
+          "GND": 212
+        },
+        "gap_samples_mm": []
+      }
+    },
+    "HOST_RX_3V3": {
+      "B.Cu": {
+        "samples_by_reference": {
+          "+3V3": 201
+        },
+        "gap_samples_mm": []
+      },
+      "F.Cu": {
+        "samples_by_reference": {
+          "GND": 90
+        },
+        "gap_samples_mm": []
+      }
+    },
+    "HOST_TX_3V3": {
+      "B.Cu": {
+        "samples_by_reference": {
+          "+3V3": 521
+        },
+        "gap_samples_mm": []
+      },
+      "F.Cu": {
+        "samples_by_reference": {
+          "GND": 110
+        },
+        "gap_samples_mm": []
+      }
+    },
+    "LED_GPIO42": {
+      "B.Cu": {
+        "samples_by_reference": {
+          "+3V3": 2712
+        },
+        "gap_samples_mm": []
+      },
+      "F.Cu": {
+        "samples_by_reference": {
+          "GND": 2037
+        },
+        "gap_samples_mm": []
+      }
+    },
+    "MCU_BOOT_N": {
+      "B.Cu": {
+        "samples_by_reference": {
+          "+3V3": 70
+        },
+        "gap_samples_mm": []
+      },
+      "F.Cu": {
+        "samples_by_reference": {
+          "GND": 157
+        },
+        "gap_samples_mm": []
+      }
+    },
+    "MCU_RESET_N": {
+      "B.Cu": {
+        "samples_by_reference": {
+          "+3V3": 1819
+        },
+        "gap_samples_mm": []
+      },
+      "F.Cu": {
+        "samples_by_reference": {
+          "GND": 302
+        },
+        "gap_samples_mm": []
+      }
+    },
+    "PANEL_BUTTON2_N": {
+      "B.Cu": {
+        "samples_by_reference": {
+          "+3V3": 2408,
+          "-": 40,
+          "VEXT_CHG": 58,
+          "GND": 462
+        },
+        "gap_samples_mm": [
+          [
+            34.09,
+            61.3
+          ],
+          [
+            56.1,
+            58.95
+          ],
+          [
+            35.07,
+            60.83
+          ]
+        ]
+      },
+      "F.Cu": {
+        "samples_by_reference": {
+          "GND": 1543
+        },
+        "gap_samples_mm": []
+      }
+    },
+    "PANEL_BUTTON_N": {
+      "B.Cu": {
+        "samples_by_reference": {
+          "+3V3": 2700,
+          "GND": 3197,
+          "-": 68,
+          "SYS_RAW": 167
+        },
+        "gap_samples_mm": [
+          [
+            5.96,
+            61.01
+          ],
+          [
+            56.04,
+            61.21
+          ],
+          [
+            4.69,
+            21.11
+          ],
+          [
+            18.21,
+            65.76
+          ]
+        ]
+      },
+      "F.Cu": {
+        "samples_by_reference": {
+          "GND": 249
+        },
+        "gap_samples_mm": []
+      }
+    },
+    "UI_SCL": {
+      "B.Cu": {
+        "samples_by_reference": {
+          "+3V3": 2916
+        },
+        "gap_samples_mm": []
+      },
+      "F.Cu": {
+        "samples_by_reference": {
+          "GND": 2415
+        },
+        "gap_samples_mm": []
+      }
+    },
+    "UI_SDA": {
+      "B.Cu": {
+        "samples_by_reference": {
+          "+3V3": 3389
+        },
+        "gap_samples_mm": []
+      },
+      "F.Cu": {
+        "samples_by_reference": {
+          "GND": 2055
+        },
+        "gap_samples_mm": []
+      }
+    },
+    "VBAT": {
+      "B.Cu": {
+        "samples_by_reference": {
+          "SYS_RAW": 691,
+          "-": 64,
+          "GND": 878,
+          "+3V3": 547
+        },
+        "gap_samples_mm": [
+          [
+            3.89,
+            45.16
+          ],
+          [
+            6.85,
+            40.9
+          ],
+          [
+            8.44,
+            61.04
+          ]
+        ]
+      },
+      "F.Cu": {
+        "samples_by_reference": {
+          "GND": 896
+        },
+        "gap_samples_mm": []
+      }
+    },
+    "VEXT_CHG": {
+      "B.Cu": {
+        "samples_by_reference": {
+          "SYS_RAW": 1767,
+          "+3V3": 101
+        },
+        "gap_samples_mm": []
+      },
+      "F.Cu": {
+        "samples_by_reference": {
+          "GND": 2528
+        },
+        "gap_samples_mm": []
+      }
+    },
+    "WDT_DONE": {
+      "B.Cu": {
+        "samples_by_reference": {
+          "+3V3": 1728
+        },
+        "gap_samples_mm": []
+      },
+      "F.Cu": {
+        "samples_by_reference": {
+          "GND": 483
+        },
+        "gap_samples_mm": []
+      }
+    },
+    "/SD_SCK": {
+      "F.Cu": {
+        "samples_by_reference": {
+          "GND": 3922
+        },
+        "gap_samples_mm": []
+      }
+    },
+    "HOST_PPS_3V3": {
+      "F.Cu": {
+        "samples_by_reference": {
+          "GND": 836
+        },
+        "gap_samples_mm": []
+      }
+    }
+  },
+  "sample_method": "60 points/mm on track centres, 80 pixels/mm, omit own signal vias within 0.55 mm. RF at 100 pixels/mm. No field or radiation prediction.",
+  "cavity_MHz": {
+    "filled": {
+      "0.25": [
+        647.0,
+        1099.6,
+        1270.6,
+        1905.1,
+        2250.0,
+        2585.7
+      ],
+      "0.2": [
+        648.2,
+        1102.4,
+        1278.1,
+        1902.9,
+        2257.0,
+        2588.8
+      ],
+      "0.15": [
+        651.6,
+        1108.7,
+        1286.1,
+        1915.5,
+        2267.2,
+        2597.5
+      ],
+      "0.125": [
+        652.7,
+        1109.7,
+        1287.2,
+        1920.2,
+        2272.3,
+        2606.4
+      ]
+    }
+  },
+  "vias_added": {
+    "GND": 98,
+    "LED_GPIO42": 2
+  },
+  "track_geometry_changed": [
+    "BNO_INT_N",
+    "BNO_SCL",
+    "BUZZ_PWM",
+    "LED_GPIO42"
+  ],
+  "R1_to_R2": {
+    "R1": {
+      "L3_GND_vias": [
+        47
+      ],
+      "L2_GND_vias": [
+        190
+      ],
+      "L3_mm2": {
+        "+3V3": 2624.89,
+        "SYS_RAW": 294.26,
+        "+1V8_GNSS": 375.69,
+        "GND": 1313.68
+      },
+      "L4_vs_L3_3V3": {
+        "BNO_INT_N": {
+          "mm": 75.9438,
+          "signal_vias": 6,
+          "gaps": [
+            [
+              222,
+              [
+                18.4,
+                55.1
+              ],
+              [
+                19.96,
+                56.66
+              ]
+            ],
+            [
+              115,
+              [
+                17.595,
+                40.745
+              ],
+              [
+                18.4,
+                41.55
+              ]
+            ],
+            [
+              1357,
+              [
+                18.4,
+                41.55
+              ],
+              [
+                18.4,
+                55.1
+              ]
+            ]
+          ]
+        },
+        "BUZZ_PWM": {
+          "mm": 65.1571,
+          "signal_vias": 8,
+          "gaps": []
+        },
+        "BNO_SCL": {
+          "mm": 47.7003,
+          "signal_vias": 6,
+          "gaps": []
+        },
+        "BNO_SDA": {
+          "mm": 26.8409,
+          "signal_vias": 6,
+          "gaps": []
+        },
+        "/SD_MOSI": {
+          "mm": 53.051,
+          "signal_vias": 3,
+          "gaps": []
+        },
+        "/SD_MISO": {
+          "mm": 50.6827,
+          "signal_vias": 3,
+          "gaps": []
+        },
+        "/SD_CS_N": {
+          "mm": 52.6635,
+          "signal_vias": 3,
+          "gaps": []
+        }
+      }
+    },
+    "R2": {
+      "L3_GND_vias": [
+        130
+      ],
+      "L2_GND_vias": [
+        288
+      ],
+      "L4_GND_vias": [
+        2,
+        2,
+        2,
+        2,
+        3,
+        4,
+        4,
+        6,
+        10,
+        11,
+        26,
+        214
+      ],
+      "L3_mm2": {
+        "+3V3": 2343.38,
+        "SYS_RAW": 272.05,
+        "+1V8_GNSS": 374.06,
+        "GND": 1604.49
+      },
+      "L4_vs_L3_3V3": {
+        "BNO_INT_N": {
+          "mm": 77.7249,
+          "signal_vias": 6,
+          "gaps": []
+        },
+        "BUZZ_PWM": {
+          "mm": 65.6127,
+          "signal_vias": 8,
+          "gaps": []
+        },
+        "BNO_SCL": {
+          "mm": 47.7003,
+          "signal_vias": 6,
+          "gaps": []
+        },
+        "BNO_SDA": {
+          "mm": 26.8409,
+          "signal_vias": 6,
+          "gaps": []
+        },
+        "/SD_MOSI": {
+          "mm": 53.051,
+          "signal_vias": 3,
+          "gaps": []
+        },
+        "/SD_MISO": {
+          "mm": 50.6827,
+          "signal_vias": 3,
+          "gaps": []
+        },
+        "/SD_CS_N": {
+          "mm": 52.6635,
+          "signal_vias": 3,
+          "gaps": []
+        }
+      }
+    },
+    "GND_vias_added_mm": [
+      [
+        1.1,
+        9.0
+      ],
+      [
+        1.1,
+        13.85
+      ],
+      [
+        1.1,
+        18.0
+      ],
+      [
+        1.1,
+        22.5
+      ],
+      [
+        1.1,
+        27.0
+      ],
+      [
+        1.1,
+        31.25
+      ],
+      [
+        1.1,
+        43.25
+      ],
+      [
+        1.1,
+        47.5
+      ],
+      [
+        1.1,
+        51.75
+      ],
+      [
+        1.1,
+        69.0
+      ],
+      [
+        1.1,
+        74.0
+      ],
+      [
+        2.0,
+        60.5
+      ],
+      [
+        2.0,
+        63.75
+      ],
+      [
+        4.0,
+        30.5
+      ],
+      [
+        4.75,
+        65.0
+      ],
+      [
+        4.8,
+        48.5
+      ],
+      [
+        5.0,
+        58.75
+      ],
+      [
+        5.75,
+        74.0
+      ],
+      [
+        6.25,
+        24.5
+      ],
+      [
+        8.9,
+        74.0
+      ],
+      [
+        10.25,
+        31.0
+      ],
+      [
+        12.75,
+        61.65
+      ],
+      [
+        13.5,
+        64.55
+      ],
+      [
+        14.0,
+        16.25
+      ],
+      [
+        14.1,
+        25.75
+      ],
+      [
+        14.65,
+        32.5
+      ],
+      [
+        14.75,
+        73.4
+      ],
+      [
+        15.25,
+        21.5
+      ],
+      [
+        18.75,
+        1.0
+      ],
+      [
+        19.1,
+        41.0
+      ],
+      [
+        19.25,
+        15.75
+      ],
+      [
+        19.25,
+        74.0
+      ],
+      [
+        19.5,
+        28.75
+      ],
+      [
+        19.9,
+        23.0
+      ],
+      [
+        21.6,
+        65.0
+      ],
+      [
+        22.9,
+        44.75
+      ],
+      [
+        22.95,
+        32.75
+      ],
+      [
+        23.75,
+        74.0
+      ],
+      [
+        27.1,
+        33.5
+      ],
+      [
+        28.25,
+        74.0
+      ],
+      [
+        30.75,
+        62.1
+      ],
+      [
+        31.5,
+        66.5
+      ],
+      [
+        32.75,
+        74.0
+      ],
+      [
+        35.4,
+        42.5
+      ],
+      [
+        37.25,
+        74.0
+      ],
+      [
+        39.5,
+        47.35
+      ],
+      [
+        41.75,
+        74.0
+      ],
+      [
+        42.0,
+        57.75
+      ],
+      [
+        43.0,
+        37.5
+      ],
+      [
+        43.75,
+        20.75
+      ],
+      [
+        46.25,
+        74.0
+      ],
+      [
+        46.5,
+        20.25
+      ],
+      [
+        47.0,
+        7.0
+      ],
+      [
+        49.0,
+        37.5
+      ],
+      [
+        49.1,
+        1.0
+      ],
+      [
+        50.75,
+        6.25
+      ],
+      [
+        50.75,
+        15.25
+      ],
+      [
+        50.75,
+        43.25
+      ],
+      [
+        50.75,
+        74.1
+      ],
+      [
+        51.0,
+        47.25
+      ],
+      [
+        51.5,
+        33.5
+      ],
+      [
+        51.75,
+        54.25
+      ],
+      [
+        53.25,
+        9.25
+      ],
+      [
+        53.5,
+        1.0
+      ],
+      [
+        54.25,
+        13.0
+      ],
+      [
+        55.5,
+        74.0
+      ],
+      [
+        56.5,
+        47.25
+      ],
+      [
+        57.25,
+        35.5
+      ],
+      [
+        57.5,
+        6.25
+      ],
+      [
+        57.75,
+        1.0
+      ],
+      [
+        57.75,
+        10.75
+      ],
+      [
+        58.0,
+        58.15
+      ],
+      [
+        59.0,
+        68.0
+      ],
+      [
+        59.75,
+        74.0
+      ],
+      [
+        60.0,
+        55.0
+      ],
+      [
+        61.5,
+        12.25
+      ],
+      [
+        61.55,
+        49.0
+      ],
+      [
+        62.0,
+        15.1
+      ],
+      [
+        63.6,
+        52.0
+      ],
+      [
+        64.25,
+        39.5
+      ],
+      [
+        64.25,
+        74.0
+      ],
+      [
+        64.75,
+        55.55
+      ],
+      [
+        65.0,
+        29.15
+      ],
+      [
+        65.0,
+        46.0
+      ],
+      [
+        65.5,
+        12.25
+      ],
+      [
+        65.5,
+        35.5
+      ],
+      [
+        68.75,
+        12.0
+      ],
+      [
+        68.75,
+        14.5
+      ],
+      [
+        68.75,
+        19.0
+      ],
+      [
+        68.75,
+        23.15
+      ],
+      [
+        68.75,
+        28.1
+      ],
+      [
+        68.75,
+        49.3
+      ],
+      [
+        68.75,
+        51.75
+      ],
+      [
+        68.75,
+        56.0
+      ],
+      [
+        68.75,
+        60.5
+      ],
+      [
+        68.75,
+        65.0
+      ],
+      [
+        68.75,
+        69.5
+      ],
+      [
+        68.75,
+        74.0
+      ]
+    ],
+    "Method": "Polygon area without drill correction. Ground via centres on 0.025 mm grid. L4 at 100 pts/mm with 21 samples across track width incl. edges, 0.01 mm grid. Excludes own via neighbourhood (0.55 mm at track centre). No field simulation."
+  },
+  "R1_cavity_MHz": {
+    "rect": {
+      "0.25": [
+        1226.3,
+        1471.6,
+        1915.6,
+        2452.6,
+        2860.3,
+        2943.1
+      ]
+    },
+    "filled": {
+      "0.25": [
+        850.5,
+        928.5,
+        1778.3,
+        2032.8,
+        2330.1,
+        2509.9
+      ],
+      "0.2": [
+        854.5,
+        929.2,
+        1778.9,
+        2034.4,
+        2329.6,
+        2517.8
+      ],
+      "0.15": [
+        860.3,
+        934.2,
+        1790.6,
+        2044.3,
+        2348.1,
+        2529.7
+      ],
+      "0.125": [
+        859.7,
+        933.7,
+        1790.1,
+        2044.4,
+        2344.6,
+        2529.2
+      ]
+    },
+    "filled_closed": {
+      "0.25": [
+        1077.0,
+        1223.4,
+        1870.8,
+        2196.7,
+        2412.7,
+        2423.4
+      ],
+      "0.2": [
+        1080.8,
+        1226.5,
+        1871.8,
+        2199.2,
+        2421.5,
+        2424.5
+      ],
+      "0.15": [
+        1084.1,
+        1230.1,
+        1881.6,
+        2208.4,
+        2429.2,
+        2440.6
+      ],
+      "0.125": [
+        1083.6,
+        1231.0,
+        1883.4,
+        2207.6,
+        2428.4,
+        2437.7
+      ]
+    },
+    "filled_slit": {
+      "0.25": [
+        586.5,
+        930.4,
+        1717.9,
+        1832.9,
+        2219.8,
+        2438.0
+      ],
+      "0.2": [
+        587.1,
+        931.3,
+        1718.9,
+        1838.5,
+        2220.8,
+        2444.2
+      ],
+      "0.15": [
+        590.3,
+        936.3,
+        1730.3,
+        1854.2,
+        2236.8,
+        2464.0
+      ],
+      "0.125": [
+        588.9,
+        935.7,
+        1727.3,
+        1848.3,
+        2231.4,
+        2459.1
+      ]
+    }
+  }
+}

@@ -1,0 +1,322 @@
+{
+  "date": "2026-12-06",
+  "status": "UNEXPECTED_DIAGNOSTICS",
+  "scope": "Sailing_Device only; not complete KLC certification or manufacturing approval",
+  "kicad_version": "10.0.8",
+  "checker_repository": "https://gitlab.com/kicad/libraries/kicad-library-utils",
+  "checker_commit": "90b0af91eaffcd91552027c3bfd166896f78c7de",
+  "raw_checker_exit_codes": {
+    "symbols": 3,
+    "footprints": 3
+  },
+  "unexpected_diagnostics": 2,
+  "diagnostics": [
+    {
+      "kind": "symbols",
+      "object": "BNO086",
+      "rule": "S4.6",
+      "severity": "WARNING",
+      "details": [
+        "NC pins are VISIBLE (should be INVISIBLE):",
+        "- Pin RESV_NC (1) @ (-800,-500) should be INVISIBLE",
+        "- Pin RESV_NC (7) @ (-800,-600) should be INVISIBLE",
+        "- Pin RESV_NC (8) @ (-800,-700) should be INVISIBLE",
+        "- Pin RESV_NC (12) @ (-800,-800) should be INVISIBLE",
+        "- Pin RESV_NC (13) @ (800,-400) should be INVISIBLE",
+        "- Pin RESV_NC (21) @ (800,-500) should be INVISIBLE",
+        "- Pin RESV_NC (22) @ (800,-600) should be INVISIBLE",
+        "- Pin RESV_NC (23) @ (800,-700) should be INVISIBLE",
+        "- Pin RESV_NC (24) @ (800,-800) should be INVISIBLE"
+      ],
+      "project_exception": "Explicit user instruction: show every NC pin number/name for physical inspection. Keep no_connect electrical type and explicit schematic X; project exception to KLC S4.6."
+    },
+    {
+      "kind": "symbols",
+      "object": "BNO086",
+      "rule": "S6.2",
+      "severity": "WARNING",
+      "details": [
+        "Symbol name should not be included in description",
+        "Found a unexpected property with the name Manufacturer",
+        "Found a unexpected property with the name MPN"
+      ],
+      "project_exception": null
+    },
+    {
+      "kind": "symbols",
+      "object": "Battery_18650_LiIon",
+      "rule": "S5.2",
+      "severity": "WARNING",
+      "details": [
+        "No footprint filters defined"
+      ],
+      "project_exception": "No selected cell termination or holder; no electrical footprint assigned"
+    },
+    {
+      "kind": "symbols",
+      "object": "Battery_18650_LiIon",
+      "rule": "S6.2",
+      "severity": "WARNING",
+      "details": [
+        "Found a unexpected property with the name Manufacturer",
+        "Found a unexpected property with the name MPN",
+        "Found a unexpected property with the name Selection"
+      ],
+      "project_exception": "Project BOM and explicit unresolved-selection metadata"
+    },
+    {
+      "kind": "symbols",
+      "object": "Battery_18650_LiIon",
+      "rule": "S6.2",
+      "severity": "FAILURE",
+      "details": [
+        "Datasheet field must not be EMPTY"
+      ],
+      "project_exception": "Generic cell format; exact cell SKU/datasheet unselected"
+    },
+    {
+      "kind": "symbols",
+      "object": "PAM8904EGPR",
+      "rule": "S6.2",
+      "severity": "WARNING",
+      "details": [
+        "Symbol name should not be included in description",
+        "Found a unexpected property with the name Manufacturer",
+        "Found a unexpected property with the name MPN",
+        "Found a unexpected property with the name LCSC",
+        "Found a unexpected property with the name Review"
+      ],
+      "project_exception": null
+    },
+    {
+      "kind": "symbols",
+      "object": "PT-2040PQ",
+      "rule": "S6.2",
+      "severity": "WARNING",
+      "details": [
+        "Found a unexpected property with the name Manufacturer",
+        "Found a unexpected property with the name MPN"
+      ],
+      "project_exception": "Project BOM and explicit unresolved-selection metadata"
+    },
+    {
+      "kind": "symbols",
+      "object": "RAK3112_IPEX_16MB",
+      "rule": "S4.6",
+      "severity": "WARNING",
+      "details": [
+        "NC pins are VISIBLE (should be INVISIBLE):",
+        "- Pin NC (1) @ (-800,800) should be INVISIBLE",
+        "- Pin GPIO33/NC (4) @ (-800,700) should be INVISIBLE",
+        "- Pin GPIO34/NC (5) @ (-800,600) should be INVISIBLE",
+        "- Pin GPIO35/NC (8) @ (-800,500) should be INVISIBLE",
+        "- Pin GPIO36/NC (9) @ (-800,400) should be INVISIBLE",
+        "- Pin GPIO37/NC (10) @ (-800,300) should be INVISIBLE",
+        "- Pin RF_WIFI/NC (15) @ (-800,200) should be INVISIBLE",
+        "- Pin NC_GPIO4/NC (29) @ (-800,100) should be INVISIBLE",
+        "- Pin RF_LORA/NC (37) @ (-800,0) should be INVISIBLE",
+        "- Pin NC (43) @ (-800,-100) should be INVISIBLE",
+        "- Pin NC (44) @ (-800,-200) should be INVISIBLE"
+      ],
+      "project_exception": "Explicit user instruction: show every NC pin number/name for physical inspection. Keep no_connect electrical type and explicit schematic X; project exception to KLC S4.6."
+    },
+    {
+      "kind": "symbols",
+      "object": "RAK3112_IPEX_16MB",
+      "rule": "S6.2",
+      "severity": "WARNING",
+      "details": [
+        "Found a unexpected property with the name Manufacturer",
+        "Found a unexpected property with the name MPN",
+        "Found a unexpected property with the name Variant",
+        "Found a unexpected property with the name Selection"
+      ],
+      "project_exception": "Project BOM and explicit unresolved-selection metadata"
+    },
+    {
+      "kind": "symbols",
+      "object": "RAK3112_RF_16MB",
+      "rule": "S4.6",
+      "severity": "WARNING",
+      "details": [
+        "NC pins are VISIBLE (should be INVISIBLE):",
+        "- Pin NC (1) @ (-800,800) should be INVISIBLE",
+        "- Pin GPIO33/NC (4) @ (-800,700) should be INVISIBLE",
+        "- Pin GPIO34/NC (5) @ (-800,600) should be INVISIBLE",
+        "- Pin GPIO35/NC (8) @ (-800,500) should be INVISIBLE",
+        "- Pin GPIO36/NC (9) @ (-800,400) should be INVISIBLE",
+        "- Pin GPIO37/NC (10) @ (-800,300) should be INVISIBLE",
+        "- Pin NC_GPIO4/NC (29) @ (-800,200) should be INVISIBLE",
+        "- Pin NC (43) @ (-800,100) should be INVISIBLE",
+        "- Pin NC (44) @ (-800,0) should be INVISIBLE"
+      ],
+      "project_exception": "Explicit user instruction: show every NC pin number/name for physical inspection. Keep no_connect electrical type and explicit schematic X; project exception to KLC S4.6."
+    },
+    {
+      "kind": "symbols",
+      "object": "RAK3112_RF_16MB",
+      "rule": "S6.2",
+      "severity": "WARNING",
+      "details": [
+        "Found a unexpected property with the name Manufacturer",
+        "Found a unexpected property with the name MPN",
+        "Found a unexpected property with the name Variant",
+        "Found a unexpected property with the name Selection"
+      ],
+      "project_exception": "Project BOM and explicit unresolved-selection metadata"
+    },
+    {
+      "kind": "footprints",
+      "object": "Battery_18650_Nominal_Envelope_Horizontal_NO_HOLDER",
+      "rule": "F9.1",
+      "severity": "FAILURE",
+      "details": [
+        "Description field does not contain a URL - add the URL to the datasheet"
+      ],
+      "project_exception": "Nominal mechanical envelope, not a manufacturer product"
+    },
+    {
+      "kind": "footprints",
+      "object": "Battery_18650_Nominal_Envelope_Horizontal_NO_HOLDER",
+      "rule": "F9.3",
+      "severity": "FAILURE",
+      "details": [
+        "3D model directory is different from footprint directory (found '${KIPRJMOD}/libs/3dmodels/sailing_device_reference.3dshapes', should be 'sailing_device_reference.3dshapes')",
+        "- 3D model path: ${KIPRJMOD}/libs/3dmodels/sailing_device_reference.3dshapes/Battery_18650_Nominal_Envelope_Horizontal_NO_HOLDER.step"
+      ],
+      "project_exception": "User-required portable project-relative 3D model path"
+    },
+    {
+      "kind": "footprints",
+      "object": "Battery_18650_Nominal_Envelope_Horizontal_NO_HOLDER",
+      "rule": "F9.3",
+      "severity": "WARNING",
+      "details": [
+        "Model path should start with '${KICAD10_3DMODEL_DIR}/'"
+      ],
+      "project_exception": "User-required portable project-relative 3D model path"
+    },
+    {
+      "kind": "footprints",
+      "object": "CEVA_BNO086_LGA-28_5.2x3.8mm_P0.5mm",
+      "rule": "F9.3",
+      "severity": "WARNING",
+      "details": [
+        "Model path should start with '${KICAD10_3DMODEL_DIR}/'"
+      ],
+      "project_exception": "User-required portable project-relative 3D model path"
+    },
+    {
+      "kind": "footprints",
+      "object": "CEVA_BNO086_LGA-28_5.2x3.8mm_P0.5mm",
+      "rule": "F9.3",
+      "severity": "FAILURE",
+      "details": [
+        "3D model directory is different from footprint directory (found '${KIPRJMOD}/libs/3dmodels/sailing_device_reference.3dshapes', should be 'sailing_device_reference.3dshapes')",
+        "- 3D model path: ${KIPRJMOD}/libs/3dmodels/sailing_device_reference.3dshapes/CEVA_BNO086_LGA-28_5.2x3.8mm_P0.5mm.step"
+      ],
+      "project_exception": "User-required portable project-relative 3D model path"
+    },
+    {
+      "kind": "footprints",
+      "object": "Diodes_W-QFN2020-12_Type-US_2x2mm_P0.4mm",
+      "rule": "F9.3",
+      "severity": "WARNING",
+      "details": [
+        "Model path should start with '${KICAD10_3DMODEL_DIR}/'"
+      ],
+      "project_exception": "User-required portable project-relative 3D model path"
+    },
+    {
+      "kind": "footprints",
+      "object": "Diodes_W-QFN2020-12_Type-US_2x2mm_P0.4mm",
+      "rule": "F9.3",
+      "severity": "FAILURE",
+      "details": [
+        "3D model directory is different from footprint directory (found '${KIPRJMOD}/libs/3dmodels/sailing_device_reference.3dshapes', should be 'sailing_device_reference.3dshapes')",
+        "- 3D model path: ${KIPRJMOD}/libs/3dmodels/sailing_device_reference.3dshapes/Diodes_W-QFN2020-12_Type-US_2x2mm_P0.4mm.step"
+      ],
+      "project_exception": "User-required portable project-relative 3D model path"
+    },
+    {
+      "kind": "footprints",
+      "object": "Mallory_PT-2040PQ_D22mm_P10mm",
+      "rule": "F9.3",
+      "severity": "WARNING",
+      "details": [
+        "Model path should start with '${KICAD10_3DMODEL_DIR}/'"
+      ],
+      "project_exception": "User-required portable project-relative 3D model path"
+    },
+    {
+      "kind": "footprints",
+      "object": "Mallory_PT-2040PQ_D22mm_P10mm",
+      "rule": "F9.3",
+      "severity": "FAILURE",
+      "details": [
+        "3D model directory is different from footprint directory (found '${KIPRJMOD}/libs/3dmodels/sailing_device_reference.3dshapes', should be 'sailing_device_reference.3dshapes')",
+        "- 3D model path: ${KIPRJMOD}/libs/3dmodels/sailing_device_reference.3dshapes/Mallory_PT-2040PQ_D22mm_P10mm.step"
+      ],
+      "project_exception": "User-required portable project-relative 3D model path"
+    },
+    {
+      "kind": "footprints",
+      "object": "RAKwireless_RAK3112_IPEX_15x23mm",
+      "rule": "F9.3",
+      "severity": "WARNING",
+      "details": [
+        "Model path should start with '${KICAD10_3DMODEL_DIR}/'"
+      ],
+      "project_exception": "User-required portable project-relative 3D model path"
+    },
+    {
+      "kind": "footprints",
+      "object": "RAKwireless_RAK3112_IPEX_15x23mm",
+      "rule": "F9.3",
+      "severity": "FAILURE",
+      "details": [
+        "3D model directory is different from footprint directory (found '${KIPRJMOD}/libs/3dmodels/sailing_device_reference.3dshapes', should be 'sailing_device_reference.3dshapes')",
+        "- 3D model path: ${KIPRJMOD}/libs/3dmodels/sailing_device_reference.3dshapes/RAKwireless_RAK3112_IPEX_15x23mm.step"
+      ],
+      "project_exception": "User-required portable project-relative 3D model path"
+    },
+    {
+      "kind": "footprints",
+      "object": "RAKwireless_RAK3112_RF_15x23mm",
+      "rule": "F9.3",
+      "severity": "WARNING",
+      "details": [
+        "Model path should start with '${KICAD10_3DMODEL_DIR}/'"
+      ],
+      "project_exception": "User-required portable project-relative 3D model path"
+    },
+    {
+      "kind": "footprints",
+      "object": "RAKwireless_RAK3112_RF_15x23mm",
+      "rule": "F9.3",
+      "severity": "FAILURE",
+      "details": [
+        "3D model directory is different from footprint directory (found '${KIPRJMOD}/libs/3dmodels/sailing_device_reference.3dshapes', should be 'sailing_device_reference.3dshapes')",
+        "- 3D model path: ${KIPRJMOD}/libs/3dmodels/sailing_device_reference.3dshapes/RAKwireless_RAK3112_RF_15x23mm.step"
+      ],
+      "project_exception": "User-required portable project-relative 3D model path"
+    }
+  ],
+  "asset_sha256": {
+    "libs/sailing_device_reference.kicad_sym": "9261b6fbcf85b35a4710decf173976232257245780f3a5fd70c15d6acba9661b",
+    "libs/sailing_device_reference.pretty/Battery_18650_Nominal_Envelope_Horizontal_NO_HOLDER.kicad_mod": "c408954244d185252169bf93762acf922d6c824a9ea372037042a9d3f2f54351",
+    "libs/sailing_device_reference.pretty/CEVA_BNO086_LGA-28_5.2x3.8mm_P0.5mm.kicad_mod": "4232869ed6ecb9dace03102804ffa6e9d59e93c3c30cf3771d3a789443608954",
+    "libs/sailing_device_reference.pretty/Diodes_W-QFN2020-12_Type-US_2x2mm_P0.4mm.kicad_mod": "03eb881de40f0b462f9293f967bc3d032a5b63d75a63a8eb03dd36e9ae108587",
+    "libs/sailing_device_reference.pretty/Mallory_PT-2040PQ_D22mm_P10mm.kicad_mod": "4d702aa7d2c1ce9804d4afa97fb8c29e2065e1ac51a9891773d97c5b9996dee2",
+    "libs/sailing_device_reference.pretty/RAKwireless_RAK3112_IPEX_15x23mm.kicad_mod": "00d15274151c3b622c520f96b213f404c541c9b1d2181a8f1406e744bf36af0f",
+    "libs/sailing_device_reference.pretty/RAKwireless_RAK3112_RF_15x23mm.kicad_mod": "40299f3cfa433af4dd8290410f1dc289d8c7c0aa0416d0c928bad24630238ef5",
+    "libs/3dmodels/sailing_device_reference.3dshapes/Battery_18650_Nominal_Envelope_Horizontal_NO_HOLDER.step": "64ff85472a0d27aa0136e0ab5aeefdf220164ebcbd4d87545e6154aaa98432d4",
+    "libs/3dmodels/sailing_device_reference.3dshapes/CEVA_BNO086_LGA-28_5.2x3.8mm_P0.5mm.step": "e16083cefe44bbc2de7a175933ea146f6608d5815a2bc7221fd5b5c7a7ec88e8",
+    "libs/3dmodels/sailing_device_reference.3dshapes/Diodes_W-QFN2020-12_Type-US_2x2mm_P0.4mm.step": "59deff65de724f787963a804142bb43f582410345b730f369b2f9a84ecdaf3b2",
+    "libs/3dmodels/sailing_device_reference.3dshapes/Mallory_PT-2040PQ_D22mm_P10mm.step": "b5f7b655ba4eea23f2953ad7bcbefb9d037d316b2ef3e52c02568477694ae1cd",
+    "libs/3dmodels/sailing_device_reference.3dshapes/RAKwireless_RAK3112_IPEX_15x23mm.step": "a3c83372595a33bd18bfef530dcce17c537915c0f1eefeb43c52fb3d6ce650ee",
+    "libs/3dmodels/sailing_device_reference.3dshapes/RAKwireless_RAK3112_RF_15x23mm.step": "ad937479def004197acf7e587d1dedec2ad0dffe4cf1b2f22d8b851721863eed"
+  },
+  "preserved_original_sha256": {},
+  "later_GNSS_change_audit": "reports/manual-audit-2026-12-06/verification.json"
+}

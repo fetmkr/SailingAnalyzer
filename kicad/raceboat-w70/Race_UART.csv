@@ -1,0 +1,184 @@
+﻿참조,구분,미실장 사유 또는 적용 조건,장,값,품번,제조사,풋프린트,설계 주석
+C1,실장,,1,4.7uF,CC0603KRX5R7BB475,Yageo,C_0603_1608Metric,RAK3112 minimum application schematic.
+C2,실장,,1,100nF,CC0603KRX7R9BB104,Yageo,C_0603_1608Metric,RAK3112 minimum application schematic.
+C3,실장,,1,100nF,CC0603KRX7R9BB104,Yageo,C_0603_1608Metric,RAK3112 minimum application schematic.
+C4,실장,,1,1uF,CGA3E1X7R1E105K080AC,TDK,C_0603_1608Metric,RAK3112 minimum application schematic.
+C5,실장,,1,100nF,CC0603KRX7R9BB104,Yageo,C_0603_1608Metric,3.3V card bypass; verify effective capacitance and peak write current on final PCB.
+C6,실장,,1,10uF,GRM188R61E106MA73D,Murata,C_0603_1608Metric,3.3V card bypass; verify effective capacitance and peak write current on final PCB.
+J1,실장,,1,DM3D-SF,DM3D-SF,Hirose,microSD_HC_Hirose_DM3D-SF,"Hirose push-pull socket. 1..8=standard microSD, SH=GND; footprint contacts9/10 are physical switch A/B, intentionally NC. Two manufacturer top-copper keepouts retained. SD power-off/backfeed circuit pending."
+R1,실장,,1,10k,ERJ-PA3F1002V,Panasonic Industry,R_0603_1608Metric,
+R2,실장,,1,10k,ERJ-PA3F1002V,Panasonic Industry,R_0603_1608Metric,
+R3,실장,,1,10k,ERJ-PA3F1002V,Panasonic Industry,R_0603_1608Metric,"Espressif:10k pullups on CMD and DAT0-DAT3, including unused DAT1/DAT2 in SPI mode."
+R4,실장,,1,10k,ERJ-PA3F1002V,Panasonic Industry,R_0603_1608Metric,"Espressif:10k pullups on CMD and DAT0-DAT3, including unused DAT1/DAT2 in SPI mode."
+R5,실장,,1,10k,ERJ-PA3F1002V,Panasonic Industry,R_0603_1608Metric,"Espressif:10k pullups on CMD and DAT0-DAT3, including unused DAT1/DAT2 in SPI mode."
+R6,실장,,1,10k,ERJ-PA3F1002V,Panasonic Industry,R_0603_1608Metric,"Espressif:10k pullups on CMD and DAT0-DAT3, including unused DAT1/DAT2 in SPI mode."
+R7,실장,,1,10k,ERJ-PA3F1002V,Panasonic Industry,R_0603_1608Metric,"Espressif:10k pullups on CMD and DAT0-DAT3, including unused DAT1/DAT2 in SPI mode."
+U1,실장,,1,RAK3112-9-SM-NI,RAK3112-9-SM-NI,,RAKwireless_RAK3112_RF_15x23mm,"NO-MHF. Pad15 via R55 to AE2. Pad37 via R54 to J8 or J7. 50-ohm RF stackup/tuning pending; no MHF cable feed. GPIO9 DONE, 39/40 UI, 45 buzzer, 2/21 direct EXT1 wake. GPIO10 NC. SD MISO13 SCK46. Leave CLK low at boot. GPIO0 BOOT only. GPIO42 to D10 REC via R71. GPIO1 ADC1_CH0 VBAT. GPIO38 unused."
+C7,실장,,2,100nF,CC0603KRX7R9BB104,Yageo,C_0603_1608Metric,VDD/VDDIO: each 100nF plus EVB10uF. Crystal loads: datasheet initial22pF; tune for CL12.5pF and PCB stray.
+C8,실장,,2,10uF,GRM188R61E106MA73D,Murata,C_0603_1608Metric,VDD/VDDIO: each 100nF plus EVB10uF. Crystal loads: datasheet initial22pF; tune for CL12.5pF and PCB stray.
+C9,실장,,2,100nF,CC0603KRX7R9BB104,Yageo,C_0603_1608Metric,VDD/VDDIO: each 100nF plus EVB10uF. Crystal loads: datasheet initial22pF; tune for CL12.5pF and PCB stray.
+C10,실장,,2,10uF,GRM188R61E106MA73D,Murata,C_0603_1608Metric,VDD/VDDIO: each 100nF plus EVB10uF. Crystal loads: datasheet initial22pF; tune for CL12.5pF and PCB stray.
+C11,실장,,2,100nF,CC0603KRX7R9BB104,Yageo,C_0603_1608Metric,VDD/VDDIO: each 100nF plus EVB10uF. Crystal loads: datasheet initial22pF; tune for CL12.5pF and PCB stray.
+C12,실장,,2,22pF C0G,CL10C220JB8NNNC,Samsung Electro-Mechanics,C_0603_1608Metric,VDD/VDDIO: each 100nF plus EVB10uF. Crystal loads: datasheet initial22pF; tune for CL12.5pF and PCB stray.
+C13,실장,,2,22pF C0G,CL10C220JB8NNNC,Samsung Electro-Mechanics,C_0603_1608Metric,VDD/VDDIO: each 100nF plus EVB10uF. Crystal loads: datasheet initial22pF; tune for CL12.5pF and PCB stray.
+R8,실장,,2,10k,ERJ-PA3F1002V,Panasonic Industry,R_0603_1608Metric,ENV pullups required even without external environmental sensors.
+R9,실장,,2,10k,ERJ-PA3F1002V,Panasonic Industry,R_0603_1608Metric,ENV pullups required even without external environmental sensors.
+R10,실장,,2,4.7k,ERJ-3EKF4701V,Panasonic Industry,R_0603_1608Metric,ENV bus pull-up in both interface modes. Host pull-ups are separate.
+R11,실장,,2,4.7k,ERJ-3EKF4701V,Panasonic Industry,R_0603_1608Metric,ENV bus pull-up in both interface modes. Host pull-ups are separate.
+R12,미실장,UART에서는 MCU 통신용 I²C 풀업을 사용하지 않는다.,2,2.2k,ERJ-3EKF2201V,Panasonic Industry,R_0603_1608Metric,BNO086 host pull-up for I2C only. Remove for UART-SHTP.
+R13,미실장,UART에서는 MCU 통신용 I²C 풀업을 사용하지 않는다.,2,2.2k,ERJ-3EKF2201V,Panasonic Industry,R_0603_1608Metric,BNO086 host pull-up for I2C only. Remove for UART-SHTP.
+R14,미실장,UART의 PS1은 R15로 HIGH다. R15와 동시에 실장 금지.,2,0R,ERJ-3GEY0R00V,Panasonic Industry,R_0603_1608Metric,I2C only. Never fit with R15.
+R15,실장,BNO086 UART 통신용 설정,2,0R,ERJ-3GEY0R00V,Panasonic Industry,R_0603_1608Metric,"UART-SHTP only. Remove R14, R16, R12 and R13."
+R16,미실장,UART에서 I²C 주소 설정용 SA0 접지를 제거한다.,2,0R,ERJ-3GEY0R00V,Panasonic Industry,R_0603_1608Metric,I2C address 0x4A. Open for UART-SHTP.
+TP1,기판 패드,측정 패드로 별도 실장 부품이 없다.,2,TestPoint,,,TestPoint_Pad_D1.0mm,
+U2,실장,,2,BNO086,BNO086,,CEVA_BNO086_LGA-28_5.2x3.8mm_P0.5mm,"I2C 0x4A or UART-SHTP 3 Mbaud. PS1 selectable by R14/R15, PS0 tied directly to GND. See CEVA v1.17 figs 1-11 and 1-18."
+Y1,실장,,2,ABS07 32.768kHz,ABS07-32.768KHZ-T,,Abracon_ABS07_ManufacturerLand,"CL12.5pF,20ppm nominal; validate startup/temperature/drive; Abracon p1,p4."
+C14,실장,,3,100nF,CC0603KRX7R9BB104,Yageo,C_0603_1608Metric,
+C15,실장,,3,100nF,CC0603KRX7R9BB104,Yageo,C_0603_1608Metric,
+C16,실장,,3,100nF,CC0603KRX7R9BB104,Yageo,C_0603_1608Metric,
+D1,실장,,3,APTD1608LSURCK,APTD1608LSURCK,Kingbright,LED_Kingbright_APTD1608LSURCK_0603,"GPS red indicator, driven HIGH through 470 ohm. Cathode pad 1 goes to GND."
+D2,실장,,3,APTD1608LSURCK,APTD1608LSURCK,Kingbright,LED_Kingbright_APTD1608LSURCK_0603,"LORA red indicator, driven HIGH through 470 ohm. Cathode pad 1 goes to GND."
+D3,실장,,3,APTD1608LSURCK,APTD1608LSURCK,Kingbright,LED_Kingbright_APTD1608LSURCK_0603,"BLE red indicator, driven HIGH through 470 ohm. Cathode pad 1 goes to GND."
+J2,실장,"GHR-04V-S 4핀. 1 버튼1, 2 GND, 3 버튼2, 4 GND. 기존 2핀 두 개는 새 하우징으로 교체한다.",3,SM04B-GHS-TB,SM04B-GHS-TB(LF)(SN),JST,JST_GH_SM04B-GHS-TB_1x04-1MP_P1.25mm_Horizontal,Two normally open panel buttons. Pins 1-2 SW1/GND and 3-4 SW2/GND. GHR-04V-S inside sealed enclosure.
+R17,실장,,3,10k,ERJ-PA3F1002V,Panasonic Industry,R_0603_1608Metric,Project pullup; momentary normally-open button to GND.
+R18,실장,,3,1k,ERJ-3EKF1001V,Panasonic Industry,R_0603_1608Metric,"Project series protection/debounce, with100nF ~1ms."
+R19,실장,,3,10k,ERJ-PA3F1002V,Panasonic Industry,R_0603_1608Metric,
+R20,실장,,3,1k,ERJ-3EKF1001V,Panasonic Industry,R_0603_1608Metric,
+R21,실장,,3,470R,ERJ-3EKF4700V,Panasonic Industry,R_0603_1608Metric,P0 to GPS LED. Active HIGH.
+R22,실장,,3,470R,ERJ-3EKF4700V,Panasonic Industry,R_0603_1608Metric,P1 to LoRa LED. Active HIGH.
+R23,실장,,3,470R,ERJ-3EKF4700V,Panasonic Industry,R_0603_1608Metric,P2 to BLE LED. Active HIGH.
+R24,실장,,3,4.7k,ERJ-3EKF4701V,Panasonic Industry,R_0603_1608Metric,"UI and Qwiic share the switched +3V3 rail, SDA39 and SCL40."
+R25,실장,,3,4.7k,ERJ-3EKF4701V,Panasonic Industry,R_0603_1608Metric,"UI and Qwiic share the switched +3V3 rail, SDA39 and SCL40."
+U3,실장,,3,USBLC6-2SC6,USBLC6-2SC6,,ST_SOT23-6L_USBLC6_ManufacturerLand,"Both channels used: IO1 button1, IO2 button2; each cable ESD-clamped before its 1k resistor."
+U4,실장,,3,TCA9534PWR,TCA9534PWR,Texas Instruments,TI_PW0016A_TSSOP16_ManufacturerLand,"Address 0x20. P0 GPS, P1 LoRa, P2 BLE, P3 GNSS reset, P4 charge and P5 input sense are inputs, P6 IMU reset, P7 NC. Set output latch before directions."
+BZ1,실장,,4,PT-2040PQ,PT-2040PQ,,Mallory_PT-2040PQ_D22mm_P10mm_RB_Hand,"Fit all builds. Resonance 4 kHz, differential drive. Insert on back after reflow. Hand-solder on front last."
+C17,실장,,4,2.2uF 25V,CL21B225KAFNNNE,Samsung Electro-Mechanics,C_0805_2012Metric,VIN bypass near U5.12.
+C18,실장,,4,1uF 25V,C2012X7R1E105K125AB,TDK,C_0805_2012Metric,Flying capacitor CP1 to CN1.
+C19,실장,,4,1uF 25V,C2012X7R1E105K125AB,TDK,C_0805_2012Metric,Flying capacitor CP2 to CN2.
+C20,실장,,4,2.2uF 25V,CL21B225KAFNNNE,Samsung Electro-Mechanics,C_0805_2012Metric,Boost reservoir VOUT to GND.
+R26,실장,,4,100k,ERJ-PC3B1003V,Panasonic Industry,R_0603_1608Metric,100k DIN pulldown. Keep GPIO45 LOW for 3.3V flash strap.
+R27,실장,,4,0R,ERJ-3GEY0R00V,Panasonic Industry,R_0603_1608Metric,PAM8904E EN1 to GND. Select exactly one of R27 and R28. Fitting both shorts +3V3 to GND.
+R28,미실장,부저 1배에서 EN1은 R27로 LOW다. 2배 또는 3배 사용 시 R27을 빼고 연결한다.,4,0R,ERJ-3GEY0R00V,Panasonic Industry,R_0603_1608Metric,PAM8904E EN1 to +3V3. Select exactly one of R28 and R27. Fitting both shorts +3V3 to GND.
+R29,미실장,부저 1배에서 EN2는 R30으로 HIGH다. 2배 사용 시 R30을 빼고 연결한다.,4,0R,ERJ-3GEY0R00V,Panasonic Industry,R_0603_1608Metric,PAM8904E EN2 to GND. Select exactly one of R29 and R30. Fitting both shorts +3V3 to GND.
+R30,실장,,4,0R,ERJ-3GEY0R00V,Panasonic Industry,R_0603_1608Metric,PAM8904E EN2 to +3V3. Select exactly one of R30 and R29. Fitting both shorts +3V3 to GND.
+U5,실장,,4,PAM8904EGPR,PAM8904EGPR,,Diodes_W-QFN2020-12_Type-US_2x2mm_P0.4mm,"PAM8904EGPR Type US. Central 1 mm exposed pad 13 to GND with pin 5 per Adafruit QFN12-2MM MT implementation. GPIO45 DIN only. Fit exactly one 0R per EN pair. 1x R27 and R30, 2x R28 and R29, 3x R28 and R30."
+BT1,외장 팩,보호회로 내장 외장 18650 팩이다. 모델과 용량은 미정이다.,5,18650 1S1P PROTECTED,,,,User requires KC-certified protected 18650; pack PCM is off board. J4 pin2 is system GND. Cell model/capacity not selected.
+C21,실장,기존 설계 품번 유지. C26·C27과 품번 공용화는 유효 용량 및 재고 확인 후 결정한다.,5,10uF 16V X7R,GMC21X7R106K16NT,Cal-Chip,C_0805_2012Metric,"0805, check DC bias at working voltage"
+C22,실장,기존 설계 품번 유지. C26·C27과 품번 공용화는 유효 용량 및 재고 확인 후 결정한다.,5,10uF 16V,GMC21X7R106K16NT,Cal-Chip,C_0805_2012Metric,"0805, check DC bias at working voltage"
+C23,실장,,5,100nF / 50V,C0805C104K5RACTU,KEMET,C_0805_2012Metric,
+C24,실장,,5,100nF 50V X7R,CC0603KRX7R9BB104,Yageo,C_0603_1608Metric,Rev C14 / local VBUS decoupling next to U7. Project choice; 0603 Normal land.
+D4,실장,,5,MBR140SFT1G,MBR140SFT1G,,MBR140SF_SOD-123FL_ManufacturerLand,
+D5,실장,,5,MBR140SFT1G,MBR140SFT1G,,MBR140SF_SOD-123FL_ManufacturerLand,
+D6,실장,,5,MBR140SFT1G,MBR140SFT1G,,MBR140SF_SOD-123FL_ManufacturerLand,
+D7,실장,,5,BZT52B5V6,BZT52B5V6,Good-Ark Semiconductor,LBZT52B_SOD-123_ManufacturerLand,"5.6 V zener, SOD-123 K=1 A=2. Regulated input only."
+D8,실장,,5,APTD1608LSURCK,APTD1608LSURCK,Kingbright,LED_Kingbright_APTD1608LSURCK_0603,"Red charge LED, matches the status LEDs. Cathode toward R32."
+D9,실장,,5,SMAJ6.0CA,SMAJ6.0CA,Littelfuse,Littelfuse_SMAJ_DO-214AC_Bidirectional,Race J5 input before D5. Short GND return. Keep D7. Verify ESD at U6.
+J3,실장,,5,USB4105-GF-A-120,USB4105-GF-A-120,GCT,USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal,"USB2 Type-C sink, CC1 and CC2 each 5.1k, shell front flush with bottom edge."
+J4,실장,잠정 부품이다. 1번 VBAT와 2번 GND를 체결 전에 실물로 확인한다.,5,A2001WR-S-2P,A2001WR-S-2P,CJT,CJT_A2001WR-S-2P_1x02_P2.00mm_Horizontal,"1 protected cell positive, 2 GND. A2001H-2P housing. Verify PHR-2 fit before using existing cable."
+J5,실장,,5,GH2 QI / SOLAR / 5V,SM02B-GHS-TB(LF)(SN),,JST_GH_SM02B-GHS-TB_1x02-1MP_P1.25mm_Horizontal,"Off-board regulated Qi 5V or solar input; one source at a time. 1=SOLAR_5V,2=GND. D5 isolates J5 from USB J3. Qi receiver/coil are not on this PCB."
+Q1,실장,,5,AO3401A,AO3401A,Alpha & Omega Semiconductor,AOS_AO3401A_SOT-23_ManufacturerLand,Protected 1S pack to SYS_RAW. Check handover and reverse current.
+R31,실장,,5,2.7k 1%,ERJ-3EKF2701V,Panasonic Industry,R_0603_1608Metric,"UMW TP4054. Approx. 370 mA nominal. Verify temperature, source capacity and pack limit."
+R32,실장,,5,820R,ERJ-3EKF8200V,Panasonic Industry,R_0603_1608Metric,Charge LED D8. Verify brightness and sink current.
+R33,실장,,5,4.7k,ERJ-3EKF4701V,Panasonic Industry,R_0603_1608Metric,
+R34,실장,,5,5.1k 1%,ERJ-3EKF5101V,Panasonic Industry,R_0603_1608Metric,Rev C22 / engineering selection; see usb-bias-sense-c22.md
+R35,실장,,5,5.1k 1%,ERJ-3EKF5101V,Panasonic Industry,R_0603_1608Metric,Rev C22 / engineering selection; see usb-bias-sense-c22.md
+U6,실장,,5,TP4054 UMW,TP4054,UMW,TP4054_SOT-23-5_Normal,"UMW TP4054, 4.2 V 1S charger, 1 CHRG 2 GND 3 BAT 4 VCC 5 PROG. R31 = 2.7k."
+U7,실장,,5,USBLC6-2SC6,USBLC6-2SC6,STMicroelectronics,ST_SOT23-6L_USBLC6_ManufacturerLand,"IO1 pins1/6=USB_DN; IO2 pins3/4=USB_DP; pin5=VBUS_5V before D4; pin2=system GND. Place at J3, flow-through routing and short ground return."
+C25,실장,,6,10uF 25V,GRM188R61E106MA73D,Murata,C_0603_1608Metric,EVM close0603 input cap; verify DC bias.
+C26,실장,,6,10uF 25V X7S,C2012X7S1E106K125AC,TDK,C_0805_2012Metric,0805 input reservoir. Check effective capacitance.
+C27,실장,,6,10uF 25V X7S,C2012X7S1E106K125AC,TDK,C_0805_2012Metric,0805 input reservoir. Check effective capacitance.
+C28,실장,,6,10uF 25V,GRM188R61E106MA73D,Murata,C_0603_1608Metric,EVM close0603 output capacitor.
+C29,실장,,6,22uF 16V X5R,GMC21X5R226K16NT,Cal-Chip,C_0805_2012Metric,"0805 X5R, check effective output capacitance and temperature <=85 C."
+C30,실장,,6,22uF 16V X5R,GMC21X5R226K16NT,Cal-Chip,C_0805_2012Metric,"0805 X5R, check effective output capacitance and temperature <=85 C."
+C31,실장,,6,22uF 16V X5R,GMC21X5R226K16NT,Cal-Chip,C_0805_2012Metric,"0805 X5R, check effective output capacitance and temperature <=85 C."
+C32,실장,,6,100nF,CC0603KRX7R9BB104,Yageo,C_0603_1608Metric,Datasheet100nF overrides erroneous EVM schematic0.1pF; EVM BOM description/MPN also100nF.
+C33,실장,,6,1uF,CGA3E1X7R1E105K080AC,TDK,C_0603_1608Metric,U10 VIN local bypass.
+C34,실장,,6,100nF,CC0603KRX7R9BB104,Yageo,C_0603_1608Metric,Race only. 100 nF across R40 filters U8 EN. Measure load-step response.
+C35,실장,,6,100nF,CC0603KRX7R9BB104,Yageo,C_0603_1608Metric,U9 local bypass on 3V3_AON.
+C36,실장,,6,1nF,CC0603KRX7R9BB102,Yageo,C_0603_1608Metric,U10 rise time. 1000pF. Verify inrush on real load.
+C37,실장,,6,1uF,CGA3E1X7R1E105K080AC,TDK,C_0603_1608Metric,U10 output bypass.
+L1,실장,,6,1.5uH 74438356015,74438356015,Würth Elektronik,L_Wuerth_WE-MAPI_4020_74438356015,"Rev C30 / WE-MAPI 4020. Rev 003.002 land 1. Pads 0.98 x 3.70 mm, 2.37 mm pitch. Keep vias and tracks out from under inductor. Check 2.4 MHz loss, heat and ripple on prototype."
+R36,실장,,6,300k 0.1%,ERA-3KEB3003V,Panasonic Industry,R_0603_1608Metric,"Upper EN divider, SYS_RAW. Typical rise 3.20 V, fall 2.80 V."
+R37,실장,,6,470k 1%,ERJ-3EKF4703V,Panasonic Industry,R_0603_1608Metric,Vref0.8*(1+470/150)=3.3067V
+R38,실장,,6,150k 1%,ERJ-3EKF1503V,Panasonic Industry,R_0603_1608Metric,
+R39,실장,,6,100k,ERJ-3EKF1003V,Panasonic Industry,R_0603_1608Metric,
+R40,실장,,6,100k,ERJ-PC3B1003V,Panasonic Industry,R_0603_1608Metric,EN lower divider. Keep C34 in parallel.
+R41,실장,,6,10k,ERJ-PA3F1002V,Panasonic Industry,R_0603_1608Metric,Power save mode pull-up. Remove for forced PWM.
+R42,미실장,기본 절전 모드는 R41을 사용한다. 강제 PWM 시험 시 R41을 제거한 뒤 연결한다.,6,0R,ERJ-3GEY0R00V,Panasonic Industry,R_0603_1608Metric,Optional forced PWM only. Remove R41 first.
+R43,실장,,6,22k 1%,ERJ-3EKF2202V,Panasonic Industry,R_0603_1608Metric,"TPL5010 table 3, 22.02k target. Verify interval on hardware."
+R44,실장,,6,100k 1%,ERJ-3EKF1003V,Panasonic Industry,R_0603_1608Metric,Idle low on DONE while MCU is unpowered.
+R45,실장,,6,10k,ERJ-PA3F1002V,Panasonic Industry,R_0603_1608Metric,Pull ON up from 3V3_AON even with R46 removed.
+R46,미실장,GPIO9 DONE 동작과 절전 및 RSTn 검증 전까지 비운다. 검증 후 전원을 끄고 0 Ω을 넣는다.,6,0R,ERJ-3GEY0R00V,Panasonic Industry,R_0603_1608Metric,Fit only after validating GPIO9 DONE in active and sleep modes. Power down before changes.
+R47,실장,,6,100R,ERJ-3EKF1000V,Panasonic Industry,R_0603_1608Metric,Series resistor from QOD to VOUT. Check discharge time and backfeed.
+U8,실장,,6,TPS63070RNM,TPS63070RNMR,,TI_RNM0015A_2.5x3mm_ManufacturerLand,3V3_AON feeds watchdog and U10. Keep feedback and output caps before U10. EN controlled only by UVLO.
+U9,실장,,6,TPL5010DDCR,TPL5010DDCR,Texas Instruments,TI_DDC0006A_SOT-23-6_ManufacturerLand,Always-on watchdog. GPIO9 DONE. Leave WAKE open. R43 selects about one minute.
+U10,실장,,6,TPS22918DBVR,TPS22918DBVR,Texas Instruments,TI_DBV0006A_SOT-23-6_ManufacturerLand,"2A rated main rail switch. QOD through R47, CT by C36. Check all peak loads."
+C38,실장,,7,100nF,CC0603KRX7R9BB104,Yageo,C_0603_1608Metric,"Direct VBAT / 4.3 to ADC via R50. C38 at GPIO1, nominal time constant 7.77 ms. Check off-state injection."
+C39,실장,,7,1uF,CGA3E1X7R1E105K080AC,TDK,C_0603_1608Metric,Local bypass near SD clock at U1. Keep on switched rail.
+Q2,실장,,7,2N7002-7-F,2N7002-7-F,Diodes Incorporated,Diodes_2N7002_7_F_SOT23_DS11303,U4 P5 active LOW with external supply present. R33 gate discharge. Verify with J3 and J5 separately.
+R48,실장,,7,330k 0.1%,ERA-3KEB3303V,Panasonic Industry,R_0603_1608Metric,"Direct VBAT / 4.3 to ADC via R50. C38 at GPIO1, nominal time constant 7.77 ms. Check off-state injection."
+R49,실장,,7,100k 0.1%,ERJ-PC3B1003V,Panasonic Industry,R_0603_1608Metric,"Direct VBAT / 4.3 to ADC via R50. C38 at GPIO1, nominal time constant 7.77 ms. Check off-state injection."
+R50,실장,,7,1k,ERJ-3EKF1001V,Panasonic Industry,R_0603_1608Metric,"Direct VBAT / 4.3 to ADC via R50. C38 at GPIO1, nominal time constant 7.77 ms. Check off-state injection."
+R51,실장,,7,10k,ERJ-PA3F1002V,Panasonic Industry,R_0603_1608Metric,"10k raw charge pull-up to VEXT_CHG, before R53."
+R52,실장,,7,10k,ERJ-PA3F1002V,Panasonic Industry,R_0603_1608Metric,External input detection. 10k pull-up to switched 3.3V.
+R53,실장,,7,100k 1%,ERJ-3EKF1003V,Panasonic Industry,R_0603_1608Metric,"U6.1 to U4.9, input only. Verify leakage and backfeed with charger on and system off."
+TP2,기판 패드,측정 패드로 별도 실장 부품이 없다.,7,CHG_IN_N,,,TestPoint_Pad_D1.0mm,CHG_IN_N test pad. LOW indicates external input on Race.
+C40,실장,,8,1uF,CGA3E1X7R1E105K080AC,TDK,C_0603_1608Metric,
+C41,실장,,8,100nF,CC0603KRX7R9BB104,Yageo,C_0603_1608Metric,
+J6,실장,,8,Qwiic 3V3,SM04B-SRSS-TB(LF)(SN),JST,JST_SH_SM04B-SRSS-TB_1x04-1MP_P1.00mm_Horizontal,Switched main +3V3 on pin 2. SDA39 and SCL40 shared with U4. Do not apply external power.
+AE1,실장,,9,GGBLA.125.A,GGBLA.125.A,Taoglas,Taoglas_GGBLA.125.A_Centre_10x3.2mm,"Taoglas Rev N 7.2, 15 x 9.8 mm clearance, centre of long edge. 0603 prototype, verify L1/L5 in enclosure."
+AE2,실장,,9,2450AT18B0100001E,2450AT18B0100001E,Johanson,Johanson_2450AT18B0100001E_3.2x1.6mm,RAK3112-9-SM-NI pad 15 via R55 to onboard AE2. Pad 37 via R54 to J8 wire or J7 U.FL. Tune in enclosure.
+C42,미실장,LoRa 정합 측정 전이다. 측정으로 용량을 정한 경우에만 실장한다.,9,RF tune,,,C_0603_1608Metric,"Rev C26 / RF tuning shunt, 0603; OPEN until measured. Do not fit arbitrary capacitance."
+C43,미실장,LoRa 정합 측정 전이다. 측정으로 용량을 정한 경우에만 실장한다.,9,RF tune,,,C_0603_1608Metric,"Rev C26 / RF tuning shunt, 0603; OPEN until measured. Do not fit arbitrary capacitance."
+C44,실장,설계 기준 3.9 pF. 기존 4.3 pF 실장값은 정합 시험 전까지 이월하지 않는다.,9,3.9pF C0G,GQM1875C2E3R9BB12D,Murata,C_0603_1608Metric,3.9 pF design value. Tune L1 and L5 after enclosure integration.
+C45,미실장,GNSS 정합 측정 전이다. 측정으로 용량을 정한 경우에만 실장한다.,9,RF tune,,,C_0603_1608Metric,"Taoglas Rev N 7.2, Taoglas-C3 shunt, leave open for initial tuning. 0603 prototype, verify L1/L5 in enclosure."
+C46,실장,,9,1.2pF C0G,GQM1875C2E1R2BB12D,Murata,C_0603_1608Metric,"Rev C26 / RF 0603 High-Q GQM, existing nominal value retained as tuning seed only. Final enclosure VNA verification required."
+C47,실장,,9,1.2pF C0G,GQM1875C2E1R2BB12D,Murata,C_0603_1608Metric,"Taoglas Rev N 7.2, Taoglas-C1 antenna shunt. 0603 prototype, verify L1/L5 in enclosure."
+J7,실장,커넥터만 실장한다. J8 전선 사용 시 이쪽에는 안테나를 연결하지 않는다.,9,U.FL LoRa,U.FL-R-SMT-1(80),Hirose,U.FL_Hirose_U.FL-R-SMT-1_ManufacturerPaste,"Rev C25 / fitted U.FL alternative. Default wire on J8. Unplug/unsolder wire before using J7. Shared short RF feed, never two antennas at once."
+J8,기판 패드,기판의 LoRa 안테나 직납 패드다. J7과 동시 사용 금지.,9,LoRa wire,,,WirePad_RF_1.6mm,"Rev C25 / wire antenna feed pad. Default wire on J8, J7 U.FL empty. One antenna only. Strain relief required in enclosure; wire length/matching not yet tuned."
+L2,실장,,9,2.7nH,0603DC-2N7XJRW,Coilcraft,L_Coilcraft_0603DC_1608,"Rev C26 / RF 0603 Coilcraft ceramic wirewound, 5%; manufacturer land pattern. Existing nominal inductance retained; final RF retuning required."
+L3,실장,,9,3.3nH,0603DC-3N3XJRW,Coilcraft,L_Coilcraft_0603DC_1608,"Rev C26 / RF 0603 Coilcraft ceramic wirewound, 5%; manufacturer land pattern. Existing nominal inductance retained; final RF retuning required."
+R54,실장,,9,0R,ERJ-3GEY0R00V,Panasonic Industry,R_0603_1608Metric,Rev C26 / 0603 manual RF tuning/configuration link. Existing fitted/OPEN selection is unchanged.
+R55,실장,,9,0R,ERJ-3GEY0R00V,Panasonic Industry,R_0603_1608Metric,Series link to onboard AE2 matching network. Fit 0R.
+R56,실장,,9,0R,ERJ-3GEY0R00V,Panasonic Industry,R_0603_1608Metric,Rev C26 / 0603 manual RF tuning/configuration link. Existing fitted/OPEN selection is unchanged.
+R57,실장,,9,0R,ERJ-3GEY0R00V,Panasonic Industry,R_0603_1608Metric,Rev C26 / 0603 manual RF tuning/configuration link. Existing fitted/OPEN selection is unchanged.
+R58,실장,,9,0R,ERJ-3GEY0R00V,Panasonic Industry,R_0603_1608Metric,"Taoglas Rev N 7.2, Taoglas-R1 series link for the onboard antenna. 0603 prototype, verify L1/L5 in enclosure."
+C48,실장,,10,2.2uF / 10V X7R,GRM188R71A225KE15D,Murata,C_0603_1608Metric,
+C49,실장,,10,2.2uF / 10V X7R,GRM188R71A225KE15D,Murata,C_0603_1608Metric,
+C50,실장,기존 설계 품번 유지. C26·C27과 품번 공용화는 유효 용량 및 재고 확인 후 결정한다.,10,10uF 16V X7R,GMC21X7R106K16NT,Cal-Chip,C_0805_2012Metric,"0805, check DC bias at working voltage"
+C51,실장,,10,100nF,CC0603KRX7R9BB104,YAGEO,C_0603_1608Metric,
+C52,실장,,10,100nF,CC0603KRX7R9BB104,YAGEO,C_0603_1608Metric,
+C53,실장,,10,100nF,CC0603KRX7R9BB104,YAGEO,C_0603_1608Metric,
+C54,미실장,GNSS 정합 측정 전이다. 측정으로 용량을 정한 경우에만 실장한다.,10,RF tune,,,C_0603_1608Metric,"Rev C26 / RF tuning shunt, 0603; OPEN until measured. Do not fit arbitrary capacitance."
+C55,미실장,GNSS 정합 측정 전이다. 측정으로 용량을 정한 경우에만 실장한다.,10,RF tune,,,C_0603_1608Metric,"Rev C26 / RF tuning shunt, 0603; OPEN until measured. Do not fit arbitrary capacitance."
+C56,실장,,10,27pF C0G,GRM1885C1H270JA01D,Murata,C_0603_1608Metric,27pF series DC block. Verify L1 and L5 insertion loss in final enclosure.
+Q3,실장,,10,2N7002-7-F,2N7002-7-F,Diodes Incorporated,Diodes_2N7002_7_F_SOT23_DS11303,N-channel SOT-23 G1 S2 D3.
+R59,실장,,10,100k,ERJ-3EKF1003V,Panasonic Industry,R_0603_1608Metric,
+R60,실장,,10,0R / tune,ERJ-3GEY0R00V,Panasonic Industry,R_0603_1608Metric,Onboard GNSS feed. Start with 0R and tune in the final enclosure.
+TP3,기판 패드,측정 패드로 별도 실장 부품이 없다.,10,TP,,,TestPoint_Pad_D1.0mm,
+TP4,기판 패드,측정 패드로 별도 실장 부품이 없다.,10,TP,,,TestPoint_Pad_D1.0mm,
+TP5,기판 패드,측정 패드로 별도 실장 부품이 없다.,10,TP,,,TestPoint_Pad_D1.0mm,
+U11,실장,,10,SE868SY-D_Standard,SE868SYD160T001000,Telit Cinterion,Telit_SE868SY-D_LGA32_10.95x10.95mm_P1.0mm,Internal antenna via R60. LNA_EN unused. Reset through Q3 from U4 P3.
+U12,실장,,10,TPS7A2018PDBVR,TPS7A2018PDBVR,Texas Instruments,TI_DBV0005A_SOT-23-5_ManufacturerLand,
+C57,실장,,11,100nF,CC0603KRX7R9BB104,YAGEO,C_0603_1608Metric,
+C58,실장,,11,100nF,CC0603KRX7R9BB104,YAGEO,C_0603_1608Metric,
+R61,실장,,11,5.1k,ERJ-3EKF5101V,Panasonic Industry,R_0603_1608Metric,Host TX idle pull-up at U13.13.
+R62,실장,,11,5.1k,ERJ-3EKF5101V,Panasonic Industry,R_0603_1608Metric,GNSS TX idle pull-up at U13.6.
+R63,실장,,11,100k,ERJ-3EKF1003V,Panasonic Industry,R_0603_1608Metric,PPS pull-down at U13.7.
+R64,미실장,기동 중 TP9에서 CTS 방향과 극성을 확인한 뒤 풀다운이 필요할 때만 연결한다.,11,100k,ERJ-PC3B1003V,Panasonic Industry,R_0603_1608Metric,Leave open. Check CTS at TP9 during startup. Fit only after confirming CTS input mode and polarity.
+TP6,기판 패드,측정 패드로 별도 실장 부품이 없다.,11,TP,,,TestPoint_Pad_D1.0mm,
+TP7,기판 패드,측정 패드로 별도 실장 부품이 없다.,11,TP,,,TestPoint_Pad_D1.0mm,
+TP8,기판 패드,측정 패드로 별도 실장 부품이 없다.,11,TP,,,TestPoint_Pad_D1.0mm,
+TP9,기판 패드,측정 패드로 별도 실장 부품이 없다.,11,TP,,,TestPoint_Pad_D1.0mm,
+TP10,기판 패드,측정 패드로 별도 실장 부품이 없다.,11,TP,,,TestPoint_Pad_D1.0mm,
+U13,실장,,11,SN74AXC4T245RSVR,SN74AXC4T245RSVR,Texas Instruments,TI_RSV0016A_UQFN16_ManufacturerLand,"RSV pins 6 to 15 GNSS TX, 7 to 14 PPS, 13 to 8 host TX. Pin 9 NC, pin 12 grounded. Remove R68 and R69 before service."
+D10,실장,,12,APTD1608LSURCK,APTD1608LSURCK,Kingbright,LED_Kingbright_APTD1608LSURCK_0603,"REC red indicator, driven HIGH through 470 ohm. Cathode pad 1 goes to GND."
+J9,기판 패드,피치 2.54 mm 정비 패드다. 외부 UART를 연결하기 전에 R68과 R69를 모두 뺀다.,12,SERVICE_2.54mm,,,ServicePads_2x03_P2.54mm_D1.5mm,"3.3V service UART. Pins 3 TX and 4 RX. Remove R68 and R69 before driving J9.4. Pin 1 sense only. Disconnect before a power cycle. J9.5 through R72, ground only for download entry."
+R65,실장,,12,0R,ERJ-3GEY0R00V,Panasonic Industry,R_0603_1608Metric,Start at 0R. Check module series impedance before trying 22-33R on USB.
+R66,실장,,12,0R,ERJ-3GEY0R00V,Panasonic Industry,R_0603_1608Metric,Start at 0R. Check module series impedance before trying 22-33R on USB.
+R67,실장,,12,470R,ERJ-3EKF4700V,Panasonic Industry,R_0603_1608Metric,U1.7 TX43 to J9.3 and R68.
+R68,실장,정비용 외부 UART를 연결할 때는 R69와 함께 분리한다.,12,0R,ERJ-3GEY0R00V,Panasonic Industry,R_0603_1608Metric,Host TX from GPIO43. Remove with R69 for service. R61 stays at U13.
+R69,실장,정비용 외부 UART를 연결할 때는 R68과 함께 분리한다.,12,470R,ERJ-3EKF4700V,Panasonic Industry,R_0603_1608Metric,Open together with R68 before applying an external UART to J9.4. Isolates U13.15.
+R70,실장,,12,470R,ERJ-3EKF4700V,Panasonic Industry,R_0603_1608Metric,J9.4 to MCU RX44. Disconnect both GNSS links before service.
+R71,실장,,12,470R,ERJ-3EKF4700V,Panasonic Industry,R_0603_1608Metric,GPIO42 REC LED. Active HIGH.
+R72,실장,,12,470R,ERJ-3EKF4700V,Panasonic Industry,R_0603_1608Metric,J9.5 BOOT. Keep R2 fitted. Ground only to enter download.

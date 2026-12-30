@@ -5,3 +5,16 @@
 *.bak
 __pycache__/
 production/
+
+# RB01 review reports referenced by the schematic notes
+!/support/reports/raceboat/
+/support/reports/raceboat/*
+!/support/reports/raceboat/connections.csv
+!/support/reports/raceboat/verification.json
+!/support/reports/raceboat/erc.json
+!/support/reports/raceboat/klc/
+/support/reports/raceboat/klc/*
+!/support/reports/raceboat/klc/rb01/
+!/support/reports/raceboat/klc/device/
+/support/reports/raceboat/klc/device/*
+!/support/reports/raceboat/klc/device/device-klc-verification.json

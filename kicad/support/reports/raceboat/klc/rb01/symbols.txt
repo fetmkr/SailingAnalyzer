@@ -1,0 +1,42 @@
+Checking component 'sailing_device_reference:CJT_A2001WR-S-2P':
+  Violating S6.2 - https://klc.kicad.org/symbol/s6/s6.2/
+    Symbol fields and metadata filled out as required - S6.2 - https://klc.kicad.org/symbol/s6/s6.2/
+    Found a unexpected property with the name MPN
+    Found a unexpected property with the name Manufacturer
+Checking component 'sailing_device_reference:INA190A2QDDFRQ1_Raceboat':
+  Violating S4.6 - https://klc.kicad.org/symbol/s4/s4.6/
+    Hidden pins - S4.6 - https://klc.kicad.org/symbol/s4/s4.6/
+    NC pins are VISIBLE (should be INVISIBLE):
+      - Pin NC (6) @ (500,-200) should be INVISIBLE
+  Violating S6.2 - https://klc.kicad.org/symbol/s6/s6.2/
+    Symbol fields and metadata filled out as required - S6.2 - https://klc.kicad.org/symbol/s6/s6.2/
+    Found a unexpected property with the name MPN
+    Found a unexpected property with the name Manufacturer
+Checking component 'sailing_device_reference:SN74AXC4T245RSVR_1AB_2BA':
+  Violating S6.2 - https://klc.kicad.org/symbol/s6/s6.2/
+    Symbol fields and metadata filled out as required - S6.2 - https://klc.kicad.org/symbol/s6/s6.2/
+    Found a unexpected property with the name Manufacturer
+    Found a unexpected property with the name MPN
+Checking component 'sailing_device_reference:ServicePads_6_P1.27mm':
+  Violating S4.2 - https://klc.kicad.org/symbol/s4/s4.2/
+    Pins should be grouped by function - S4.2 - https://klc.kicad.org/symbol/s4/s4.2/
+    Ground and negative power pins should be placed at bottom of symbol
+      - Pin GND (2) @ (-600,300)
+  Violating S4.4 - https://klc.kicad.org/symbol/s4/s4.4/
+    Pin electrical type should match pin function - S4.4 - https://klc.kicad.org/symbol/s4/s4.4/
+    Power pins should be of type POWER INPUT
+      - Pin GND (2) @ (-600,300) is of type passive
+  Violating S6.2 - https://klc.kicad.org/symbol/s6/s6.2/
+    Symbol fields and metadata filled out as required - S6.2 - https://klc.kicad.org/symbol/s6/s6.2/
+    Datasheet field must not be EMPTY
+Checking component 'sailing_device_reference:TCA9534PWR':
+  Violating S6.2 - https://klc.kicad.org/symbol/s6/s6.2/
+    Symbol fields and metadata filled out as required - S6.2 - https://klc.kicad.org/symbol/s6/s6.2/
+    Found a unexpected property with the name MPN
+    Found a unexpected property with the name Manufacturer
+Checking component 'sailing_device_reference:UMW_TP4054_Raceboat':
+  Violating S6.2 - https://klc.kicad.org/symbol/s6/s6.2/
+    Symbol fields and metadata filled out as required - S6.2 - https://klc.kicad.org/symbol/s6/s6.2/
+    Found a unexpected property with the name MPN
+    Found a unexpected property with the name Manufacturer
+Creating JUnit report: check/new/sym.xml

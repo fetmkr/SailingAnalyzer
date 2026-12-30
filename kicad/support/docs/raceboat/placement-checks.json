@@ -1,0 +1,775 @@
+{
+  "revision": "RB01 P6",
+  "status": "PARTIALLY ROUTED - NOT FOR FABRICATION",
+  "kicad": "10.0.8",
+  "sha256": {
+    "raceboat.kicad_pcb": "e7dd80cd9f58c113aaa2e437d408cffc98abc69dc4442e14ac8e433b046cd909",
+    "raceboat.kicad_dru": "e27595099ce1401555aaedd087e5acb505716522b89f7a51f9a0b1e2b9f615ec",
+    "raceboat.kicad_pro": "8f6fda699a188d6d3ea77fa763669fc72c7773d34acbb179fdca0943bad420b8",
+    "raceboat.kicad_sch": "d68841d3551c0404ba9c9b0b143b25f1061233fedbb693d624b1cea1e8185aa2"
+  },
+  "c42_pcb_sha256": "9457184decf06b2778e7595f819d7c88fd67e2c1876a3602045ac1d25ea46d5c",
+  "size_mm": [
+    75,
+    75
+  ],
+  "origin": "Top view, top left, +X right, +Y down",
+  "holes_mm": {
+    "H1": [
+      3.9,
+      26.0
+    ],
+    "H2": [
+      71.1,
+      70.6
+    ]
+  },
+  "silk_front": 184,
+  "silk_back": 0,
+  "front": 183,
+  "back": 1,
+  "back_paste_pads": 0,
+  "previously_back": 74,
+  "variants": {
+    "Race_I2C": {
+      "top": 158,
+      "bottom": 1,
+      "back_manual": [
+        "BZ1"
+      ],
+      "dnp": [
+        "R15",
+        "R28",
+        "R29",
+        "R42",
+        "R46",
+        "C42",
+        "C43",
+        "C45",
+        "C54",
+        "C55",
+        "R64"
+      ],
+      "placement_list_differences": 0
+    },
+    "Race_UART": {
+      "top": 155,
+      "bottom": 1,
+      "back_manual": [
+        "BZ1"
+      ],
+      "dnp": [
+        "R12",
+        "R13",
+        "R14",
+        "R16",
+        "R28",
+        "R29",
+        "R42",
+        "R46",
+        "C42",
+        "C43",
+        "C45",
+        "C54",
+        "C55",
+        "R64"
+      ],
+      "placement_list_differences": 0
+    }
+  },
+  "schematic_nodes_on_pcb": 561,
+  "pin_net_differences": 0,
+  "erc": 0,
+  "drc_other_than_unconnected": 0,
+  "unconnected": 44,
+  "schematic_parity": 0,
+  "tracks": 750,
+  "arcs": 2,
+  "vias": 275,
+  "rf_nets": [
+    "/GNSS receiver/GNSS_RF_FEED",
+    "/GNSS receiver/RF_IN",
+    "/RF and antennas/LORA_RF_ANT",
+    "/RF and antennas/WIFI_ONBOARD_RF",
+    "GNSS_ANT_MATCHED",
+    "LORA_RF",
+    "Net-(AE1-FTE2)",
+    "Net-(AE1-FTE3)",
+    "Net-(AE1-RF)",
+    "Net-(AE2-RF)",
+    "Net-(C44-Pad2)",
+    "Net-(C46-Pad2)",
+    "WIFI_RF"
+  ],
+  "rf_signal_vias": 0,
+  "rf_unconnected": 0,
+  "sd_sck_length_mm": 63.745114,
+  "sd_sck_vias": 0,
+  "pad_gaps_mm_C42_then_RB01": {
+    "R37-R38": [
+      0.75,
+      0.65
+    ],
+    "C26-C27": [
+      1.05,
+      0.7
+    ],
+    "C29-C30": [
+      1.05,
+      0.7
+    ],
+    "C30-C31": [
+      1.05,
+      0.7
+    ]
+  },
+  "missing_3d": [
+    "TP5",
+    "TP4",
+    "TP7",
+    "TP8",
+    "TP9",
+    "TP10",
+    "H2",
+    "J9",
+    "H1",
+    "TP1",
+    "TP6",
+    "TP3",
+    "TP2",
+    "J8"
+  ],
+  "moved_P4_to_P5": [
+    "C10",
+    "C11",
+    "C12",
+    "C13",
+    "C17",
+    "C18",
+    "C19",
+    "C20",
+    "C48",
+    "C49",
+    "C50",
+    "C51",
+    "C52",
+    "C53",
+    "C55",
+    "C56",
+    "C7",
+    "C8",
+    "C9",
+    "Q3",
+    "R10",
+    "R11",
+    "R12",
+    "R13",
+    "R14",
+    "R15",
+    "R16",
+    "R26",
+    "R27",
+    "R28",
+    "R29",
+    "R30",
+    "R59",
+    "R60",
+    "R64",
+    "R8",
+    "R9",
+    "TP1",
+    "TP10",
+    "TP3",
+    "TP4",
+    "TP5",
+    "TP9",
+    "U11",
+    "U12",
+    "U2",
+    "U5",
+    "Y1"
+  ],
+  "pad_centre_distances_mm_P2_then_P3": {
+    "U1.26-C38.1": [
+      14.9302,
+      2.5255
+    ],
+    "U11.25-C51.1": [
+      5.5893,
+      3.625
+    ],
+    "U11.27-C52.1": [
+      5.026,
+      3.625
+    ],
+    "U11.32-C53.1": [
+      6.0146,
+      3.8511
+    ],
+    "U13.3-C57.1": [
+      2.9281,
+      1.6119
+    ],
+    "U13.2-C58.1": [
+      2.9075,
+      1.5924
+    ],
+    "U2.3-C7.1": [
+      1.9125,
+      1.9125
+    ],
+    "U2.28-C9.1": [
+      2.4547,
+      2.4547
+    ],
+    "U8.5-R37.2": [
+      2.657,
+      2.657
+    ],
+    "U4.16-C16.1": [
+      3.1894,
+      3.1894
+    ],
+    "U12.5-C49.1": [
+      1.7587,
+      1.7587
+    ],
+    "U12.1-C48.1": [
+      1.7587,
+      1.7587
+    ],
+    "U9.1-C35.1": [
+      2.2755,
+      2.2755
+    ],
+    "U10.1-C33.1": [
+      1.6558,
+      1.6558
+    ],
+    "U10.6-C37.1": [
+      1.9256,
+      1.9256
+    ],
+    "U6.4-C21.1": [
+      3.0639,
+      2.1535
+    ],
+    "U6.3-C22.1": [
+      2.6453,
+      2.6453
+    ]
+  },
+  "wire_segments_net_added": {
+    "raceboat.kicad_sch": 6,
+    "sheets/raceboat_audio.kicad_sch": 7,
+    "sheets/raceboat_battery.kicad_sch": 14,
+    "sheets/raceboat_environment.kicad_sch": 6,
+    "sheets/raceboat_gnss.kicad_sch": 12,
+    "sheets/raceboat_imu.kicad_sch": 4,
+    "sheets/raceboat_monitor.kicad_sch": 5,
+    "sheets/raceboat_rf.kicad_sch": 0,
+    "sheets/raceboat_service.kicad_sch": 0,
+    "sheets/raceboat_supply.kicad_sch": 20,
+    "sheets/raceboat_translator.kicad_sch": 6,
+    "sheets/raceboat_ui.kicad_sch": 7
+  },
+  "gnss_gnd_vias": {
+    "left": {
+      "count": 11,
+      "max_centre_pitch_mm": 2.0,
+      "coordinates": [
+        [
+          36.4,
+          10.95
+        ],
+        [
+          36.4,
+          12.7
+        ],
+        [
+          36.4,
+          14.4
+        ],
+        [
+          36.4,
+          16.1
+        ],
+        [
+          35.05,
+          16.9
+        ],
+        [
+          34.25,
+          18.3
+        ],
+        [
+          34.25,
+          19.65
+        ],
+        [
+          34.25,
+          20.745
+        ],
+        [
+          34.25,
+          22.745
+        ],
+        [
+          34.25,
+          24.45
+        ],
+        [
+          34.25,
+          26.0
+        ]
+      ]
+    },
+    "right": {
+      "count": 12,
+      "max_centre_pitch_mm": 1.75,
+      "coordinates": [
+        [
+          38.69,
+          10.625
+        ],
+        [
+          38.55,
+          12.3
+        ],
+        [
+          38.55,
+          13.7
+        ],
+        [
+          38.55,
+          15.45
+        ],
+        [
+          38.55,
+          17.05
+        ],
+        [
+          38.55,
+          18.8
+        ],
+        [
+          37.15,
+          19.1
+        ],
+        [
+          36.45,
+          19.95
+        ],
+        [
+          36.45,
+          21
+        ],
+        [
+          36.45,
+          22.65
+        ],
+        [
+          36.45,
+          24.3
+        ],
+        [
+          36.45,
+          25.95
+        ]
+      ]
+    }
+  },
+  "silkscreen": {
+    "F": {
+      "count": 184,
+      "all_text_strokes_checked": 6277,
+      "missing_or_changed": 0,
+      "closest_via_drill_to_text_mm": 0.1434
+    },
+    "B": {
+      "count": 0,
+      "svg_shapes": 0,
+      "positive_gerber_marks": 0
+    },
+    "reference_text_mm": {
+      "height": 0.84,
+      "width": 0.78,
+      "stroke": 0.13
+    },
+    "scope": "KiCad plot check with mask subtraction. Check again after routing and CAM."
+  },
+  "schematic_revision": "RB01 P5",
+  "moved_P3_to_P4": [
+    "BZ1",
+    "C16",
+    "C17",
+    "C18",
+    "C19",
+    "C20",
+    "Q3",
+    "R24",
+    "R25",
+    "R26",
+    "R27",
+    "R28",
+    "R29",
+    "R30",
+    "R52",
+    "R59",
+    "TP5",
+    "U4",
+    "U5"
+  ],
+  "moved_P5_to_P6": [
+    "C10",
+    "C11",
+    "C12",
+    "C13",
+    "C16",
+    "C33",
+    "C35",
+    "C36",
+    "C37",
+    "C7",
+    "C8",
+    "C9",
+    "D6",
+    "Q1",
+    "Q3",
+    "R10",
+    "R11",
+    "R12",
+    "R13",
+    "R14",
+    "R15",
+    "R16",
+    "R24",
+    "R25",
+    "R33",
+    "R43",
+    "R44",
+    "R45",
+    "R46",
+    "R47",
+    "R52",
+    "R59",
+    "R64",
+    "R8",
+    "R9",
+    "TP1",
+    "TP10",
+    "TP5",
+    "TP9",
+    "U10",
+    "U2",
+    "U4",
+    "U9",
+    "Y1"
+  ],
+  "charge_crossings": [
+    [
+      "CHRG_N",
+      "/SD_MOSI",
+      22.25,
+      38.1,
+      90.0
+    ],
+    [
+      "CHRG_N",
+      "/SD_MISO",
+      21.6,
+      38.1,
+      90.0
+    ],
+    [
+      "CHRG_N",
+      "/SD_CS_N",
+      22.9,
+      38.1,
+      90.0
+    ],
+    [
+      "CHG_IN_N",
+      "/SD_MOSI",
+      22.25,
+      40.1,
+      90.0
+    ],
+    [
+      "CHG_IN_N",
+      "/SD_MISO",
+      21.6,
+      40.1,
+      90.0
+    ],
+    [
+      "CHG_IN_N",
+      "/SD_CS_N",
+      22.9,
+      40.1,
+      90.0
+    ],
+    [
+      "USB_DN",
+      "CHRG_N",
+      36.1,
+      45.15,
+      90.0
+    ],
+    [
+      "USB_DN",
+      "CHG_IN_N",
+      36.1,
+      45.75,
+      90.0
+    ],
+    [
+      "USB_DP",
+      "CHRG_N",
+      36.61,
+      45.15,
+      90.0
+    ],
+    [
+      "USB_DP",
+      "CHG_IN_N",
+      36.61,
+      45.75,
+      90.0
+    ],
+    [
+      "/SD_SCK",
+      "CHRG_N",
+      24.22,
+      38.1,
+      90.0
+    ],
+    [
+      "/SD_SCK",
+      "CHG_IN_N",
+      24.22,
+      40.1,
+      90.0
+    ]
+  ],
+  "signal_routes": {
+    "/Buttons and LEDs/LORA_ON": {
+      "via_count": 2,
+      "uncovered_samples": 0,
+      "F.Cu_mm": 6.33492,
+      "B.Cu_mm": 20.88406
+    },
+    "/SD_CS_N": {
+      "via_count": 3,
+      "uncovered_samples": 0,
+      "F.Cu_mm": 7.445,
+      "B.Cu_mm": 51.46229
+    },
+    "/SD_DAT1": {
+      "via_count": 2,
+      "uncovered_samples": 0,
+      "F.Cu_mm": 2.325,
+      "B.Cu_mm": 11.41599
+    },
+    "/SD_DAT2": {
+      "via_count": 0,
+      "uncovered_samples": 0,
+      "F.Cu_mm": 14.07236
+    },
+    "/SD_MISO": {
+      "via_count": 3,
+      "uncovered_samples": 0,
+      "F.Cu_mm": 3.995,
+      "B.Cu_mm": 49.48153
+    },
+    "/SD_MOSI": {
+      "via_count": 3,
+      "uncovered_samples": 0,
+      "F.Cu_mm": 5.645,
+      "B.Cu_mm": 51.84974
+    },
+    "/SD_SCK": {
+      "via_count": 0,
+      "uncovered_samples": 0,
+      "F.Cu_mm": 63.74511
+    },
+    "BNO_RST_N": {
+      "via_count": 2,
+      "uncovered_samples": 0,
+      "F.Cu_mm": 7.10171,
+      "B.Cu_mm": 9.3049
+    },
+    "CHG_IN_N": {
+      "via_count": 2,
+      "uncovered_samples": 0,
+      "F.Cu_mm": 15.9468,
+      "B.Cu_mm": 46.29668
+    },
+    "CHRG_N": {
+      "via_count": 2,
+      "uncovered_samples": 0,
+      "F.Cu_mm": 12.15624,
+      "B.Cu_mm": 46.12523
+    },
+    "MCU_DN": {
+      "via_count": 0,
+      "uncovered_samples": 0,
+      "F.Cu_mm": 2.69791
+    },
+    "MCU_DP": {
+      "via_count": 0,
+      "uncovered_samples": 0,
+      "F.Cu_mm": 2.4701
+    },
+    "UI_SCL": {
+      "via_count": 2,
+      "uncovered_samples": 0,
+      "F.Cu_mm": 43.38445,
+      "B.Cu_mm": 51.9131
+    },
+    "UI_SDA": {
+      "via_count": 3,
+      "uncovered_samples": 0,
+      "F.Cu_mm": 37.86452,
+      "B.Cu_mm": 61.12351
+    },
+    "USB_DN": {
+      "via_count": 0,
+      "uncovered_samples": 0,
+      "F.Cu_mm": 46.23541
+    },
+    "USB_DP": {
+      "via_count": 0,
+      "uncovered_samples": 0,
+      "F.Cu_mm": 47.27385
+    }
+  },
+  "USB_mm_U1_to_U7_excl_series_body": {
+    "P": 42.298998,
+    "N": 42.299817
+  },
+  "inner_plane_check": "Sampled track centerlines over refilled F -> In1 GND, B -> In2 +3V3 at 60 points/mm, 80 pixels/mm, exclude 0.55 mm radius at own signal vias. No field solving.",
+  "P5_RF_and_SD_geometries_unchanged": true,
+  "minimum_track_projected_gap_mm_to_RF_excl_pads_and_vias": {
+    "USB": [
+      5.563,
+      [
+        [
+          30.77,
+          30.71
+        ],
+        [
+          35.35,
+          27.05
+        ]
+      ]
+    ],
+    "SD": [
+      4.431,
+      [
+        [
+          17.056,
+          31.056
+        ],
+        [
+          13.75,
+          34.37
+        ]
+      ]
+    ],
+    "charge": [
+      4.773,
+      [
+        [
+          16.944,
+          39.806
+        ],
+        [
+          13.399,
+          36.249
+        ]
+      ]
+    ],
+    "UI": [
+      5.809,
+      [
+        [
+          25.37,
+          16.8
+        ],
+        [
+          22.21,
+          11.63
+        ]
+      ]
+    ]
+  },
+  "closest_parallel_and_longest_parallel_mm_gap_length_nets": [
+    [
+      0.25,
+      1.9,
+      "CHG_IN_N",
+      "/SD_CS_N"
+    ],
+    [
+      3.55,
+      3.3,
+      "CHRG_N",
+      "/SD_CS_N"
+    ]
+  ],
+  "board_only_logo": {
+    "ref": "LOGO1",
+    "xy_mm": [
+      68.8,
+      6.1
+    ],
+    "size_mm": [
+      10,
+      10
+    ],
+    "front_copper_and_mask_equal_polygons": 4,
+    "front_paste": false,
+    "in_position_file": false
+  },
+  "bz1_center": [
+    62.9,
+    48.15
+  ],
+  "UI_to_BZ1_pad_minimum_gap_mm": {
+    "UI_SCL to BZ1.1": 3.85,
+    "UI_SCL to BZ1.2": 3.75,
+    "UI_SDA to BZ1.1": 1.2435,
+    "UI_SDA to BZ1.2": 6.05
+  },
+  "bz1_assembly": {
+    "side": "back",
+    "mode": "manual_insert_after_reflow_solder_from_front",
+    "pitch_mm": 10,
+    "drill_mm": 1.2,
+    "xy_and_nets_unchanged_from_p4": true,
+    "pad_edge_gaps": {
+      "BZ1.1": {
+        "minimum_to_front_courtyard_bbox_mm": 1.5,
+        "nearest": "C18",
+        "xy_mm": [
+          57.9,
+          48.15
+        ]
+      },
+      "BZ1.2": {
+        "minimum_to_front_courtyard_bbox_mm": 3.77,
+        "nearest": "C16",
+        "xy_mm": [
+          67.9,
+          48.15
+        ]
+      }
+    },
+    "front_pos_excluded_and_bom_included_both_variants": true,
+    "rear_silk_and_paste_gerber_empty": true,
+    "case_clearance_verified": false,
+    "driver_output_routed": true,
+    "gpio45_pwm_route_complete": false
+  }
+}

@@ -1,0 +1,75 @@
+{
+    "$schema": "https://schemas.kicad.org/erc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-12-30T23:23:30",
+    "ignored_checks": [],
+    "included_severities": [
+        "error",
+        "warning",
+        "exclusion"
+    ],
+    "kicad_version": "10.0.8",
+    "sheets": [
+        {
+            "path": "/",
+            "uuid_path": "/c9278233-a0f8-542f-8101-84aadf003d3d",
+            "violations": []
+        },
+        {
+            "path": "/IMU/",
+            "uuid_path": "/c9278233-a0f8-542f-8101-84aadf003d3d/63474de2-819a-5a47-9bab-c4abc99b7682",
+            "violations": []
+        },
+        {
+            "path": "/Buttons and LEDs/",
+            "uuid_path": "/c9278233-a0f8-542f-8101-84aadf003d3d/4b50e4de-4b22-5522-8e20-bbf2b341852c",
+            "violations": []
+        },
+        {
+            "path": "/Audio/",
+            "uuid_path": "/c9278233-a0f8-542f-8101-84aadf003d3d/841672c9-9879-566f-90bc-cadbbc61e6dd",
+            "violations": []
+        },
+        {
+            "path": "/Battery and charging/",
+            "uuid_path": "/c9278233-a0f8-542f-8101-84aadf003d3d/630d96c6-ff65-5104-b8da-46f7a280c461",
+            "violations": []
+        },
+        {
+            "path": "/3V3 and watchdog/",
+            "uuid_path": "/c9278233-a0f8-542f-8101-84aadf003d3d/f4f8c22e-4a01-5825-af74-5f3366d9c157",
+            "violations": []
+        },
+        {
+            "path": "/Power monitor/",
+            "uuid_path": "/c9278233-a0f8-542f-8101-84aadf003d3d/d6885388-f872-5b4f-8754-271e4e07863c",
+            "violations": []
+        },
+        {
+            "path": "/Mounting and Qwiic/",
+            "uuid_path": "/c9278233-a0f8-542f-8101-84aadf003d3d/d49ead2b-bf51-5cbe-8ccd-4d5b2dfa06eb",
+            "violations": []
+        },
+        {
+            "path": "/RF and antennas/",
+            "uuid_path": "/c9278233-a0f8-542f-8101-84aadf003d3d/8524bc41-4b4f-5a41-933a-92a19bb1a95b",
+            "violations": []
+        },
+        {
+            "path": "/GNSS receiver/",
+            "uuid_path": "/c9278233-a0f8-542f-8101-84aadf003d3d/7600dc40-d3b8-5268-90dc-58fe88554566",
+            "violations": []
+        },
+        {
+            "path": "/GNSS interface/",
+            "uuid_path": "/c9278233-a0f8-542f-8101-84aadf003d3d/fd8179e6-dca2-5ee5-9905-cda7928ba0f0",
+            "violations": []
+        },
+        {
+            "path": "/Service and REC/",
+            "uuid_path": "/c9278233-a0f8-542f-8101-84aadf003d3d/8936c12d-1652-53aa-b300-b3ae50349bfc",
+            "violations": []
+        }
+    ],
+    "source": "raceboat.kicad_sch"
+}

@@ -1,0 +1,564 @@
+﻿장,참조,핀,핀명,네트,핀 수,상태
+1,C1,1,,+3V3,54,연결
+1,C1,2,,GND,137,연결
+1,C2,1,,+3V3,54,연결
+1,C2,2,,GND,137,연결
+1,C3,1,,+3V3,54,연결
+1,C3,2,,GND,137,연결
+1,C4,1,,MCU_RESET_N,4,연결
+1,C4,2,,GND,137,연결
+1,C5,1,,+3V3,54,연결
+1,C5,2,,GND,137,연결
+1,C6,1,,+3V3,54,연결
+1,C6,2,,GND,137,연결
+1,J1,1,DAT2_1,/SD_DAT2,2,연결
+1,J1,2,DAT3/CD_2,/SD_CS_N,3,연결
+1,J1,3,CMD_3,/SD_MOSI,3,연결
+1,J1,4,VDD_4,+3V3,54,연결
+1,J1,5,CLK_5,/SD_SCK,2,연결
+1,J1,6,VSS_6,GND,137,연결
+1,J1,7,DAT0_7,/SD_MISO,3,연결
+1,J1,8,DAT1_8,/SD_DAT1,2,연결
+1,J1,9,CD_A_9,unconnected-(J1-CD_A-Pad9),1,의도적 미연결
+1,J1,10,CD_B_10,unconnected-(J1-CD_B-Pad10),1,의도적 미연결
+1,J1,SH,SHIELD_SH,GND,137,연결
+1,R1,1,,+3V3,54,연결
+1,R1,2,,MCU_RESET_N,4,연결
+1,R2,1,,+3V3,54,연결
+1,R2,2,,MCU_BOOT_N,3,연결
+1,R3,1,,+3V3,54,연결
+1,R3,2,,/SD_DAT2,2,연결
+1,R4,1,,+3V3,54,연결
+1,R4,2,,/SD_CS_N,3,연결
+1,R5,1,,+3V3,54,연결
+1,R5,2,,/SD_MOSI,3,연결
+1,R6,1,,+3V3,54,연결
+1,R6,2,,/SD_MISO,3,연결
+1,R7,1,,+3V3,54,연결
+1,R7,2,,/SD_DAT1,2,연결
+1,U1,1,NC_1,unconnected-(U1-NC-Pad1),1,의도적 미연결
+1,U1,2,USB_D-_2,MCU_DN,2,연결
+1,U1,3,USB_D+_3,MCU_DP,2,연결
+1,U1,4,GPIO33/NC_4,unconnected-(U1-GPIO33/NC-Pad4),1,의도적 미연결
+1,U1,5,GPIO34/NC_5,unconnected-(U1-GPIO34/NC-Pad5),1,의도적 미연결
+1,U1,6,GPIO44_6,MCU_RX,3,연결
+1,U1,7,GPIO43_7,MCU_TX,2,연결
+1,U1,8,GPIO35/NC_8,unconnected-(U1-GPIO35/NC-Pad8),1,의도적 미연결
+1,U1,9,GPIO36/NC_9,unconnected-(U1-GPIO36/NC-Pad9),1,의도적 미연결
+1,U1,10,GPIO37/NC_10,unconnected-(U1-GPIO37/NC-Pad10),1,의도적 미연결
+1,U1,11,GPIO38_11,unconnected-(U1-GPIO38-Pad11),1,의도적 미연결
+1,U1,12,GPIO39_12,UI_SDA,4,연결
+1,U1,13,GPIO40_13,UI_SCL,4,연결
+1,U1,14,GND_14,GND,137,연결
+1,U1,15,RF_WIFI_15,WIFI_RF,2,연결
+1,U1,16,GND_16,GND,137,연결
+1,U1,17,~{RESET}_17,MCU_RESET_N,4,연결
+1,U1,18,GPIO41_18,HOST_PPS_3V3,2,연결
+1,U1,19,GPIO42_19,LED_GPIO42,2,연결
+1,U1,20,VDD_20,+3V3,54,연결
+1,U1,21,VDD_21,+3V3,54,연결
+1,U1,22,GND_22,GND,137,연결
+1,U1,23,GPIO45_23,BUZZ_PWM,3,연결
+1,U1,24,GPIO0/BOOT_24,MCU_BOOT_N,3,연결
+1,U1,25,GPIO46_25,/SD_SCK,2,연결
+1,U1,26,GPIO1_26,VBAT_ADC,3,연결
+1,U1,27,GPIO2_27,PANEL_BUTTON_N,4,연결
+1,U1,28,GPIO9_28,WDT_DONE,3,연결
+1,U1,29,NC_GPIO4/NC_29,unconnected-(U1-NC_GPIO4/NC-Pad29),1,의도적 미연결
+1,U1,30,GPIO10_30,unconnected-(U1-GPIO10-Pad30),1,의도적 미연결
+1,U1,31,GPIO11_31,/SD_MOSI,3,연결
+1,U1,32,GPIO12_32,/SD_CS_N,3,연결
+1,U1,33,GPIO13_33,/SD_MISO,3,연결
+1,U1,34,GPIO14_34,BNO_INT_N,2,연결
+1,U1,35,GND_35,GND,137,연결
+1,U1,36,GND_36,GND,137,연결
+1,U1,37,RF_LORA_37,LORA_RF,3,연결
+1,U1,38,GND_38,GND,137,연결
+1,U1,39,GPIO18_39,BNO_SCL,3,연결
+1,U1,40,GPIO17_40,BNO_SDA,3,연결
+1,U1,41,GPIO21_41,PANEL_BUTTON2_N,4,연결
+1,U1,42,GND_42,GND,137,연결
+1,U1,43,NC_43,unconnected-(U1-NC-Pad43),1,의도적 미연결
+1,U1,44,NC_44,unconnected-(U1-NC-Pad44),1,의도적 미연결
+2,C7,1,,+3V3,54,연결
+2,C7,2,,GND,137,연결
+2,C8,1,,+3V3,54,연결
+2,C8,2,,GND,137,연결
+2,C9,1,,+3V3,54,연결
+2,C9,2,,GND,137,연결
+2,C10,1,,+3V3,54,연결
+2,C10,2,,GND,137,연결
+2,C11,1,,/IMU/BNO_CAP,2,연결
+2,C11,2,,GND,137,연결
+2,C12,1,,/IMU/BNO_XIN,3,연결
+2,C12,2,,GND,137,연결
+2,C13,1,,/IMU/BNO_XOUT,3,연결
+2,C13,2,,GND,137,연결
+2,R8,1,,+3V3,54,연결
+2,R8,2,,/IMU/BNO_BOOT_N,3,연결
+2,R9,1,,+3V3,54,연결
+2,R9,2,,BNO_RST_N,3,연결
+2,R10,1,,+3V3,54,연결
+2,R10,2,,/IMU/BNO_ENV_SDA,2,연결
+2,R11,1,,+3V3,54,연결
+2,R11,2,,/IMU/BNO_ENV_SCL,2,연결
+2,R12,1,,+3V3,54,연결
+2,R12,2,,BNO_SCL,3,연결
+2,R13,1,,+3V3,54,연결
+2,R13,2,,BNO_SDA,3,연결
+2,R14,1,,/IMU/BNO_PS1,3,연결
+2,R14,2,,GND,137,연결
+2,R15,1,,/IMU/BNO_PS1,3,연결
+2,R15,2,,+3V3,54,연결
+2,R16,1,,/IMU/BNO_SA0,2,연결
+2,R16,2,,GND,137,연결
+2,TP1,1,,/IMU/BNO_BOOT_N,3,연결
+2,U2,1,RESV_NC_1,unconnected-(U2-RESV_NC-Pad1),1,의도적 미연결
+2,U2,2,GND_2,GND,137,연결
+2,U2,3,VDD_3,+3V3,54,연결
+2,U2,4,~{BOOTN}_4,/IMU/BNO_BOOT_N,3,연결
+2,U2,5,PS1_5,/IMU/BNO_PS1,3,연결
+2,U2,6,PS0/WAKE_6,GND,137,연결
+2,U2,7,RESV_NC_7,unconnected-(U2-RESV_NC-Pad7),1,의도적 미연결
+2,U2,8,RESV_NC_8,unconnected-(U2-RESV_NC-Pad8),1,의도적 미연결
+2,U2,9,CAP_9,/IMU/BNO_CAP,2,연결
+2,U2,10,CLKSEL0_10,GND,137,연결
+2,U2,11,~{NRST}_11,BNO_RST_N,3,연결
+2,U2,12,RESV_NC_12,unconnected-(U2-RESV_NC-Pad12),1,의도적 미연결
+2,U2,13,RESV_NC_13,unconnected-(U2-RESV_NC-Pad13),1,의도적 미연결
+2,U2,14,~{H_INTN}_14,BNO_INT_N,2,연결
+2,U2,15,ENV_SCL_15,/IMU/BNO_ENV_SCL,2,연결
+2,U2,16,ENV_SDA_16,/IMU/BNO_ENV_SDA,2,연결
+2,U2,17,SA0/H_MOSI_17,/IMU/BNO_SA0,2,연결
+2,U2,18,~{H_CSN}_18,GND,137,연결
+2,U2,19,SCL/RX_19,BNO_SCL,3,연결
+2,U2,20,SDA/TX_20,BNO_SDA,3,연결
+2,U2,21,RESV_NC_21,unconnected-(U2-RESV_NC-Pad21),1,의도적 미연결
+2,U2,22,RESV_NC_22,unconnected-(U2-RESV_NC-Pad22),1,의도적 미연결
+2,U2,23,RESV_NC_23,unconnected-(U2-RESV_NC-Pad23),1,의도적 미연결
+2,U2,24,RESV_NC_24,unconnected-(U2-RESV_NC-Pad24),1,의도적 미연결
+2,U2,25,GND_25,GND,137,연결
+2,U2,26,XOUT32/CLKSEL1_26,/IMU/BNO_XOUT,3,연결
+2,U2,27,XIN32_27,/IMU/BNO_XIN,3,연결
+2,U2,28,VDDIO_28,+3V3,54,연결
+2,Y1,1,1_1,/IMU/BNO_XIN,3,연결
+2,Y1,2,2_2,/IMU/BNO_XOUT,3,연결
+3,C14,1,,PANEL_BUTTON_N,4,연결
+3,C14,2,,GND,137,연결
+3,C15,1,,PANEL_BUTTON2_N,4,연결
+3,C15,2,,GND,137,연결
+3,C16,1,,+3V3,54,연결
+3,C16,2,,GND,137,연결
+3,D1,1,K_1,GND,137,연결
+3,D1,2,A_2,/Buttons and LEDs/LED_GPS_A,2,연결
+3,D2,1,K_1,GND,137,연결
+3,D2,2,A_2,/Buttons and LEDs/LED_LORA_A,2,연결
+3,D3,1,K_1,GND,137,연결
+3,D3,2,A_2,/Buttons and LEDs/LED_BLE_A,2,연결
+3,J2,1,Pin_1_1,/Buttons and LEDs/BUTTON_CABLE,4,연결
+3,J2,2,Pin_2_2,GND,137,연결
+3,J2,3,Pin_3_3,/Buttons and LEDs/BUTTON2_CABLE,4,연결
+3,J2,4,Pin_4_4,GND,137,연결
+3,R17,1,,+3V3,54,연결
+3,R17,2,,PANEL_BUTTON_N,4,연결
+3,R18,1,,/Buttons and LEDs/BUTTON_CABLE,4,연결
+3,R18,2,,PANEL_BUTTON_N,4,연결
+3,R19,1,,+3V3,54,연결
+3,R19,2,,PANEL_BUTTON2_N,4,연결
+3,R20,1,,/Buttons and LEDs/BUTTON2_CABLE,4,연결
+3,R20,2,,PANEL_BUTTON2_N,4,연결
+3,R21,1,,/Buttons and LEDs/GPS_ON,2,연결
+3,R21,2,,/Buttons and LEDs/LED_GPS_A,2,연결
+3,R22,1,,/Buttons and LEDs/LORA_ON,2,연결
+3,R22,2,,/Buttons and LEDs/LED_LORA_A,2,연결
+3,R23,1,,/Buttons and LEDs/BLE_ON,2,연결
+3,R23,2,,/Buttons and LEDs/LED_BLE_A,2,연결
+3,R24,1,,+3V3,54,연결
+3,R24,2,,UI_SDA,4,연결
+3,R25,1,,+3V3,54,연결
+3,R25,2,,UI_SCL,4,연결
+3,U3,1,IO1_1,/Buttons and LEDs/BUTTON_CABLE,4,연결
+3,U3,2,GND_2,GND,137,연결
+3,U3,3,IO2_3,/Buttons and LEDs/BUTTON2_CABLE,4,연결
+3,U3,4,IO2_4,/Buttons and LEDs/BUTTON2_CABLE,4,연결
+3,U3,5,VBUS_5,+3V3,54,연결
+3,U3,6,IO1_6,/Buttons and LEDs/BUTTON_CABLE,4,연결
+3,U4,1,A0_1,GND,137,연결
+3,U4,2,A1_2,GND,137,연결
+3,U4,3,A2_3,GND,137,연결
+3,U4,4,P0_4,/Buttons and LEDs/GPS_ON,2,연결
+3,U4,5,P1_5,/Buttons and LEDs/LORA_ON,2,연결
+3,U4,6,P2_6,/Buttons and LEDs/BLE_ON,2,연결
+3,U4,7,P3_7,HOST_RESET_HIGH,3,연결
+3,U4,8,GND_8,GND,137,연결
+3,U4,9,P4_9,CHRG_N,2,연결
+3,U4,10,P5_10,CHG_IN_N,4,연결
+3,U4,11,P6_11,BNO_RST_N,3,연결
+3,U4,12,P7_12,unconnected-(U4-P7-Pad12),1,의도적 미연결
+3,U4,13,~{INT}_13,unconnected-(U4-~{INT}-Pad13),1,의도적 미연결
+3,U4,14,SCL_14,UI_SCL,4,연결
+3,U4,15,SDA_15,UI_SDA,4,연결
+3,U4,16,VCC_16,+3V3,54,연결
+4,BZ1,1,1_1,/Audio/PIEZO_VO1,2,연결
+4,BZ1,2,2_2,/Audio/PIEZO_VO2,2,연결
+4,C17,1,,+3V3,54,연결
+4,C17,2,,GND,137,연결
+4,C18,1,,/Audio/PAM_CP1,2,연결
+4,C18,2,,/Audio/PAM_CN1,2,연결
+4,C19,1,,/Audio/PAM_CP2,2,연결
+4,C19,2,,/Audio/PAM_CN2,2,연결
+4,C20,1,,/Audio/PAM_VOUT,2,연결
+4,C20,2,,GND,137,연결
+4,R26,1,,BUZZ_PWM,3,연결
+4,R26,2,,GND,137,연결
+4,R27,1,,/Audio/PAM_EN1,3,연결
+4,R27,2,,GND,137,연결
+4,R28,1,,/Audio/PAM_EN1,3,연결
+4,R28,2,,+3V3,54,연결
+4,R29,1,,/Audio/PAM_EN2,3,연결
+4,R29,2,,GND,137,연결
+4,R30,1,,/Audio/PAM_EN2,3,연결
+4,R30,2,,+3V3,54,연결
+4,U5,1,EN1_1,/Audio/PAM_EN1,3,연결
+4,U5,2,EN2_2,/Audio/PAM_EN2,3,연결
+4,U5,3,DIN_3,BUZZ_PWM,3,연결
+4,U5,4,CN1_4,/Audio/PAM_CN1,2,연결
+4,U5,5,GND_5,GND,137,연결
+4,U5,6,VO2_6,/Audio/PIEZO_VO2,2,연결
+4,U5,7,VO1_7,/Audio/PIEZO_VO1,2,연결
+4,U5,8,CN2_8,/Audio/PAM_CN2,2,연결
+4,U5,9,CP1_9,/Audio/PAM_CP1,2,연결
+4,U5,10,VOUT_10,/Audio/PAM_VOUT,2,연결
+4,U5,11,CP2_11,/Audio/PAM_CP2,2,연결
+4,U5,12,VIN_12,+3V3,54,연결
+4,U5,13,EP_13,GND,137,연결
+5,BT1,1,+_1,VBAT,6,연결
+5,BT1,2,-_2,GND,137,연결
+5,C21,1,,VEXT_CHG,11,연결
+5,C21,2,,GND,137,연결
+5,C22,1,,VBAT,6,연결
+5,C22,2,,GND,137,연결
+5,C23,1,,SYS_RAW,10,연결
+5,C23,2,,GND,137,연결
+5,C24,1,,/Battery and charging/VBUS_5V,7,연결
+5,C24,2,,GND,137,연결
+5,D4,1,K_1,VEXT_CHG,11,연결
+5,D4,2,A_2,/Battery and charging/VBUS_5V,7,연결
+5,D5,1,K_1,VEXT_CHG,11,연결
+5,D5,2,A_2,/Battery and charging/SOLAR_5V,3,연결
+5,D6,1,K_1,SYS_RAW,10,연결
+5,D6,2,A_2,VEXT_CHG,11,연결
+5,D7,1,K_1,VEXT_CHG,11,연결
+5,D7,2,A_2,GND,137,연결
+5,D8,1,K_1,Net-(D8-K),2,연결
+5,D8,2,A_2,VEXT_CHG,11,연결
+5,D9,1,A1_1,/Battery and charging/SOLAR_5V,3,연결
+5,D9,2,A2_2,GND,137,연결
+5,J3,A1,GND_A1,GND,137,연결
+5,J3,A4,VBUS_A4,/Battery and charging/VBUS_5V,7,연결
+5,J3,A5,CC1_A5,Net-(J3-CC1),2,연결
+5,J3,A6,D+_A6,USB_DP,5,연결
+5,J3,A7,D-_A7,USB_DN,5,연결
+5,J3,A8,SBU1_A8,unconnected-(J3-SBU1-PadA8),1,의도적 미연결
+5,J3,A9,VBUS_A9,/Battery and charging/VBUS_5V,7,연결
+5,J3,B1,GND_B1,GND,137,연결
+5,J3,B4,VBUS_B4,/Battery and charging/VBUS_5V,7,연결
+5,J3,B5,CC2_B5,Net-(J3-CC2),2,연결
+5,J3,B6,D+_B6,USB_DP,5,연결
+5,J3,B7,D-_B7,USB_DN,5,연결
+5,J3,B8,SBU2_B8,unconnected-(J3-SBU2-PadB8),1,의도적 미연결
+5,J3,B9,VBUS_B9,/Battery and charging/VBUS_5V,7,연결
+5,J3,SH,SHIELD_SH,GND,137,연결
+5,J3,A12,GND_A12,GND,137,연결
+5,J3,B12,GND_B12,GND,137,연결
+5,J4,1,Pin_1_1,VBAT,6,연결
+5,J4,2,Pin_2_2,GND,137,연결
+5,J5,1,Pin_1_1,/Battery and charging/SOLAR_5V,3,연결
+5,J5,2,Pin_2_2,GND,137,연결
+5,Q1,1,G_1,VEXT_CHG,11,연결
+5,Q1,2,S_2,SYS_RAW,10,연결
+5,Q1,3,D_3,VBAT,6,연결
+5,R31,1,,Net-(U6-PROG),2,연결
+5,R31,2,,GND,137,연결
+5,R32,1,,Net-(D8-K),2,연결
+5,R32,2,,CHRG_RAW_N,4,연결
+5,R33,1,,VEXT_CHG,11,연결
+5,R33,2,,GND,137,연결
+5,R34,1,,Net-(J3-CC1),2,연결
+5,R34,2,,GND,137,연결
+5,R35,1,,Net-(J3-CC2),2,연결
+5,R35,2,,GND,137,연결
+5,U6,1,CHRG_1,CHRG_RAW_N,4,연결
+5,U6,2,GND_2,GND,137,연결
+5,U6,3,BAT_3,VBAT,6,연결
+5,U6,4,VCC_4,VEXT_CHG,11,연결
+5,U6,5,PROG_5,Net-(U6-PROG),2,연결
+5,U7,1,IO1_1,USB_DN,5,연결
+5,U7,2,GND_2,GND,137,연결
+5,U7,3,IO2_3,USB_DP,5,연결
+5,U7,4,IO2_4,USB_DP,5,연결
+5,U7,5,VBUS_5,/Battery and charging/VBUS_5V,7,연결
+5,U7,6,IO1_6,USB_DN,5,연결
+6,C25,1,,SYS_RAW,10,연결
+6,C25,2,,GND,137,연결
+6,C26,1,,SYS_RAW,10,연결
+6,C26,2,,GND,137,연결
+6,C27,1,,SYS_RAW,10,연결
+6,C27,2,,GND,137,연결
+6,C28,1,,3V3_AON,13,연결
+6,C28,2,,GND,137,연결
+6,C29,1,,3V3_AON,13,연결
+6,C29,2,,GND,137,연결
+6,C30,1,,3V3_AON,13,연결
+6,C30,2,,GND,137,연결
+6,C31,1,,3V3_AON,13,연결
+6,C31,2,,GND,137,연결
+6,C32,1,,/3V3 and watchdog/VAUX,2,연결
+6,C32,2,,GND,137,연결
+6,C33,1,,3V3_AON,13,연결
+6,C33,2,,GND,137,연결
+6,C34,1,,/3V3 and watchdog/DCDC_EN,4,연결
+6,C34,2,,GND,137,연결
+6,C35,1,,3V3_AON,13,연결
+6,C35,2,,GND,137,연결
+6,C36,1,,Net-(U10-CT),2,연결
+6,C36,2,,GND,137,연결
+6,C37,1,,+3V3,54,연결
+6,C37,2,,GND,137,연결
+6,L1,1,1_1,/3V3 and watchdog/DCDC_L1,2,연결
+6,L1,2,2_2,/3V3 and watchdog/DCDC_L2,2,연결
+6,R36,1,,SYS_RAW,10,연결
+6,R36,2,,/3V3 and watchdog/DCDC_EN,4,연결
+6,R37,1,,3V3_AON,13,연결
+6,R37,2,,/3V3 and watchdog/DCDC_FB,3,연결
+6,R38,1,,/3V3 and watchdog/DCDC_FB,3,연결
+6,R38,2,,GND,137,연결
+6,R39,1,,3V3_AON,13,연결
+6,R39,2,,/3V3 and watchdog/DCDC_PG,2,연결
+6,R40,1,,/3V3 and watchdog/DCDC_EN,4,연결
+6,R40,2,,GND,137,연결
+6,R41,1,,SYS_RAW,10,연결
+6,R41,2,,/3V3 and watchdog/PS_MODE,3,연결
+6,R42,1,,/3V3 and watchdog/PS_MODE,3,연결
+6,R42,2,,GND,137,연결
+6,R43,1,,Net-(U9-DELAY),2,연결
+6,R43,2,,GND,137,연결
+6,R44,1,,WDT_DONE,3,연결
+6,R44,2,,GND,137,연결
+6,R45,1,,3V3_AON,13,연결
+6,R45,2,,/3V3 and watchdog/SYS_ON,3,연결
+6,R46,1,,/3V3 and watchdog/WDT_RST_N,2,연결
+6,R46,2,,/3V3 and watchdog/SYS_ON,3,연결
+6,R47,1,,+3V3,54,연결
+6,R47,2,,Net-(U10-QOD),2,연결
+6,U8,1,PS/SYNC_1,/3V3 and watchdog/PS_MODE,3,연결
+6,U8,2,PG_2,/3V3 and watchdog/DCDC_PG,2,연결
+6,U8,3,VAUX_3,/3V3 and watchdog/VAUX,2,연결
+6,U8,4,GND_4,GND,137,연결
+6,U8,5,FB_5,/3V3 and watchdog/DCDC_FB,3,연결
+6,U8,6,FB2_6,unconnected-(U8-FB2-Pad6),1,의도적 미연결
+6,U8,7,VOUT_7,3V3_AON,13,연결
+6,U8,8,VOUT_8,3V3_AON,13,연결
+6,U8,9,L2_9,/3V3 and watchdog/DCDC_L2,2,연결
+6,U8,10,PGND_10,GND,137,연결
+6,U8,11,L1_11,/3V3 and watchdog/DCDC_L1,2,연결
+6,U8,12,VIN_12,SYS_RAW,10,연결
+6,U8,13,VIN_13,SYS_RAW,10,연결
+6,U8,14,EN_14,/3V3 and watchdog/DCDC_EN,4,연결
+6,U8,15,VSEL_15,GND,137,연결
+6,U9,1,VDD_1,3V3_AON,13,연결
+6,U9,2,GND_2,GND,137,연결
+6,U9,3,DELAY_3,Net-(U9-DELAY),2,연결
+6,U9,4,DONE_4,WDT_DONE,3,연결
+6,U9,5,WAKE_5,unconnected-(U9-WAKE-Pad5),1,의도적 미연결
+6,U9,6,~{RST}_6,/3V3 and watchdog/WDT_RST_N,2,연결
+6,U10,1,VIN_1,3V3_AON,13,연결
+6,U10,2,GND_2,GND,137,연결
+6,U10,3,ON_3,/3V3 and watchdog/SYS_ON,3,연결
+6,U10,4,CT_4,Net-(U10-CT),2,연결
+6,U10,5,QOD_5,Net-(U10-QOD),2,연결
+6,U10,6,VOUT_6,+3V3,54,연결
+7,C38,1,,VBAT_ADC,3,연결
+7,C38,2,,GND,137,연결
+7,C39,1,,+3V3,54,연결
+7,C39,2,,GND,137,연결
+7,Q2,1,G_1,VEXT_CHG,11,연결
+7,Q2,2,S_2,GND,137,연결
+7,Q2,3,D_3,CHG_IN_N,4,연결
+7,R48,1,,VBAT,6,연결
+7,R48,2,,/Power monitor/BAT_DIV,3,연결
+7,R49,1,,/Power monitor/BAT_DIV,3,연결
+7,R49,2,,GND,137,연결
+7,R50,1,,/Power monitor/BAT_DIV,3,연결
+7,R50,2,,VBAT_ADC,3,연결
+7,R51,1,,CHRG_RAW_N,4,연결
+7,R51,2,,VEXT_CHG,11,연결
+7,R52,1,,+3V3,54,연결
+7,R52,2,,CHG_IN_N,4,연결
+7,R53,1,,CHRG_RAW_N,4,연결
+7,R53,2,,CHRG_N,2,연결
+7,TP2,1,,CHG_IN_N,4,연결
+8,C40,1,,+3V3,54,연결
+8,C40,2,,GND,137,연결
+8,C41,1,,+3V3,54,연결
+8,C41,2,,GND,137,연결
+8,J6,1,GND_1,GND,137,연결
+8,J6,2,3V3_2,+3V3,54,연결
+8,J6,3,SDA_3,UI_SDA,4,연결
+8,J6,4,SCL_4,UI_SCL,4,연결
+9,AE1,1,RF_1,Net-(AE1-RF),3,연결
+9,AE1,2,FTE2_2,Net-(AE1-FTE2),2,연결
+9,AE1,3,FTE3_3,Net-(AE1-FTE3),2,연결
+9,AE2,1,RF_1,Net-(AE2-RF),2,연결
+9,AE2,2,NC_2,unconnected-(AE2-NC-Pad2),1,의도적 미연결
+9,C42,1,,LORA_RF,3,연결
+9,C42,2,,GND,137,연결
+9,C43,1,,/RF and antennas/LORA_RF_ANT,4,연결
+9,C43,2,,GND,137,연결
+9,C44,1,,Net-(AE1-RF),3,연결
+9,C44,2,,Net-(C44-Pad2),3,연결
+9,C45,1,,Net-(C44-Pad2),3,연결
+9,C45,2,,GND,137,연결
+9,C46,1,,/RF and antennas/WIFI_ONBOARD_RF,2,연결
+9,C46,2,,Net-(C46-Pad2),3,연결
+9,C47,1,,Net-(AE1-RF),3,연결
+9,C47,2,,GND,137,연결
+9,J7,1,RF_1,/RF and antennas/LORA_RF_ANT,4,연결
+9,J7,2,GND_2,GND,137,연결
+9,J8,1,,/RF and antennas/LORA_RF_ANT,4,연결
+9,L2,1,1_1,Net-(C46-Pad2),3,연결
+9,L2,2,2_2,GND,137,연결
+9,L3,1,1_1,Net-(C46-Pad2),3,연결
+9,L3,2,2_2,Net-(AE2-RF),2,연결
+9,R54,1,,LORA_RF,3,연결
+9,R54,2,,/RF and antennas/LORA_RF_ANT,4,연결
+9,R55,1,,WIFI_RF,2,연결
+9,R55,2,,/RF and antennas/WIFI_ONBOARD_RF,2,연결
+9,R56,1,,Net-(AE1-FTE2),2,연결
+9,R56,2,,GND,137,연결
+9,R57,1,,Net-(AE1-FTE3),2,연결
+9,R57,2,,GND,137,연결
+9,R58,1,,Net-(C44-Pad2),3,연결
+9,R58,2,,GNSS_ANT_MATCHED,3,연결
+10,C48,1,,+3V3,54,연결
+10,C48,2,,GND,137,연결
+10,C49,1,,+1V8_GNSS,14,연결
+10,C49,2,,GND,137,연결
+10,C50,1,,+1V8_GNSS,14,연결
+10,C50,2,,GND,137,연결
+10,C51,1,,+1V8_GNSS,14,연결
+10,C51,2,,GND,137,연결
+10,C52,1,,+1V8_GNSS,14,연결
+10,C52,2,,GND,137,연결
+10,C53,1,,+1V8_GNSS,14,연결
+10,C53,2,,GND,137,연결
+10,C54,1,,GNSS_ANT_MATCHED,3,연결
+10,C54,2,,GND,137,연결
+10,C55,1,,/GNSS receiver/GNSS_RF_FEED,3,연결
+10,C55,2,,GND,137,연결
+10,C56,1,,/GNSS receiver/GNSS_RF_FEED,3,연결
+10,C56,2,,/GNSS receiver/RF_IN,2,연결
+10,Q3,1,G_1,HOST_RESET_HIGH,3,연결
+10,Q3,2,S_2,GND,137,연결
+10,Q3,3,D_3,/GNSS receiver/GNSS_RESET_N,3,연결
+10,R59,1,,HOST_RESET_HIGH,3,연결
+10,R59,2,,GND,137,연결
+10,R60,1,,GNSS_ANT_MATCHED,3,연결
+10,R60,2,,/GNSS receiver/GNSS_RF_FEED,3,연결
+10,TP3,1,,+1V8_GNSS,14,연결
+10,TP4,1,,GND,137,연결
+10,TP5,1,,/GNSS receiver/GNSS_RESET_N,3,연결
+10,U11,1,GND_1,GND,137,연결
+10,U11,2,RFU_2,unconnected-(U11-RFU-Pad2),1,의도적 미연결
+10,U11,3,RFU_3,unconnected-(U11-RFU-Pad3),1,의도적 미연결
+10,U11,4,GND_4,GND,137,연결
+10,U11,5,RFU_5,unconnected-(U11-RFU-Pad5),1,의도적 미연결
+10,U11,6,RFU_6,unconnected-(U11-RFU-Pad6),1,의도적 미연결
+10,U11,7,GND_7,GND,137,연결
+10,U11,8,RF_IN_L1_L5_8,/GNSS receiver/RF_IN,2,연결
+10,U11,9,GND_9,GND,137,연결
+10,U11,10,UART_TX_10,GNSS_TX_1V8,4,연결
+10,U11,11,UART_RX_11,GNSS_RX_1V8,3,연결
+10,U11,12,~{RESET}_12,/GNSS receiver/GNSS_RESET_N,3,연결
+10,U11,13,NC_13,unconnected-(U11-NC-Pad13),1,의도적 미연결
+10,U11,14,RFU_14,unconnected-(U11-RFU-Pad14),1,의도적 미연결
+10,U11,15,RFU_15,unconnected-(U11-RFU-Pad15),1,의도적 미연결
+10,U11,16,RFU_16,unconnected-(U11-RFU-Pad16),1,의도적 미연결
+10,U11,17,RFU_17,unconnected-(U11-RFU-Pad17),1,의도적 미연결
+10,U11,18,RFU_18,unconnected-(U11-RFU-Pad18),1,의도적 미연결
+10,U11,19,HOST_SEL_0_19,unconnected-(U11-HOST_SEL_0-Pad19),1,의도적 미연결
+10,U11,20,HOST_SEL_1_20,unconnected-(U11-HOST_SEL_1-Pad20),1,의도적 미연결
+10,U11,21,GND_21,GND,137,연결
+10,U11,22,RFU_22,unconnected-(U11-RFU-Pad22),1,의도적 미연결
+10,U11,23,UART_CTS_23,GNSS_CTS_1V8,3,연결
+10,U11,24,UART_RTS_24,GNSS_RTS_1V8,2,연결
+10,U11,25,VDD18_25,+1V8_GNSS,14,연결
+10,U11,26,LNA_EN_26,unconnected-(U11-LNA_EN-Pad26),1,의도적 미연결
+10,U11,27,VDD18_STD_27,+1V8_GNSS,14,연결
+10,U11,28,PPS_28,GNSS_PPS_1V8,4,연결
+10,U11,29,RFU_29,unconnected-(U11-RFU-Pad29),1,의도적 미연결
+10,U11,30,RFU_30,unconnected-(U11-RFU-Pad30),1,의도적 미연결
+10,U11,31,GND_31,GND,137,연결
+10,U11,32,VDD18_32,+1V8_GNSS,14,연결
+10,U12,1,IN_1,+3V3,54,연결
+10,U12,2,GND_2,GND,137,연결
+10,U12,3,EN_3,+3V3,54,연결
+10,U12,4,NC_4,unconnected-(U12-NC-Pad4),1,의도적 미연결
+10,U12,5,OUT_5,+1V8_GNSS,14,연결
+11,C57,1,,+1V8_GNSS,14,연결
+11,C57,2,,GND,137,연결
+11,C58,1,,+3V3,54,연결
+11,C58,2,,GND,137,연결
+11,R61,1,,+3V3,54,연결
+11,R61,2,,HOST_TX_3V3,3,연결
+11,R62,1,,+1V8_GNSS,14,연결
+11,R62,2,,GNSS_TX_1V8,4,연결
+11,R63,1,,GNSS_PPS_1V8,4,연결
+11,R63,2,,GND,137,연결
+11,R64,1,,GNSS_CTS_1V8,3,연결
+11,R64,2,,GND,137,연결
+11,TP6,1,,GNSS_TX_1V8,4,연결
+11,TP7,1,,GNSS_RX_1V8,3,연결
+11,TP8,1,,GNSS_PPS_1V8,4,연결
+11,TP9,1,,GNSS_CTS_1V8,3,연결
+11,TP10,1,,GNSS_RTS_1V8,2,연결
+11,U13,1,~{1OE}_1,GND,137,연결
+11,U13,2,VCCB_2,+3V3,54,연결
+11,U13,3,VCCA_3,+1V8_GNSS,14,연결
+11,U13,4,1DIR_4,+1V8_GNSS,14,연결
+11,U13,5,2DIR_5,GND,137,연결
+11,U13,6,1A1_6,GNSS_TX_1V8,4,연결
+11,U13,7,1A2_7,GNSS_PPS_1V8,4,연결
+11,U13,8,2A1_8,GNSS_RX_1V8,3,연결
+11,U13,9,2A2_9,unconnected-(U13-2A2-Pad9),1,의도적 미연결
+11,U13,10,GND_10,GND,137,연결
+11,U13,11,GND_11,GND,137,연결
+11,U13,12,2B2_12,GND,137,연결
+11,U13,13,2B1_13,HOST_TX_3V3,3,연결
+11,U13,14,1B2_14,HOST_PPS_3V3,2,연결
+11,U13,15,1B1_15,HOST_RX_3V3,2,연결
+11,U13,16,~{2OE}_16,GND,137,연결
+12,D10,1,K_1,GND,137,연결
+12,D10,2,A_2,/Service and REC/LED_REC_A,2,연결
+12,J9,1,3V3_1,+3V3,54,연결
+12,J9,2,GND_2,GND,137,연결
+12,J9,3,TX43_3,/Service and REC/SVC_TX,3,연결
+12,J9,4,RX44_4,/Service and REC/SVC_RX,2,연결
+12,J9,5,BOOT_N_5,/Service and REC/SVC_BOOT_N,2,연결
+12,J9,6,RESET_N_6,MCU_RESET_N,4,연결
+12,R65,1,,MCU_DN,2,연결
+12,R65,2,,USB_DN,5,연결
+12,R66,1,,MCU_DP,2,연결
+12,R66,2,,USB_DP,5,연결
+12,R67,1,,MCU_TX,2,연결
+12,R67,2,,/Service and REC/SVC_TX,3,연결
+12,R68,1,,/Service and REC/SVC_TX,3,연결
+12,R68,2,,HOST_TX_3V3,3,연결
+12,R69,1,,MCU_RX,3,연결
+12,R69,2,,HOST_RX_3V3,2,연결
+12,R70,1,,MCU_RX,3,연결
+12,R70,2,,/Service and REC/SVC_RX,2,연결
+12,R71,1,,LED_GPIO42,2,연결
+12,R71,2,,/Service and REC/LED_REC_A,2,연결
+12,R72,1,,MCU_BOOT_N,3,연결
+12,R72,2,,/Service and REC/SVC_BOOT_N,2,연결
