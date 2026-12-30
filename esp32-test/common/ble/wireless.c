@@ -1,4 +1,8 @@
 #include "wireless.h"
+#ifdef C42_FIELD
+#include "field_power.h"
+#include "field_link.h"
+#endif
 #include "plan.h"
 #include <stdio.h>
 #include <string.h>
@@ -29,10 +33,14 @@ static char name[BLE_NAME_SIZE];
 static uint8_t addr_type;
 static atomic_bool synced;
 static atomic_bool wifi_ok;
+#ifdef C42_FIELD
+// Reapply the saved level to new connection handles from the worker.
+static atomic_bool refresh_ble;
+#endif
 static portMUX_TYPE lock=portMUX_INITIALIZER_UNLOCKED;
 static wireless_frame_t current;
 sensor_extras_t radio_input;
-typedef struct { uint16_t handle; bool connected, subscribed, water_sub, p39_sub, range_sub, heading_sub, wind_sub, sd_sub, desktop_sub; } peer_t;
+typedef struct { uint16_t handle; bool connected, subscribed, power_sub, sim_sub, position_sub, water_sub, p39_sub, range_sub, heading_sub, wind_sub, sd_sub, desktop_sub; } peer_t;
 static peer_t peers[PEERS];
 static unsigned sd_sent, sd_missed;
 static unsigned sent, missed, water_sent, water_dropped, range_sent, range_dropped;
@@ -83,13 +91,33 @@ static int read_range(uint16_t conn, uint16_t handle, struct ble_gatt_access_ctx
 // GATT enqueues at most one request. Only the sensor owner touches the IMU. Hold the
 // reservation until the first status of this run, even during the sensor ACK.
 static uint8_t heading_status[HC_BYTES];
-static bool queued, starting;
+static bool queued, starting, disconnected;
 static uint16_t requester;
+static uint8_t pending_heading[HC_CMD];
 
-static bool take_heading(void)
+// Keep the requesting connection through the entire operation, even while
+// the sensor task waits for a command response. Never hand off on reconnect.
+static void drop_heading(uint16_t handle)
+{
+    if (handle==requester) {
+        queued=false;
+        if (starting || hc_active(heading_status[1])) disconnected=true;
+    }
+}
+
+static bool heading_connected(void)
+{
+    portENTER_CRITICAL(&lock);
+    bool present=!disconnected;
+    portEXIT_CRITICAL(&lock);
+    return present;
+}
+
+static bool take_heading(uint8_t cmd[HC_CMD])
 {
     portENTER_CRITICAL(&lock);
     bool take=queued;
+    if (take) memcpy(cmd,pending_heading,HC_CMD);
     queued=false;
     starting=take;
     portEXIT_CRITICAL(&lock);
@@ -101,10 +129,13 @@ static void publish_heading(const uint8_t status[HC_BYTES])
     portENTER_CRITICAL(&lock);
     memcpy(heading_status,status,HC_BYTES);
     starting=false;
+    if (!hc_active(status[1])) disconnected=false;
     portEXIT_CRITICAL(&lock);
 }
 
-const coach_heading_link_t wireless_heading={.take=take_heading,.publish=publish_heading};
+const coach_heading_link_t wireless_heading={
+    .take=take_heading,.publish=publish_heading,.connected=heading_connected
+};
 
 static int access_heading(uint16_t conn, uint16_t attr, struct ble_gatt_access_ctxt *ctx, void *arg)
 {
@@ -116,7 +147,7 @@ static int access_heading(uint16_t conn, uint16_t attr, struct ble_gatt_access_c
         return os_mbuf_append(ctx->om,status,sizeof status)==0 ? 0 : BLE_ATT_ERR_INSUFFICIENT_RES;
     }
     if (ctx->op!=BLE_GATT_ACCESS_OP_WRITE_CHR) return BLE_ATT_ERR_WRITE_NOT_PERMITTED;
-    uint8_t cmd[2];
+    uint8_t cmd[HC_CMD];
     if (OS_MBUF_PKTLEN(ctx->om)!=sizeof cmd ||
         ble_hs_mbuf_to_flat(ctx->om,cmd,sizeof cmd,NULL)!=0)
         return BLE_ATT_ERR_INVALID_ATTR_VALUE_LEN;
@@ -125,7 +156,9 @@ static int access_heading(uint16_t conn, uint16_t attr, struct ble_gatt_access_c
     for (unsigned i=0;i<PEERS;i++) {
         peer_t *p=&peers[i];
         if (p->connected && p->handle==conn && p->heading_sub && p->subscribed &&
-            !queued && !starting && hc_accept(heading_status,cmd)) {
+            !queued && !starting && !disconnected &&
+            (!hc_active(heading_status[1]) || requester==conn) && hc_accept(heading_status,cmd)) {
+            memcpy(pending_heading,cmd,HC_CMD);
             queued=true;
             requester=conn;
             rc=0;
@@ -194,6 +227,9 @@ static int access_sd(uint16_t conn, uint16_t attr, struct ble_gatt_access_ctxt *
     }
     portEXIT_CRITICAL(&lock);
     if (!allowed) return BLE_ATT_ERR_WRITE_NOT_PERMITTED;
+#ifdef C42_RACE
+    if(cmd[1]==SD_START && field_sim_status(NULL)) return BLE_ATT_ERR_WRITE_NOT_PERMITTED;
+#endif
     return link_config.sd->request(cmd) ? 0 : BLE_ATT_ERR_VALUE_NOT_ALLOWED;
 }
 
@@ -224,7 +260,79 @@ static int access_desktop(uint16_t conn,uint16_t attr,struct ble_gatt_access_ctx
            ? 0:BLE_ATT_ERR_INSUFFICIENT_RES;
 }
 
-static struct ble_gatt_chr_def chars[9]={
+#ifdef C42_FIELD
+static const ble_uuid128_t tx_power=SAIL_UUID(11);
+static uint16_t power_handle;
+static int access_power(uint16_t conn,uint16_t attr,struct ble_gatt_access_ctxt *ctx,void *arg)
+{
+    if(ctx->op==BLE_GATT_ACCESS_OP_READ_CHR){
+        uint8_t packet[POWER_LEN];
+        field_power_status(packet);
+        return os_mbuf_append(ctx->om,packet,sizeof packet)==0?0:BLE_ATT_ERR_INSUFFICIENT_RES;
+    }
+    if(ctx->op!=BLE_GATT_ACCESS_OP_WRITE_CHR) return BLE_ATT_ERR_WRITE_NOT_PERMITTED;
+    uint8_t cmd[POWER_CMD];
+    if(OS_MBUF_PKTLEN(ctx->om)!=sizeof cmd || ble_hs_mbuf_to_flat(ctx->om,cmd,sizeof cmd,NULL)!=0)
+        return BLE_ATT_ERR_INVALID_ATTR_VALUE_LEN;
+    bool allowed=false;
+    portENTER_CRITICAL(&lock);
+    for(int i=0;i<PEERS;i++){
+        const peer_t *p=&peers[i];
+        if(p->connected && p->handle==conn && p->subscribed && p->power_sub) allowed=true;
+    }
+    portEXIT_CRITICAL(&lock);
+    return allowed && field_power_write(cmd)?0:BLE_ATT_ERR_WRITE_NOT_PERMITTED;
+}
+
+static const ble_uuid128_t sim_uuid=SAIL_UUID(12);
+static uint16_t sim_handle;
+enum { SIM_STATUS=6 };
+static void sim_status(uint8_t out[SIM_STATUS])
+{
+    out[0]=1;
+#ifdef C42_RACE
+    out[1]=1;
+    out[4]=22;
+#else
+    out[1]=2;
+    out[4]=POWER_NONE;
+#endif
+    out[3]=field_sim_status(out+2);
+    out[5]=20;
+}
+static int access_sim(uint16_t conn,uint16_t attr,struct ble_gatt_access_ctxt *ctx,void *arg)
+{
+    if(ctx->op==BLE_GATT_ACCESS_OP_READ_CHR){
+        uint8_t status[SIM_STATUS];
+        sim_status(status);
+        return os_mbuf_append(ctx->om,status,sizeof status)==0?0:BLE_ATT_ERR_INSUFFICIENT_RES;
+    }
+    if(ctx->op!=BLE_GATT_ACCESS_OP_WRITE_CHR) return BLE_ATT_ERR_WRITE_NOT_PERMITTED;
+    uint8_t cmd[3];
+    if(OS_MBUF_PKTLEN(ctx->om)!=sizeof cmd || ble_hs_mbuf_to_flat(ctx->om,cmd,sizeof cmd,NULL)!=0)
+        return BLE_ATT_ERR_INVALID_ATTR_VALUE_LEN;
+    bool allowed=false;
+    portENTER_CRITICAL(&lock);
+    for(int i=0;i<PEERS;i++){
+        const peer_t *p=&peers[i];
+        if(p->connected && p->handle==conn && p->subscribed && p->sim_sub && p->position_sub) allowed=true;
+    }
+    portEXIT_CRITICAL(&lock);
+    if(!allowed || cmd[0]!=1 || (cmd[2] && plan.record_busy && plan.record_busy()))
+        return BLE_ATT_ERR_WRITE_NOT_PERMITTED;
+    return field_sim_set(cmd[1],cmd[2])?0:BLE_ATT_ERR_VALUE_NOT_ALLOWED;
+}
+static const ble_uuid128_t position_uuid=SAIL_UUID(4);
+static uint16_t position_handle;
+static int read_position(uint16_t conn,uint16_t attr,struct ble_gatt_access_ctxt *ctx,void *arg)
+{
+    uint8_t packet[FIELD_SIM_POSITION];
+    unsigned size=field_own_position(packet);
+    return os_mbuf_append(ctx->om,packet,size)==0?0:BLE_ATT_ERR_INSUFFICIENT_RES;
+}
+#endif
+
+static struct ble_gatt_chr_def chars[12]={
     {.uuid=&live.u, .access_cb=read_live, .flags=BLE_GATT_CHR_F_READ|BLE_GATT_CHR_F_NOTIFY,
      .val_handle=&live_handle},
     {0}
@@ -245,17 +353,28 @@ static int gap_event(struct ble_gap_event *event, void *arg)
         peer_t *p=&peers[i];
         if (type==BLE_GAP_EVENT_CONNECT && !p->connected) {
             *p=(peer_t){.handle=event->connect.conn_handle,.connected=true};
+#ifdef C42_FIELD
+            atomic_store(&refresh_ble,true);
+#endif
             break;
         }
         if (!p->connected) continue;
         if (type==BLE_GAP_EVENT_DISCONNECT && p->handle==event->disconnect.conn.conn_handle) {
-            if (queued && requester==p->handle) queued=false;
+            drop_heading(p->handle);
             *p=(peer_t){0};
         }
         if (type==BLE_GAP_EVENT_SUBSCRIBE && p->connected &&
             p->handle==event->subscribe.conn_handle) {
             if (event->subscribe.attr_handle==live_handle)
                 p->subscribed=event->subscribe.cur_notify;
+#ifdef C42_FIELD
+            if (power_handle && event->subscribe.attr_handle==power_handle)
+                p->power_sub=event->subscribe.cur_notify;
+            if (sim_handle && event->subscribe.attr_handle==sim_handle)
+                p->sim_sub=event->subscribe.cur_notify;
+            if (position_handle && event->subscribe.attr_handle==position_handle)
+                p->position_sub=event->subscribe.cur_notify;
+#endif
             if (water_handle && event->subscribe.attr_handle==water_handle)
                 p->water_sub=event->subscribe.cur_notify;
             if (p39_handle && event->subscribe.attr_handle==p39_handle)
@@ -264,6 +383,7 @@ static int gap_event(struct ble_gap_event *event, void *arg)
                 p->range_sub=event->subscribe.cur_notify;
             if (heading_handle && event->subscribe.attr_handle==heading_handle)
                 p->heading_sub=event->subscribe.cur_notify;
+            if (!p->heading_sub || !p->subscribed) drop_heading(p->handle);
             if (sd_handle && event->subscribe.attr_handle==sd_handle)
                 p->sd_sub=event->subscribe.cur_notify;
             if (desktop_handle && event->subscribe.attr_handle==desktop_handle)
@@ -314,9 +434,12 @@ static void advertise(const wireless_frame_t *f, unsigned clients)
 static void on_reset(int reason)
 {
     atomic_store(&synced,false);
+#ifdef C42_FIELD
+    atomic_store(&refresh_ble,true);
+#endif
     portENTER_CRITICAL(&lock);
     memset(peers,0,sizeof peers);
-    queued=false;
+    drop_heading(requester);
     portEXIT_CRITICAL(&lock);
     if (wind_link) wind_link->set(false);
 }
@@ -398,6 +521,22 @@ void wireless_start_range(const display_data_t *d,range_provider_t provider)
             .flags=BLE_GATT_CHR_F_READ|BLE_GATT_CHR_F_NOTIFY
         };
     }
+#ifdef C42_FIELD
+    unsigned extra_slot=0;
+    while(chars[extra_slot].uuid) ++extra_slot;
+    chars[extra_slot++]=(struct ble_gatt_chr_def){
+        .uuid=&tx_power.u,.access_cb=access_power,.val_handle=&power_handle,
+        .flags=BLE_GATT_CHR_F_READ|BLE_GATT_CHR_F_WRITE|BLE_GATT_CHR_F_NOTIFY
+    };
+    chars[extra_slot++]=(struct ble_gatt_chr_def){
+        .uuid=&position_uuid.u,.access_cb=read_position,.val_handle=&position_handle,
+        .flags=BLE_GATT_CHR_F_READ|BLE_GATT_CHR_F_NOTIFY
+    };
+    chars[extra_slot++]=(struct ble_gatt_chr_def){
+        .uuid=&sim_uuid.u,.access_cb=access_sim,.val_handle=&sim_handle,
+        .flags=BLE_GATT_CHR_F_READ|BLE_GATT_CHR_F_WRITE|BLE_GATT_CHR_F_NOTIFY
+    };
+#endif
     wireless_publish(d);
     int rc=nimble_port_init();
     if (!rc) {
@@ -437,11 +576,48 @@ void wireless_publish(const display_data_t *d)
     uint8_t hc[HC_BYTES];
     portENTER_CRITICAL(&lock);
     memcpy(hc,heading_status,sizeof hc);
+    uint16_t owner=requester;
     current=f;
     portEXIT_CRITICAL(&lock);
     if (!atomic_load(&synced)) return;
+#ifdef C42_FIELD
+    bool refresh=atomic_exchange(&refresh_ble,false);
+#endif
     peer_t snapshot[PEERS];
     copy_peers(snapshot);
+#ifdef C42_FIELD
+    uint16_t handles[PEERS];
+    unsigned count=0;
+    for(int i=0;i<PEERS;i++) if(snapshot[i].connected) handles[count++]=snapshot[i].handle;
+    field_power_poll(atomic_load(&wifi_ok),handles,count,refresh);
+    static uint32_t next_power;
+    static uint8_t last_power[POWER_LEN];
+    uint8_t power_status[POWER_LEN];
+    field_power_status(power_status);
+    bool send_power=(int32_t)(f.ms-next_power)>=0 || memcmp(power_status,last_power,POWER_LEN)!=0;
+    if(send_power){
+        next_power=f.ms+1000;
+        memcpy(last_power,power_status,POWER_LEN);
+    }
+    static uint8_t last_sim[SIM_STATUS];
+    uint8_t sim[SIM_STATUS];
+    sim_status(sim);
+    bool changed=memcmp(sim,last_sim,SIM_STATUS)!=0;
+    if(changed) memcpy(last_sim,sim,SIM_STATUS);
+#ifdef C42_COACH
+    uint8_t position[FIELD_POSITION];
+    bool have_position=field_position(position);
+#endif
+    uint8_t own[FIELD_SIM_POSITION];
+    uint8_t quality[GPS_QUALITY_BYTES];
+    unsigned own_size=0;
+    static uint32_t next_own;
+    if(changed || (int32_t)(f.ms-next_own)>=0){
+        next_own=f.ms+500;
+        own_size=field_own_position(own);
+        if(own_size==FIELD_POSITION) encode_gps_quality(quality,&f.display);
+    }
+#endif
     unsigned clients=0;
     uint8_t payload[EXTRA_BYTES];
     bool water_ready=false, p39_ready=false;
@@ -462,6 +638,21 @@ void wireless_publish(const display_data_t *d)
             if (notify_packet(c,live_handle,f.gatt,len)) ++sent;
             else ++missed;
         }
+#ifdef C42_FIELD
+        if(send_power && snapshot[i].power_sub)
+            notify_packet(c,power_handle,power_status,POWER_LEN);
+        if((changed || send_power) && snapshot[i].sim_sub)
+            notify_packet(c,sim_handle,sim,SIM_STATUS);
+        if(own_size && snapshot[i].position_sub) {
+            notify_packet(c,position_handle,own,own_size);
+            if(own_size==FIELD_POSITION)
+                notify_packet(c,position_handle,quality,sizeof quality);
+        }
+#endif
+#ifdef C42_COACH
+        if(have_position && snapshot[i].position_sub)
+            notify_packet(c,position_handle,position,FIELD_POSITION);
+#endif
         if (snapshot[i].water_sub && link_config.water_packet) {
             if (!water_ready) {
                 link_config.water_packet(payload);
@@ -471,7 +662,11 @@ void wireless_publish(const display_data_t *d)
             else ++water_dropped;
         }
         if (snapshot[i].heading_sub && heading_handle && hc[0]==HC_VERSION)
-            notify_packet(c,heading_handle,hc,sizeof hc);
+            {
+                if (hc_active(hc[1]) && c!=owner) hc[9]|=HC_OTHER;
+                else hc[9]&=~HC_OTHER;
+                notify_packet(c,heading_handle,hc,sizeof hc);
+            }
         if (snapshot[i].sd_sub && link_config.sd) {
             if (notify_packet(c,sd_handle,sd,sizeof sd)) ++sd_sent;
             else ++sd_missed;

@@ -1,4 +1,5 @@
 #include "selftest.h"
+#include "geo_heading.h"
 #include <stdatomic.h>
 #include "compass_cue.h"
 static atomic_bool chasing;
@@ -7,7 +8,7 @@ static atomic_bool chasing;
 #error "Keep USB diagnostics and native download available"
 #endif
 display_data_t data_now = {
-    .hdop=NAN, .ehpe_m=NAN, .heading_error_deg=NAN, .hdg=NAN, .heel=NAN, .pitch=NAN, .cog=NAN, .sog=NAN,
+    .geo_error_deg=NAN, .hdop=NAN, .ehpe_m=NAN, .heading_error_deg=NAN, .hdg=NAN, .heel=NAN, .pitch=NAN, .cog=NAN, .sog=NAN,
     .vb=NAN, .ma=NAN, .temp=NAN, .hpa=NAN,
 };
 enum { OUT0 = 0x02, CFG0 = 0x06, LED_MASK = 0x07, GPS_LED = 0x01, PPS_BLINK_MS = 100 };
@@ -160,6 +161,7 @@ static portMUX_TYPE frame_lock=portMUX_INITIALIZER_UNLOCKED;
 static void acquire(void *arg)
 {
     TickType_t last_imu=xTaskGetTickCount(), last_cue=last_imu-pdMS_TO_TICKS(250);
+    TickType_t last_frame=last_cue;
     for (;;) {
         TickType_t now=xTaskGetTickCount();
         if (!gpio_get_level(C42_BNO_INT_N) || now-last_imu>=pdMS_TO_TICKS(12)) {
@@ -167,9 +169,13 @@ static void acquire(void *arg)
             last_imu=now;
         }
         plan.fast_sample();
-        if (now-last_cue>=pdMS_TO_TICKS(250)) {
-            last_cue=now;
-            cue_event_t event=plan.compass_probe ? compass_complete(false) : CUE_IDLE;
+        // Keep cue checks at 4 Hz. Refresh the snapshot independently so a
+        // just-missed UI tick cannot add a second 250 ms of latency.
+        bool cue_due=now-last_cue>=pdMS_TO_TICKS(250);
+        if (cue_due || (plan.geo_assist && now-last_frame>=pdMS_TO_TICKS(40))) {
+            last_frame=now;
+            if (cue_due) last_cue=now;
+            cue_event_t event=cue_due && plan.compass_probe ? compass_complete(false) : CUE_IDLE;
             portENTER_CRITICAL(&frame_lock);
             capture.vb=battery;
             latest=capture;
@@ -178,7 +184,9 @@ static void acquire(void *arg)
                 pending_cue=event;
             portEXIT_CRITICAL(&frame_lock);
         }
-        vTaskDelay(1);
+        // Allow the BNO086 to batch reports. Polling every ms with both
+        // vectors enabled reduced measured accelerometer throughput below 60 Hz.
+        vTaskDelay(plan.geo_assist ? pdMS_TO_TICKS(4) : 1);
     }
 }
 
@@ -276,6 +284,11 @@ void app_main(void)
                 if (bit==1) gpio_set_level(C42_REC_LED,1);
             }
         }
+        // A cached UI frame can lag the sensor task during beeps and I/O.
+        if (data_now.hdg_from_geo && !geo_fresh(&data_now,xTaskGetTickCount()*portTICK_PERIOD_MS)) {
+            data_now.hdg=NAN;
+            data_now.hdg_from_geo=false;
+        }
         if (plan.publish) plan.publish(&data_now);
         if (plan.link_status && frame%4==0) plan.link_status();
         // Skip only redraws. BLE and the calibration chase keep their cadence.
@@ -290,6 +303,12 @@ void app_main(void)
                 data_now.accuracy,data_now.heading_error_deg,data_now.cog,data_now.sog,data_now.ehpe_m,
                 power,data_now.temp,data_now.hpa,
                 pps_ok,pps_edges,pps_blinks,pps_errors);
+            if (plan.geo_assist)
+                printf("HDG source=%s rv=%d rvErr=%.1f geo=%d geoErr=%.1f geoAge=%u rvRaw=%.1f geoRaw=%.1f streak=%u\n",
+                    !isfinite(data_now.hdg)?"none":data_now.hdg_from_geo?"geo":"rv",
+                    data_now.accuracy,data_now.heading_error_deg,data_now.geo_accuracy,
+                    data_now.geo_error_deg,(unsigned)(xTaskGetTickCount()*portTICK_PERIOD_MS-data_now.geo_ms),
+                    data_now.rv_projection,data_now.geo_projection,data_now.geo_streak);
             printf("BOOT rec=%d ticks=%u led_latches=%d\n", rec_ok, rec_transitions, leds);
             printf("BOOT BUZZ %s\nBOOT BNO086 %s\nBOOT GNSS %s\n", tone_result, imu_result, gps_result);
             printf("BOOT BMP581 %s\n", bmp_result);

@@ -22,6 +22,47 @@ void guide_begin(guide_t *g, uint32_t now)
     enter(g, GUIDE_FLAT, now);
 }
 
+static void set_stage(guide_t *g, uint8_t stage, uint32_t now)
+{
+    g->stage=stage;
+    g->on_table=false;
+    g->grade=UINT8_MAX;
+    g->grade_ms=now;
+    enter(g,stage==PRE_MAG?GUIDE_UPRIGHT:GUIDE_FLAT,now);
+}
+
+void guide_begin_pre(guide_t *g, uint32_t now)
+{
+    guide_begin(g,now);
+    set_stage(g,PRE_ACCEL,now);
+}
+
+static void drop_hold(guide_t *g)
+{
+    g->holding=false;
+    g->progress=0;
+}
+
+void guide_sensor(guide_t *g, uint32_t now, unsigned report, unsigned value)
+{
+    if (g->stage==PRE_GYRO && report==0x13) {
+        // SH-2 6.5.31. State 3 can mean held in the hand. Only 1 is on-table.
+        g->on_table=value==1;
+        if (!g->on_table) drop_hold(g);
+    } else if ((g->stage==PRE_ACCEL && report==1) || (g->stage==PRE_GYRO && report==2)) {
+        if (now-g->grade_ms>500) drop_hold(g);
+        g->grade=value&3;
+        g->grade_ms=now;
+    }
+}
+
+uint8_t guide_grade(const guide_t *g, uint32_t now)
+{
+    if (g->stage==PRE_MAG)
+        return g->mag>=0 && now-g->last_mag<=180 ? (uint8_t)g->mag : UINT8_MAX;
+    return now-g->grade_ms<=500 ? g->grade : UINT8_MAX;
+}
+
 void guide_field(guide_t *g, uint32_t now, unsigned status)
 {
     if (!g->good || now-g->last_mag>180) g->good_since=now;
@@ -51,10 +92,10 @@ static float turn_axis(guide_step_t step, quat_t a, quat_t b)
 void guide_motion(guide_t *g, uint32_t now, quat_t q)
 {
     float norm=dot(q,q);
-    if (!(norm>0.85f && norm<1.15f)) return;
+    if (!(norm>0.85f && norm<1.15f)) { drop_hold(g); return; }
     float k=1.0f/sqrtf(norm);
     q=(quat_t){q.x*k,q.y*k,q.z*k,q.w*k};
-    if (now-g->last_motion>180) g->holding=false;
+    if (now-g->last_motion>180) drop_hold(g);
     g->last_motion=now;
     ++g->samples;
     if (g->step>=GUIDE_CHECK || now-g->since<250) return;
@@ -65,7 +106,10 @@ void guide_motion(guide_t *g, uint32_t now, quat_t q)
     bool ok=false;
     unsigned need=1000;
     switch (g->step) {
-    case GUIDE_FLAT:    ok=uz>0.94f; need=3000; break;
+    case GUIDE_FLAT:
+        ok=uz>0.94f && (g->stage!=PRE_GYRO || g->on_table);
+        need=g->stage==PRE_ACCEL?1000:3000;
+        break;
     case GUIDE_DOWN:    ok=uz< -0.91f; break;
     case GUIDE_SIDE:    ok=ux>0.90f; break; // USB on right edge
     case GUIDE_UPRIGHT: ok=uy>0.93f; break;
@@ -79,17 +123,30 @@ void guide_motion(guide_t *g, uint32_t now, quat_t q)
         break;
     default: return;
     }
-    if (!ok) {g->holding=false;g->progress=0;return;}
+    if (!ok || ((g->stage==PRE_ACCEL || g->stage==PRE_GYRO) && guide_grade(g,now)==UINT8_MAX)) {
+        drop_hold(g);
+        return;
+    }
     // Restart on movement during a held pose. Allow a little hand tremor.
-    float stable=(g->step==GUIDE_FLAT)?0.9995f:0.9945f;
+    float stable=(need==3000)?0.9995f:0.9945f;
     if (!g->holding || (g->step<=GUIDE_UPRIGHT && fabsf(dot(q,g->rest))<stable)) {
         g->holding=true;
         g->hold_since=now;
         g->rest=q;
     }
     unsigned elapsed=now-g->hold_since;
-    g->progress=elapsed*100/need;
+    g->progress=elapsed>=need?100:elapsed*100/need;
     if (elapsed<need) return;
+    // Project gates: medium/high on the respective calibrated report plus
+    // verified motion. No single report means "gyro calibration completed".
+    if (g->stage==PRE_ACCEL && g->step==GUIDE_UPRIGHT) {
+        if (g->grade>=2) set_stage(g,PRE_GYRO,now);
+        return;
+    }
+    if (g->stage==PRE_GYRO) {
+        if (g->grade>=2) set_stage(g,PRE_MAG,now);
+        return;
+    }
     if (g->step==GUIDE_UPRIGHT || g->step==GUIDE_UNROLL || g->step==GUIDE_UNPITCH)
         g->start=q;
     enter(g,(guide_step_t)(g->step+1),now);
@@ -98,7 +155,10 @@ void guide_motion(guide_t *g, uint32_t now, quat_t q)
 void guide_tick(guide_t *g, uint32_t now)
 {
     if (g->step>=GUIDE_SAVE) return;
-    if ((g->samples ? now-g->last_motion : now-g->since)>2500 ||
+    if ((g->stage==PRE_ACCEL || g->stage==PRE_GYRO) && now-g->grade_ms>500)
+        drop_hold(g);
+    if (((g->stage==PRE_ACCEL || g->stage==PRE_GYRO) && now-g->grade_ms>2500) ||
+        (g->samples ? now-g->last_motion : now-g->since)>2500 ||
         (g->mag_samples ? now-g->last_mag : now-g->since)>2500) {
         enter(g,GUIDE_ERROR,now);
     } else if (g->step==GUIDE_CHECK) {

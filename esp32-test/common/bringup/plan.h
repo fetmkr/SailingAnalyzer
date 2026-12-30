@@ -16,6 +16,7 @@ typedef struct {
     bool telit_10hz; // opt in independently of the SD sampling task
     bool compass_probe; // headless heading reports and LED cues
     const coach_heading_link_t *manual_heading; // opt-in for the field transmitter and receiver
+    bool geo_assist; // 0x09 as a guarded magnetic heading when 0x05 is low
     bool check_heading_first; // silent startup check before requesting calibration
     bool can_ack; // Participate in CAN acknowledgement only on an explicitly enabled board.
     // Optional length-aware decoder. Accept short NMEA data frames, but never route

@@ -1,66 +1,31 @@
 #pragma once
 #include "compass_cue.h"
 
-// Field boards. The phone requests the next run once. Reports are snapshots,
-// including the last outcome until a new request or a cold start.
+// Only the sensor task can change a calibration. BLE receives snapshots.
 typedef enum {
-    HC_IDLE, HC_MOVE, HC_HOLD, HC_SAVED, HC_START_FAILED, HC_UNCONFIRMED, HC_TIMEOUT
+    HC_IDLE, HC_MOVE, HC_HOLD, HC_SAVED, HC_START_FAILED, HC_UNCONFIRMED, HC_TIMEOUT,
+    HC_CANCELLED, HC_SIGNAL, HC_BUSY, HC_MOVED, HC_RESTART
 } hc_phase_t;
-enum { HC_VERSION=1, HC_BYTES=6, HC_LIMIT_MS=120000, HC_UNKNOWN=255 };
+enum { HC_PRE=1, HC_MOUNTED, HC_FINISH, HC_CANCEL, HC_ALIGN, HC_CLEAR };
+enum { HC_VERSION=3, HC_BYTES=20, HC_CMD=7, HC_UNKNOWN=255,
+       HC_READY=1, HC_ALIGNABLE=2, HC_RECORDING=4, HC_BIAS_CHANGED=8, HC_OTHER=16, HC_REBOOT=32, HC_RESTORE_FAILED=64 };
+static inline bool hc_active(uint8_t phase) { return phase==HC_MOVE || phase==HC_HOLD; }
+static inline uint16_t hc_read(const uint8_t *p) { return (uint16_t)(p[0]|(p[1]<<8)); }
+static inline void hc_put(uint8_t *p,uint16_t val) { p[0]=val&255; p[1]=val>>8; }
+static inline bool hc_accept(const uint8_t s[HC_BYTES],const uint8_t c[HC_CMD])
+{
+    if (s[0]!=HC_VERSION || c[0]!=HC_VERSION || c[1]!=(uint8_t)(s[2]+1)) return false;
+    bool active=hc_active(s[1]);
+    if (c[2]!=HC_ALIGN && (hc_read(c+3)||hc_read(c+5))) return false;
+    if (c[2]==HC_CANCEL) return active;
+    if (s[9]&(HC_RECORDING|HC_REBOOT|HC_OTHER)) return false;
+    if (c[2]==HC_FINISH) return s[1]==HC_HOLD && (s[9]&HC_READY);
+    if (active) return false;
+    if (c[2]==HC_ALIGN) return (s[9]&HC_ALIGNABLE) && hc_read(c+3)<3600 && hc_read(c+5)<3600;
+    return c[2]==HC_PRE || c[2]==HC_MOUNTED || (c[2]==HC_CLEAR && hc_read(s+12)!=32767);
+}
 typedef struct {
-    compass_cue_t quality;
-    uint32_t start;
-    uint8_t run;
-    hc_phase_t phase;
-    bool have_reference;
-    float up[3];
-} coach_heading_t;
-
-static inline bool hc_active(uint8_t phase)
-{
-    return phase==HC_MOVE || phase==HC_HOLD;
-}
-
-static inline bool hc_accept(const uint8_t status[HC_BYTES], const uint8_t cmd[2])
-{
-    return status[0]==HC_VERSION && cmd[0]==HC_VERSION &&
-           cmd[1]==(uint8_t)(status[2]+1) && !hc_active(status[1]);
-}
-
-// Use the gravity direction, independent of changes to the north estimate.
-// Require a real tilt of at least 60 degrees after the start command.
-static inline void hc_motion(coach_heading_t *h, float x, float y, float z)
-{
-    if (h->phase!=HC_MOVE) return;
-    if (!h->have_reference) {
-        h->up[0]=x; h->up[1]=y; h->up[2]=z;
-        h->have_reference=true;
-    } else if (x*h->up[0]+y*h->up[1]+z*h->up[2]<=0.5f) {
-        h->phase=HC_HOLD;
-    }
-}
-
-static inline cue_event_t hc_tick(coach_heading_t *h, uint32_t now, bool request,
-                                  bool rotation_ok, bool field_ok,
-                                  bool (*enable)(void), bool (*save)(void))
-{
-    if (!hc_active(h->phase)) {
-        if (!request) return CUE_IDLE;
-        uint8_t next=(uint8_t)(h->run+1);
-        *h=(coach_heading_t){.start=now,.run=next};
-        if (!enable()) { h->phase=HC_START_FAILED; return CUE_IDLE; }
-        h->phase=HC_MOVE;
-        return CUE_START;
-    }
-    if (now-h->start>=HC_LIMIT_MS) { h->phase=HC_TIMEOUT; return CUE_SKIP; }
-    if (h->phase==HC_HOLD && cue_update(&h->quality,now,rotation_ok,field_ok)) {
-        h->phase=save()?HC_SAVED:HC_UNCONFIRMED;
-        return h->phase==HC_SAVED?CUE_FINISH:CUE_SKIP;
-    }
-    return CUE_CHASE;
-}
-
-typedef struct {
-    bool (*take)(void);
+    bool (*take)(uint8_t cmd[HC_CMD]);
+    bool (*connected)(void);
     void (*publish)(const uint8_t status[HC_BYTES]);
 } coach_heading_link_t;

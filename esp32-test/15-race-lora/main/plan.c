@@ -31,6 +31,7 @@ const c42_plan_t plan = {
     .quiet_start = true,
     .telit_10hz = true,
     .compass_probe = true,
+    .geo_assist = true,
     .manual_heading = &wireless_heading,
     .board = &race_adc,
     .extras = probes,

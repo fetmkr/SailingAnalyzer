@@ -167,7 +167,7 @@ void render_screen(uint8_t fb[1024],const display_data_t *d)
     memset(buf,0,1024);
     label(5,0,"HDG M"); label(52,0,"HEEL"); label(92,0,"PITCH");
     // Local caution threshold. Retain the live bearing when uncertainty rises.
-    if (isfinite(d->hdg) && d->heading_error_deg >= 10.0f) label(36,0,"~");
+    if (isfinite(d->hdg) && (d->hdg_from_geo || d->heading_error_deg >= 10.0f)) label(36,0,"~");
     bearing(0,9,true,d->hdg);
     tilt(43,d->heel);
     tilt(85,d->pitch);

@@ -3,10 +3,15 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-enum { FIELD_LEN=9, FIELD_REPORT=20 };
+enum { FIELD_ID=1, FIELD_LEN=13, FIELD_POSITION=17, FIELD_REPORT=20 };
 void field_start(bool sender);
 void field_publish(const display_data_t *d);
 bool field_light(void);
+enum { FIELD_SIM_POSITION=20 };
+unsigned field_own_position(uint8_t out[FIELD_SIM_POSITION]);
+bool field_sim_status(uint8_t *revision);
+bool field_sim_set(uint8_t revision,uint8_t on);
+bool field_position(uint8_t out[FIELD_POSITION]);
 void field_report(uint8_t out[FIELD_REPORT]);
 
 // Only the radio worker accesses the modem and mutates link statistics.

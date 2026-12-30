@@ -19,6 +19,23 @@ int main()
     sensor_extras_t s={};
     wireless_frame_t f={};
     display_data_t d={};
+    uint8_t q[GPS_QUALITY_BYTES];
+    d.fix=true; d.satellites=17; d.hdop=7.8f; d.ehpe_m=0.72f;
+    encode_gps_quality(q,&d);
+    const uint8_t good[]={6,0,1,17,72,0,0,0};
+    assert(!memcmp(q,good,sizeof good));
+    d.ehpe_m=999;
+    encode_gps_quality(q,&d);
+    assert(q[4]==60 && q[5]==134 && q[6]==1 && q[7]==0);
+    const float invalid[]={NAN,INFINITY,0,-1,1000,0.001f};
+    for (float m:invalid) {
+        d.ehpe_m=m;
+        encode_gps_quality(q,&d);
+        assert(q[2]==1 && q[3]==17 && q[4]==255 && q[5]==255 && q[6]==255 && q[7]==255);
+    }
+    d.fix=false; d.ehpe_m=3.52f;
+    encode_gps_quality(q,&d);
+    assert(!q[2] && q[3]==17 && q[4]==255 && q[5]==255 && q[6]==255 && q[7]==255);
     d.hdg=273.5f; d.pitch=-11.3f; d.heel=7.1f; d.sog=5.53f; d.cog=315.0f; d.vb=3.82f;
     s.hdop=0.8f; s.fix=true; s.satellites=14;
     const char *name="SAIL-hojun";
@@ -28,6 +45,11 @@ int main()
     assert(f.length==39 && f.gatt[1]==125 && f.gatt[11]==50 && f.gatt[12]==7);
     assert(f.gatt[13]==14 && f.gatt[14]==8 && f.gatt[15]==0xaf && f.gatt[16]==10);
     dump(f.gatt,f.length); dump(f.mfg,sizeof f.mfg);
+    // 0x09 can supply a verified magnetic heading even without a GPS fix.
+    s.fix=false; d.hdg_from_geo=true; d.accuracy=1; d.geo_accuracy=2; d.hdg=330.5f;
+    encode_frame(&f,&d,&s,name,700);
+    assert(f.length==39 && f.gatt[12]==6 && (f.gatt[15]+256*f.gatt[16])==3305);
+    d.hdg_from_geo=false;
     s.fix=false; d.heel=NAN; d.hdg=NAN; d.vb=NAN;
     encode_frame(&f,&d,&s,name,800);
     assert(f.gatt[12]==2 && f.gatt[14]==255 && f.gatt[10]==128);

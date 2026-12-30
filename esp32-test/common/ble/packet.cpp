@@ -1,4 +1,7 @@
 #include "wireless.h"
+#ifdef C42_RACE
+#include "field_link.h"
+#endif
 #include <stdio.h>
 #include "protocol.h"
 #include "board_rak.h"  // Only the original discharge curve, never the old pin map.
@@ -31,6 +34,21 @@ void radio_vector(sensor_extras_t *s, uint32_t ms, const uint8_t *p)
     s->seen |= 1u<<i;
 }
 
+void encode_gps_quality(uint8_t out[GPS_QUALITY_BYTES], const display_data_t *d)
+{
+    // B0A70004 v6, local receiver only. Keep HDOP out of the metre field.
+    out[0]=6;
+    out[1]=0;
+    out[2]=d->fix ? 1 : 0;
+    out[3]=d->satellites;
+    uint32_t cm=UINT32_MAX;
+    if (d->fix && isfinite(d->ehpe_m) && d->ehpe_m>0 && d->ehpe_m<=999) {
+        long n=lroundf(d->ehpe_m*100.0f);
+        if (n>0) cm=(uint32_t)n;
+    }
+    for (unsigned i=0;i<4;++i) out[4+i]=(uint8_t)(cm>>(8*i));
+}
+
 void encode_frame(wireless_frame_t *f, const display_data_t *d, const sensor_extras_t *s,
                   const char *name, uint32_t ms)
 {
@@ -44,8 +62,13 @@ void encode_frame(wireless_frame_t *f, const display_data_t *d, const sensor_ext
     t.cogValid=s->fix && isfinite(d->cog) && d->cog>=0 && d->cog<=360;
     t.heelValid=isfinite(d->heel) && fabsf(d->heel)<=127;
     t.sogKn=d->sog; t.cogDeg=d->cog; t.heelDeg=d->heel;
+#ifdef C42_RACE
+    constexpr uint8_t advertisedBoat=FIELD_ID;
+#else
+    constexpr uint8_t advertisedBoat=255;
+#endif
     sail::encodeManufacturerData(t,(uint8_t)(ms/1000),f->mfg,
-        sail::manufacturerStatus(s->recording,s->rec_failed,255));
+        sail::manufacturerStatus(s->recording,s->rec_failed,advertisedBoat));
     // The Swift decoder has no missing-value sentinel for pitch or XYZ.
     // Until all axes are fresh use the standard 12-byte packet.
     if (s->seen!=7 || ms-s->axis_ms[0]>1000 || ms-s->axis_ms[1]>1000 ||

@@ -1,7 +1,7 @@
 #ifdef ESP_PLATFORM
 #include "selftest.h"
 #endif
-#include "heading.h"
+#include "geo_heading.h"
 #include "field_link.h"
 #include "race_capture.h"
 #include "race_rec.h"
@@ -561,6 +561,11 @@ static void sample_once(void)
     if(nav) {
         uint32_t age=now-x.at;
         if(age>1000 || x.bno.rotation_age_ms>1000-age) heading_expire(&x.data);
+        if(x.data.hdg_from_geo && (!geo_fresh(&x.data,now) ||
+           age>GEO_MAX_AGE_MS || x.bno.rotation_age_ms>GEO_MAX_AGE_MS-age)) {
+            x.data.hdg=NAN;
+            x.data.hdg_from_geo=false;
+        }
         if(age>2500 || x.gps.rmc_age_ms>2500-age) x.data.fix=false;
         unsigned mark=button_presses(1);
         race_row_t row={0};

@@ -1,6 +1,7 @@
 // One owner for SPI3 + SX1262. SD remains on SPI2.
 // Reuse the S3 SPI adapter from dinghy/firmware-idf/main/lora.cpp.
 #include "field_link.h"
+#include "field_power.h"
 #include <cstdio>
 #include <cstring>
 #include <RadioLib.h>
@@ -141,12 +142,12 @@ int setup()
     // RAK3112 internal antenna switch supply.
     if(gpio_set_direction(GPIO_NUM_4, GPIO_MODE_OUTPUT)!=ESP_OK ||
        gpio_set_level(GPIO_NUM_4,1)!=ESP_OK) return -30001;
-    int rc=rf.begin(channel,250.0f,7,7,0x12,8,10,rak::kLoraTcxoVolts);
+    int rc=rf.begin(channel,250.0f,7,7,0x12,field_lora_start(),10,rak::kLoraTcxoVolts);
     if(!rc) rc=rf.setDio2AsRfSwitch(rak::kLoraDio2AsRfSwitch);
     if(!rc) rc=rf.setRxBoostedGainMode(true);
     if(!rc) rc=rf.implicitHeader(FIELD_LEN);
     if(!rc) rc=rf.setCRC(2);
-    if(!rc) printf("FIELD SF7 BW250 CR4/7 implicit=9 CRC=2 air=%luus\n",
+    if(!rc) printf("FIELD SF7 BW250 CR4/7 implicit=%d CRC=2 air=%luus\n",FIELD_LEN,
                    (unsigned long)rf.getTimeOnAir(FIELD_LEN));
     return rc;
 }
@@ -157,7 +158,19 @@ void send_loop()
     constexpr TickType_t period=pdMS_TO_TICKS(1000), lead=pdMS_TO_TICKS(10);
     TickType_t slot=xTaskGetTickCount()+period;
     unsigned count=0;
+    field_lora_ready();
     for(;;) {
+        uint8_t requested_dbm,previous_dbm;
+        if(field_lora_pending(&requested_dbm,&previous_dbm)){
+            bool ok=rf.setOutputPower(requested_dbm)==0;
+            bool restored=ok || rf.setOutputPower(previous_dbm)==0;
+            field_lora_done(ok,restored);
+            if(!restored){
+                printf("FIELD output power unknown, stopping transmitter\n");
+                vTaskDelete(nullptr);
+                return;
+            }
+        }
         unsigned missed=field_skip(xTaskGetTickCount(),slot-lead,period);
         slot+=missed*period;
         TickType_t wake=slot-period;

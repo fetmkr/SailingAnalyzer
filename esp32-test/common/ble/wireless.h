@@ -31,6 +31,9 @@ typedef struct {
 // Owned by the BLE publisher. Separate acquisition tasks supply copies.
 extern sensor_extras_t radio_input;
 void radio_vector(sensor_extras_t *s, uint32_t ms, const uint8_t *report);
+// Local C42 GNSS status is independent of IMU validity and the negotiated MTU.
+enum { GPS_QUALITY_BYTES=8 };
+void encode_gps_quality(uint8_t out[GPS_QUALITY_BYTES], const display_data_t *d);
 void encode_frame(wireless_frame_t *frame, const display_data_t *d,
                   const sensor_extras_t *s, const char *name, uint32_t ms);
 bool radio_snapshot(wireless_frame_t *out);
