@@ -1,0 +1,26 @@
+﻿참조,작업,조건 또는 제외 사유,값,품번,제조사,풋프린트
+R15,미실장,I²C 모드에서 R14로 PS1을 낮춘다. R14와 동시에 실장 금지.,0R,ERJ-3GEY0R00V,Panasonic Industry,R_0603_1608Metric
+TP1,기판 패드,측정 패드로 별도 실장 부품이 없다.,TestPoint,,,TestPoint_Pad_D1.0mm
+BZ1,손납땜,윗면 리플로 후 뒷면에서 끼우고 윗면에서 납땜한다.,PT-2040PQ,PT-2040PQ,Mallory Sonalert,Mallory_PT-2040PQ_D22mm_P10mm_RB_Hand
+R28,미실장,부저 1배에서 EN1은 R27로 LOW다. 2배 또는 3배 사용 시 R27을 빼고 연결한다.,0R,ERJ-3GEY0R00V,Panasonic Industry,R_0603_1608Metric
+R29,미실장,부저 1배에서 EN2는 R30으로 HIGH다. 2배 사용 시 R30을 빼고 연결한다.,0R,ERJ-3GEY0R00V,Panasonic Industry,R_0603_1608Metric
+BT1,외장 팩,보호회로 내장 외장 18650 팩이다. 모델과 용량은 미정이다.,18650 1S1P PROTECTED,,,
+R42,미실장,기본 절전 모드는 R41을 사용한다. 강제 PWM 시험 시 R41을 제거한 뒤 연결한다.,0R,ERJ-3GEY0R00V,Panasonic Industry,R_0603_1608Metric
+R46,미실장,GPIO9 DONE 동작과 절전 및 RSTn 검증 전까지 비운다. 검증 후 전원을 끄고 0 Ω을 넣는다.,0R,ERJ-3GEY0R00V,Panasonic Industry,R_0603_1608Metric
+TP2,기판 패드,측정 패드로 별도 실장 부품이 없다.,CHG_IN_N,,,TestPoint_Pad_D1.0mm
+C42,미실장,LoRa 정합 측정 전이다. 측정으로 용량을 정한 경우에만 실장한다.,RF tune,,,C_0603_1608Metric
+C43,미실장,LoRa 정합 측정 전이다. 측정으로 용량을 정한 경우에만 실장한다.,RF tune,,,C_0603_1608Metric
+C45,미실장,GNSS 정합 측정 전이다. 측정으로 용량을 정한 경우에만 실장한다.,RF tune,,,C_0603_1608Metric
+J8,기판 패드,기판의 LoRa 안테나 직납 패드다. J7과 동시 사용 금지.,LoRa wire,,,WirePad_RF_1.6mm
+C54,미실장,GNSS 정합 측정 전이다. 측정으로 용량을 정한 경우에만 실장한다.,RF tune,,,C_0603_1608Metric
+C55,미실장,GNSS 정합 측정 전이다. 측정으로 용량을 정한 경우에만 실장한다.,RF tune,,,C_0603_1608Metric
+TP3,기판 패드,측정 패드로 별도 실장 부품이 없다.,TP,,,TestPoint_Pad_D1.0mm
+TP4,기판 패드,측정 패드로 별도 실장 부품이 없다.,TP,,,TestPoint_Pad_D1.0mm
+TP5,기판 패드,측정 패드로 별도 실장 부품이 없다.,TP,,,TestPoint_Pad_D1.0mm
+R64,미실장,기동 중 TP9에서 CTS 방향과 극성을 확인한 뒤 풀다운이 필요할 때만 연결한다.,100k,ERJ-PC3B1003V,Panasonic Industry,R_0603_1608Metric
+TP6,기판 패드,측정 패드로 별도 실장 부품이 없다.,TP,,,TestPoint_Pad_D1.0mm
+TP7,기판 패드,측정 패드로 별도 실장 부품이 없다.,TP,,,TestPoint_Pad_D1.0mm
+TP8,기판 패드,측정 패드로 별도 실장 부품이 없다.,TP,,,TestPoint_Pad_D1.0mm
+TP9,기판 패드,측정 패드로 별도 실장 부품이 없다.,TP,,,TestPoint_Pad_D1.0mm
+TP10,기판 패드,측정 패드로 별도 실장 부품이 없다.,TP,,,TestPoint_Pad_D1.0mm
+J9,기판 패드,피치 2.54 mm 정비 패드다. 외부 UART를 연결하기 전에 R68과 R69를 모두 뺀다.,SERVICE_2.54mm,,,ServicePads_2x03_P2.54mm_D1.5mm

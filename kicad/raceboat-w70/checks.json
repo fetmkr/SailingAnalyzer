@@ -2,7 +2,7 @@
   "revision": "RB01 W70 R2",
   "status": "검토용, 미배선 0, RF 검증 및 제작 보류",
   "kicad": "10.0.8",
-  "sha256": "93c0d27c2e1500839f05538c49c1903e42bfb52d8acaa88ca7395c0a050d9c83",
+  "sha256": "168d254035e3b3079aac9c70475bdbbd2f9668a7147618d21af2621ce6b354fe",
   "size_mm": [
     70,
     75
@@ -441,9 +441,9 @@
   "silk": {
     "F": {
       "count": 182,
-      "all_text_strokes_checked": 6273,
+      "all_text_strokes_checked": 6276,
       "missing_or_changed": 0,
-      "closest_via_drill_to_text_mm": 0.1557
+      "closest_via_drill_to_text_mm": 0.1518
     }
   },
   "back_silk_marks": 0,
@@ -525,7 +525,7 @@
       "via_count": 3,
       "uncovered_samples": 0,
       "F.Cu_mm": 6.60578,
-      "B.Cu_mm": 32.43693
+      "B.Cu_mm": 32.47021
     },
     "UI_SCL": {
       "via_count": 2,
@@ -574,8 +574,8 @@
   "previous_unconnected_by_net": {},
   "layer_tracks": {
     "F.Cu": {
-      "sections": 887,
-      "mm": 1410.01006
+      "sections": 896,
+      "mm": 1410.07436
     },
     "In1.Cu": {
       "sections": 0,
@@ -586,8 +586,8 @@
       "mm": 8.04727
     },
     "B.Cu": {
-      "sections": 244,
-      "mm": 1121.50505
+      "sections": 267,
+      "mm": 1126.33104
     }
   },
   "via_count": 455,
@@ -680,15 +680,51 @@
     "/Battery and charging/VBUS_5V": {
       "B.Cu": {
         "samples_by_reference": {
-          "+3V3": 774
+          "-": 9,
+          "+3V3": 765
         },
-        "gap_samples_mm": []
+        "gap_samples_mm": [
+          [
+            42.9,
+            66.64
+          ],
+          [
+            43.71,
+            63.19
+          ],
+          [
+            41.56,
+            61.9
+          ],
+          [
+            38.2,
+            66.24
+          ]
+        ]
       },
       "F.Cu": {
         "samples_by_reference": {
-          "GND": 271
+          "GND": 259,
+          "-": 12
         },
-        "gap_samples_mm": []
+        "gap_samples_mm": [
+          [
+            44.12,
+            64.17
+          ],
+          [
+            43.4,
+            66.93
+          ],
+          [
+            41.0,
+            62.47
+          ],
+          [
+            38.6,
+            67.2
+          ]
+        ]
       }
     },
     "/SD_CS_N": {
@@ -750,7 +786,7 @@
     "/Service and REC/SVC_BOOT_N": {
       "B.Cu": {
         "samples_by_reference": {
-          "+3V3": 2485
+          "+3V3": 2558
         },
         "gap_samples_mm": []
       },
@@ -792,12 +828,12 @@
     "3V3_AON": {
       "B.Cu": {
         "samples_by_reference": {
-          "-": 2,
-          "+3V3": 192
+          "-": 4,
+          "+3V3": 190
         },
         "gap_samples_mm": [
           [
-            19.66,
+            19.68,
             54.8
           ],
           [
@@ -808,16 +844,16 @@
       },
       "F.Cu": {
         "samples_by_reference": {
-          "GND": 2483,
-          "-": 2
+          "GND": 2479,
+          "-": 6
         },
         "gap_samples_mm": [
           [
-            18.54,
+            18.52,
             54.8
           ],
           [
-            22.91,
+            22.92,
             52.2
           ]
         ]
@@ -882,7 +918,7 @@
     "BUZZ_PWM": {
       "B.Cu": {
         "samples_by_reference": {
-          "+3V3": 3686
+          "+3V3": 3687
         },
         "gap_samples_mm": []
       },
@@ -939,13 +975,13 @@
     "GNSS_PPS_1V8": {
       "B.Cu": {
         "samples_by_reference": {
-          "+1V8_GNSS": 488
+          "+1V8_GNSS": 438
         },
         "gap_samples_mm": []
       },
       "F.Cu": {
         "samples_by_reference": {
-          "GND": 1018
+          "GND": 1067
         },
         "gap_samples_mm": []
       }
@@ -953,13 +989,13 @@
     "GNSS_RX_1V8": {
       "B.Cu": {
         "samples_by_reference": {
-          "+1V8_GNSS": 1092
+          "+1V8_GNSS": 1080
         },
         "gap_samples_mm": []
       },
       "F.Cu": {
         "samples_by_reference": {
-          "GND": 171
+          "GND": 149
         },
         "gap_samples_mm": []
       }
@@ -967,13 +1003,13 @@
     "GNSS_TX_1V8": {
       "B.Cu": {
         "samples_by_reference": {
-          "+1V8_GNSS": 1069
+          "+1V8_GNSS": 1348
         },
         "gap_samples_mm": []
       },
       "F.Cu": {
         "samples_by_reference": {
-          "GND": 212
+          "GND": 214
         },
         "gap_samples_mm": []
       }
@@ -1037,7 +1073,7 @@
     "MCU_RESET_N": {
       "B.Cu": {
         "samples_by_reference": {
-          "+3V3": 1819
+          "+3V3": 1820
         },
         "gap_samples_mm": []
       },
@@ -1081,12 +1117,16 @@
     "PANEL_BUTTON_N": {
       "B.Cu": {
         "samples_by_reference": {
-          "+3V3": 2700,
-          "GND": 3197,
+          "+3V3": 3136,
+          "GND": 2857,
           "-": 68,
-          "SYS_RAW": 167
+          "SYS_RAW": 166
         },
         "gap_samples_mm": [
+          [
+            4.69,
+            27.96
+          ],
           [
             5.96,
             61.01
@@ -1094,10 +1134,6 @@
           [
             56.04,
             61.21
-          ],
-          [
-            4.69,
-            21.11
           ],
           [
             18.21,
@@ -1143,46 +1179,116 @@
     "VBAT": {
       "B.Cu": {
         "samples_by_reference": {
-          "SYS_RAW": 691,
-          "-": 64,
-          "GND": 878,
-          "+3V3": 547
+          "+3V3": 285,
+          "GND": 1391,
+          "-": 57,
+          "SYS_RAW": 375
         },
         "gap_samples_mm": [
           [
-            3.89,
-            45.16
-          ],
-          [
-            6.85,
-            40.9
+            15.76,
+            62.06
           ],
           [
             8.44,
             61.04
+          ],
+          [
+            13.56,
+            62.75
+          ],
+          [
+            4.69,
+            36.91
           ]
         ]
       },
       "F.Cu": {
         "samples_by_reference": {
-          "GND": 896
+          "GND": 891,
+          "-": 5
         },
-        "gap_samples_mm": []
+        "gap_samples_mm": [
+          [
+            12.43,
+            62.75
+          ],
+          [
+            16.74,
+            61.65
+          ]
+        ]
       }
     },
     "VEXT_CHG": {
       "B.Cu": {
         "samples_by_reference": {
-          "SYS_RAW": 1767,
+          "SYS_RAW": 1758,
+          "-": 5,
           "+3V3": 101
         },
-        "gap_samples_mm": []
+        "gap_samples_mm": [
+          [
+            18.65,
+            57.65
+          ],
+          [
+            17.22,
+            41.92
+          ],
+          [
+            4.65,
+            50.8
+          ]
+        ]
       },
       "F.Cu": {
         "samples_by_reference": {
-          "GND": 2528
+          "GND": 2515,
+          "-": 21
         },
-        "gap_samples_mm": []
+        "gap_samples_mm": [
+          [
+            4.1,
+            50.93
+          ],
+          [
+            19.62,
+            58.03
+          ],
+          [
+            3.85,
+            50.0
+          ],
+          [
+            3.85,
+            50.0
+          ],
+          [
+            19.6,
+            58.05
+          ],
+          [
+            35.14,
+            57.69
+          ],
+          [
+            17.8,
+            41.36
+          ],
+          [
+            19.5,
+            59.81
+          ],
+          [
+            34.17,
+            57.29
+          ],
+          [
+            35.15,
+            62.73
+          ]
+        ]
       }
     },
     "WDT_DONE": {
@@ -1220,36 +1326,36 @@
   "cavity_MHz": {
     "filled": {
       "0.25": [
-        647.0,
-        1099.6,
-        1270.6,
-        1905.1,
-        2250.0,
-        2585.7
+        658.2,
+        1094.5,
+        1247.3,
+        1885.6,
+        2237.5,
+        2574.2
       ],
       "0.2": [
-        648.2,
-        1102.4,
-        1278.1,
-        1902.9,
-        2257.0,
-        2588.8
+        660.7,
+        1096.5,
+        1252.6,
+        1887.3,
+        2243.7,
+        2579.2
       ],
       "0.15": [
-        651.6,
-        1108.7,
-        1286.1,
-        1915.5,
-        2267.2,
-        2597.5
+        664.3,
+        1104.4,
+        1260.4,
+        1900.6,
+        2252.2,
+        2587.2
       ],
       "0.125": [
-        652.7,
-        1109.7,
-        1287.2,
-        1920.2,
-        2272.3,
-        2606.4
+        665.0,
+        1106.3,
+        1264.3,
+        1904.1,
+        2259.2,
+        2596.9
       ]
     }
   },
@@ -1258,10 +1364,29 @@
     "LED_GPIO42": 2
   },
   "track_geometry_changed": [
+    "+1V8_GNSS",
+    "+3V3",
+    "/Audio/PAM_CN1",
+    "/Audio/PAM_CP1",
+    "/Audio/PAM_CP2",
+    "/Audio/PAM_VOUT",
+    "/Battery and charging/SOLAR_5V",
+    "/Battery and charging/VBUS_5V",
+    "/Service and REC/SVC_BOOT_N",
+    "3V3_AON",
     "BNO_INT_N",
     "BNO_SCL",
     "BUZZ_PWM",
-    "LED_GPIO42"
+    "GND",
+    "GNSS_PPS_1V8",
+    "GNSS_RX_1V8",
+    "GNSS_TX_1V8",
+    "LED_GPIO42",
+    "MCU_RESET_N",
+    "PANEL_BUTTON_N",
+    "SYS_RAW",
+    "VBAT",
+    "VEXT_CHG"
   ],
   "R1_to_R2": {
     "R1": {
@@ -1351,7 +1476,7 @@
     },
     "R2": {
       "L3_GND_vias": [
-        130
+        133
       ],
       "L2_GND_vias": [
         288
@@ -1365,18 +1490,31 @@
         4,
         4,
         6,
-        10,
         11,
-        26,
-        214
+        250
       ],
       "L3_mm2": {
-        "+3V3": 2343.38,
-        "SYS_RAW": 272.05,
-        "+1V8_GNSS": 374.06,
-        "GND": 1604.49
+        "+3V3": 2299.87,
+        "SYS_RAW": 268.99,
+        "+1V8_GNSS": 370.84,
+        "GND": 1635.3
       },
       "L4_vs_L3_3V3": {
+        "/Service and REC/SVC_BOOT_N": {
+          "mm": 43.466,
+          "signal_vias": 2,
+          "gaps": []
+        },
+        "MCU_RESET_N": {
+          "mm": 32.4702,
+          "signal_vias": 3,
+          "gaps": []
+        },
+        "LED_GPIO42": {
+          "mm": 47.2593,
+          "signal_vias": 4,
+          "gaps": []
+        },
         "BNO_INT_N": {
           "mm": 77.7249,
           "signal_vias": 6,
@@ -1412,7 +1550,9 @@
           "signal_vias": 3,
           "gaps": []
         }
-      }
+      },
+      "L4_GND_area_mm2": 3880.4,
+      "L4_GND_largest_mm2": 3644.22
     },
     "GND_vias_added_mm": [
       [
@@ -1923,5 +2063,542 @@
         2459.1
       ]
     }
+  },
+  "ground_revision": {
+    "before_sha256": "93c0d27c2e1500839f05538c49c1903e42bfb52d8acaa88ca7395c0a050d9c83",
+    "B.Cu_changed_mm_before_after": {
+      "/Service and REC/SVC_BOOT_N": [
+        42.4305,
+        43.466
+      ],
+      "BUZZ_PWM": [
+        65.6127,
+        65.6127
+      ],
+      "MCU_RESET_N": [
+        32.4369,
+        32.4702
+      ],
+      "PANEL_BUTTON_N": [
+        103.066,
+        104.4743
+      ],
+      "VBAT": [
+        38.4048,
+        37.1621
+      ]
+    },
+    "local_GND_vertical_mm_before_after": {
+      "B.Cu x12.10 below 3V3 via": [
+        1.109,
+        2.109
+      ],
+      "B.Cu x8.70 BOOT to PWM via": [
+        0,
+        1.059
+      ],
+      "In2.Cu x39.10 below keepout": [
+        0.7445,
+        2.4945
+      ]
+    },
+    "L4_ground_polygons_before_after": [
+      12,
+      10
+    ],
+    "L4_largest_fill_mm2_before_after": [
+      3169.24,
+      3663.28
+    ],
+    "L4_total_fill_mm2_before_after": [
+      3902.56,
+      3900.34
+    ],
+    "L3_local_mm2_before_after": [
+      {
+        "+3V3": 2343.38,
+        "SYS_RAW": 272.05,
+        "+1V8_GNSS": 374.06,
+        "GND": 1604.49
+      },
+      {
+        "+3V3": 2313.66,
+        "SYS_RAW": 272.05,
+        "+1V8_GNSS": 374.06,
+        "GND": 1636.46
+      }
+    ],
+    "L3_U10_U1_path_3mm_grid_0.025mm": [
+      true,
+      true
+    ],
+    "B.Cu_edge_gap_mm_button_battery_parallel": [
+      0.37,
+      0.37,
+      0.32
+    ],
+    "unchanged": [
+      "F.Cu",
+      "In1.Cu",
+      "via positions and sizes",
+      "footprints",
+      "netlist",
+      "keepouts",
+      "RF USB SD routes",
+      "clearance and zone fill rules"
+    ],
+    "measurement": "Filled polygon sections at the listed x positions, not board-wide minima. Polygon areas before drill subtraction. No measured RF performance.",
+    "after_sha256": "28f85bc5473ef545c4f24148dd9600d54d4e08d790a24569f749f1f2dbf06e2a"
+  },
+  "power_ground_revision": {
+    "before_sha256": "28f85bc5473ef545c4f24148dd9600d54d4e08d790a24569f749f1f2dbf06e2a",
+    "report": "power-ground.csv",
+    "unchanged": [
+      "all track centre lines and via centres",
+      "all signal traces and vias",
+      "component placement and pad nets",
+      "RF feed, RF matching, USB and SD tracks",
+      "non-teardrop zone boundaries, clearances, keepouts"
+    ],
+    "before": {
+      "GND": {
+        "width_mm": {
+          "0.15": 4,
+          "0.18": 11,
+          "0.2": 12,
+          "0.22": 2,
+          "0.24": 1,
+          "0.25": 1,
+          "0.26": 2,
+          "0.3": 40,
+          "0.32": 9,
+          "0.34": 2,
+          "0.35": 14,
+          "0.36": 2,
+          "0.38": 4,
+          "0.4": 35,
+          "0.45": 8,
+          "0.5": 4,
+          "0.55": 4,
+          "0.6": 1,
+          "0.65": 1
+        },
+        "via_mm": {
+          "0.6/0.3": 273,
+          "0.7/0.3": 15
+        }
+      },
+      "power": {
+        "width_mm": {
+          "0.15": 9,
+          "0.18": 1,
+          "0.19": 6,
+          "0.2": 41,
+          "0.23": 3,
+          "0.25": 12,
+          "0.3": 27,
+          "0.32": 2,
+          "0.35": 23,
+          "0.36": 2,
+          "0.4": 26,
+          "0.42": 2,
+          "0.45": 5,
+          "0.5": 12,
+          "0.6": 4,
+          "0.65": 11,
+          "0.66": 7,
+          "0.7": 4,
+          "0.75": 6,
+          "0.78": 2,
+          "0.8": 40
+        },
+        "via_mm": {
+          "0.6/0.3": 66,
+          "0.75/0.3": 2
+        }
+      }
+    },
+    "after": {
+      "GND": {
+        "width_mm": {
+          "0.2": 6,
+          "0.22": 2,
+          "0.25": 4,
+          "0.3": 10,
+          "0.32": 2,
+          "0.35": 7,
+          "0.36": 2,
+          "0.38": 2,
+          "0.4": 6,
+          "0.45": 8,
+          "0.5": 102,
+          "0.55": 4,
+          "0.6": 1,
+          "0.65": 1
+        },
+        "via_mm": {
+          "0.6/0.3": 203,
+          "0.65/0.3": 6,
+          "0.7/0.35": 10,
+          "0.75/0.35": 6,
+          "0.8/0.4": 63
+        }
+      },
+      "power": {
+        "width_mm": {
+          "0.15": 9,
+          "0.19": 1,
+          "0.2": 24,
+          "0.22": 1,
+          "0.25": 10,
+          "0.3": 8,
+          "0.35": 3,
+          "0.4": 73,
+          "0.42": 2,
+          "0.45": 4,
+          "0.5": 24,
+          "0.6": 4,
+          "0.65": 1,
+          "0.7": 4,
+          "0.75": 3,
+          "0.8": 74
+        },
+        "via_mm": {
+          "0.6/0.3": 11,
+          "0.65/0.3": 2,
+          "0.7/0.3": 2,
+          "0.7/0.35": 5,
+          "0.75/0.35": 7,
+          "0.8/0.4": 41
+        }
+      }
+    },
+    "changed": {
+      "GND": {
+        "wider": 123,
+        "resized_via": 85,
+        "larger_drill": 79,
+        "larger_od": 81
+      },
+      "power": {
+        "wider": 137,
+        "resized_via": 57,
+        "larger_drill": 53,
+        "larger_od": 57
+      }
+    },
+    "excellon_drills_mm": {
+      "0.3": 323,
+      "0.35": 28,
+      "0.4": 104
+    },
+    "excellon_coordinates_checked": 455,
+    "L4_GND_vertical_X12_10_mm": [
+      2.109,
+      2.009
+    ],
+    "L4_GND_vertical_X8_70_mm": [
+      1.059,
+      1.059
+    ],
+    "L3_GND_vertical_X39_10_mm": [
+      2.4945,
+      2.4945
+    ],
+    "L4_GND_area_mm2": [
+      3900.34,
+      3882.38
+    ],
+    "L4_GND_largest_mm2": [
+      3663.28,
+      3646.26
+    ],
+    "L3_U10_U1_path_3mm_grid_0_025mm": [
+      true,
+      true
+    ],
+    "L3_mm2_before": {
+      "+3V3": 2313.66,
+      "SYS_RAW": 272.05,
+      "+1V8_GNSS": 374.06,
+      "GND": 1636.46
+    },
+    "L3_mm2_after": {
+      "+3V3": 2300.07,
+      "SYS_RAW": 269.08,
+      "+1V8_GNSS": 370.81,
+      "GND": 1635.3
+    },
+    "after_sha256": "ec03d2e78012435a88c68f94ddc47d0fdfdb72bf0d81188d04ef1d0ada85f989"
+  },
+  "dfm_review": {
+    "before_sha256": "ec03d2e78012435a88c68f94ddc47d0fdfdb72bf0d81188d04ef1d0ada85f989",
+    "after_sha256": "f702483489ea9d5f1a860e787daaf6d641ceca2593b4b6428b0ca486db96a74e",
+    "moved_via_mm": [
+      [
+        "GND",
+        [
+          37.1,
+          66.945
+        ],
+        [
+          36.85,
+          66.695
+        ]
+      ],
+      [
+        "GND",
+        [
+          44.9,
+          66.945
+        ],
+        [
+          45.15,
+          66.695
+        ]
+      ],
+      [
+        "GNSS_RX_1V8",
+        [
+          32.45,
+          29.9
+        ],
+        [
+          32.7,
+          29.7
+        ]
+      ],
+      [
+        "VEXT_CHG",
+        [
+          17.8,
+          41.8
+        ],
+        [
+          17.8,
+          41.925
+        ]
+      ]
+    ],
+    "annular_min_mm": {
+      "via": 0.15,
+      "component": 0.2
+    },
+    "holes": 463,
+    "hole_gap_mm": 0.457775,
+    "J3_min_slot_to_via_mm": 0.489002,
+    "cam": {
+      "gts": {
+        "openings": 577,
+        "via_to_opening_mm": 0.150892,
+        "opening_gap_mm": 0.14004
+      },
+      "gbs": {
+        "openings": 8,
+        "via_to_opening_mm": 0.289011,
+        "opening_gap_mm": 0.555
+      },
+      "gtp": {
+        "openings": 554,
+        "via_to_opening_mm": 0.15902,
+        "opening_gap_mm": 0.15
+      }
+    },
+    "mask_to_text_mm": 0.1486,
+    "inner_via_drill_to_other_zone_track_via_mm": {
+      "g1": 0.3505,
+      "g2": 0.350499
+    },
+    "L4_GND_largest_mm2": 3646.21,
+    "L4_GND_area_mm2": 3882.33,
+    "report": "dfm.md",
+    "assembly": "assembly-review/review.json",
+    "mark_to_mask_min_mm": 0.137499,
+    "reference_height_mm": 0.84,
+    "reference_stroke_mm": 0.13,
+    "min_separate_glyph_gap_mm": 0.12818,
+    "mark_width_min_mm": 0.125,
+    "local_footprints": [
+      "AOS_AO3401A_SOT-23_ManufacturerLand.kicad_mod",
+      "Diodes_2N7002_7_F_SOT23_DS11303.kicad_mod",
+      "Diodes_W-QFN2020-12_Type-US_2x2mm_P0.4mm.kicad_mod",
+      "Johanson_2450AT18B0100001E_3.2x1.6mm.kicad_mod",
+      "MBR140SF_SOD-123FL_ManufacturerLand.kicad_mod",
+      "TI_RSV0016A_UQFN16_ManufacturerLand.kicad_mod"
+    ],
+    "solder_paste_change": "U5.13 only, before variant filtering",
+    "usb_sh_npth_mm": 0.65
+  },
+  "pad_routing_review": {
+    "before_sha256": "f702483489ea9d5f1a860e787daaf6d641ceca2593b4b6428b0ca486db96a74e",
+    "after_sha256": "e4ae17209e98c09078ef83e314dba0bcf734aafb7969b6df289c4ca56c2d65fa",
+    "layer": "F.Cu",
+    "nets": [
+      "GND",
+      "+3V3",
+      "+1V8_GNSS"
+    ],
+    "changed_refs": [
+      "U13",
+      "U4",
+      "C34",
+      "R40"
+    ],
+    "pad_bearing_footprints": 182,
+    "pad_records": 581,
+    "track_sections_removed": 23,
+    "track_sections_added": 31,
+    "current_power_ground": {
+      "GND": {
+        "sections": 166,
+        "at_least_0_30": 145,
+        "rerouted": 23
+      },
+      "power": {
+        "sections": 244,
+        "at_least_0_30": 199,
+        "rerouted": 8
+      }
+    },
+    "pad_to_pad_links_removed": [
+      "U13.1/16",
+      "U13.3/4",
+      "U13.10/11",
+      "U13.11/12",
+      "U4.1/2",
+      "U4.2/3",
+      "C34.2/R40.2"
+    ],
+    "removed_duplicate": "U4.16/C16.1",
+    "mask_and_paste_gap_mm": {
+      "U13": 0.2,
+      "U4": 0.2
+    },
+    "signal_tracks_and_vias_unchanged": true,
+    "cam_unchanged": [
+      "In1.Cu",
+      "In2.Cu",
+      "B.Cu",
+      "F.Mask",
+      "B.Mask",
+      "F.Paste",
+      "B.Paste",
+      "F.Silkscreen",
+      "B.Silkscreen"
+    ],
+    "drc": 0,
+    "erc": 0,
+    "parity": 0,
+    "unconnected": 0,
+    "report": "dfm.md#pad-routing",
+    "comparison": "pad-routing.png",
+    "U13_under_body_via": {
+      "net": "GNSS_TX_1V8",
+      "xy_mm": [
+        26.3,
+        18.75
+      ],
+      "od_drill_mm": [
+        0.6,
+        0.3
+      ],
+      "via_hole_to_paste_mm": 0.370088,
+      "annulus_to_mask_opening_mm": 0.220088,
+      "tenting_artwork": [
+        "F.Mask",
+        "B.Mask"
+      ],
+      "physical_coverage_verified": false,
+      "superseded_by": "U13_right_exit"
+    }
+  },
+  "U13_right_exit": {
+    "before_sha256": "e4ae17209e98c09078ef83e314dba0bcf734aafb7969b6df289c4ca56c2d65fa",
+    "after_sha256": "168d254035e3b3079aac9c70475bdbbd2f9668a7147618d21af2621ce6b354fe",
+    "via_positions_before_after_mm": {
+      "GND": [
+        [
+          27.85,
+          19.7
+        ],
+        [
+          27.85,
+          19.95
+        ]
+      ],
+      "GNSS_RX_1V8": [
+        [
+          27.1,
+          17.65
+        ],
+        [
+          27.1,
+          17.7
+        ]
+      ],
+      "GNSS_PPS_1V8": [
+        [
+          27.95,
+          18.55
+        ],
+        [
+          28.37,
+          17.7
+        ]
+      ],
+      "GNSS_TX_1V8": [
+        [
+          26.3,
+          18.75
+        ],
+        [
+          27.97,
+          18.95
+        ]
+      ]
+    },
+    "via_count_unchanged": true,
+    "under_body_via_count": 0,
+    "tx_track_delta_mm": 4.54894,
+    "tx_back_delta_mm": 4.56179,
+    "via_hole_to_mask_and_paste_mm": {
+      "GNSS_TX_1V8": [
+        0.370088,
+        0.42
+      ],
+      "GNSS_RX_1V8": [
+        0.25,
+        0.2
+      ],
+      "GNSS_PPS_1V8": [
+        0.4,
+        0.895628
+      ],
+      "GND": [
+        0.333095,
+        0.493303
+      ]
+    },
+    "C55_silk_x_mm": [
+      29.05,
+      29.4
+    ],
+    "min_via_hole_to_text_board_mm": 0.1518,
+    "current_power_ground": {
+      "GND": {
+        "sections": 168,
+        "at_least_0_30": 145,
+        "rerouted": 27
+      },
+      "power": {
+        "sections": 244,
+        "at_least_0_30": 199,
+        "rerouted": 8
+      }
+    },
+    "report": "dfm.md#u13-right",
+    "comparison": "u13-via.png",
+    "assembly": "assembly-review/review.json",
+    "release": false
   }
 }

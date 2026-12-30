@@ -140,3 +140,11 @@
  (condition "A.NetName == 'USB_DP' && B.NetName == 'USB_DN' && (A.Start_Y >= 164.40mm || A.End_Y >= 164.40mm || B.Start_Y >= 164.40mm || B.End_Y >= 164.40mm)")
  (constraint diff_pair_gap (min 0.20mm) (opt 0.21mm) (max 0.65mm)))
 
+
+# RB01 W70. G85 slots are checked separately against the actual drill files.
+(rule "J3 via drill to shield annulus 0.25"
+ (condition "A.Type == 'Via' && B.Type == 'Pad' && B.Pad_Type == 'Through-hole' && B.memberOfFootprint('J3')")
+ (constraint physical_hole_clearance (min 0.25mm)))
+(rule "Assembly via to pad with +0.05 mask opening"
+ (condition "A.Type == 'Via' && B.Type == 'Pad' && (B.Pad_Type == 'SMD' || B.Pad_Type == 'Connector') && B.Soldermask_Margin_Override == 0.05mm")
+ (constraint physical_hole_clearance (min 0.20mm)))

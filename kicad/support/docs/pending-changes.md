@@ -312,3 +312,12 @@
 
 - [x] [L3 전원 분기와 L4 접지](../../raceboat-w70/ground.png), GND 비아 보강, BNO_INT_N의 L4 경계 두 곳 해소. [비아와 배선 검토](../../raceboat-w70/rf-review.md) · [네 층](../../raceboat-w70/layers.png)
 - [ ] **제작 보류**. SD 기준면 전환, 버튼 입력 두 선, 외곽 로고·배터리 인입부, 전원과 부하에 따른 방사 및 실수신 감도 확인. 기존 RF·기구·열 검증 항목 유지.
+
+- [x] W70 R2에서 [접지·전원 배선과 비아 확대](circuit-evidence.md#rb01-w70-r2-power-ground)를 적용했다. [위치별 전후 치수와 예외](../../raceboat-w70/power-ground.csv) · [동박 네 층](../../raceboat-w70/layers.png). C42와 절연 N2K 보드의 기존 보류 항목은 별도다.
+- [ ] W70의 0.35·0.40 mm 홀을 양면 텐팅할 수 있는지 제조사와 확인하고 실부하에서 전압 강하와 발열을 검증한다.
+
+- [x] W70 전용 [한샘 제작·조립 검토](circuit-evidence.md#rb01-w70-r2-dfm). J3·Q2·U11 비아 위치, J5 극성, 윤곽·방향 실크와 U5 중앙 페이스트를 수정했다. 센서 I²C·UART 구성별로 [검토용 실장표와 스텐실](../../raceboat-w70/dfm.md)을 분리했다.
+- [ ] W70 발주 전 J3의 일반 도금 장공 삽입·납 충전, J4의 맞물림과 극성, U13 인쇄 전사와 U5의 기울어짐, U8의 분할 인쇄, 한샘 CAM 마스크 보존과 패널 기준 마크를 확인한다. 부품 포장 형태와 조립사 입력 양식을 확정한다.
+
+- [x] W70 U13·U4 패드별 인출, U4 전원과 C34·R40 접지 중복 경로 정리, U13 아래 GNSS_TX_1V8 비아의 홀과 납 인쇄부 이격 0.370 mm 확인. [변경 기록](circuit-evidence.md#rb01-w70-r2-pad-exits) · [비교](../../raceboat-w70/pad-routing.png)
+- [x] W70 [U13 TX 비아를 6번 패드 오른쪽으로 이동](circuit-evidence.md#rb01-w70-r2-u13-applied). U13 아래 비아 0개. TX·RX 홀과 납 인쇄부 사이 0.420·0.200 mm. PPS 비아 옆 C55 실크 위치 조정. [전후 비교](../../raceboat-w70/u13-via.png)

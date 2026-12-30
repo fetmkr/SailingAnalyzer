@@ -1,0 +1,72 @@
+{
+  "pcb_sha256": "168d254035e3b3079aac9c70475bdbbd2f9668a7147618d21af2621ce6b354fe",
+  "release": false,
+  "marking_to_mask_min_mm": 0.137499,
+  "Race_I2C": {
+    "top_smt": 158,
+    "back_hand": [
+      "BZ1"
+    ],
+    "unpopulated": [
+      "C42",
+      "C43",
+      "C45",
+      "C54",
+      "C55",
+      "R15",
+      "R28",
+      "R29",
+      "R42",
+      "R46",
+      "R64"
+    ],
+    "paste_omitted": 22,
+    "physical_paste_openings": 532,
+    "U5_EP_ratio": 0.655875,
+    "min_area_ratio_by_foil_mm": {
+      "0.1": 0.778346,
+      "0.125": 0.622677
+    },
+    "min_drill_to_paste_mm": 0.15902
+  },
+  "Race_UART": {
+    "top_smt": 155,
+    "back_hand": [
+      "BZ1"
+    ],
+    "unpopulated": [
+      "C42",
+      "C43",
+      "C45",
+      "C54",
+      "C55",
+      "R12",
+      "R13",
+      "R14",
+      "R16",
+      "R28",
+      "R29",
+      "R42",
+      "R46",
+      "R64"
+    ],
+    "paste_omitted": 28,
+    "physical_paste_openings": 526,
+    "U5_EP_ratio": 0.655875,
+    "min_area_ratio_by_foil_mm": {
+      "0.1": 0.778346,
+      "0.125": 0.622677
+    },
+    "min_drill_to_paste_mm": 0.15902
+  },
+  "files_sha256": {
+    "Race_I2C/Race_I2C-F_Paste.gtp": "c2b928c66be01b6def8d322795f444173e957bd6f987bd3d8608cc4aeb580c3f",
+    "Race_I2C/Race_I2C-SMT.csv": "5ebcddba63153dae50df60abe7b6d91a5bece1324c8c8995cad735c6d309cc88",
+    "Race_I2C/Race_I2C-non-SMT.csv": "6858bd9701e92d427e5c572f08e73cbde115c15ffdd518be81b68ffc2b147886",
+    "Race_I2C/Race_I2C-pos.csv": "1a16f5e9bcf030c1061b2b0a702990991b75e952c616cd5230acf6a5b2596957",
+    "Race_UART/Race_UART-F_Paste.gtp": "f008d0cd435873522291ad0114e182c74fd8d0d462528922820cfc0008924609",
+    "Race_UART/Race_UART-SMT.csv": "5edef5b8c3a2ef25fd764690ae1459dd13d9fbbd77dccf4a8d92a21a0d4f0d74",
+    "Race_UART/Race_UART-non-SMT.csv": "42a00c26f75e627ec00499501c787cb4f4ad894d09250fba660c8209aa31777f",
+    "Race_UART/Race_UART-pos.csv": "a8b2032df2c4f530db4dd57ac8eed8b8bf60f0681d45d485864285969238d30d"
+  }
+}
