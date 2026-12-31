@@ -175,8 +175,14 @@ void field_tx_result(unsigned count,bool busy,int rc,unsigned late_ms,unsigned m
     if(late_ms>tx.max_late) tx.max_late=late_ms;
     portEXIT_CRITICAL(&lock);
 }
+#ifdef C42_RACE
+extern void field_pa_diagnostics(void);
+#endif
 void field_tx_diagnostics(void)
 {
+#ifdef C42_RACE
+    field_pa_diagnostics();
+#endif
     portENTER_CRITICAL(&lock);
     tx_stats_t t=tx;
     portEXIT_CRITICAL(&lock);

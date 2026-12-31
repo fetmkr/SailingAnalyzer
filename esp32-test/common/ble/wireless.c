@@ -40,7 +40,7 @@ static atomic_bool refresh_ble;
 static portMUX_TYPE lock=portMUX_INITIALIZER_UNLOCKED;
 static wireless_frame_t current;
 sensor_extras_t radio_input;
-typedef struct { uint16_t handle; bool connected, subscribed, power_sub, sim_sub, position_sub, water_sub, p39_sub, range_sub, heading_sub, wind_sub, sd_sub, desktop_sub; } peer_t;
+typedef struct { uint16_t handle; bool connected, subscribed, noise_sub, power_sub, sim_sub, position_sub, water_sub, p39_sub, range_sub, heading_sub, wind_sub, sd_sub, desktop_sub; } peer_t;
 static peer_t peers[PEERS];
 static unsigned sd_sent, sd_missed;
 static unsigned sent, missed, water_sent, water_dropped, range_sent, range_dropped;
@@ -332,7 +332,29 @@ static int read_position(uint16_t conn,uint16_t attr,struct ble_gatt_access_ctxt
 }
 #endif
 
-static struct ble_gatt_chr_def chars[12]={
+#ifdef C42_COACH
+#include "noise_floor.h"
+static const ble_uuid128_t noise_uuid=SAIL_UUID(13);
+static uint16_t noise_handle;
+static int access_noise(uint16_t conn,uint16_t attr,struct ble_gatt_access_ctxt *ctx,void *arg)
+{
+    if(ctx->op!=BLE_GATT_ACCESS_OP_WRITE_CHR) return BLE_ATT_ERR_WRITE_NOT_PERMITTED;
+    uint8_t cmd[3];
+    if(OS_MBUF_PKTLEN(ctx->om)!=sizeof cmd || ble_hs_mbuf_to_flat(ctx->om,cmd,sizeof cmd,NULL)!=0)
+        return BLE_ATT_ERR_INVALID_ATTR_VALUE_LEN;
+    bool allowed=false;
+    portENTER_CRITICAL(&lock);
+    for(int i=0;i<PEERS;i++){
+        const peer_t *p=&peers[i];
+        if(p->connected && p->handle==conn && p->subscribed && p->noise_sub) allowed=true;
+    }
+    portEXIT_CRITICAL(&lock);
+    return allowed && coach_noise_request(cmd[1]|(cmd[2]<<8),cmd[0]) ?
+           0 : BLE_ATT_ERR_WRITE_NOT_PERMITTED;
+}
+#endif
+
+static struct ble_gatt_chr_def chars[13]={
     {.uuid=&live.u, .access_cb=read_live, .flags=BLE_GATT_CHR_F_READ|BLE_GATT_CHR_F_NOTIFY,
      .val_handle=&live_handle},
     {0}
@@ -368,6 +390,10 @@ static int gap_event(struct ble_gap_event *event, void *arg)
             if (event->subscribe.attr_handle==live_handle)
                 p->subscribed=event->subscribe.cur_notify;
 #ifdef C42_FIELD
+#ifdef C42_COACH
+            if(noise_handle && event->subscribe.attr_handle==noise_handle)
+                p->noise_sub=event->subscribe.cur_notify;
+#endif
             if (power_handle && event->subscribe.attr_handle==power_handle)
                 p->power_sub=event->subscribe.cur_notify;
             if (sim_handle && event->subscribe.attr_handle==sim_handle)
@@ -536,6 +562,12 @@ void wireless_start_range(const display_data_t *d,range_provider_t provider)
         .uuid=&sim_uuid.u,.access_cb=access_sim,.val_handle=&sim_handle,
         .flags=BLE_GATT_CHR_F_READ|BLE_GATT_CHR_F_WRITE|BLE_GATT_CHR_F_NOTIFY
     };
+#ifdef C42_COACH
+    chars[extra_slot++]=(struct ble_gatt_chr_def){
+        .uuid=&noise_uuid.u,.access_cb=access_noise,.val_handle=&noise_handle,
+        .flags=BLE_GATT_CHR_F_WRITE|BLE_GATT_CHR_F_NOTIFY
+    };
+#endif
 #endif
     wireless_publish(d);
     int rc=nimble_port_init();
@@ -605,6 +637,26 @@ void wireless_publish(const display_data_t *d)
     bool changed=memcmp(sim,last_sim,SIM_STATUS)!=0;
     if(changed) memcpy(last_sim,sim,SIM_STATUS);
 #ifdef C42_COACH
+    bool live_requested=false;
+    for(int i=0;i<PEERS;++i)
+        live_requested |= snapshot[i].connected && snapshot[i].subscribed && snapshot[i].noise_sub;
+    static uint8_t sent_window[PEERS][4];
+    static bool sent_valid[PEERS];
+    uint8_t window[NF_LIVE_BYTES];
+    bool have_window=coach_noise_live(live_requested,window);
+    for(int i=0;i<PEERS;++i)
+        if(!snapshot[i].connected || !snapshot[i].subscribed || !snapshot[i].noise_sub) sent_valid[i]=false;
+    uint8_t noise[NOISE_BYTES];
+    static uint8_t last_noise[NOISE_BYTES];
+    static uint32_t noise_repeat_until;
+    coach_noise_read(noise);
+    bool noise_changed=memcmp(last_noise,noise,sizeof noise)!=0;
+    if(noise_changed) {
+        memcpy(last_noise,noise,sizeof noise);
+        noise_repeat_until=f.ms+4000;
+    }
+    bool send_noise=noise[3]!=NF_IDLE && (noise_changed ||
+                    (send_power && (int32_t)(noise_repeat_until-f.ms)>0));
     uint8_t position[FIELD_POSITION];
     bool have_position=field_position(position);
 #endif
@@ -650,6 +702,14 @@ void wireless_publish(const display_data_t *d)
         }
 #endif
 #ifdef C42_COACH
+        if(send_noise && snapshot[i].noise_sub)
+            notify_packet(c,noise_handle,noise,noise[0]==1?NF_LEGACY_BYTES:NOISE_BYTES);
+        if(have_window && snapshot[i].subscribed && snapshot[i].noise_sub &&
+           (!sent_valid[i] || memcmp(sent_window[i],window+2,4)) &&
+           notify_packet(c,noise_handle,window,NF_LIVE_BYTES)) {
+            memcpy(sent_window[i],window+2,4);
+            sent_valid[i]=true;
+        }
         if(have_position && snapshot[i].position_sub)
             notify_packet(c,position_handle,position,FIELD_POSITION);
 #endif

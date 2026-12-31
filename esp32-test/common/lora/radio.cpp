@@ -12,6 +12,14 @@
 #include "freertos/FreeRTOS.h"
 #include "freertos/task.h"
 #include "board_rak.h"
+#ifdef C42_RACE
+#include "race_pa.h"
+#include <atomic>
+#endif
+
+#ifdef C42_COACH
+#include "noise_radio.h"
+#endif
 
 namespace {
 class IdfHal : public RadioLibHal {
@@ -134,7 +142,12 @@ class IdfHal : public RadioLibHal {
 
 IdfHal hal(rak::kLoraSck,rak::kLoraMiso,rak::kLoraMosi);
 Module mod(&hal,rak::kLoraCs,rak::kLoraDio1,rak::kLoraReset,rak::kLoraBusy);
+#ifdef C42_RACE
+RaceRadio rf(&mod);
+std::atomic<uint32_t> pa_status{0};
+#else
 SX1262 rf(&mod);
+#endif
 constexpr float channel=922.5f;
 
 int setup()
@@ -190,6 +203,16 @@ void send_loop()
         }
         if(!rc) rc=rf.standby();
         TickType_t requested=xTaskGetTickCount();
+#ifdef C42_RACE
+        if(!rc && !busy) {
+            rc=rf.checkBeforeTx();
+            // Publish one coherent sample for the low-priority USB reporter.
+            const auto *p=rf.active;
+            const uint32_t tuple=p ? (uint32_t(p->requested)<<24) |
+                (uint32_t(p->duty)<<20) | (uint32_t(p->hp)<<16) | (uint32_t(p->param)<<8) : 0;
+            pa_status.store(tuple | rf.last_ocp, std::memory_order_relaxed);
+        }
+#endif
         if(!rc && !busy) {
             // A busy channel does not consume a transmission number.
             field_next(bytes,count);
@@ -210,12 +233,24 @@ void listen_loop()
     for(;;) {
         int rc=rf.startReceive();
         field_online(rc==0);
+#ifdef C42_COACH
+        noise_ready.store(rc==0);
+        if(rc) noise_tick(mod,false,true);
+#endif
         if(rc) {
             printf("FIELD listen error=%d\n",rc);
             vTaskDelay(pdMS_TO_TICKS(1000));
             continue;
         }
-        while(!hal.digitalRead(rak::kLoraDio1)) vTaskDelay(pdMS_TO_TICKS(2));
+        while(!hal.digitalRead(rak::kLoraDio1)) {
+#ifdef C42_COACH
+            noise_tick(mod,false);
+#endif
+            vTaskDelay(pdMS_TO_TICKS(2));
+        }
+#ifdef C42_COACH
+        noise_tick(mod,true);
+#endif
         uint8_t bytes[FIELD_LEN]={};
         rc=rf.readData(bytes,FIELD_LEN);
         if(rc) printf("FIELD RX rejected rc=%d\n",rc);
@@ -234,6 +269,14 @@ void run(void *arg)
     else listen_loop();
 }
 }
+#ifdef C42_RACE
+extern "C" void field_pa_diagnostics(void)
+{
+    const unsigned v=pa_status.load(std::memory_order_relaxed);
+    printf("FIELD PA set=%u duty=%u hp=%u param=%u ocp=0x%02X\n",
+           v>>24,(v>>20)&15,(v>>16)&15,(v>>8)&255,v&255);
+}
+#endif
 bool field_worker_start(bool sender)
 {
     if(sender) return xTaskCreatePinnedToCore(run,"field_radio",8192,&rf,6,nullptr,0)==pdPASS;
