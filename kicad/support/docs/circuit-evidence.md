@@ -2654,3 +2654,383 @@ P3 당시 검사 · ERC 0건, 회로도와 PCB 불일치 0건, 미배선 외 DRC
 - **사용자 결정** [검토안](#rb01-w70-r2-u13-right-review)을 [본판](../../raceboat-w70/raceboat.kicad_pcb)에 적용했다. e4ae1720 → 168d2540. TI SCES877B 2024-04 4·23쪽과 [RSV0016A 4220314/C 도면, PDF 31–33쪽](../sources/raceboat/sn74axc4t245.pdf#page=31)을 대조했다. 인출 방향은 프로젝트 선택이다.
 - **변경** [U13.6 TX 비아](../../raceboat-w70/u13-via.png)를 오른쪽으로 빼고 PPS·RX·5번 GND 비아를 재배치했다. 검토안 393daacf와 동박 및 홀은 같다. PPS 비아 홀에서 C55 글자까지의 간격이 0.0092 mm로 줄어 실크만 X 29.05에서 29.40으로 옮겼다. 전체 홀과 참조 문자의 최소 간격은 비아 기준 0.1518 mm다.
 - **검증** [검사 결과](../../raceboat-w70/checks.json) · [조립 검토](../../raceboat-w70/dfm.md#u13-right). TX·RX 홀부터 개구까지 0.420·0.200 mm. L4 접지 10곳에 각각 2~250개 비아가 연결된다. 비아 455개, 부품 위치와 패드, 561핀 네트, RF·USB·SD 배선 유지. KiCad 10.0.8에서 ERC·DRC·미배선·회로도 불일치 각 0건이며 I²C·UART 조립 자료를 다시 검증했다. 실제 생산·RF·기구 시험은 남아 있다.
+
+<a id="c42-9225-cw-proposal"></a>
+### C42 · 922.50 MHz 연속파 유선 측정 펌웨어 검토
+
+- **근거** [Semtech SX1261/2 Rev. 2.2, 79쪽 §13.1.9 표 13-13](https://w2.electrodragon.com/Chip-dat/SemTech-dat/SX1262-dat/DS_SX1261_2%20V2-2.pdf#page=79)의 SetTxContinuousWave(0xD1)는 다음 모드 명령까지 지속한다. [RadioLib 7.7.1 SX126x.cpp 322~335행](https://github.com/jgromes/RadioLib/blob/7.7.1/src/modules/SX126x/SX126x.cpp#L322-L335) transmitDirect는 이 명령을 쓴다. [HackRF One 제조사 웹판 Maximum input power](https://hackrf.readthedocs.io/en/latest/hackrf_one.html#maximum-input-power)는 입력 −5 dBm 초과 시 손상 가능성을 명시한다. [HackRF 프로젝트 #1539](https://github.com/greatscottgadgets/hackrf/issues/1539)의 교정과 중심 주파수 이격 권고를 참고했다.
+- **기존 구성** [C42 연결표](C42/pin-review/connections.csv) 19~20행 및 main-Race_I2C.csv의 U1.37 → R69 → J10 경로다. J16은 J10과 같은 노드이므로 별도 선을 달지 않는다. esp32-test/15-race-lora는 기동 후 패킷 송신, common/lora/radio.cpp 135~150행은 GPIO4 HIGH, DIO2 RF 스위치, TCXO 1.8 V와 922.5 MHz를 설정한다.
+- **제안과 한계** 전원 인가 전 J10에서 50 Ω 동축과 50 dB 고정 감쇠기를 거쳐 수신 전용 HackRF에 연결한다. 별도 시험 펌웨어는 초기화 시 무송신, USB 명령 후 짧은 CW, 보드 자체 종료 타이머와 정지 실패 시 SX1262 리셋, 마지막에 실제 15번 패킷 비교를 제안한다. 교정 전에는 상대 변화만 확인한다. 사용자 요청은 시험 방법 검토이며 코드 변경·다운로드·실기 송신·교정은 하지 않았다.
+
+<a id="c42-cw17-usb-build"></a>
+### C42 · 17번 유선 CW 측정 펌웨어 · 버튼 없는 시험 보드
+
+- **사용자 정정** 현재 보드에는 버튼이 없다. 15번을 보존하고 [17-lora-cw](../../../esp32-test/17-lora-cw/README.md) 기본 빌드는 USB 명령만 받는다. 부팅·연결은 무송신이다. 버튼 실장용은 별도 빌드 옵션이다.
+- **적용** 앞 항목의 SX1262 및 RadioLib 근거와 C42 핀을 사용했다. [LoRa Scope 분석부](/Users/hojunsong/Documents/ChatGPT/sailing%20analyzer/lora-range-test/tools/LoRaScope/Analysis.swift)는 3906프레임 초과 신호를 버린다. test는 400 ms 5개, sweep은 60∼180 ms로 구분한 7단계 3회전, cw는 최대 3초 단일 톤이다. 정지 명령 및 USB 호스트 연결 소실 시 취소하고 송신 종료 확인 실패와 시간 초과 시 리셋을 유지한다.
+- **검증 단계** ESP-IDF 6.1 USB 및 선택형 버튼 빌드 성공. 기본 이미지 체크섬·해시 유효, 기존 15번 파일 26개의 SHA-256 동일. 모의 입력에서 정지·USB 분리와 오류 잠금 확인, LoRa Scope에 합성 신호를 넣어 각각 5/5개와 105/105개 검출했다. 보드 기록·전파 발생·실제 출력 교정·버튼 실동작은 이 단계에서 실시하지 않았다.
+
+### C42 경기정 839C · 17번 USB 전용 시험 펌웨어 기록
+
+- 사용자 요청으로 ESP32-S3 839C의 기존 [15번 앱 복원본](/Users/hojunsong/Documents/ChatGPT/sailing%20analyzer/output/C42-839C-before-17.5RoRs5/839C-original-app.bin) 1,170,784바이트를 저장하고 이미지 검사 합계와 해시를 검증했다. 파티션 표 일치와 app0 활성 상태를 확인하고 0x10000에 17번 c42_lora_cw 201,968바이트를 썼다. 부트로더, NVS, OTA 선택, SD는 변경하지 않았다. 기록 검증 성공. 바이너리 SHA-256 b2adc25e8e518fcf4316d875f7bcda7ba2ef63cd5f8e68f21e1fc132fed2e343.
+- 재부팅 뒤 USB 무응답이 있었다. USB 처리 변경판은 장치 접속 단계에서 실패해 기록되지 않았다. 839C만 USB 버스 리셋한 뒤 status로 CW17 IDLE OFF 922500000 Hz USB ONLY 응답을 두 번 확인했고 포트를 다시 열어 두 번 더 확인했다. 최종 소스 재빌드 해시도 기록본과 동일했다. 무응답 원인은 미확정이다. 이번 검증에서 송신을 시작하지 않았다. 실출력과 HackRF 측정은 미실시다.
+
+### C42 경기정 839C · 17번 0 dBm 설정 첫 비교 기준
+
+- 사용자 확인으로 J10과 HackRF 사이 50 dB 감쇠. 922.50 MHz, LoRa Scope 250 kHz, 8 MS/s, LNA·VGA 0, AMP·Bias-T 끔. test 0을 두 차례 실행했다. 첫 시험은 수신 창과 동기가 확인되지 않아 수신 판정에서 제외했다. 재측정에서 보드의 400 ms 5회 송신과 OFF DONE, IDLE OFF를 확인했다.
+- 수신 5개 모두 검출. 시작 초 13.948, 14.604, 15.260, 15.916, 16.572. 평균 dBFS −40.70, −40.70, −40.70, −40.71, −40.72. 길이 400.51∼400.64 ms, 후반 변화 −0.02∼0.00 dB, 버스트 내 클리핑 표시 없음. 중앙값 −40.70 dBFS를 앱 비교 기준으로 지정했다. 0 dBm은 설정값이며 기준 신호원 교정 전이라 절대 송신 출력은 미확정이다.
+
+### C42 경기정 839C · 17번 4 dBm 설정 비교
+
+- 0 dBm 기준을 유지했다. LoRa Scope 922.50 MHz / 250 kHz, 외부 감쇠기 표시 50 dB, LNA·VGA 0, AMP 및 Bias-T 끔. USB test 4로 400 ms 5회 송신 후 OFF DONE, IDLE OFF 확인. 수신 5/5, 길이 400.64~400.77 ms, 버스트 클리핑 표시 없음. 평균 전력은 시간순 −30.86, −30.87, −30.87, −30.87, −30.86 dBFS다.
+- 수신 중앙값 −30.87 dBFS, 0 dBm 기준 −40.70 dBFS 대비 앱의 반올림 전 차이 표시는 +9.84 dB다. 설정 변화 +4 dB와 5.84 dB 차이가 난다. 이전 시험과 실제 감쇠 경로가 같았는지 및 송수신 선형성 검증 전이라 송신 출력 오류나 절대 dBm으로 판정하지 않는다.
+
+### C42 경기정 839C · 17번 8 dBm 설정 비교
+
+- 922.50 MHz, LoRa Scope 250 kHz, 감쇠기 50 dB, LNA·VGA 0, AMP·Bias-T 끔. USB test 8로 400 ms 5회 송신 후 OFF DONE, IDLE OFF 확인. 수신 5/5, 길이 400.64~400.77 ms, 각 버스트 클리핑 표시 없음. 시간순 평균 −33.40, −33.41, −33.42, −33.42, −33.42 dBFS다.
+- 중앙값 −33.42 dBFS. 앱은 0 dBm 기준 대비 +7.29 dB를 표시했고, 4 dBm 측정 때보다 2.55 dB 낮다. 17번 main/radio.cpp 131행이 호출하는 [RadioLib 7.7.1 SX1262.cpp 192~205행](https://github.com/jgromes/RadioLib/blob/7.7.1/src/modules/SX126x/SX1262.cpp#L192-L205)은 PA 최적화를 기본 적용한다. 같은 파일 19·23·27행에서 0/4/8 dBm 순으로 (paDutyCycle,hpMax,paVal)은 (2,1,11), (1,1,22), (4,2,13)이다. 설정 조합의 영향은 미확정이다. 같은 수신 세션에서 4→8→4 재현 여부를 먼저 확인한다. 추가 송신이나 펌웨어 수정은 하지 않았다.
+
+### C42 경기정 839C · 17번 12 dBm 설정 비교
+
+- LoRa Scope 922.50 MHz / 250 kHz, 감쇠기 50 dB, LNA·VGA 0, AMP·Bias-T 끔. USB test 12로 400 ms 5회 송신 후 OFF DONE, IDLE OFF 확인. 5/5 검출, 400.64~400.77 ms, 클리핑 표시 없음. 시간순 평균 −25.30, −25.31, −25.31, −25.32, −25.33 dBFS다.
+- 중앙값 −25.31 dBFS, 0 dBm 설정 대비 앱 표시 +15.39 dB, 8 dBm 측정 대비 +8.11 dB다. 8→12 dBm 설정 증가량보다 4.11 dB 더 증가했다. 상대 수신값이며 절대 출력과 편차의 원인은 미확정이다.
+
+### C42 경기정 839C · 17번 16 dBm 설정 비교
+
+- LoRa Scope 922.50 MHz / 250 kHz, 감쇠기 50 dB, LNA·VGA 0, AMP·Bias-T 끔. USB test 16으로 400 ms 5회 송신 후 OFF DONE, IDLE OFF 확인. 5/5 검출, 400.64~400.77 ms, 버스트별 클리핑 표시 없음. 시간순 평균 −23.79, −23.79, −23.80, −23.80, −23.81 dBFS다.
+- 중앙값 −23.80 dBFS, 0 dBm 설정 대비 앱 표시 +16.91 dB, 12 dBm 측정 대비 +1.51 dB다. 12→16 dBm 설정 변화보다 2.49 dB 작다. 미교정 상대 수신값이므로 실제 송신 출력과 편차 원인은 미확정이다.
+
+### C42 경기정 839C · 17번 20 dBm 설정 비교
+
+- LoRa Scope 922.50 MHz / 250 kHz, 감쇠기 50 dB, LNA·VGA 0, AMP·Bias-T 끔. USB test 20으로 400 ms 5회 송신 후 OFF DONE과 IDLE OFF 확인. 5/5 검출, 400.64~400.77 ms, 각 버스트 후반 변화 −0.01 dB, 클리핑 표시 없음. 시간순 평균 −28.68, −28.69, −28.69, −28.69, −28.70 dBFS다.
+- 수신 중앙값 −28.69 dBFS, 0 dBm 설정 대비 앱 표시 +12.02 dB다. 16 dBm의 −23.80 dBFS 대비 4.89 dB 낮다. 설정을 4 dB 높였을 때 기대한 변화와 8.89 dB 차이가 난다. 서로 다른 수신 세션의 미교정 상대값이다. 단일 세션에서 16→20→16 재현 확인 전에는 원인을 특정할 수 없다.
+
+### 2026-12-31 C42 경기정 839C · 17번 CW 7단계 단일 수신 실측
+
+- LoRa Scope 한 번 수신 30.1초. 922.50 MHz / 250 kHz, 8 MS/s, 감쇠 50 dB, LNA·VGA 0, AMP·Bias-T 끔. 0/4/8/12/16/20/22 dBm 순으로 USB test 각 5회, 35/35 검출, 클리핑 표시 없음. 앱의 송신 설정 기록은 0으로 고정된 메모이며 실제 단계는 USB ON 시간과 대조했다. 앱 전체 중앙값은 단계별 값으로 쓰지 않는다.
+- 1~34번은 400.51~400.77 ms. 35번은 301.70 ms에서 끊겨 제외했다. 마지막 ON 후 약 304 ms에 IDLE OFF가 왔고 OFF DONE은 오지 않았다. 대기 시간 만료 후 stop 응답과 status IDLE OFF를 재확인했다. 보드 타임스탬프는 연속이며 중단 원인은 미확정이다.
+- 유효 5/5/5/5/5/5/4개 평균 전력의 중앙값은 각각 −40.70 / −30.90 / −33.48 / −25.38 / −23.84 / −28.74 / −28.855 dBFS다. 별도 수신 측정과 0~20 dBm에서 0.07 dB 이내로 일치한다. 4→8에서 −2.58 dB, 16→20에서 −4.90 dB가 한 수신 내에서도 재현된다. 수신 재시작만으로는 설명되지 않는다. 미교정 상대 측정이므로 절대 송신 출력과 원인은 확정하지 않는다.
+- 근거는 /Users/hojunsong/Documents/ChatGPT/sailing analyzer/output/C42-839C-35.P8NhqK/board.log, bursts-35.csv(앱 화면 전사), summary.csv. 17-lora-cw/main/radio.cpp의 rf.setOutputPower(dbm)은 RadioLib 7.7.1 SX1262.cpp의 PA 최적화 표를 사용한다. 후속 비교 후보이며 펌웨어 변경 없음.
+
+### 2026-12-31 C42 경기정 839C · 17번 CW와 15번 거리 시험의 SX1262 전류 제한 검토
+
+- **제조사** [Semtech SX1261/2 DS.SX1261-2.W.APP Rev 2.2, 2024-12, 18쪽 표 3-6](https://w2.electrodragon.com/Chip-dat/SemTech-dat/SX1262-dat/DS_SX1261_2%20V2-2.pdf#page=18) 기준 868/915 MHz, 3.3 V 전형 송신 소비전류는 +22 dBm 118 mA, +20 dBm 102 mA(해당 출력 최적 설정 시 84 mA)다. [34쪽 표 5-2](https://w2.electrodragon.com/Chip-dat/SemTech-dat/SX1262-dat/DS_SX1261_2%20V2-2.pdf#page=34)는 0x08E7의 리셋값 0x18(60 mA), SX1262용 SetPaConfig 직후 0x38(140 mA)와 전류 제한에 따른 출력 저하를 설명한다. C42의 실측 전류가 아니다.
+- **코드·실제 빌드** 17번 송신 기록 해시와 일치하는 빌드의 SX126x::begin(0x4200ba48)은 setCurrentLimit(60.0)을 호출한다. RadioLib 7.7.1 SX126x.cpp 54행, SX126x_config.cpp 150~160·723~738행에서 SetPaConfig 이전에 읽은 전류 제한을 SetTxParams 후 복원한다. 17번 main/radio.cpp 및 15번 common/lora/radio.cpp에 별도 상향이 없다. 839C-original-app.bin의 c42_race_lora에서도 같은 초기화(0x42049310), 60.0 상수, OCP 쓰기(0x4204a6b8), 보존·복원(0x4204b178)과 동일한 PA 표 64바이트를 확인했다. 실제 레지스터는 미확인이다.
+- **비교 근거** [RadioLib #489](https://github.com/jgromes/RadioLib/discussions/489)에서 다른 SX1262 모듈의 고출력 거리 저하에 140 mA가 제안됐고 사용자가 개선을 보고했다. LoRa Scope Analysis.swift와 Spectrum.c에 합성 CW 7단계(8 MS/s, +19.53 kHz, −40.70~−18.70 dBFS)를 입력했을 때 평균이 순서대로 증가했고 목표와의 차이는 최대 0.19 dB였다. 수신 하드웨어는 이 시험에 포함하지 않았다.
+- **판단과 다음 시험** 고출력 역전은 OCP 60 mA를 먼저 의심한다. 4→8 dBm은 PA 표 조합이 (1,1,22)에서 (4,2,13)으로 바뀌어 별도 검증한다. 17번에서만 PA 표를 유지하고 OCP 읽기·140 mA 설정·출력 변경 후 읽기를 비교한 다음 필요 시 같은 제한에서 PA 표 사용 여부만 비교한다. 이번 확인은 진단이며 추가 송신·코드 수정·기록용 펌웨어 교체는 하지 않았다.
+
+### 2026-12-31 C42 839C · 송신 명령 독립 검토와 이전 전류표 해석 정정
+
+- **정정** [Semtech DS.SX1261-2.W.APP Rev 2.2 18쪽 표 3-6](https://w2.electrodragon.com/Chip-dat/SemTech-dat/SX1262-dat/DS_SX1261_2%20V2-2.pdf#page=18)에서 +14/+17/+20 dBm의 45/58/84 mA는 각 최적 설정에 종속한다. +22 dBm용 조건에서는 같은 출력이 각각 90/95/102 mA다. 이들 전형값으로 C42의 한계가 16~17 dBm이라고 단정할 수 없다. [34쪽 표 5-2](https://w2.electrodragon.com/Chip-dat/SemTech-dat/SX1262-dat/DS_SX1261_2%20V2-2.pdf#page=34)의 OCP 재설정, 71쪽 레지스터, 79쪽 CW, 81~82쪽 PA, 89쪽 SetTxParams, 110쪽 TX clamp 대조. 140 mA는 OCP 설정값이며 전류 실측값이 아니다.
+- **기준 구현** [Semtech LoRaMac-node](https://github.com/Lora-net/LoRaMac-node/blob/master/src/radio/sx126x/sx126x.c#L552-L569)와 [RAK3112 예제 의존 드라이버](https://github.com/beegee-tokyo/SX126x-Arduino/blob/7ca3000496ca5364dfa4014c0a5bc5de18743079/src/radio/sx126x/sx126x.cpp#L503-L523)는 SX1262에서 PA (4,7,0,1) 고정, 후자는 0x08E7에 0x38을 쓴다. [Semtech SWL2001 예제 표](https://github.com/Lora-net/SWL2001/blob/master/lbm_examples/radio_hal/sx126x_pa_pwr_cfg.h#L258-L451)는 가변 PA다. 보드 보정 전 paDutyCycle/hpMax/TxPower 기준 C42 +4의 1/1/22는 SWL2001 +7 행이고 +8의 4/2/13은 표에 없다. C42 전도 출력이 +7이라는 뜻은 아니다. +20은 SWL2001과 같고 데이터시트 표 13-21은 hpMax 5로 다르다. +22는 4/7/22로 세 기준과 같다.
+- **검증** 15번 839C 백업 84ca2d5d 및 17번 b2adc25e의 PA 64바이트가 일치한다. [C42 연결표](C42/pin-review/connections.csv) 19~20행, RF 시트와 경기정 BOM에서 회로상 U1.37 → R69 → J10/J16을 확인했다. [RAK 핀 정의](https://github.com/RAKWireless/WisBlock/blob/d589095bdd383a4068feec8b6ff13e00366c1efe/examples/RAK3112/IDE-Patches/Arduino/WisDuo_RAK3112/pins_arduino.h#L72-L81)와 SPI·DIO2·DIO3 1.8 V가 일치한다. 17번의 라이브러리 호출을 PC에서 재현했다. 0x39A80000은 922.5 MHz, 0x08D8은 초기값 C8 가정 시 DE가 된다. 7단계 × 3조합 명령 검사 통과. 기존 +22에서 95 04 07 00 01 → 8E 16 04 → 0D 08 E7 18 → D1이다. 가상 칩에서 0x38 쓰기를 거부하자 setCurrentLimit(140)은 0을 반환하고 읽은 값은 0x18이었다. 17번 ELF 0x4200c793~0x4200c796과 RadioLib 7.7.1 SX126x_commands.cpp 148~151행, Module.cpp 157~170행에서 쓰기 오류 전달이 누락된다. 실제 기기의 쓰기 실패를 뜻하지 않는다.
+- **판단** 기존 명령에서 +22로 고정해 OCP만 60→140→60 mA로 바꾸고 매번 송신 직전 0x08E7 직접 읽기와 SPI 상태 확인 후 비교한다. 동일 전원·경로·감쇠·게인에서 변화가 없으면 3.3 V 강하와 측정계 선형성을 확인한다. 저출력 역전은 OCP 고정 후 PA 조합 별도 비교 대상이다. 15번 기본 +8 dBm에서의 거리 한계와 17번 마지막 잘린 버스트 원인은 미확정. 실기 연결·송신·펌웨어 변경 없음. /Users/hojunsong/Documents/ChatGPT/sailing analyzer/output/C42-839C-35.P8NhqK/review/ 에 기존 실측값 대조표와 모의 기록을 보존했다.
+
+### 2026-12-31 C42 839C · 야외 +8 dBm 300 m 관측과 +4 dBm 역전 재해석
+
+- **사용자 관측** 경기정 15번 +8 dBm으로 야외에서 300 m. 시험 지형, 실제 높이·방향, 그 지점의 송신 완료 여부, RSSI·SNR, 수신 분모·거리별 지속 시간은 확인하지 못했다. 300 m가 물리적 한계라는 결론은 유보한다. common/lora/radio.cpp 180~203행에 채널 점유로 송신을 건너뛰는 경로가 있고 link.c 98~114·164~185행에는 수신과 송신 진단이 분리되어 있다.
+- **수치 대조** 17번 922.50 MHz 단일 세션의 0→4 / 0→8 증가량은 +9.80 / +7.22 dB. [외부 SX1262 원시 로그 11건](https://github.com/radiolib-org/power-tests/tree/main/logs/measure_sx1262)에서 PA 조합 2/1/11, 1/1/22, 4/2/13의 출력 중앙값은 0.98, 4.75, 8.55 dBm이고 0 대비 +3.77, +7.57 dB다. +8 조합의 외부 전류 중앙값은 44.16 mA. [측정 코드](https://github.com/radiolib-org/power-tests/blob/main/src/measure.cpp)는 140 mA 요청, 측정 주파수는 로그에 명시되지 않았다. C42의 출력이나 소비전류로 환산할 수 없다. 비교 파일은 /Users/hojunsong/Documents/ChatGPT/sailing analyzer/output/C42-839C-35.P8NhqK/review/SX1262-other-board.csv.
+- **판단** 0 기준 외부와 차이는 +4에서 +6.03 dB, +8에서 −0.35 dB다. +8 저하 단정보다 +4 상대 과대와 전체 기준 오차를 먼저 점검한다. [ITU-R P.525-5, 2024, 자유공간 감쇠](https://www.itu.int/dms_pubrec/itu-r/rec/p/R-REC-P.525-5-202411-I%21%21PDF-E.pdf#page=5) 기준 300 m에서 81.3 dB 손실. 실제 전도 +8, 양단 0 dBi, 기타 손실 0 가정이면 −73.3 dBm이다. [RAK3112 제품 사양 웹판](https://docs.rakwireless.com/product-categories/wisduo/rak3112-module/datasheet/)의 SF7 BW250 감도 −121 dBm과 비교하는 이상 조건이다. 거리에 따른 실제 수신 성능을 보장하지 않는다. 기존 기록 재분석만 했으며 추가 송신과 펌웨어 변경은 없다.
+
+## 2026-12-31 · C42 839C · 17번 직접 SPI 대조 실측
+
+- **요청과 범위** 사용자가 RadioLib 없이 경기정에 기록하고 LoRa Scope로 시험하도록 요청했다. 별도 esp32-test/17-lora-cw-direct를 839C 앱 파티션에만 쓰고 179264바이트 전체 대조 완료. 기존 15, 17 소스와 이전 17번 앱 백업을 보존했다. 시험 완료 후 IDLE OFF, err=0000 확인. 15번 배포 변경 결정은 없다.
+- **근거** [Semtech DS.SX1261-2.W.APP Rev 2.2](https://w2.electrodragon.com/Chip-dat/SemTech-dat/SX1262-dat/DS_SX1261_2%20V2-2.pdf#page=34) 34쪽 표 5-2, 71·79·81~82·89·104·110쪽. [LoRaMac-node 고정 PA](https://github.com/Lora-net/LoRaMac-node/blob/master/src/radio/sx126x/sx126x.c#L552-L569), [SWL2001 +7, +8 행](https://github.com/Lora-net/SWL2001/blob/master/lbm_examples/radio_hal/sx126x_pa_pwr_cfg.h#L357-L367) 파일 blob 11aa567e38429b44016913e246461ce19155c3a0. 예제 출력은 C42의 교정값으로 간주하지 않는다.
+- **실측** 922.50 MHz, J10, 사용자 확인 50 dB 감쇠, HackRF One 고정 이득. 순서를 순환한 2회 170개(연속파 130, 15와 같은 PHY의 13바이트 LoRa 진단 패킷 40) 일치. 각 송신 직전 0x08E7 확인. 같은 PA 표에서 60→140 mA로 OCP만 변경하면 20/22 요청의 CW는 +8.77/+9.36 dB, 8 요청의 LoRa는 +0.004 dB다. 1차에서 기존 조합 4→8의 CW는 −2.55 dB, PA 4/7 고정은 +3.93 dB. +8 요청에 4/2/13·60 mA 대신 2/1/22·140 mA를 썼을 때 LoRa 신호가 1차 +3.53, 2차 +3.54 dB 강했다.
+- **판단과 한계** 기존 조합을 직접 넣어도 역전이 재현된다. 고출력 저하는 OCP에 민감했고 +8은 PA 조합에 민감했다. 0x08E7 실측은 새 직접 제어 앱에만 해당한다. 기존 앱의 레지스터 값은 코드와 바이너리 분석에 근거한다. 절대 dBm, 공급전류, 수신 복호율과 야외 300 m 원인은 확정하지 않는다. [결과·방법](/Users/hojunsong/Documents/ChatGPT/sailing%20analyzer/output/C42-839C-direct.Oy3g5c/README.md).
+
+### 2026-12-31 · C42 839C · RAK3112 출력 해석과 J10 조건부 환산
+
+- **근거** [RAK3112 데이터시트 웹판 RF Characteristics](https://docs.rakwireless.com/product-categories/wisduo/rak3112-module/datasheet/)의 +22 dBm은 설정 가능한 최대값이다. [Semtech DS.SX1261-2.W.APP Rev 2.2, 22쪽 표 3-9](https://w2.electrodragon.com/Chip-dat/SemTech-dat/SX1262-dat/DS_SX1261_2%20V2-2.pdf#page=22)는 최고 단계 +22를 전형값으로 제시한다. TXACC 단계 정확도를 J10의 절대출력 보증으로 해석하지 않는다. [HackRF 제조사 프로젝트 답변 #1539](https://github.com/greatscottgadgets/hackrf/issues/1539)는 ADC 기준 레벨의 절대 환산에 교정이 필요하다고 설명한다.
+- **기존 데이터 재분석** 동일한 수신 경로와 선형 응답을 가정한다. 고출력 기준은 17-direct B의 22 요청 CW 4/7/22, 140 mA, −19.34615 dBFS이고 최초 60 mA 결과가 아니다. A의 8 요청 LoRa는 −33.38942 dBFS, D는 −29.84423 dBFS라서 J10 기준값에서 각각 14.04327, 10.49808 dB 낮다. A의 8 요청 CW도 14.01308 dB 낮다. 1차 5개 회차의 A LoRa와 B 22 CW 차이는 −14.082~−14.054 dB. 고정 PA C의 0→4/8/12/16 증가량은 +4.17/8.10/11.94/16.02 dB였다.
+- **판단** B 22 요청이 실제 J10에서 +22라면 A +7.96, D +11.50 dBm으로 추정한다. +20이라면 A +5.96, D +9.50이다. 가정별 예시이며 통계적 오차 구간이 아니다. 모듈, R69와 J10까지의 고정 손실, 측정계의 고정 오차는 상대차로 분리되지 않는다. 전도 교정 또는 같은 경로의 정상 대조 기판으로 확인하기 전에는 모듈 불량, 절대출력, 300 m의 원인과 D 채택을 확정하지 않는다. [가정별 계산표](/Users/hojunsong/Documents/ChatGPT/sailing%20analyzer/output/C42-839C-direct.Oy3g5c/J10-scenarios.csv). 추가 송신과 펌웨어 변경 없음.
+
+### 2026-12-31 · C42 839C · RadioLib 최적화 표의 적용 범위
+
+- **표의 출처** [RadioLib 개발 기록 #1628](https://github.com/jgromes/RadioLib/issues/1628)과 [7.7.1 SX1262.cpp 6~42행](https://github.com/jgromes/RadioLib/blob/7.7.1/src/modules/SX126x/SX1262.cpp#L6-L42). 목표 송신 출력별 소비전류를 줄이려는 실험 기반 표다. 4와 8 요청은 paDutyCycle/hpMax/paVal 순으로 1/1/22와 4/2/13이다. [192~205행](https://github.com/jgromes/RadioLib/blob/7.7.1/src/modules/SX126x/SX1262.cpp#L192-L205)의 기본 호출은 표를 사용하며 두 번째 인수 false는 4/7 고정이다. 15번 보관본과 기존 17번의 64바이트를 다시 대조했다.
+- **비교** [공개 SX1262 로그](https://github.com/radiolib-org/power-tests/tree/main/logs/measure_sx1262) 11건의 중앙값 차이는 4→8에서 +3.80 dB. C42 839C의 17-direct 1차 CW는 60 mA 기존 표 −2.55 dB, 140 mA 기존 표 −2.56 dB, 140 mA 고정 PA +3.93 dB다. 우리 조건에서 이 두 행의 상대 출력 순서가 뒤집힌다. 절대 오차의 귀속, 보드 간 편차 및 주파수 의존성은 미확정이다. 전류 제한 변경은 별도 변수다. 15번 수정·추가 송신 없이 기존 기록만 비교했다.
+
+### 2026-12-31 · C42 839C · RAK3112의 PA 1,280개 조합과 주 전원 전류
+
+- **사용자 요청** 기존 17번 계열 시험에서 PA 조합별 전력과 소비전류를 함께 측정하고 펌웨어에서 값 또는 수신을 거를 가능성을 검토했다. 별도 esp32-test/17-lora-pa만 839C의 앱 영역에 기록·대조했다. 15번과 기존 17번 보존, NVS 변경 없음. 기존 tx_race 출력 키 없음. 과거 야외 시험 때의 설정은 확정하지 않는다.
+- **제조사·실장** [Semtech DS.SX1261-2.W.APP Rev 2.2](https://w2.electrodragon.com/Chip-dat/SemTech-dat/SX1262-dat/DS_SX1261_2%20V2-2.pdf#page=81) 34, 81~82, 89쪽. Duty 0~4, hpMax 0~7, Power −9~22, deviceSel 0, paLut 1 고정. PA 부하에 따라 전력과 고조파가 달라진다. [TI INA190-Q1 SBOS871A](https://www.ti.com/lit/ds/symlink/ina190-q1.pdf#page=3) 3·27~28쪽, [경기정 BOM](C42/main-Race_I2C.csv), 기존 07-adc 확인. R117 20 mΩ×U29 A2 50 V/V, GPIO10, P16. 보드 전체 주 전원을 ADC 보정 후 1 mV/mA로 환산했다. 외부 전류계 교정 없음. 코치보트 미실장 조건을 전용하지 않는다.
+- **검증** 922.50 MHz, J10, 감쇠 50 dB, HackRF 고정 이득, OCP 140 mA. 각 설정의 대기와 송신 중 192회씩 읽었다. CW 정방향·역방향 총 2,560건에 잡음 여유와 반복성 기준을 적용해 1,109개를 남겼다. 171개×7회 LoRa와 4개×24회 별도 대조. 중단된 초기 두 세션은 제외했다. 보완판의 USB 연결 감지 중단 12건은 대기 후 재측정했다. 본시험 정상 4,002건은 기준 CW 149건 포함, 최종 IDLE OFF. [측정·데이터·한계](/Users/hojunsong/Documents/ChatGPT/sailing%20analyzer/output/C42-839C-PA.H4vCXq/README.md).
+- **결과** 기존 8의 조합 4/2/13 대비 3/1/20은 별도 24회에서 신호 +0.234 dB, 주 전원 TX 중앙값 203.85→184.32 mA, 송신 증가분 중앙값 45.49→27.19 mA. 2/1/22는 +3.54 dB 및 24.96 mA 증가로 동일 출력 비교 범위를 벗어난다. 절대 전도 출력·고조파·다른 보드·거리 검증이 남았다. 15번 양산 적용을 결정하지 않았다.
+- **펌웨어** common/lora/field_power.c, field_power.h, radio.cpp 143~222, field_nav.h, monitor.h, race_geo.h의 처리 조건을 대조했다. 0~3,000m 소프트웨어 거리 시험은 3,001/3,001개 통과. 채널 점유, 복호·ID·형식 거부, GPS 정체나 갱신 지연에 따른 거리 표시 중단은 구분해야 한다. 당시 양쪽 로그 없이 300 m 관측의 원인을 특정하지 않는다.
+
+### 2026-12-31 · 839C 패킷 내부 전력과 J10 기준 보정
+
+- **재분석** 17-lora-pa의 holdout/fft.f32와 board.csv에서 각 패킷의 약 2~6 ms와 20~24 ms 대역 전력을 선형 평균 후 비교했다. 4/2/13, OCP 140 mA 24건의 후반 변화 중앙값 −0.017 dB, 최저 −0.029 dB. 송신 증가 전류 43.53 및 60.44 mA인 두 건은 −33.532 및 −33.519 dBFS였다. R117이 측정하는 주 전원 부하로 절대 RF 출력을 역산할 수 없다. 전류 표본은 약 2.13~14.15 ms에 집중되어 있고 전원 전압 순간 변동은 측정하지 않았다. 현행 15번 common/modules/race_adc.c 93~114행의 40표본×2ms와 race_store.c 90행의 1Hz ENV 기록은 송신 동기 측정이 아니다. [96건 재분석](/Users/hojunsong/Documents/ChatGPT/sailing%20analyzer/output/C42-839C-PA.H4vCXq/calibration/839C-burst-check.csv)
+- **보정 방법 제안** [HackRF 제조사 입력 한계 −5 dBm](https://hackrf.readthedocs.io/en/latest/hackrf_one.html#maximum-input-power), [Ettus UHD 4.0.0.0 오프라인 수신 보정 원리](https://files.ettus.com/manual_archive/v4.0.0.0/html/page_power.html), LoRa Scope Analysis.swift 69~81행과 README 대조. J10을 대체한 교정 기준 신호로 동일 감쇠 경로와 수신 설정에서 비교한다. [수동 보정 계산기](/Users/hojunsong/Documents/ChatGPT/sailing%20analyzer/output/C42-839C-PA.H4vCXq/calibration/J10.html). 이번 작업은 저장 자료 재검토와 계산기 확인에 한정했다. 실물 교정 및 추가 송신 없음.
+
+### 2026-12-31 · C42 배터리 송신 전원과 코치보트 감도 확인 방법
+
+- **근거** [RAK3112 제조사 웹 사양](https://docs.rakwireless.com/product-categories/wisduo/rak3112-module/datasheet/)의 Operating Conditions 및 수신 감도 항목은 VDD 3.0~3.6 V, SF7/BW250 kHz에서 −121 dBm이다. C42의 실제 감도는 별도 측정이 필요하다. [Semtech DS.SX1261-2.W.APP Rev 2.2 §13.5.4 p.102](https://w2.electrodragon.com/Chip-dat/SemTech-dat/SX1262-dat/DS_SX1261_2%20V2-2.pdf#page=102)에서 수신 모드 GetRssiInst를 확인했다. RadioLib 7.7.1 SX126x.cpp의 getRSSI(false)에 해당한다. common/lora/radio.cpp 179~222행에서 15번 채널 점유 검사와 16번 패킷 RSSI를 구분했다.
+- **측정안** [C42 실제 패드 좌표](C42/pin-review/pads.csv)에서 경기정 C3.1 모듈 공급 전압과 C87.1 주 전원 전류센서 출력을 각각 2번 GND 기준으로 동시 관찰한다. J5.1 VBAT, C29.1 3V3_AON 및 J1.1 +3V3는 비교 지점이다. 충전과 USB를 분리하고 15번의 정상 패킷을 사용한다. 현행 17-lora-pa는 USB 연결이 필요하고 버전 0 시험 프레임은 16번에 유효한 위치 패킷으로 들어가지 않는다. [측정점 방향](/Users/hojunsong/Documents/ChatGPT/sailing%20analyzer/output/C42-839C-PA.H4vCXq/calibration/C42-probes.html)
+- **수신 측정안** 코치보트 J10을 50 Ω 종단하고 송신 없이 수신 중 RSSI를 부하별 비교한다. 감도 시험은 양쪽 J10 사이에 차폐된 가변 감쇠 경로를 두고 실제 송신 완료 수와 기한 내 고유 수신 수를 대조한다. +8 dBm이 실출력이라고 가정할 때 −121 dBm 입력을 만들려면 케이블 포함 129 dB 손실이 필요하다. 해당 출력과 감도는 이번 측정 결과가 아니다. 현행 16번에 무신호 기록은 없으며 보드나 펌웨어를 변경하지 않았다.
+
+### 2026-12-31 · C42 코치보트 18번 수신 진단판
+
+- **시험 해석** 839C의 [USB 전원 17-lora-pa 결과](/Users/hojunsong/Documents/ChatGPT/sailing%20analyzer/output/C42-839C-PA.H4vCXq/calibration/839C-burst-check.csv) 중 4/2/13 설정 24개의 앞쪽 2~6 ms 대비 20~24 ms 차이는 −0.02877~+0.01569 dB, 중앙값 −0.01739 dB다. 이 조건에서 패킷 후반의 뚜렷한 출력 저하는 관측되지 않았다. 첫 2 ms의 과도 현상·절대 dBm·배터리 단독 공급은 이 수치로 판정하지 않는다.
+- **근거** [Semtech DS.SX1261-2.W.APP Rev 2.2](https://w2.electrodragon.com/Chip-dat/SemTech-dat/SX1262-dat/DS_SX1261_2%20V2-2.pdf#page=101) 62, 101~103, 106, 111쪽의 RX 이득, GetRxBufferStatus, GetPacketStatus, GetRssiInst, GetStats, CRC 및 표준 IQ 설정을 확인했다. [코치보트 설계표](C42/main-Coach_I2C.csv)·[패드](C42/pin-review/pads.csv), 16번 radio.cpp, 17-lora-pa 진단 패턴을 대조했다.
+- **구현과 한계** [18-coach-rx](../../../esp32-test/18-coach-rx/README.md)는 사용자 요청으로 별도 제작했다. 타이밍·단계·광고 전력은 진단용 선택이다. LoRa 수신 전용, GNSS UART 읽기와 CAN 수동 수신, 명시적으로 실행하는 BLE 광고를 구분한다. 무신호 시험과 실제 TxDone 기준 수신 집계는 별도다. ESP-IDF 6.1 빌드, 호스트 모의 시험과 이미지 검증을 완료했다. 실기 업로드·신호 측정·감도 검증 전이다.
+
+### 2026-12-31 · 83C4 코치보트 18번 업로드와 안테나 연결 실측
+
+- **사용자 조건 및 실기 확인** USB 연결, 기존 안테나 유지. SAIL-COACH-83C4 및 C42 COACH-LORA 출력과 MAC을 확인했다. [16번 앱 백업](/Users/hojunsong/Documents/ChatGPT/sailing%20analyzer/output/C42-RX18/83C4-antenna/before18/83C4-coach16.bin) 이미지 검증 후 0x10000의 앱만 18번으로 교체했다. 461,248바이트 전체 읽기 비교, 기존 NVS·파티션 표·OTA 선택 동일 확인. 839C는 변경하지 않았다.
+- **실측** 922.50 MHz, BW 250 kHz, SF7 CR 4/7, Boosted RX, BLE 초기화 및 광고 꺼짐. BASE 60초씩 2회, 각 29,999건. 순간 RSSI 중앙값 두 번 모두 −106 dBm, P95 −104 dBm, 최댓값 −100 / −103 dBm. 프리앰블, RxDone, CRC 오류, 기기 오류 모두 0. USB 호스트 연결 감지값 전환 4 / 2회, 최대 표본 간격 2.755 / 2.768 ms. ESP-IDF 6.1 esp_driver_usb_serial_jtag/src/usb_serial_jtag_connection_monitor.c의 SOF 감지에 따른 상태이며 전압 측정값이 아니다. 두 회 모두 완료했다.
+- **범위** [결과와 분포](/Users/hojunsong/Documents/ChatGPT/sailing%20analyzer/output/C42-RX18/83C4-antenna/83C4-antenna.html) · [원시 집계](/Users/hojunsong/Documents/ChatGPT/sailing%20analyzer/output/C42-RX18/83C4-antenna/83C4-antenna-data.zip). 안테나 포함 대역 내 RSSI다. 50 Ω 종단, 내부 잡음 분리, BLE 부하 비교, 유효 패킷 감도 시험은 아직 하지 않았다.
+
+### 2026-12-31 · 83C4 코치보트 50 Ω 종단 및 기존 안테나와의 비교
+
+- **사용자 조건과 측정** 사용자가 50 Ω 로드 장착 후 USB 재연결을 확인했다. 최초로 읽은 보관값은 앞선 안테나 2차 기록과 4개 파일 전체가 같아서 제외했다. 18번에서 새로 직접 시작한 60초씩 2회만 종단 조건으로 사용했다. 922.50 MHz, BW 250 kHz, SF7, CR 4/7, Boosted RX, BLE 비활성, USB 연결, 기본 부하. 두 회 모두 29,999개, RSSI 중앙값 −113 dBm, P95와 최대 −112 dBm. 프리앰블, RxDone, CRC 오류, 기기 오류 0. USB 호스트 감지 전환 각각 2회, 표본 최대 간격 각각 2.768 ms, 중단 없이 완료했다. 전압은 측정하지 않았다.
+- **해석** 조건별 59,998개를 선형 전력으로 평균하면 안테나 −105.61 dBm, 종단 −113.02 dBm으로 안테나 쪽이 7.41 dB 높았다. 기기 내부 RSSI의 상대 비교다. 외부 전파와 보드에서 방사된 신호의 재유입, 절대 수신 감도 영향은 미분리다. [비교 그림](/Users/hojunsong/Documents/ChatGPT/sailing%20analyzer/output/C42-RX18/83C4-load50/83C4-comparison.html) · [네 구간 집계와 히스토그램](/Users/hojunsong/Documents/ChatGPT/sailing%20analyzer/output/C42-RX18/83C4-load50/83C4-comparison.zip)
+
+### 2026-12-31 · 83C4 RX18 50 Ω 종단에서 BLE 광고와 GNSS UART 부하 대조
+
+- **사용자 요청과 조건** 50 Ω 종단 장착 후 이어서 자동 시험했다. 83C4의 [18번](../../../esp32-test/18-coach-rx/README.md)을 그대로 사용했다. 922.50 MHz, BW 250 kHz, SF7, CR 4/7, Boosted RX, USB, 순간 RSSI 약 2 ms 간격. [측정 요약과 회차별 그래프](/Users/hojunsong/Documents/ChatGPT/sailing%20analyzer/output/C42-RX18/83C4-loads/83C4-loads.html) · [상태 로그와 전체 분포](/Users/hojunsong/Documents/ChatGPT/sailing%20analyzer/output/C42-RX18/83C4-loads/83C4-loads.zip)
+- **선별 및 계산** BLE 10회 중 6회, GNSS UART·CAN 8회 중 4회 채택. USB 감지 전환 또는 그에 따른 자동 중단 8회는 제외하고 보존했다. 총 유효 시간 107초, 기준 포함 53,466표본. 각 구간의 동작을 중간에 재확인했다. 동작과 앞뒤 기준의 순간 RSSI를 각각 선형 전력으로 환산해 평균을 비교했다. BLE 광고 0 dBm 설정, 100 ms 간격의 17초 합계에서 기준 −113.0299, 동작 −113.0329 dBm. 각 회차 변화 −0.045~+0.0492 dB. GNSS UART 읽기 14초 22,216바이트에서 −0.0111 dB, CAN 수신 대기 −0.0106 dB. 각 조건 중앙값 −113 dBm, P99 −112 dBm. 숫자는 계산값이며 절대 측정 정밀도를 나타내지 않는다.
+- **범위** 종단 상태에서 광고와 UART 처리로 인한 지속적인 잡음 상승은 관측하지 못했다. GNSS 전원은 유지했다. CAN 유효 입력은 0프레임으로 트래픽 부하는 미검증이다. BLE 실연결, 2 ms보다 짧은 신호, 안테나를 통한 재유입과 패킷 감도는 별도 확인이 필요하다. 종료 시 83C4 대기 상태에서 광고 꺼짐과 오류 없음 확인. 펌웨어 변경과 LoRa 송신은 없었다.
+
+### 2026-12-31 · 83C4 코치보트 LoRa·BLE 안테나 인접 평행 배치와 50 Ω 대조
+
+- **사용자 확인과 시험** 사진과 설명에서 두 외장 안테나가 같은 면에 가깝게 평행 설치된 상태를 확인했다. 간격은 미측정이다. 코치보트 83C4에서 18번 펌웨어 그대로 사용. USB 연결, 922.50 MHz, BW 250 kHz, SF7, CR 4/7, Boosted RX, 약 2 ms 간격. BLE 초기화 전 각 입력 60초 × 2, 59,998표본씩. 안테나 재연결 후 평균 −104.85 dBm, 중앙값 −107, P95 −101, 최대 −96 dBm, 프리앰블 2회, 수신 완료 0회. 앞선 50 Ω 평균 −113.02 dBm 대비 +8.17 dB. 처음 안테나를 연결했을 때는 +7.41 dB. 동시 측정이 아니며 선형 전력 평균을 사용했다.
+- **광고 비교** 50 Ω와 길이를 맞춰 BLE 광고 11회 중 6회, GNSS UART·CAN 9회 중 4회를 채택했다. USB 감지 변화, 무선 활동 표시, 중단 등을 포함한 제외 회차도 저장했다. 기준 포함 107초, 53,466표본. BLE 초기화를 유지하고 광고 끔 → 켬 → 끔 상태를 각 단계에서 확인했다. 0 dBm 설정, 100 ms 간격, 비연결 광고 17초의 평균 −105.5204 dBm, 앞뒤 기준 34초 −105.6545 dBm, 변화 +0.1341 dB. 회차별 −0.20~+0.39 dB, 앞뒤 기준의 절대 차이 중앙값 0.35 dB. 프리앰블이 나온 완주 2회도 포함하면 8회에서 −0.0203 dB. 50 Ω의 광고 변화 −0.0030 dB. 안테나 연결 시 GNSS UART 읽기 22,428바이트에서 −0.34 dB, CAN 수신 대기 −0.05 dB, CAN 입력 0프레임.
+- **판단 범위** 이 배치에서 BLE 광고에 따른 지속적인 LoRa 채널 전력 상승은 관찰되지 않았다. 안테나 입력과 종단의 차이는 BLE 초기화 전에도 있었다. 간격 자체의 영향과 주변 전파·기기 방사 재유입은 분리되지 않았다. BLE 연결 중 데이터 전송, 짧은 간섭 및 약신호 패킷 수신 감도는 미검증이다. 종료 시 83C4 대기, 광고 꺼짐, 오류 없음. [비교 그래프](/Users/hojunsong/Documents/ChatGPT/sailing%20analyzer/output/C42-RX18/83C4-ant-loads/83C4-antenna-vs-load.html) · [기록과 분포](/Users/hojunsong/Documents/ChatGPT/sailing%20analyzer/output/C42-RX18/83C4-ant-loads/83C4-antenna-vs-load.zip)
+
+### 2026-12-31 · 83C4 수신 이득과 16번 실기 백업의 패킷 길이 정정
+
+- **제조사 근거** [Semtech SX1261/2 DS.SX1261-2.W.APP Rev 2.2, 62쪽 표 9-3](https://w2.electrodragon.com/Chip-dat/SemTech-dat/SX1262-dat/DS_SX1261_2%20V2-2.pdf#page=62)에서 0x08AC의 기본 절전 이득은 0x94, Boosted는 0x96이다. [41쪽 §6.1.3.2](https://w2.electrodragon.com/Chip-dat/SemTech-dat/SX1262-dat/DS_SX1261_2%20V2-2.pdf#page=41)는 암시적 헤더에서 양측 길이·부호율·CRC 일치를 요구한다. [RAK3112 RF Characteristics](https://docs.rakwireless.com/product-categories/wisduo/rak3112-module/datasheet/)의 SF7 BW250 감도 −121 dBm은 모듈 사양이다.
+- **보드와 이득** [18번 진단](../../../esp32-test/18-coach-rx/main/radio.cpp#L128)은 초기화 때 0x08AC에 0x96을 쓰고 다시 읽어 확인한다. 불일치 시 측정을 시작할 수 없으며 83C4에서 측정 완료를 확인했다. [기존 16번 실기 백업](/Users/hojunsong/Documents/ChatGPT/sailing%20analyzer/output/C42-RX18/83C4-antenna/before18/83C4-coach16.bin) SHA256 617af3e70776a5469cb9a9b57dd46f8d123674c9cda65249c5a006b85fc37320, 12월 28일 빌드. 0x4201671C에서 두 인자 true로 0x4203B26C를 호출하며 0x4203B27F에서 0x96을 선택하고 0x4203B291에서 0x08AC를 지정한다. RadioLib 7.7.1의 SX126x_config.cpp 399행과 SX126x_commands.cpp 148행에 대응한다. 16번에는 해당 설정값의 읽기 대조가 없어 현장 적용값은 미확인이다. 600fff4의 −65 dBm 조건은 송신 전 채널 검사에만 쓴다.
+- **정정 및 한계** 18번 README의 16번과 동일하다는 설명은 최신 소스의 고정 13바이트에만 적용된다. 83C4의 기존 16번은 0x42016723에서 9바이트를 설정하며 내장 출력 문자열도 implicit=9다. [경기정 839C의 17번 교체 전 15번 백업](/Users/hojunsong/Documents/ChatGPT/sailing%20analyzer/output/C42-839C-before-17.5RoRs5/839C-original-app.bin)은 12월 30일 빌드로 1.0.16 배포 파일 및 빌드 이미지와 일치하며 0x4201D5CB에서 13바이트를 지정한다. 이 두 백업을 한 쌍으로 복원하면 호환되지 않는다. 당시 야외 시험의 양쪽 버전과 시점은 확인되지 않아 그 결과의 원인으로 단정하지 않는다. 실기 감도는 약신호 패킷 시험 전이다. 이번 확인에서는 펌웨어 변경과 송신이 없었다.
+
+### 2026-12-31 · 야외 시험의 9바이트 송수신 조합 재확인
+
+- **정정** 사용자는 정상 구간에서 경기정 데이터가 계속 수신됐다고 확인했다. 직전 기록에서 서로 다른 시점의 백업본을 비교했다. 추가로 발견한 12월 30일 15시 21분 경기정 업데이트 전 백업은 12월 29일 02시 11분 빌드이며 고정 9바이트다. 코치보트 83C4의 18번 설치 전 백업도 9바이트다. [두 보드 공통 설정 600fff4](https://github.com/fetmkr/SailingAnalyzer/blob/600fff4eb79b82968a9d514e88cd8fe6e1a284fa/esp32-test/common/lora/radio.cpp#L144-L150)와 [17624a3의 길이](https://github.com/fetmkr/SailingAnalyzer/blob/17624a389b25d04bf94ea2739501cab6eba67e0e/esp32-test/common/lora/field_link.h#L6)가 모두 9바이트이고 두 커밋의 race9.h도 동일하다.
+- **시점과 범위** 839C의 12월 30일 19시 15분 백업은 이미 13바이트이며 19시 51분 설치 검증된 13바이트판은 17번 설치 직전 백업과 일치한다. [후속 소스의 호환성 안내](https://github.com/fetmkr/SailingAnalyzer/blob/baf971ac16adfeaf12dbb2a137f1b173b450b82f/esp32-test/16-coach-lora/README.md#L5). 정상 수신한 야외 시험에는 이전 9바이트 쌍이 부합한다. 같은 설정으로 근거리 정상 후 수신이 끊긴 현상의 원인에서 고정 길이 불일치를 제외한다. 백업 시각을 야외 시험 시각으로 간주하지 않는다. [검증 내역과 이미지별 설정](/Users/hojunsong/Documents/ChatGPT/sailing%20analyzer/output/C42-RX18/field-version-check/README.md). 장치 변경 없음.
+
+### 2026-12-31 · 코치보트 감도 시험용 감쇠기 수량 정정
+
+- **사용자 확인** 기존 장비는 최대 70 dB, 추가 장비 표기는 50V10 1724다. 앞선 50 dB는 시험 당시 설정으로 계산한다. 별도의 고정 50 dB 장비가 있다는 근거로 중복 합산하지 않는다.
+- **사양과 제안** [Alan Industries V Series 사양서 2쪽](https://www.n5ese.com/Alan_50V70_50V10_Rotary_Atten_2GHz.pdf#page=2)의 50V10 표준형은 50 Ω, 0~10 dB, 1 dB 간격이다. 합계 최대 명목 80 dB다. +8 dBm 가정과 [RAK3112 SF7 BW250 명시 감도](https://docs.rakwireless.com/product-categories/wisduo/rak3112-module/datasheet/) −121 dBm을 바탕으로 목표 총손실은 약 129 dB다. 추가 60 dB 고정 감쇠와 기존 장비 60 dB, 미세 조절 9 dB로 접근할 수 있다. 케이블·어댑터 손실, 누설, 송신 전력과 감쇠량 교정은 별도다. 미구매·미측정 상태다.
+
+### 2026-12-31 · C42 구형 9바이트 수신 중단과 재접근 시 자동 복구
+
+- **사용자 확인** 가까이 돌아오면 전원을 재인가하지 않고 바로 수신이 복구됐다. 고정 길이 불일치 및 항상 재시작해야 풀리는 정지 현상으로는 이 관찰을 설명하기 어렵다.
+- **컴퓨터 검증** [당시 송신 코드](https://github.com/fetmkr/SailingAnalyzer/blob/17624a389b25d04bf94ea2739501cab6eba67e0e/esp32-test/common/lora/radio.cpp#L165-L190)와 [코치 수신 집계](https://github.com/fetmkr/SailingAnalyzer/blob/600fff4eb79b82968a9d514e88cd8fe6e1a284fa/esp32-test/common/lora/monitor.h#L25-L85), 앱 저장소 31c54b9의 JS·Swift를 대조했다. 공통 원점과 정상 복조를 가정한 8방향 0~600 m 4,808건은 모두 표시값 일치. GPS 미확정 등 4건도 패킷은 집계했다. 60개 정상 후 7개 누락과 1개 복구 시 8초 공백이 순번 모호로 처리되어 61/61을 재현했다. 긴 공백은 누적 수신율에서 보이지 않을 수 있다. [상세 조건·로그·현장 분기](/Users/hojunsong/Documents/ChatGPT/sailing%20analyzer/output/C42-RX18/field-version-check/check9/README.md)
+- **구분** 9바이트판의 평상시 D3는 경기정 송신 함수 성공과 코치 유효 패킷 수락을 각각 표시한다. 17·18번과 다르다. [Semtech 시험 안내의 수신부 절](https://blog.semtech.com/expert-series-testing-devices-featuring-lora-how-to)에서 50 Ω 송신 종단으로 만든 약신호를 이용한 비교 방법을 확인했다. 절대 감도 측정으로 해석하지 않는다. 새 송신과 펌웨어 변경은 없었다.
+
+### 2026-12-31 · C42 12월 29일 해상 시험 · 코치보트 앱 원본 기록에 따른 정정
+
+- **조건 및 원본** 사용자 확인으로 해상 가시거리, 경기정 안테나 수면 위 1 m, 코치 2.5 m다. 태블릿 Sailing Monitor 12월 29일 15시 03분 KST 기록 39분 20초를 복사했다. 7,445,816바이트, SHA-256 83738ce47bea2ce0afa4f0b27cdee1f660f899806739da30bae5e3e00c89062b 일치. [위치와 노트를 제외한 수신 기록 분석](/Users/hojunsong/Documents/ChatGPT/sailing%20analyzer/output/monitor/coach-20261229-1503/C42-sea.html). 앱만 같은 서명으로 1.0.17까지 업데이트했다. 원래 설치일 유지와 최종 앱 해시를 확인했다. 두 보드의 펌웨어, 회로와 RF 설정은 변경하지 않았다.
+- **관측** 이전의 약 300 m는 실용적으로 자주 끊긴 거리다. 수신 최대 표시 거리는 715 m, 300 m 이상 표본 11개다. 8,597개 BLE 수신 요약의 수신 누계가 1,226에서 2,392로 증가했다. 첫 수신과 마지막 수신 사이 2,343초에 증가분 1,166건으로 1 Hz 목표 대비 49.8%다. 15시 10분 43초 246 m에서 15시 24분 15초 715 m까지 수신 누계 1,650의 보고 2,870건, 최대 경과 811.9초다. 코치 이후 BLE 경로만의 장기 중단으로 볼 수 없다. 직전 SNR이 −5 dB 미만이면 90개 중 42개, 0 dB 이상이면 1,008개 중 4개에서 다음 순번 누락 또는 장기 공백이 있었다. 앱 −100 dBm 8건에서 SNR 중앙값은 −8.875 dB였다.
+- **송신·표시 해석** [9바이트 송신](https://github.com/fetmkr/SailingAnalyzer/blob/17624a389b25d04bf94ea2739501cab6eba67e0e/esp32-test/common/lora/radio.cpp#L155-L192)에서 송신 완료 시만 순번 증가. [코치 집계](https://github.com/fetmkr/SailingAnalyzer/blob/600fff4eb79b82968a9d514e88cd8fe6e1a284fa/esp32-test/common/lora/monitor.h#L25-L85) 기준 42개 짧은 간격의 앱 예상 누계 증가와 경과 차이가 0.29초 이내로 일치했고 76건이 수신에서 빠졌다. 8초 이상 공백 7곳에서 1 Hz 기준 나머지 1,101건의 송신 여부는 판정 불가. [국내 USN 기술기준 8조 4항의 송신 전 신호감지 방식](https://www.law.go.kr/admRulLsInfoP.do?admRulSeq=2100000288352)에서 5 ms 이상, −65 dBm 이하를 규정한다. 경기정의 송신 전 감시값이며 코치의 수신 제한값과 구분한다. 당시 점유 횟수와 실제 출력은 미확인이다.
+- **신호 해석** [Semtech DS.SX1261-2.W.APP Rev 2.2 101~102쪽 §13.5.3–4](https://w2.electrodragon.com/Chip-dat/SemTech-dat/SX1262-dat/DS_SX1261_2%20V2-2.pdf#page=101), [RadioLib 7.7.1 SX126x.cpp 635~650](https://github.com/jgromes/RadioLib/blob/7.7.1/src/modules/SX126x/SX126x.cpp#L635-L650)와 SX126x_commands.cpp 293~297 대조. 구판 앱은 SignalRssiPkt, 18번 패킷은 RssiPkt, 무신호 측정은 RssiInst다. 수신 후 표시값을 무신호 잡음으로 단정하지 않는다. 고이득 설정과 별개로 구판의 수신 루프에서는 resetAGC를 부르지 않는다. [RadioLib의 강한 대역 외 신호 보고](https://github.com/jgromes/RadioLib/wiki/Radio-Errata-Notes)는 해당 코치의 실증이 아니다. [수면 2경로 식 5](https://www.mdpi.com/2076-3417/9/3/443), 922.5 MHz, 출력 +8 dBm과 무손실 0 dBi 가정에서 200~300 m 미만 76개 수신 표본별 예측과 앱 값의 차이 중앙값은 약 18 dB. 송신·수신 안테나, 보트 설치, 수면, 현장 간섭 및 감도 원인은 미분리다.
+
+### 2026-12-31 · C42 코치 16·18번 RSSI 구분과 해상 14 dB 해석 정정
+
+- **원문** [Semtech SX1261/2 DS.SX1261-2.W.APP Rev 2.2, 2024-12, 101~102쪽 표 13-79~81](https://w2.electrodragon.com/Chip-dat/SemTech-dat/SX1262-dat/DS_SX1261_2%20V2-2.pdf#page=101) 및 [제조사 드라이버](https://github.com/Lora-net/sx126x_driver/blob/master/src/sx126x.c#L820-L840) 대조. 0x14의 상태 뒤 순서는 패킷 평균 RssiPkt, 부호 있는 SnrPkt, 역확산 후 추정 SignalRssiPkt이다. RSSI 두 항목은 각각 무부호 원시값 × −0.5 dBm, SNR은 부호 있는 8비트 × 0.25 dB다. 0x15의 RssiInst는 순간값이다.
+- **실물 백업과 기록** 83C4 16번 9바이트 백업 617af3e7…에서 0x4201696b 및 0x42016972는 RSSI와 SNR을 별도로 읽는다. 0x4203ab00은 0x14의 3바이트를 순서대로 상위부터 조합하고 0x4203903f는 하위 8비트, 0x42038c17은 가운데 8비트를 사용한다. 600fff4 common/lora/monitor.h 47~48, 75~76행의 정수 dBm 반올림과 1/4 dB 전달, 안드로이드 1.0.10 APK 디코더 대조. 8,597개 BLE 보고 재생 및 RSSI·SNR 65,536가지 합성 조합에서 의도한 양자화 외 부호나 배율 차이 0건. 당시 SPI 원시값은 저장되지 않았다. 18번 main/radio.cpp 151~164행은 0x14의 첫 데이터 바이트를 패킷 RSSI로, 0x15를 무신호 관찰에 쓴다.
+- **정정** 14.22 dB는 앱 RSSI −90 dBm 이하 160개 상태의 SignalRssiPkt 표시값 − SNR 중앙값 −90.625와 실내 안테나 2차 59,998개 무신호 RssiInst의 선형 전력 평균 −104.8466을 뺀 차이다. 같은 통계량, 시점, 장소 및 수신 조건이 아니다. 실제 잡음이 14 dB 상승하거나 25배가 됐다는 해석은 철회한다. 실내 안테나 1차 −105.6078 및 50 Ω 종단 −113.0164도 원본 히스토그램에서 재확인했다. 같은 수신기·전원·설치·실부하에서 경기정 송신을 끈 해상 RssiInst를 측정하기 전까지 미확인이다.
+- **시험 제안** [Semtech 수신 비교 지침](https://blog.semtech.com/expert-series-testing-devices-featuring-lora-how-to)과 [ITU-R P.525-5 식 6](https://www.itu.int/dms_pubrec/itu-r/rec/p/R-REC-P.525-5-202411-I%21%21PDF-E.pdf#page=5) 참고. 송신기와 안테나 사이에 50 Ω 가변 감쇠기를 놓으면 약신호 비교가 가능하나 송신 전 감시도 같이 감쇠한다. 922.5 MHz, +8 dBm 가정, 2 m 자유공간, 0 dBi 양쪽, 70 dB 추가 시 약 −99.8 dBm이다. 감쇠 단계 추종 및 종단 대조로 우회 누설을 확인하고 절대 감도와 해상 거리 환산은 하지 않는다. 17번 PA판은 유선 전용이다. 이번 검토는 기록 대조와 계산만 수행했다. 코드·보드 변경 및 송신 없음.
+
+<a id="c42-attenuation-fleet-v16"></a>
+### 2026-12-31 · C42 원본 15번·16번, 1 m 안테나 감쇠 시험
+
+- **사용자 조건과 정정** 839C 경기정 LoRa 송신측 감쇠기 → 안테나, 약 1 m 공중 경로 → 안테나 → 코치보트 83C4. 경기정과 코치보트 모두 BLE 광고 및 각 1대 연결, 아이폰과 mdt865에서 모의 GPS를 켜고 위치와 신호 표시를 사용자 확인했다. 모의 경로상 거리는 RF 거리가 아니다. 초기에 별도 9바이트 진단판 19·20번은 USB 상태 판정 중 기록과 송신이 각각 중단됐다. 이 표본을 원본 시험에서 제외한다. 그 중단을 운용판의 현장 장애 근거로 사용하지 않는다.
+- **적용 판본** [15·16번 펌웨어 baf971a](https://github.com/fetmkr/SailingAnalyzer/tree/baf971ac16adfeaf12dbb2a137f1b173b450b82f/esp32-test)와 [Sailing Monitor 1.0.16 b497363](https://github.com/strongestweapon/lora-range-test/tree/b497363aef36210b66dc26347cf24d3b9c8c8a90/app). 빌드 소스 132개 대조, 양쪽 배포 바이너리 해시와 설치 후 읽은 앱 일치, 파티션표·NVS·OTA 쓰기 전후 일치. 아이폰은 설치 빌드 12301948 유지. 태블릿은 기존 1.0.17에서 강등이 거절되어 설치용 versionCode 17을 유지했다. 1.0.16 APK의 classes.dex와 assets 5개가 일치한다. 감쇠 단계는 USB 수동 청취로 기록했다.
+- **설정과 해석** [무선 코드](https://github.com/fetmkr/SailingAnalyzer/blob/baf971ac16adfeaf12dbb2a137f1b173b450b82f/esp32-test/common/lora/radio.cpp#L140-L218)의 922.5 MHz, SF7, BW250, CR 4/7, 13바이트 암시적, CRC, 프리앰블 10, 송신 1 Hz와 25.728 ms. 기존 전력 저장값 없음, LoRa 기본 8 dBm, BLE 기본 9 dBm. [Semtech DS.SX1261-2.W.APP Rev 2.2 101~102쪽](https://w2.electrodragon.com/Chip-dat/SemTech-dat/SX1262-dat/DS_SX1261_2%20V2-2.pdf#page=101) 및 실제 RadioLib 7.7.1 getRSSI()의 신호 RSSI, getSNR()의 정상 패킷 SNR로 해석한다. RSSI 기준 절대 교정과 동시 배경 잡음 계측은 하지 않았다. 이 시험은 해상 9바이트판 재현과 다르다.
+
+- **실측** 사용자가 각 다이얼 설정을 확인한 뒤 안정 구간의 처음 20건씩 집계했다. 원본 펌웨어는 자동 송신하며 20건을 초과한 로그는 최종 비교에서 제외했다. 순서는 30 → 50 → 70 → 60 → 40 dB다. 모의 위치가 유효하고 양쪽 BLE 연결·구독 상태를 확인한 구간에서 송신 완료 100건 중 코치보트 수신 100건을 양측 누계·3비트 순번·보고 시각으로 대조했다. 점유 보류, 누락 슬롯, 송신 오류, BLE 알림 실패 증가는 각 0건이다. RSSI 중앙값은 30 dB −31 dBm · 40 dB −44 dBm · 50 dB −50 dBm · 60 dB −47 dBm · 70 dB −48 dBm, 같은 순서 SNR 중앙값은 11 / 11.25 / 11.375 / 10.75 / 11.375 dB다. 최장 수신 간격은 1001 ms였다. 태블릿의 패킷별 표시 지연 측정은 하지 않았다.
+- **판단** 50 dB에서 70 dB로 감쇠 표시가 20 dB 증가해도 수신 세기는 따라 내려가지 않았다. 시험 배치에서 안테나 외 우회 결합, 감쇠기 자체 및 배선·반사 기여는 미분리다. 절대 감도, 등가 거리 또는 해상 수신 중단 원인을 확정하지 않는다. 다음 대조는 전원을 끈 뒤 경기정 감쇠기 출력 안테나를 적합한 50 Ω 종단으로 교체하는 방법이다. 아직 수행하지 않았다. [시험 기록](/Users/hojunsong/Documents/ChatGPT/sailing%20analyzer/output/C42-ATT-wHMFsW/field/logs-20261231-195000/report.html) · [송수신 쌍](/Users/hojunsong/Documents/ChatGPT/sailing%20analyzer/output/C42-ATT-wHMFsW/field/logs-20261231-195000/packets.csv)
+- **변환 재검토** 16번 빌드에 실제 포함된 RadioLib 7.7.1의 SX126x_commands.cpp 293~296행 및 SX126x.cpp 635~667행은 GetPacketStatus 세 번째 바이트 SignalRssiPkt에 −0.5를 곱하고 두 번째 SnrPkt에 부호를 적용해 4로 나눈다. monitor.h의 range_accept·range_encode를 앱 1.0.16 model.js의 decode(6)에 연결해 모의 GPS 표시를 켠 65,536개 합성 입력의 반올림과 부호·배율 일치를 확인했다. 실제 SPI 원시값 및 RF 경로는 이 검증 범위에 포함되지 않는다.
+
+<a id="c42-power-40dB-839c"></a>
+### 2026-12-31 · 40 dB 고정, 경기정 839C 출력 변경 대조
+
+- **조건** 위 15번·16번 원본 및 Sailing Monitor 1.0.16을 유지했다. 사용자 확인으로 경기정 감쇠기 40 dB, 안테나 간 약 1 m, 양쪽 BLE 각 1대 연결 및 모의 GPS. 아이폰에서 경기정 LoRa만 8 → 0 → 8 dBm으로 변경했다. 0 dBm은 유효한 송신 설정이다.
+- **실측** 전환 구간 제외, 각 20건씩 양쪽 USB 로그에서 순번과 누계를 대조했다. 경기정 916~935번은 RSSI 중앙값 −42 dBm, 979~998번은 −50 dBm, 1020~1039번은 −44 dBm이다. 총 60건 모두 수신했고 송신 오류·점유 보류·건너뜀·BLE 알림 실패 증가는 각 0건이다. [패킷별 기록](/Users/hojunsong/Documents/ChatGPT/sailing%20analyzer/output/C42-ATT-wHMFsW/power/logs-20261231-200608/paired.csv) · [구간별 요약](/Users/hojunsong/Documents/ChatGPT/sailing%20analyzer/output/C42-ATT-wHMFsW/power/logs-20261231-200608/measurements.csv)
+- **해석** 8 dBm 두 구간 중앙값의 산술평균 대비 0 dBm 구간은 7 dB 낮다. 17번 유선 13바이트 시험의 [packet_summary.csv](/Users/hojunsong/Documents/ChatGPT/sailing%20analyzer/output/C42-839C-PA.H4vCXq/packet_summary.csv)에서 15번의 RadioLib 7.7.1 PA 조합 4/2/13과 2/1/11 차이는 상대 7.335 dB였다. 이 결과는 출력 설정에 대한 상대 반응을 지지한다. 공중 수신이 감쇠기 경로인지 우회 경로인지, 절대 송신 출력, 수신 감도는 미확정이다. 사용자 확인으로 8 dBm 복귀, USB 수집 종료.
+
+<a id="c42-839c-load40-1147"></a>
+### 2026-12-31 · 839C 경기정 40 dB·50 Ω 종단 대조
+
+- **시험 조건** 사용자가 50 Ω, 40 dB를 확인했다. 직전 요청대로 경기정의 감쇠기 출력에 안테나 대신 50 Ω 종단을 연결하고 코치보트 안테나와 약 1 m 배치 및 경기정 8 dBm 복귀 설정을 유지한 것으로 해석했다. 물리 경로와 부하 특성, 절대 출력은 별도 계측하지 않았다. 펌웨어 변경 없이 15·16번의 USB 로그를 읽었다.
+- **실측** KST 20:10:01~20:10:21 기준 구간의 경기정 1147~1166번 송신 완료 20건과 코치보트 수신 20건이 누계·3비트 순번·시간별로 일치했다. RSSI 중앙값 −48 dBm, 범위 −50~−48 dBm, SNR 중앙값 11.25 dB. 송신 오류, 채널 점유 보류, 건너뛴 슬롯, 양쪽 BLE 알림 실패 증가는 각 0건이다. [20건 원본 대조](/Users/hojunsong/Documents/ChatGPT/sailing%20analyzer/output/C42-ATT-wHMFsW/load40/logs-20261231-200959/40dB-1147.csv)
+- **판단** 직전 8 dBm·40 dB 안테나 복귀 조건의 −44 dBm보다 4 dB 낮다. 종단에서도 정상 패킷이 계속 들어오는 경로가 있어 이 배치에서 감쇠기 다이얼만으로 수신 한계나 거리 환산은 곤란하다. RF 급전부, 케이블, USB 및 공통 접지, 종단과 감쇠기 기여는 미분리다. 특정 보드 결함이나 해상 장애 원인으로 확정하지 않는다.
+
+<a id="c42-839c-direct-c58-plan"></a>
+### 2026-12-31 · C42 경기정 839C · 케이블 제거 후 임시 종단 시험안
+
+- **사용자 결정** 외부 케이블을 빼고 50 Ω을 납땜할 계획이다. 아래 위치는 시험 제안이다. 실물 작업 완료와 결과는 아직 확인 전이다.
+- **프로젝트 근거** [C42 PCB](../../sailing_device_main.kicad_pcb), [RF 시트](../../sheets/main_service_options.kicad_sch), [패드 좌표](C42/pin-review/pads.csv), [경기정 기본 실장표](C42/main-Race_I2C.csv) 대조. 윗면, USB 아래 기준 C58.1 (6.55, 36.60) mm은 R69.2·J10.1·J16.1 공통 RF 노드이고 C58.2 (6.55, 35.05) mm는 GND다. R69 0 Ω 유지, C57과 J16은 비우고 J10 케이블·감쇠기·안테나를 분리한 채 C58 빈 자리 한 곳에 0603(1608) 49.9~50 Ω 칩저항으로 임시 종단한다. 양쪽 BLE 안테나는 유지한다.
+- **원문과 한계** [RAK3112 데이터시트 웹판 RF 배선 지침](https://docs.rakwireless.com/product-categories/wisduo/rak3112-module/datasheet/)은 50 Ω 선로를 지정한다. [Vishay 53014, 2026-07-03, 1쪽](https://www.vishay.com/docs/53014/ch.pdf#page=1)의 CH0603 50 Ω 0.4 W는 RF용 부품 예시다. 실제 사용 저항은 미확인이다. 15번의 +8 dBm 설정으로 20건 비교 예정이며 922.5 MHz 정합은 미측정이다. J10·J16 기판 패턴, USB 및 접지 경로가 남으므로 이 시험만으로 누설 위치를 확정하지 않는다.
+
+<a id="c42-839c-direct-c58-201635"></a>
+### 2026-12-31 · C42 경기정 839C · C58에 50 Ω 종단 후 수신 대조
+
+- **시험 조건** 사용자가 C58에 50 Ω을 납땜하고 USB 재연결을 확인했다. 위 시험안대로 경기정 외부 LoRa 케이블과 감쇠기를 분리하고 기존 8 dBm 설정을 유지한 것으로 해석했다. 재기동 후 송신 출력값과 실제 RF 출력, 위치·자세, 부하 정합은 별도 확인하지 않았다. 15·16번 펌웨어 그대로 양쪽 USB를 읽었다.
+- **실측** KST 20:16:35.791~20:16:55.789, 20슬롯. 경기정 송신 20~39번과 코치보트 83C4 수신 1378~1397번이 시간대와 3비트 순번으로 모두 일치했다. RSSI 중앙값 −84 dBm(−92~−79), SNR 중앙값 10.75 dB(10~12.25), 수신 간격 998~1002 ms. 송신 오류·보류·슬롯 누락·수신 거부 0건, 양쪽 BLE 구독 유지, 알림 실패 증가 0건. [20건 대조 파일](/Users/hojunsong/Documents/ChatGPT/sailing%20analyzer/output/C42-ATT-wHMFsW/directload/logs-20261231-201635/0dB-20.csv)에서 0dB는 외부 감쇠기 없음으로 표기했다.
+- **판단** 직전 감쇠기 40 dB 및 50 Ω 종단 대비 RSSI 중앙값이 36 dB 내려갔다. 앞 10건 −88.5 dBm, 뒤 10건 −82 dBm으로 구간 내 변동이 있다. 이전과 달리 전부 fix=0으로 유효한 경기정 위치는 없었지만 LoRa 수신은 20/20이었다. 케이블·감쇠기 등 외부 배치의 영향을 의심하되 특정 경로나 해상 장애 원인은 확정하지 않는다.
+
+<a id="c42-839c-battery-c58-201843"></a>
+### 2026-12-31 · C42 경기정 839C · C58 50 Ω 유지, 경기정 USB 분리
+
+- **조건** 사용자 요청에 따라 경기정은 배터리 전원으로 두고 코치보트 83C4 USB만 읽었다. 시작·종료 때 839C가 USB 목록에 없었다. 경기정 실제 출력·송신 누계·BLE 상태와 배치 변화는 확인하지 않았다.
+- **실측** KST 20:18:43.890~20:19:02.890 코치보트의 완전한 [수신 20건](/Users/hojunsong/Documents/ChatGPT/sailing%20analyzer/output/C42-ATT-wHMFsW/battery/logs-20261231-201843/coach20.csv). 첫 줄에 붙은 이전 1398번 부분 문자열은 제외했다. 1487~1506번, 순번과 예상 누계 연속, 수신 간격 999~1001 ms, RSSI 중앙값 −78 dBm(−79~−77), SNR 중앙값 10.75 dB(10~12.5), fix=1 20건. 코치 BLE 구독 유지, 알림 실패 증가 0건.
+- **해석** USB 연결 시 −84 dBm보다 중앙값이 6 dB 높다. 이전 fix=0과 위치 데이터 상태도 다르다. 경기정 USB가 없어도 수신됐으므로 USB가 유일한 전달 경로일 수 없다. 배터리 효과·누설 위치는 미확정이다.
+
+<a id="c42-839c-pin37-joint"></a>
+### 2026-12-31 · C42 839C U1.37 접합 의심과 C58 종단 해석
+
+- **사용자 관찰** 경기정 RAK3112 가장자리 37번 납땜이 조금 떠 보인다고 했다. 접합 불량이나 동박 박리는 아직 확인되지 않았다. 직전 두 시험의 C58 50 Ω은 기판에 붙인 저항값이다. 37번 모듈 단자에서 부하까지의 연결, 실장 상태의 RF 임피던스, 수리 여부는 별도 확인이 필요하다.
+- **원문과 적용** [RAK3112 데이터시트 웹판 Internal Connections, Pin Definition 36~38, RF 배선 지침](https://docs.rakwireless.com/product-categories/wisduo/rak3112-module/datasheet/)과 [제조사 랜드](../sources/selected-parts-2026-12-06/pcb_footprint.png). 37번은 NO-IPEX형 LoRa 포트, 36·38번은 GND다. [제조사 기술지원 답변](https://forum.rakwireless.com/t/rak3112-and-radiolib/16676/2)과 [15·16 공통 초기화](../../../esp32-test/common/lora/radio.cpp#L138), [설정](../../../dinghy/firmware-rak/include/board_rak.h#L261)을 대조했다. GPIO4를 HIGH로 두고 DIO2 자동 전환을 켠다. 이 설정은 실물 스위치나 납땜 상태를 입증하지 않는다.
+- **C42 확인** [PCB 9457184d](../../sailing_device_main.kicad_pcb)·[RF 회로](../../sheets/main_service_options.kicad_sch)·[경기정 표](C42/main-Race_I2C.csv)와 [제작 파일](../../SailingAnalyzer-C42-100x78-4L-fbaf7917.zip)의 F_Cu.gtl 및 In1_Cu.g1을 대조했다. 앞면 USB 아래에서 하단 2번째 단자 U1.37 → 빈 C57.1 → R69.1 오른쪽까지 폭 0.30 mm 앞면 직결, 비아 없이 중심선 약 5.79 mm. R69 0 Ω 경유 C58.1까지 패드 중심 간 거리 합산 약 8.91 mm. C58 이후 1.85 mm에서 J10과 J16으로 갈라지고 분기점에서 각 1.45, 2.20 mm다. L2 GND 채움은 RF 중심선 731개와 ±0.15 mm 좌표 오프셋 2924개 표본에 있다. U1.36·38과 C58.2에서 가까운 접지 비아까지 중심 간격 각 약 0.90 mm로 윗면 접지 동박이 이어진다. 실물 접합과 임피던스 검증은 별개다.
+- **가정과 한계** [ITU-R P.525-5 (2024-11) 본문 3쪽 식 5~6](https://www.itu.int/dms_pubrec/itu-r/rec/p/R-REC-P.525-5-202411-I%21%21PDF-E.pdf#page=5)를 적용하면 1 m, 922.5 MHz, 수신 순이득 0 dBi, 자유공간에서 손실 31.75 dB다. −78 dBm을 설명하는 수신 방향 환산 EIRP는 −46.25 dBm(약 24 nW)이다. 거리·반사·이득·RSSI 보정과 실제 출력 미확인으로 방사 실측값이나 합격 기준이 아니다.
+- **진단 제안** 전원 분리 후 모듈 자체 37번 측면 금속과 R69.1 또는 C57.1 사이를 측정한다. 이 구간은 50 Ω 부하의 앞단으로 탐침 단락 저항 수준이 예상된다. 기판 패드끼리만 재면 모듈 접합은 빠진다. 패드가 온전하고 접합 불량이 확인되면 해당 핀만 보수한 뒤 인접 GND와의 납다리 및 도통을 재검사한다. [반홀 납땜 예시](https://learn.sparkfun.com/tutorials/how-to-solder-castellated-mounting-holes/all). 수리 효과는 동일한 케이블과 감쇠기를 통한 J10 전도 출력 대조로 확인한다. DC 도통이나 종단 상태의 공중 RSSI 한 수치로 모듈 불량을 판정할 수 없다.
+
+<a id="c42-83c4-12v-reception-hypothesis"></a>
+### 2026-12-31 · C42 83C4 코치보트 12 V 급전과 해상 수신 공백 재검토
+
+- **원문 및 회로** [TRACO TMR 6WI 2026-04-15, 1~3쪽](https://www.tracopower.com/products/tmr6wi.pdf#page=3), [제조사 보관본 2024-02-07 3쪽](../sources/review-c10/TMR6WI.pdf#page=3), [C42 5~7·9장](../preview/main-circuits.pdf#page=9), [PCB 9457184d](../../sailing_device_main.kicad_pcb), [코치 구성](C42/main-Coach_I2C.csv). J8.2 → F1 → D5 → U20 TMR 6-2411WI(입력 9~36 V, 절연 5 V) → D13 → SYS_RAW. USB는 D8·D10으로 별도 합류한다. 공통 U8 TPS63070 → U27 → R117 → +3V3 → U1.20/21. U17은 U16 버스 측 별도 5 V다. U20 입력에는 C53·C67이 있고 독립 직렬 초크가 없다. 제조사의 EN 55032 방출 수치는 외부 필터 조건이다. 절연 결합 정전용량은 100 kHz 1 V에서 최대 50 pF로 기재돼 있다. 이 수치와 방출 조건으로 922.5 MHz 감도 저하를 산출할 수 없다.
+- **실측 재분석** [12월 29일 태블릿 기록 분석](/Users/hojunsong/Documents/ChatGPT/sailing%20analyzer/output/monitor/coach-20261229-1503/C42-sea.html)의 원본과 [17624a3 P39 인코딩 115~136행](https://github.com/fetmkr/SailingAnalyzer/blob/17624a389b25d04bf94ea2739501cab6eba67e0e/esp32-test/16-coach-lora/main/p39.h#L115-L136)을 대조했다. 15:10:43.609~15:24:15.304 KST, LoRa 누계 1650의 BLE 보고 2870개에서 패킷 경과가 0.2→811.9초로 단조 증가했다. 이 동안 BLE 전체 16028개, 그중 P39 상세 보고 2856개, 주소 35, 상태 신호 순번 102~115, 상태 신호 경과 0~59초였다. 이는 센서 원본 프레임 건수와 다르다. 본체 전체 재부팅 가능성은 낮아 보인다. RF 부분의 잡음·전압 순간 변화나 경기정 송신 상태는 이 기록으로 확정할 수 없다.
+- **한계와 제안** 기존 실내 18번은 USB 연결, BLE 초기화 전 50 Ω −113.02 dBm, 안테나 −105.61/−104.85 dBm(순간 RSSI의 선형 전력 평균). 12 V 단독 비교는 미실시다. 제안은 경기정 송신을 끄고 동일 위치에서 USB 보조배터리 단독, 보트에서 분리한 12 V 배터리 단독, 실제 선상 전원 순으로 [18번 자동 60초 수집](../../../esp32-test/18-coach-rx/README.md) 후 안테나와 50 Ω을 대조하는 것이다. NMEA 데이터선과 장비 동작 조건도 분리해 기록한다. USB 동시 공급은 피한다. 같은 약신호로 16번 실부하 패킷 수신까지 확인하기 전에는 원인으로 확정하지 않는다. 회로와 펌웨어 변경 없음.
+
+<a id="c42-839c-body-observation"></a>
+### 2026-12-31 · 839C 37번 납땜 의심 정정과 실내 인체 가림 관찰
+
+- **사용자 확인** 경기정 보드의 37번 납땜에는 문제가 없었다. 앞선 접합 불량 의심은 해소된 것으로 기록한다. 재납땜을 전제하지 않는다. 사용자가 보트에서 떨어진 실내에서 50 Ω을 달았을 때 약 −80 dBm, 두 장치 사이에 섰을 때 약 −100 dBm을 관찰했다. 후자는 사용자 관찰이며 20건 USB 기록의 중앙값이 아니다. 가림 시 외장 안테나 연결 상태와 거리, 방향, SNR, 재현성은 별도로 확인하지 않았다.
+- **해석** [C42 기판](../../sailing_device_main.kicad_pcb)에서 C58은 RF와 접지 사이에 연결되고 J10과 J16의 패턴은 계속 남는다. [Analog Devices ISM RF 배선 안내, 입출력 배선 항목](https://www.analog.com/en/resources/technical-articles/avoid-pclayout-gotchas-in-ismrf-products.html)와 [ITU-R P.525-5 식 5~6](https://www.itu.int/dms_pubrec/itu-r/rec/p/R-REC-P.525-5-202411-I%21%21PDF-E.pdf#page=5). −80 dBm은 수신 전력 10 pW, 922.5 MHz·1 m·수신 순이득 0 dBi·자유공간으로 환산하면 수신 방향 EIRP 약 15 nW다. 정합 부하의 목적과 차폐는 구별한다. 총방사 전력이나 실제 누설 위치를 측정한 수치가 아니다.
+- **근거와 한계** [ITU-R P.1238-12 2023-08, 본문 23쪽](https://www.itu.int/rec/R-REC-P.1238-12-202308-S/en)은 고정된 실내 무선 링크에서 가림과 반사 경로 변화에 의한 변동을 설명한다. 약 20 dB는 이번 관찰값으로 922.5 MHz 인체 손실 상수로 쓰지 않는다. 공중 전달 경로에 민감한 관찰이며 모듈 불량이나 해상 원인으로 단정하지 않는다.
+
+<a id="c42-839c-ant-clear-203353"></a>
+### 2026-12-31 · C42 839C 기본 안테나 복구, 외부 감쇠기와 사람 가림 없이 배터리 단독
+
+- **조건** 사용자가 C58의 50 Ω 제거, 원래 안테나 연결, 감쇠기 미사용, 경기정 배터리 단독과 가림 없는 조건을 확인했다. 앱에서 약 −42 dBm을 보았다. 코치보트 83C4 USB만 읽었다. 경기정 실출력·전송 누계와 정확한 배치·거리·안테나 방향은 따로 측정하지 않았다.
+- **실측** KST 20:33:53.967~20:34:12.966 [코치보트 수신 20건](/Users/hojunsong/Documents/ChatGPT/sailing%20analyzer/output/C42-ATT-wHMFsW/ant-clear/logs-20261231-203353/coach20.csv), 누계 2068~2087 및 3비트 순번 연속, 간격 999~1001 ms, RSSI 중앙값 −40.5 dBm(−51~−35), SNR 중앙값 11 dB(10.25~11.75). 3·14번째 −42 dBm. fix=1 20건, 코치 BLE 구독 유지, 알림 실패 증가와 수신 거부 0건.
+- **판단** 배터리 C58 종단 시 −78 dBm보다 37.5 dB 높다. 이전 USB·40 dB·8 dBm 설정 안테나 시험 −42/−44 dBm 대비 1.5/3.5 dB 높다. 당시 동일 감쇠기 출력의 50 Ω 종단에서도 −48 dBm이었다. 당시 우회 경로와 현재 조건의 전원·배치 차이가 분리되지 않아 두 시험의 차이로 감쇠기 손실이나 안테나 이득을 정할 수 없다. 가림 조건은 이번 20건에 포함하지 않았다.
+
+<a id="c42-839c-ant-body-203455"></a>
+### 2026-12-31 · C42 839C 기본 안테나, 두 안테나 사이에 사람 1명
+
+- **조건** 사용자가 두 안테나 사이에 서 있다고 확인했다. 직전 기본 안테나, C58 비움, 감쇠기 없음, 경기정 배터리 단독 배치를 유지한 것으로 해석했다. USB에서 코치보트 83C4만 관측했다.
+- **실측** 접속 직후 다른 메시지와 합쳐진 첫 줄을 제외한 [완전한 수신 기록 20건](/Users/hojunsong/Documents/ChatGPT/sailing%20analyzer/output/C42-ATT-wHMFsW/ant-body/logs-20261231-203455/coach20.csv). KST 20:34:56.965~20:35:15.965. 누계 2131~2150과 3비트 순번 연속, 간격 999~1001 ms. RSSI 중앙값 −45 dBm(−47~−42), SNR 중앙값 11.25 dB(10.50~11.75), 위치 유효 20건, 수신 거부 0건, BLE 구독 유지 및 알림 실패 증가 0건.
+- **비교** [직전 가림 없음](#c42-839c-ant-clear-203353) 대비 RSSI 중앙값 −4.5 dB, SNR 중앙값 +0.25 dB. 앞선 C58 종단 당시 사용자 관찰과 조건이 다르다. 단일 비교로 인체 감쇠값을 고정하지 않으며, 경기정 실제 송신 누계는 별도 측정하지 않았다.
+
+<a id="c42-839c-ant-budget-check"></a>
+### 2026-12-31 · C42 839C 무가림 기준과 J10 LoRa 패킷 상대 출력 재대조
+
+- **계산** [무가림 기록](#c42-839c-ant-clear-203353), [ITU-R P.525-5 본문 3쪽 식 5](https://www.itu.int/dms_pubrec/itu-r/rec/p/R-REC-P.525-5-202411-I%21%21PDF-E.pdf#page=5). 922.50 MHz, 1 m, 송신 +8 dBm, 양단 0 dBi, 무손실 자유공간 수신 기준 −23.75 dBm. 앱에 전달되는 신호 RSSI 중앙값 −40.5 dBm은 16.75 dB 낮다. 모두 송신부 손실로 가정하면 −8.75 dBm이지만 이는 역산 가정이며 송신 출력 실측값이 아니다.
+- **별도 유선 시험 재분석** 17-lora-pa [패킷별 조합 요약](/Users/hojunsong/Documents/ChatGPT/sailing%20analyzer/output/C42-839C-PA.H4vCXq/packet_summary.csv)에서 2/1/11 → 4/2/13 → 4/7/22의 중앙값 −40.857 → −33.548 → −19.492 dBFS, 단계 간 +7.309 및 +14.056 dB. 각 7건, OCP 140 mA. 15번 60 mA와는 다른 조건이며 17-direct에서 4/2/13만 OCP에 따른 차이 +0.004 dB를 확인했다. +8 설정만 이례적으로 16.75 dB 낮다는 근거는 부족하다. 공통 고정 손실, 배터리 조건과 실제 절대 전력은 검증하지 않았다.
+
+<a id="c42-839c-different-tx-antennas"></a>
+### 2026-12-31 · C42 839C 감쇠기 뒤 송신 안테나 구분 정정
+
+- **사용자 확인** [감쇠기 뒤에 연결했던 안테나](#c42-power-40dB-839c)는 [감쇠기 없이 직결한 경기정 기본 안테나](#c42-839c-ant-clear-203353)와 다른 안테나다. 감쇠기 뒤 안테나의 품번·이득은 확인하지 않았다.
+- **해석 정정** 40 dB 및 8 dBm 설정의 −42/−44 dBm과 기본 안테나 직결 시 −40.5 dBm은 송신 안테나, 케이블 경로와 전원 조건이 모두 다르다. 이 차이로 감쇠량·안테나 성능 차이·송신기 출력 손실을 추정하지 않는다. [40 dB 출력 종단](#c42-839c-load40-1147)에서도 −48 dBm을 수신했으므로 우회 경로도 미분리다. 기본 안테나 무가림 수치와 자유공간 가정의 차이 16.75 dB는 링크 전체에 대한 참고값이다. 기존 수신 기록과 J10 유선 상대 출력 데이터는 그대로 유지한다.
+
+<a id="c42-839c-case-front-parallel"></a>
+### 2026-12-31 · C42 839C 경기정 기본 안테나의 현재 부착면
+
+- **사용자 확인** 현재 기본 LoRa 안테나는 케이스 앞면에 기판과 평행하게 붙어 있다. 필름과 PCB 간격, 접지면 중첩 정도와 필름 장축 방향은 미확인이다. 이전 돌출형과 측면 배치안은 현재 설치에 적용했다고 보지 않는다.
+- **제조사 자료** 구매 기록상의 후보 [Molex 2111400100 AS Rev A 19~20쪽 §6.3](https://www.molex.com/content/dam/molex/molex-dot-com/products/automated/en-us/applicationspecificationspdf/211/211140/2111400100-000.pdf#page=19)는 90 × 90 mm 평행 접지면과의 거리 5·10·15·20 mm를 비교한다. 제조사 권장 최소 간격 5 mm는 해당 시험 배치 기준이다. 839C 실물의 정확한 품번은 별도 확인하지 않았다.
+- **시험 제안** 필름과 수신 위치를 유지하고 분리 가능한 앞판이라면 배선 여유 내에서 본체를 뒤로 옮겨 간격 변화만 우선 대조한다. 5 cm는 이전 비교안이며 필수값이 아니다. 아직 위치 변경 후 측정 결과는 없다.
+
+<a id="c42-839c-ant-side-204150"></a>
+### 2026-12-31 · 839C 경기정 기본 LoRa 안테나 측면 이동 후 20건
+
+- **조건** 사용자 확인으로 안테나를 측면으로 옮겼다. 기존 기본 안테나, 감쇠기 없이 경기정 배터리 단독, 무가림 상태 유지를 가정했다. 코치보트 83C4 USB만 감지했다. 필름 각도·기판 이격·정확한 거리·송신 출력 및 송신 누계는 독립 확인하지 않았다.
+- **실측** 다른 메시지와 이어진 첫 줄을 제외하고 KST 20:41:51.353~20:42:10.352 [코치보트 수신 20건](/Users/hojunsong/Documents/ChatGPT/sailing%20analyzer/output/C42-ATT-wHMFsW/ant-side/logs-20261231-204150/coach20.csv)을 대조했다. 수신 누계 2402~2421, 3비트 순번 연속, 수신 간격 19개 모두 1000 ms, RSSI 중앙값 −39 dBm(−39~−36), SNR 중앙값 11.00 dB(10.25~11.75). 위치 유효 20건, 수신 거부 0건, 코치 BLE 알림 실패 증가 0건.
+- **비교** [앞면 무가림](#c42-839c-ant-clear-203353)보다 RSSI 중앙값 +1.5 dB, 관측 최솟값 +12 dB, 범위 폭 16→3 dB. SNR 중앙값은 같다. 실내 두 구간의 차이이므로 장착 위치만의 효과나 전방향 성능으로 확정하지 않는다.
+
+<a id="c42-839c-ant-side-right90-204332"></a>
+### 2026-12-31 · 839C 측면 안테나, 경기정 모듈 오른쪽 90° 회전
+
+- **조건** 사용자가 오른쪽으로 90° 회전했다고 확인했다. 직전 측면 배치를 상대 0°로 두고 나머지 조건을 유지했다고 가정했다. 회전축·안테나 중심 위치·기울기·실제 송신 출력과 누계는 별도 확인하지 않았다. USB에서 코치보트 83C4만 감지했다.
+- **실측** 연결 직후 0.35초를 제외한 KST 20:43:33.350~20:43:52.349 [코치보트 수신 20건](/Users/hojunsong/Documents/ChatGPT/sailing%20analyzer/output/C42-ATT-wHMFsW/ant-side-right90/logs-20261231-204332/coach20.csv). 누계 2504~2523, 3비트 순번 연속, 수신 간격 999~1001 ms. RSSI 중앙값 −47.5 dBm(−51~−44), SNR 중앙값 11 dB(10.25~12.25), 위치 유효 20건, 수신 거부 0건, 코치 BLE 알림 실패 증가 0건.
+- **비교** [회전 전 측면 기준](#c42-839c-ant-side-204150) 대비 RSSI 중앙값이 8.5 dB 낮았다. 두 구간의 RSSI 범위가 겹치지 않았으며 SNR 중앙값은 같았다. 실내 반사 및 위치 변화와 안테나 방향 효과는 분리되지 않았다.
+
+<a id="c42-839c-ant-side-right180-204538"></a>
+### 2026-12-31 · 839C 측면 안테나, 오른쪽 누적 180° 회전
+
+- **조건** 사용자가 90°에서 오른쪽 90° 더 돌려 처음 기준 180°임을 확인했다. 배치와 전원 등 나머지 조건은 유지한 것으로 보았다. 코치보트 83C4 USB만 감지했다. 경기정 실제 송신 누계·출력, 회전축과 안테나 중심 위치는 독립 측정하지 않았다.
+- **실측** 접속 직후 0.35초를 제외한 KST 20:45:39.346~20:45:58.346 [수신 20건](/Users/hojunsong/Documents/ChatGPT/sailing%20analyzer/output/C42-ATT-wHMFsW/ant-side-right180/logs-20261231-204538/coach20.csv). 코치 누계 2630~2649, 3비트 순번 연속, 수신 간격 999~1001 ms. RSSI 중앙값 −40 dBm(−41~−39), SNR 중앙값 11 dB(10.25~12), 위치 유효 20건, 수신 거부 0건, 코치 BLE 알림 실패 증가 0건.
+- **비교** [세 방향 비교](/Users/hojunsong/Documents/ChatGPT/sailing%20analyzer/output/C42-ATT-wHMFsW/ant-side-right180/logs-20261231-204538/angles.csv). 180°에서 RSSI 중앙값이 90°보다 7.5 dB 높고 0°보다 1 dB 낮았다. 세 방향 모두 SNR 중앙값은 11 dB다. 실내의 해당 위치에서 관측한 차이로 방향별 안테나 이득은 확정하지 않는다.
+
+<a id="c42-839c-ant-trial-204758"></a>
+### 2026-12-31 · 839C 플렉스 안테나 상단 이동 제안 후의 관찰
+
+- **조건** 경기정 플렉스 안테나를 케이스 밖으로 올리겠다는 말에 이은 사용자 관찰로 상단 배치를 추정했다. 실제 높이, 방향, 0° 복귀, 거리와 송신 출력은 별도로 확인하지 않았다. 코치보트 83C4 USB만 감지했다.
+- **실측** 접속 직후 0.35초를 제외한 KST 20:48:00.343~20:48:19.342 [수신 20건](/Users/hojunsong/Documents/ChatGPT/sailing%20analyzer/output/C42-ATT-wHMFsW/ant-top-trial/logs-20261231-204758/coach20.csv). 누계 2771~2790 및 3비트 순번 연속, 수신 간격 19개 모두 1000 ms. RSSI 중앙값 −41 dBm(−42~−39), SNR 중앙값 10.75 dB, 위치 유효 20건, 수신 거부 0건, 코치 BLE 알림 실패 증가 0건.
+- **비교** [실내 배치별 기록](/Users/hojunsong/Documents/ChatGPT/sailing%20analyzer/output/C42-ATT-wHMFsW/ant-top-trial/logs-20261231-204758/placements.csv). 가림 없는 앞면보다 0.5 dB, 측면 기준 0°보다 2 dB 낮다. 이 구간에서 수신 세기 개선은 보이지 않았다. 회전·위치와 실내 반사 효과를 분리하지 못해 장착 방식의 우열이나 송신 출력은 확정할 수 없다.
+
+<a id="c42-839c-ant-rigid-205014"></a>
+### 2026-12-31 · 839C 소형 경질 모노폴 대조
+
+- **조건** 사용자가 종전 감쇠기 뒤에 사용한 작고 단단한 모노폴로 바꾸겠다고 하고 차이가 작다고 관찰했다. 소형 모노폴을 감쇠기 없이 연결한 것으로 해석했다. 실제 체결·케이블 구성·전원·출력·거리·자세와 송신 누계는 독립 확인하지 않았다. 코치보트 83C4만 USB에서 보였다.
+- **실측** KST 20:50:15.461~20:50:34.460 [코치 수신 기록 20건](/Users/hojunsong/Documents/ChatGPT/sailing%20analyzer/output/C42-ATT-wHMFsW/ant-rigid-trial/logs-20261231-205014/coach20.csv). 누계 2863~2882 및 3비트 순번 연속. 수신 간격 19개 모두 1000 ms, RSSI 중앙값 −42 dBm(−43~−41), SNR 중앙값 10.875 dB, 유효 위치 20건, 수신 거부 및 코치 BLE 알림 실패 증가 0건.
+- **해석** [직전 플렉스 포함 비교](/Users/hojunsong/Documents/ChatGPT/sailing%20analyzer/output/C42-ATT-wHMFsW/ant-rigid-trial/logs-20261231-205014/placements.csv)에서 플렉스 직전 구간보다 중앙값 1 dB 낮다. [기존 감쇠기 40 dB](#c42-power-40dB-839c) 조건과 비슷하나 [당시 출력 종단](#c42-839c-load40-1147)에서도 −48 dBm이었으며 케이블 경로와 배치가 달라 두 시험으로 감쇠기 삽입손실을 산출할 수 없다. 이 결과만으로 특정 안테나 불량, 송신 절대출력 및 코치보트 약신호 수신 감도는 판정할 수 없다.
+
+<a id="c42-839c-j10-return-compare"></a>
+### 2026-12-31 · C42 J10 접지 및 외부 경로 대조
+
+- **회로와 제작 데이터** [C42 PCB 9457184d](../../sailing_device_main.kicad_pcb) 및 [제작 ZIP](../../SailingAnalyzer-C42-100x78-4L-fbaf7917.zip) F_Cu와 PTH 확인. J10.2 외피 패드 중심은 기판 좌상단 기준 (3.225,39.575), (6.175,39.575) mm다. 각각 (2.225,39.575), (7.175,39.575) mm의 접지 비아로 1 mm씩 연결된다. J10.1에는 J16.1로 이어지는 2.20 mm 분기가 남는다. 윗면 x=1~17, y=32~42 mm의 직선과 원호 배선은 LoRa와 GND뿐이다. [37번·L2 검토](#c42-839c-pin37-joint) 참조. 실물 J10 외피 납땜, 동축 차폐 도통, 922.5 MHz 임피던스 및 방사 위치는 미확인이다.
+- **기존 시험 재검산** 각 20건 중앙값. USB 조건 40 dB 감쇠기 뒤에 안테나 −44, [외부 50 Ω](#c42-839c-load40-1147) −48, [외부 경로 제거·C58 50 Ω](#c42-839c-direct-c58-201635) −84 dBm. 배터리 조건 [C58 50 Ω](#c42-839c-battery-c58-201843) −78, [원래 안테나](#c42-839c-ant-clear-203353) −40.5 dBm. 배치와 부하가 함께 바뀌었으므로 36 dB를 케이블 자체 방사량으로 단정하지 않는다.
+- **원문·해석** [TI SWRA370A 2025-12 개정 §8.1 p.30](https://www.ti.com/lit/an/swra370a/swra370a.pdf#page=30)에서는 수신 감도 시험의 감쇠기 우회 결합을 설명한다. [Lewallen, Baluns: What They Do And How They Do It, PDF p.1](https://www.arrl.org/files/file/History/History%20of%20QST%20Volume%201%20-%20Technology/AntComp1-Lewallen%281%29.pdf#page=1)은 동축 외피 바깥 전류의 방사를 설명한다. C42에서는 J10과 감쇠기 입력 사이 급전선·접지 경로가 후보이다. 아직 원인은 미확정이다.
+- **미실시 제안** 전원을 끈 상태에서 839C J10에 같은 동축만 연결하고 감쇠기 앞이던 케이블 끝을 호환되는 50 Ω으로 종단한다. 안테나·감쇠기를 제외하고 83C4 배치와 두 보드 전원 조건을 유지해 20건씩 비교한다. 전원이 끊긴 839C에서 외피 양쪽과 기판 GND 사이 도통도 확인할 수 있다. 펌웨어, PCB 변경이나 새 실측 없음.
+
+<a id="c42-839c-coax50-205840"></a>
+### 2026-12-31 · 839C 동축 끝 50 Ω 직접 종단, 감쇠기 제거
+
+- **조건** 사용자가 경기정 감쇠기를 제거하고 동축 끝에 50 Ω을 연결했다. USB에는 83C4만 보였다. 경기정 배터리 운용은 직전 맥락에 따른 추정이며 전원 종류, 실제 송신 출력과 누계, 배치·거리 및 커넥터 상태는 독립 확인하지 않았다.
+- **실측** KST 20:58:41.448~20:59:00.448 [코치 수신 20건](/Users/hojunsong/Documents/ChatGPT/sailing%20analyzer/output/C42-ATT-wHMFsW/coax-load/logs-20261231-205840/coach20.csv). 누계 168~187과 3비트 순번 연속, 간격 999~1001 ms, RSSI 중앙값 −76 dBm(−77~−75), SNR 중앙값 10.75 dB(10.25~11.5), 위치 유효 20건, 수신 거부 0, BLE 구독 유지·알림 누락 0. 코치 수신 누계는 직전 측정과 이어지지 않는다.
+- **해석 정정** [각 20건 비교](/Users/hojunsong/Documents/ChatGPT/sailing%20analyzer/output/C42-ATT-wHMFsW/coax-load/logs-20261231-205840/comparison.csv). [배터리 C58](#c42-839c-battery-c58-201843)보다 2 dB 높고, [경질 안테나 시험](#c42-839c-ant-rigid-205014)보다 34 dB, [40 dB 뒤 종단, USB](#c42-839c-load40-1147)보다 28 dB 낮다. 동축만으로 종전의 강한 우회 신호가 재현되지 않았다. 전원·장치 상태와 배치도 달라 감쇠기 자체의 결함 혹은 RF 경로 정상으로 단정하지 않는다. 후속 대조에서는 경기정 전원·두 장치 위치와 부하를 유지한 채 감쇠기 구성만 변경한다.
+
+<a id="c42-839c-rak3112-stability"></a>
+### 2026-12-31 · C42의 RAK3112 경로와 기존 송신 파형 재분석
+
+- **제조사·사례** [RAK3112 자료의 RF Characteristics](https://docs.rakwireless.com/product-categories/wisduo/rak3112-module/datasheet/)는 KR920 지원 및 SF7 BW250 수신감도 −121 dBm을 제시한다. [제조사 포럼](https://forum.rakwireless.com/t/rak3112-and-radiolib/16676/2)과 [RAK 핀 정의 72~81행](https://github.com/RAKWireless/WisBlock/blob/d589095bdd383a4068feec8b6ff13e00366c1efe/examples/RAK3112/IDE-Patches/Arduino/WisDuo_RAK3112/pins_arduino.h#L72-L81) 기준 스위치 전원 GPIO4·DIO2 전환을 15/16과 대조했다. [미국 FCC ID 2AF6B-3112 등록 자료 2026-03-09](https://fccid.io/2AF6B-3112)는 902.3~914.9 MHz 71 mW 전도 출력 사례다. 같은 NI 실장, 922.50 MHz 출력 및 감도 시험으로 대입하지 않는다. 확인된 공개 자료에서 해당 모듈의 공통 RF 결함을 특정할 근거가 없다.
+- **기존 유선 실측 재분석** 839C 17-direct의 A(4/2/13, OCP 60 mA) 두 회차 합계 10개 LoRa 패킷에서 후반−초반 −0.0237~+0.0037 dB, 중앙값 −0.0079 dB. 별도 17-PA holdout(4/2/13, 140 mA) [원본](/Users/hojunsong/Documents/ChatGPT/sailing%20analyzer/output/C42-839C-PA.H4vCXq/holdout/fft.f32)과 joined.csv를 대조했다. 패킷마다 검출 시작 기준 2.048~24.576 ms의 잡음 차감 전력을 1.024 ms 단위로 비교했다. [24개 계산표](/Users/hojunsong/Documents/ChatGPT/sailing%20analyzer/output/C42-ATT-wHMFsW/coax-load/839C-packet-power-review.csv)에서 각 패킷 안의 최대−최소 차이 최댓값 0.0804 dB, 양 끝 7.168 ms씩 평균한 후반−초반 중앙값 −0.0078 dB, 클리핑 0. 새 송신 없음. 시험 조건의 순간 급락은 보이지 않았다. 교정 전 절대 출력, 배터리 운용, 스위치·기판의 고정 손실이나 83C4 감도 판정은 별개다.
+- **비교 조건** [구매표 1·4·5번](/Users/hojunsong/Downloads/2026-12-17T065351.csv)의 GCT CABLE 329 RF-100-A, Nearson SG1019NM-915, Molex 2111400100은 구매 기록이고 개별 시험품 표기는 미확인이다. [Nearson 외형 528 mm](https://www.digikey.fi/en/products/detail/nearson-inc/SG1019NM-915/7402746) 전체를 D로 둔 [Keysight 원거리 근사식 4쪽](https://www.keysight.com/content/dam/keysight/en/doc/gate/application-notes/Over-the-Air-Measurement-for-Imaging-Radar.pdf#page=4) 2D²/λ 값은 922.5 MHz에서 약 1.72 m다. 외형은 유효 방사부 치수와 다를 수 있다. 약 1 m 실내 RSSI만으로 안테나 또는 모듈의 손실을 산출하지 않는다. [Semtech 시험 지침](https://blog.semtech.com/expert-series-testing-devices-featuring-lora-how-to)은 기준 장비를 통한 송수신 분리 대조를 설명한다.
+
+<a id="c42-air-1m-power-210732"></a>
+### 2026-12-31 · C42 플렉스 안테나 1 m에서 경기정 LoRa 출력 설정 비교
+
+- **사용자 조건** 839C 플렉스, 1 m, 감쇠기 없이 83C4 흰색 안테나 유지 조건. 사용자가 경기정 앱에서 0 → 4 → 8 → 0 → 8 dBm을 각각 확인했다. 첫 8에서 사람 이동, 마지막 8에서 위치 고정. USB에는 코치보트만 연결됐다. 별도의 송신 계수·전력계·정확한 안테나 자세·케이블 측정 없음. 수신 안테나 교체 시험은 사용자가 원하지 않아 하지 않았다.
+- **코치 수신** 21:07:33~21:10:34 KST 중 설정별 20건. [그래프](/Users/hojunsong/Documents/ChatGPT/sailing%20analyzer/output/C42-ATT-wHMFsW/air-power-1m/index.html) · [100개 수신 표본](/Users/hojunsong/Documents/ChatGPT/sailing%20analyzer/output/C42-ATT-wHMFsW/air-power-1m/samples.csv). 각 구간 내 순번 연속, 간격 999~1001 ms, 수신 거부 및 BLE 드롭 0. 4 dBm 첫 줄에 과거 523번 불완전 문자열이 붙어 마지막 완전한 수신 544번부터 대조. 수신 중앙값과 범위는 차례로 −43(−44~−41), −39(−40~−39), −40(−48~−36), −46(−48~−44), −39(−39~−38) dBm이다.
+- **판단** 사람 이동이 있던 세 번째 구간을 제외하고 마지막 0 → 8 구간의 수신 변화는 +7 dB. [17번 140 mA 유선 패킷](/Users/hojunsong/Documents/ChatGPT/sailing%20analyzer/output/C42-839C-PA.H4vCXq/packet_summary.csv)의 2/1/11 → 4/2/13 변화 +7.309 dB와 유사하다. 첫 0 → 4는 +4 dB로 과거 유선 +9.854 dB와 달랐다. 0의 반복 편차 3 dB 및 전원·부하·실내 배치의 차이가 있어 4와 8의 실제 우열은 미확정이다. 고정 손실, RAK3112 내부 RF 스위치 삽입손실, J10 절대 출력, 수신감도는 미분리다. 사용자가 최종 8 dBm 복귀. 메인 코드와 펌웨어 변경 없음.
+
+<a id="c42-839c-pa15-p39Zyt"></a>
+### 2026-12-31 · C42 839C 경기정 15번 PA 표 및 140 mA 보호 적용
+
+- **요청·구현** 17번 상대 전력 측정에서 고른 [9단계](../../../esp32-test/15-race-lora/main/race_pa.h)를 15번에 반영했다. 8은 종전 설정과 강도를 맞춘 별도 후보 3/1/20, 22는 저전류 후보 4/6/22다. [Semtech SX1261/2 Rev 2.2 p.34, 71, 81~82](https://w2.electrodragon.com/Chip-dat/SemTech-dat/SX1262-dat/DS_SX1261_2%20V2-2.pdf#page=34) 및 RadioLib 7.7.1 SX126x.cpp 54행, SX126x_config.cpp 723~739행을 대조했다. 60 mA를 되쓰는 경로를 우회해 부팅·출력 변경·복원 시 PA 명령 뒤 OCP 0x38을 쓰고 읽어 확인한다. [송신 직전](../../../esp32-test/common/lora/radio.cpp)에도 확인 실패 시 해당 송신을 건너뛴다. 보호 유지. 140 mA는 설정 한계이며 측정 소비전류가 아니다.
+- **검증·설치** 앱 허용값 9개에서 모의 SPI 명령과 이전 실측표 일치. 60 mA 잔류·쓰기 실패·복구를 모의 검증했다. tests/run.sh, tests/run_hlg.sh 통과. 839C 원본 84ca2d5d를 백업하고 0x10000에 db20b95584cdf972d9867bad8a9d694265bf6886ac8e15997092a53bf46c74d1만 설치, 재읽기 및 파티션표·OTA·NVS 유지 확인. 83C4는 16번 그대로다. [설치 기록](/Users/hojunsong/Documents/ChatGPT/sailing%20analyzer/output/C42-ATT-wHMFsW/pa15-p39Zyt/install.log)
+- **관측** 21:17~21:20 USB 기록에서 사용자가 바꾼 설정을 읽었다. [양쪽 대조](/Users/hojunsong/Documents/ChatGPT/sailing%20analyzer/output/C42-ATT-wHMFsW/pa15-p39Zyt/paired.csv)는 재부팅 이후 RX−TX=1054와 순번·보고 시각이 맞는 건만 채택했다. 모든 대조 건 OCP 0x38. [구간별 요약](/Users/hojunsong/Documents/ChatGPT/sailing%20analyzer/output/C42-ATT-wHMFsW/pa15-p39Zyt/groups.csv) 중 22 설정 TX 154~164, 11건의 RSSI 중앙값 −26 dBm(−27~−26). 사용자 관찰 약 −24 dBm은 별도다. 이후 TX 165~172에서 설정 8 복귀를 확인했다. 20 설정은 양쪽이 맞는 1건뿐이다. 구간별 표본 수와 배치가 같지 않다. 50 Ω으로 바꿨는지는 미확인이다.
+- **해석** [17번 유선 측정 대조](/Users/hojunsong/Documents/ChatGPT/sailing%20analyzer/output/C42-ATT-wHMFsW/pa15-p39Zyt/previous-wired.csv) 8→22 후보 차이 +13.632 dB. 이는 이전 상대값이다. 15번에서 HackRF 시험을 반복하지 않았다. TX 절대전력·EIRP·수신기 감도와 스위치 고정 손실은 미확인이다. [Semtech 송수신 분리 시험법](https://blog.semtech.com/expert-series-testing-devices-featuring-lora-how-to)을 참고해 J10에서 교정된 패킷 전력과 922.5 MHz 경로 손실을 대조한다.
+
+### C42 839C · 기존 8 dBm 설정과 공통 손실의 구별
+
+- **비교 부품** [pSemi PE4259 DOC-03694-5, 2쪽](https://psemi.com/pdf/datasheets/pe4259ds.pdf#page=2)의 1 GHz, 3 V, 25 °C, 50 Ω 조건에서 선택 경로 삽입손실은 전형 0.35 dB, 최대 0.45 dB이며 격리도는 전형 30 dB다. 이는 동작 예시다. [RAK3112 웹 데이터시트](https://docs.rakwireless.com/product-categories/wisduo/rak3112-module/datasheet/)와 [제조사 답변](https://forum.rakwireless.com/t/rak3112-and-radiolib/16676/2)으로 GPIO4 전원과 DIO2 제어를 확인했다. RAK3112 내부 스위치의 품번과 손실값은 확인되지 않았다.
+- **실측 해석** [17번 기존 설정 재현 자료](/Users/hojunsong/Documents/ChatGPT/sailing%20analyzer/output/C42-839C-direct.Oy3g5c/README.md)에서 기존 8의 OCP 변경 효과는 LoRa +0.004 dB, CW 기준 기존 8과 140 mA의 22 간 차이는 14.01 dB다. 동일 손실은 차분에서 사라진다. 앞서 예로 든 15 dB는 가정이며 측정된 손실이 아니다. 정상 스위치의 삽입손실과 고장·전환 실패를 구분한다. J10 전도 절대 출력과 안테나 이후 경로는 별도로 확인한다. 코드·설계·실장 변경 없음.
+
+### C42 · 코치보트 RSSI와 유선 비교, 전력 교정 기준
+
+- **사용자 조건과 관측** 실물 감쇠기 다이얼 기준. [HackRF 수신 단계별 첫 20건](/Users/hojunsong/Documents/ChatGPT/sailing%20analyzer/output/C42-ATT-wHMFsW/hackrf-steps/sweep-summary.csv)에서 70/60/50/40 dB 순으로 −51.49/−43.345/−33.325/−23.41 dBFS였다. 앱 기록용 눈금은 70에 남았다. [코치보트 USB](</Users/hojunsong/Documents/ChatGPT/sailing analyzer/output/C42-ATT-wHMFsW/coach-wired/wired-comparison.csv>)에서 송신 설정/다이얼/중앙값은 8/60/−29, 8/70/−39, 0/70/−46이다. 사용자가 Android에서 확인한 0/50의 −28은 설정 변경 로그와도 일치하며 이 구간은 20건 고정 표본으로 세지 않았다. 0 설정에서 70→50 단계 차이는 코치 18 dB, 별도 8 설정의 HackRF 18.165 dB였다. 송신 설정값을 기준으로 한 유선 역산 차이는 평균 +23 dB다. 절대 감쇠량·RSSI·출력·우회 경로를 분리한 값이 아니다.
+- **원문 대조·정정** [Semtech DS.SX1261-2.W.APP Rev 2.2, 32쪽 그림 4-9](https://w2.electrodragon.com/Chip-dat/SemTech-dat/SX1262-dat/DS_SX1261_2%20V2-2.pdf#page=32)의 0 설정은 그래프상 약 −1 dBm이다. [17번 기존 시험](</Users/hojunsong/Documents/ChatGPT/sailing analyzer/output/C42-839C-PA.H4vCXq/packet_summary.csv>)에서 C42의 0/1/12와 4/7/0의 차이는 약 0.04 dB다. 그래프값을 J10 실제 출력으로 가정할 때만 0 설정 두 점에서 평균 +24 dB가 나온다. 15쪽 표 3-2, 3-3에서 SX1262 RF 입력 동작 상한은 0 dBm, 절대최대는 +10 dBm이다. 62쪽 표 9-3과 101쪽 패킷 상태를 대조했다. 16번은 부스트, SignalRssiPkt, 18번은 RssiPkt와 RssiInst를 쓴다. [이전 20번의 30 dB 안테나 시험](</Users/hojunsong/Documents/ChatGPT/sailing analyzer/output/C42-ATT-wHMFsW/coach-wired/paired-RSSI-previous-RX20.csv>)에서 동일 패킷 41건의 SignalRssiPkt 환산값과 RssiPkt 환산값의 차이는 0 dB 15건, −1 dB 26건. 16번 배포본 dfad9532와 같은 빌드의 변환 코드 및 Android 1.0.16 디코더에 원시값 256종을 넣은 모의 시험에서 최대 반올림 차이 0.5 dB였다. 실제 수신기 절대 오차는 미확인이다.
+- **판단** [Times LMR-400 2쪽](https://timesmicrowave.com/wp-content/uploads/2022/06/lmr-400-datasheet.pdf#page=2) 900 MHz 0.128 dB/m와 [Belden 8267 2쪽](https://catalog.belden.com/techdatam/8267.pdf#page=2) 1 GHz 0.262 dB/m는 예시다. 사용 케이블 품번 미확인. 케이블 손실은 수신 전력을 낮춘다. 1 m 무선과 70 dB 유선의 표시 일치만으로 안테나 불량이나 70 dB의 공중 손실을 단정하지 않는다. [Keysight 절대 레벨 시험](https://helpfiles.keysight.com/calsoft/N7813A/Help/Content/performance/absamp.htm)과 [NIST의 직류 대체법](https://www.nist.gov/publications/using-commercial-source-measure-units-traceable-rf-power-measurements)을 참고해 실제 측정 단자에서 전력을 확인한다. HackRF와 코치보트에 일괄 보정값을 적용하지 않았다. 이번 대조에서 펌웨어·앱 변경 없음.
+
+### 2026-12-31 · C42 유선 시험 다이얼 정정과 코치보트 잡음 측정
+
+- **사용자 정정** 직전 유선 비교에서 50 dB로 적은 조건의 다이얼이 실제 25 dB였다고 확인했다. 송신 0 dBm 설정에 코치보트 표시 −28 dBm이면 명목 계산 −25 dBm과의 차이는 −3 dB다. 앞 기록의 +23~24 dB를 RSSI 보정에 쓰지 않는다. 다른 다이얼 위치의 절대 감쇠량까지 일괄 정정하지 않는다.
+- **제조사 근거** [Semtech DS.SX1261-2.W.APP Rev 2.2, §13.5.4, p.102](https://w2.electrodragon.com/Chip-dat/SemTech-dat/SX1262-dat/DS_SX1261_2%20V2-2.pdf#page=102). RX 중 GetRssiInst(0x15) 원시값 × −0.5 dBm으로 읽는다. 기존 SignalRssiPkt는 성공 패킷에 계속 쓴다.
+- **구현과 시험 범위** [코치보트 16번](../../../esp32-test/16-coach-lora/README.md)과 세일링 모니터 1.0.18에 엔진 끔·켬 수동 비교를 넣었다. 922.5 MHz, BW 250 kHz, 수신 부스트를 유지하고 10초씩 읽는다. 10초와 표본 수, 패킷 검출 시 무효 처리는 프로젝트 결정이다. 빌드와 모의 입력 검증까지 마쳤다. 실기 설치 및 보트에서의 엔진 영향은 미검증이다.
+
+### 2026-12-31 · 1초 훈련 기록과 10초 수동 측정 통합
+
+- **사용자 결정** 수동 측정은 버튼 하나로 통일한다. 엔진 상태를 분류하지 않는다. 수신 중에도 패킷 부분만 제외한다. 1.0.19와 16번 변경분은 빌드만 하며, 앞서 설치한 1.0.18과 당시 16번은 실기에 유지한다.
+- **프로젝트 적용** 앞 항목의 [Semtech Rev 2.2 p.102](https://w2.electrodragon.com/Chip-dat/SemTech-dat/SX1262-dat/DS_SX1261_2%20V2-2.pdf#page=102) 순간 RSSI를 공통 사용한다. 13바이트 25.728 ms 조건에서 DIO1 수신 이벤트 전 약 40 ms와 이후 6 ms 구간을 제외한다. 1초와 10초에 각각 최소 50개와 500개를 요구한다. 구간과 표본 수는 프로젝트 선택이며 수신기가 감지하지 못한 신호는 남을 수 있다.
+- **검증 범위** 모의 수신에서는 구간에 걸친 패킷, 10초간 10회 수신, 별도 잡음 피크 유지와 표본 부족을 확인했다. 실기 측정과 엔진 영향은 미확인이다. [16번 동작 및 BLE 형식](../../../esp32-test/16-coach-lora/README.md)
+
+### 2026-12-31 · 83C4 1초 잡음 통계 및 단일 측정 버튼 지원판 실기 설치
+
+- **사용자 지시 갱신** 빌드만 하기로 한 뒤 코치보트, 안드로이드 태블릿, 아이폰 세 기기에 설치를 요청했다. 태블릿 1.0.19(19), 아이폰 1.0.19(12312258) 설치 후 버전을 확인했다. 경기정은 변경하지 않았다.
+- **실기** 코치보트 83C4에서 기존 1.0.18 대응 이미지를 백업하고 일치 여부를 확인했다. 0x10000에 새 16번 574592바이트(SHA256 1acd0863952079014fee2f6693c7a754d2a5c4ca9f7e9fa85cc0e8434c8ec380)를 썼고 재검증까지 통과했다. NVS는 유지했다. [설치 및 부팅 기록](</Users/hojunsong/Documents/ChatGPT/sailing analyzer/output/monitor/1.0.19/deploy-83C4/boot.log>)에서 BLE 광고와 1001 ms 간격의 LoRa 패킷 두 개를 확인했다. 둘 다 패킷 RSSI −46 dBm이다. 앱과 연결된 상태의 잡음 통계 및 실기 파일 기록은 이번 확인 범위 밖이다.
