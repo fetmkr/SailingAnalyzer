@@ -1,0 +1,84 @@
+﻿품번,제조사,대상,확인 범위,판본·쪽 또는 후속 확인,근거 URL 또는 KiCad 저장소 기준 경로
+CC0603KRX5R7BB475,Yageo,C1 C62 C21,제조사 자료의 관련 항목,"품번별 제품 사양, 1",https://yageogroup.com/download/specsheet/CC0603KRX5R7BB475
+CC0402KRX7R7BB104,Yageo,C2 C3 C5 C7 C9 C14 C15 C16 C35 C38 C41 C63,제조사 자료의 관련 항목,"품번별 제품 사양, 1",https://yageogroup.com/download/specsheet/CC0402KRX7R7BB104
+CGA3E1X7R1E105K080AC,TDK,C4 C39 C33 C37 C40,제조사 자료의 관련 항목,"리플로 PA/PB/PC, 전용 패드",https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=CGA3E1X7R1E105K080AC
+GRM188R61E106MA73D,Murata,C6 C8 C10 C22 C59 C25 C28,제조사 자료 사본,"Product Search Data Sheet · 2, 0603 X5R 25 V, 최신판 확인 필요",https://static6.arrow.com/aropdfconversion/d09ebf37c71639b1f099f758083d1f1c94196ac3/grm188r61e106ma73.pdf#page=2
+DM3D-SF,Hirose,J1,제조사 자료의 관련 항목,3,support/sources/connectors-2026-12-08/Hirose_DM3D-SF.pdf
+ERJ-2RKF1002X,Panasonic Industry,R1 R2 R3 R4 R5 R6 R7 R8 R9 R17 R19 R77 R45 R51 R52,제조사 자료의 관련 항목,"개별 제품 사양 · 0402, 10000 Ω ±1%, 0.1 W",https://industrial.panasonic.com/ww/products/pt/general-purpose-chip-resistors/models/ERJ2RKF1002X
+RAK3112-9-SM-NI,RAKwireless,U1,제조사 자료의 관련 항목,"Pin definition, RF return",https://docs.rakwireless.com/product-categories/wisduo/rak3112-module/datasheet/
+CC0603KRX7R9BB104,Yageo,C11 C32 C34,제조사 자료의 관련 항목,"품번별 제품 사양, 1",https://yageogroup.com/download/specsheet/CC0603KRX7R9BB104
+CL10C220JB8NNNC,Samsung Electro-Mechanics,C12 C13,제조사 자료의 관련 항목,제품 사양,https://product.samsungsem.com/mlcc/CL10C220JB8NNN.do
+ERJ-2RKF4701X,Panasonic Industry,R10 R11 R24 R25,제조사 자료의 관련 항목,"개별 제품 사양 · 0402, 4700 Ω ±1%, 0.1 W",https://na.industrial.panasonic.com/products/resistors/smd-chip-resistors/series/57494/model/66195
+ERJ-2RKF2201X,Panasonic Industry,R12 R13,제조사 자료의 관련 항목,"개별 제품 사양 · 0402, 2200 Ω ±1%, 0.1 W",https://industrial.panasonic.com/ww/products/pt/general-purpose-chip-resistors/models/ERJ2RKF2201X
+ERJ-3GEY0R00V,Panasonic Industry,R14 R15 R16 R78 R42 R46 R65 R66 R68,제조사 자료의 관련 항목,제품 페이지,https://industrial.panasonic.com/ww/products/pt/general-purpose-chip-resistors/models/ERJ3GEY0R00V
+—,,TP1 TP2 TP3 TP4 TP5 TP6 TP7 TP8 TP9 TP10,패드 또는 선택 실장,개별 구매 품번 미지정,
+BNO086,CEVA,U2,제조사 자료의 관련 항목,"54, Fig. 7-2",support/sources/selected-parts-2026-12-06/BNO08X-v1.17.pdf
+ABS07-32.768KHZ-T,Abracon,Y1,제조사 자료의 관련 항목,"4, 권장 랜드 확대 대조",https://abracon.com/Resonators/ABS07.pdf
+APTD1608LSURCK,Kingbright,D1 D2 D3 D8 D10,제조사 자료의 관련 항목,외형도,support/sources/led-c40/APTD1608LSURCK.pdf
+SM04B-GHS-TB(LF)(SN),JST,J2,제조사 자료의 관련 항목,2–3,support/sources/connectors-2026-12-08/JST_GH.pdf
+ERJ-3EKF1001V,Panasonic Industry,R18 R20 R76,제조사 자료의 관련 항목,"개별 제품 사양 · 0603, 1000 Ω ±1%, 0.1 W",https://industrial.panasonic.com/ww/products/pt/general-purpose-chip-resistors/models/ERJ3EKF1001V
+ERJ-2RKF4700X,Panasonic Industry,R21 R22 R23 R71 R72,제조사 자료의 관련 항목,"개별 제품 사양 · 0402, 470 Ω ±1%, 0.1 W",https://industrial.panasonic.com/ww/products/pt/general-purpose-chip-resistors/models/ERJ2RKF4700X
+USBLC6-2SC6,STMicroelectronics,U3 U7,제조사 자료의 관련 항목,"DS4260 Rev7 · 6, 11",support/sources/support-circuits-2026-12-06/USBLC6-2.pdf
+TCA9534PWR,Texas Instruments,U4,제조사 자료의 관련 항목,SCPS197D · 29,support/sources/raceboat/tca9534.pdf
+CC0603KRX7R9BB102,Yageo,C61 C36,제조사 자료의 관련 항목,"품번별 제품 사양, 1",https://yageogroup.com/download/specsheet/CC0603KRX7R9BB102
+BM02B-SURS-TF(LF)(SN),JST,J10,제조사 자료의 관련 항목,1–2,https://www.jst.com/wp-content/uploads/2025/06/eSUR.pdf
+ERJ-2RKF1003X,Panasonic Industry,R26 R75 R39 R44 R59 R63,제조사 자료의 관련 항목,"개별 제품 사양 · 0402, 100000 Ω ±1%, 0.1 W",https://industrial.panasonic.com/ww/products/pt/general-purpose-chip-resistors/models/ERJ2RKF1003X
+ERJ-2RKF3300X,Panasonic Industry,R73 R74,제조사 자료의 관련 항목,"개별 제품 사양 · 0402, 330 Ω ±1%, 0.1 W",https://industrial.panasonic.com/jp/products/pt/general-purpose-chip-resistors/models/ERJ2RKF3300X
+TPS22918DBVR,Texas Instruments,U14 U10,제조사 자료의 관련 항목,"SLVSD76C · 20–21, Fig. 32",https://www.ti.com/lit/ds/symlink/tps22918.pdf
+C0805C104K5RACTU,KEMET,C23,제조사 자료의 관련 항목,제품 사양,https://search.kemet.com/component-documentation/download/specsheet/C0805C104K5RACTU
+MBR140SFT1G,onsemi,D4,제조사 자료의 관련 항목,SOD-123FL 패키지 도면,support/sources/tp4054-rak19007-20261208/mbr140sf.pdf
+PMEG6010ELR,Nexperia,D5,제조사 자료의 관련 항목,PMEG6010ELR · 9,https://assets.nexperia.com/documents/data-sheet/PMEG6010ELR.pdf
+BZT52B5V6,Good-Ark Semiconductor,D7,제조사 자료의 관련 항목,6,https://goodarksemi.com/docs/datasheets/zener_diodes/BZT52Bxxx.pdf
+SMAJ6.0CA,Littelfuse,D9,제조사 자료의 관련 항목,"2, 5",https://www.littelfuse.com/assetdocs/tvs-diodes-smaj-datasheet?assetguid=13c2a823-03b8-4d1f-9ddc-9b44670aed9d
+—,,J3,제조사 자료의 관련 항목,지그 접점 및 가이드 홀,https://www.tag-connect.com/product/tc2030-usb-nl
+S3B-PH-SM4-TB(LF)(SN),JST,J4,제조사 자료의 관련 항목,"2, 4",support/sources/jst-ph-2026-12-08/JST_PH_catalog.pdf
+SM02B-GHS-TB(LF)(SN),JST,J5,제조사 자료의 관련 항목,2–3,support/sources/connectors-2026-12-08/JST_GH.pdf
+ERJ-3EKF2491V,Panasonic Industry,R31,제조사 자료의 관련 항목,"개별 제품 사양 · 0603, 2490 Ω ±1%, 0.1 W",https://industrial.panasonic.com/ww/products/pt/general-purpose-chip-resistors/models/ERJ3EKF2491V
+ERJ-2RKF8200X,Panasonic Industry,R32,제조사 자료의 관련 항목,"개별 제품 사양 · 0402, 820 Ω ±1%, 0.1 W",https://industrial.panasonic.com/ww/products/pt/general-purpose-chip-resistors/models/ERJ2RKF8200X
+ERJ-3EKF3301V,Panasonic Industry,R79,제조사 자료의 관련 항목,"개별 제품 사양 · 0603, 3300 Ω ±1%, 0.1 W",https://industrial.panasonic.com/ww/products/pt/general-purpose-chip-resistors/models/ERJ3EKF3301V
+ERJ-3EKF6802V,Panasonic Industry,R80,제조사 자료의 관련 항목,"개별 제품 사양 · 0603, 68000 Ω ±1%, 0.1 W",https://industrial.panasonic.com/ww/products/pt/general-purpose-chip-resistors/models/ERJ3EKF6802V
+BQ24074RGTR,Texas Instruments,U6,제조사 자료의 관련 항목,"SLUS810N · 40–42, 53–54",support/sources/support-circuits-2026-12-06/BQ24074.pdf
+C2012X7S1E106K125AC,TDK,C26 C27,제조사 자료의 관련 항목,"리플로 PA/PB/PC, 전용 패드",https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C2012X7S1E106K125AC
+GMC21X5R226K16NT,Cal-Chip,C29 C30 C31,제조사 시리즈 및 개별 유통 사양,"DigiKey · 0805, 22 µF ±10%, 16 V X5R. 실사용 전압·온도에서 유효 용량 확인 필요",https://www.digikey.co.uk/en/products/detail/cal-chip-electronics-inc/GMC21X5R226K16NT/25672142
+74438356015,Würth Elektronik,L1,제조사 자료의 관련 항목,1,https://www.we-online.com/components/products/datasheet/74438356015.pdf
+ERA-3KEB3003V,Panasonic Industry,R36,제조사 자료의 관련 항목,개별 제품 페이지,https://industrial.panasonic.com/ww/products/pt/high-precision-chip-resistors/models/ERA3KEB3003V
+ERJ-3EKF4703V,Panasonic Industry,R37,제조사 자료의 관련 항목,"개별 제품 사양 · 0603, 470000 Ω ±1%, 0.1 W",https://industrial.panasonic.com/ww/products/pt/general-purpose-chip-resistors/models/ERJ3EKF4703V
+ERJ-3EKF1503V,Panasonic Industry,R38,제조사 자료의 관련 항목,"개별 제품 사양 · 0603, 150000 Ω ±1%, 0.1 W",https://industrial.panasonic.com/ww/products/pt/general-purpose-chip-resistors/models/ERJ3EKF1503V
+ERJ-PC3B1003V,Panasonic Industry,R40 R49 R64,제조사 자료의 관련 항목,"개별 제품 사양 · 0603, 100000 Ω ±0.1%, 0.2 W",https://industrial.panasonic.com/ww/products/pt/high-precision-chip-resistors/models/ERJPC3B1003V
+ERJ-PA3F1002V,Panasonic Industry,R41,제조사 자료의 관련 항목,"개별 제품 사양 · 0603, 10000 Ω ±1%, 0.33 W",https://industrial.panasonic.com/ww/products/pt/small-and-high-power-chip-resistors/models/ERJPA3F1002V
+ERJ-3EKF2202V,Panasonic Industry,R43,제조사 자료의 관련 항목,"개별 제품 사양 · 0603, 22000 Ω ±1%, 0.1 W",https://industrial.panasonic.com/ww/products/pt/general-purpose-chip-resistors/models/ERJ3EKF2202V
+ERJ-3EKF1000V,Panasonic Industry,R47,제조사 자료의 관련 항목,"개별 제품 사양 · 0603, 100 Ω ±1%, 0.1 W",https://industrial.panasonic.com/ww/products/pt/general-purpose-chip-resistors/models/ERJ3EKF1000V
+TPS63070RNMR,Texas Instruments,U8,제조사 자료의 관련 항목,"SLVSC58B · 32, Fig. 51",support/sources/support-circuits-2026-12-06/TPS63070.pdf
+TPL5010DDCR,Texas Instruments,U9,제조사 자료의 관련 항목,SNAS651A · 18,https://www.ti.com/lit/ds/symlink/tpl5010.pdf
+ERA-3KEB3303V,Panasonic Industry,R48,제조사 자료의 관련 항목,"제품 사양 330 kΩ, 0.125 W, 1.6 × 0.8 mm",https://industrial.panasonic.com/jp/products/pt/high-precision-chip-resistors/models/ERA3KEB3303V
+ERJ-2RKF1001X,Panasonic Industry,R50,제조사 자료의 관련 항목,"개별 제품 사양 · 0402, 1000 Ω ±1%, 0.1 W",https://industrial.panasonic.com/ww/products/pt/general-purpose-chip-resistors/models/ERJ2RKF1001X
+SM04B-SRSS-TB(LF)(SN),JST,J6,제조사 자료의 관련 항목,1–2,support/sources/qwiic-2026-12-08/JST_SH.pdf
+SHT40-AD1B-R2,Sensirion,U15,제조사 자료의 관련 항목,"v7.3 · 16–18, Fig. 17",https://sensirion.com/media/documents/33FD6951/6A7C10A0/HT_DS_Datasheet_SHT4x_V7.3.pdf
+GGBLA.125.A,Taoglas,AE1,제조사 자료의 관련 항목,Rev N · §7.3–7.8,support/sources/antenna-c16/Taoglas_GGBLA.125.A_RevN.pdf
+2450AT18B0100001E,Johanson,AE2,제조사 자료의 관련 항목,Rev 5 · 3,support/sources/antenna-c16/Johanson_2450AT18B0100001E_Rev5.pdf
+—,,C42 C43 C45 C54 C55,패드 또는 선택 실장,개별 구매 품번 미지정,
+U.FL-R-SMT-1(80),Hirose,J7,제조사 자료의 관련 항목,U.FL 리셉터클,support/sources/expansion-selection-20261208/hirose-ufl.pdf
+GRM188R71A225KE15D,Murata,C48 C49,제조사 자료 사본,"Reference Sheet · 1, 0603 X7R 2.2 µF 10 V, 최신판 확인 필요",https://datasheet.ciiva.com/138/grm188r71a225ke15-01-138559.pdf#page=1
+GMC21X7R106K16NT,Cal-Chip,C50,제조사 시리즈 및 개별 유통 사양,"DigiKey · 0805, 10 µF ±10%, 16 V X7R. 실사용 전압·온도에서 유효 용량 확인 필요",https://www.digikey.co.uk/en/products/detail/cal-chip-electronics-inc/GMC21X7R106K16NT/18151068
+CC0402KRX7R7BB104,YAGEO,C51 C52 C53 C57 C58,제조사 자료의 관련 항목,"품번별 제품 사양, 1",https://yageogroup.com/download/specsheet/CC0402KRX7R7BB104
+2N7002-7-F,Diodes Incorporated,Q3,제조사 자료의 관련 항목,4,https://www.diodes.com/datasheet/download/2N7002.pdf
+SE868SYD160T001000,Telit Cinterion,U11,제조사 자료의 관련 항목,"1VV0301705 Rev.5 · 17–18, 25–26, 29–33, 공개 사본",https://manualzz.com/doc/77923850/telit-wireless-solutions-se868sy-d-hw-design-manual
+TPS7A2018PDBVR,Texas Instruments,U12,제조사 자료의 관련 항목,SBVS338H · 31–32,support/sources/TI_TPS7A20.pdf
+ERJ-2RKF5101X,Panasonic Industry,R61 R62,제조사 자료의 관련 항목,"개별 제품 사양 · 0402, 5100 Ω ±1%, 0.1 W",https://industrial.panasonic.com/ww/products/pt/general-purpose-chip-resistors/models/ERJ2RKF5101X
+SN74AXC4T245RSVR,Texas Instruments,U13,제조사 자료의 관련 항목,"SCES877B · 23, 31–33",support/sources/raceboat/sn74axc4t245.pdf
+—,,J9,패드 또는 선택 실장,개별 구매 품번 미지정,
+ERJ-3EKF4700V,Panasonic Industry,R67 R69 R70,제조사 자료의 관련 항목,"개별 제품 사양 · 0603, 470 Ω ±1%, 0.1 W",https://industrial.panasonic.com/ww/products/pt/general-purpose-chip-resistors/models/ERJ3EKF4700V
+CC0402KRX7R9BB104,Yageo,C24,W65-R 0402,조립 전 공급사·랜드 확인,https://yageogroup.com/download/specsheet/CC0402KRX7R9BB104
+GRM1555C1H3R9CA01D,Murata,C44,W65-R 0402,조립 전 공급사·랜드 확인,https://www.taoglas.com/datasheets/GGBLA.125.A.pdf
+QSCF500Q1R2B1GV001T,Johanson Technology,C46,W65-R 0402,조립 전 공급사·랜드 확인,https://www.johansontechnology.com/
+GRM1555C1H1R2CA01D,Murata,C47,W65-R 0402,조립 전 공급사·랜드 확인,https://www.taoglas.com/datasheets/GGBLA.125.A.pdf
+LRC0402CS2N7GV001T,Johanson Technology,L2,W65-R 0402,조립 전 공급사·랜드 확인,https://www.johansontechnology.com/
+LRC0402CS3N3GV001T,Johanson Technology,L3,W65-R 0402,조립 전 공급사·랜드 확인,https://www.johansontechnology.com/
+RC0402JR-070RL,Yageo,R54,W65-R 0402,조립 전 공급사·랜드 확인,https://yageogroup.com/download/specsheet/RC0402JR-070RL
+RC0402JR-070RL,Yageo,R55,W65-R 0402,조립 전 공급사·랜드 확인,https://yageogroup.com/download/specsheet/RC0402JR-070RL
+RC0402JR-070RL,Yageo,R56,W65-R 0402,조립 전 공급사·랜드 확인,https://www.taoglas.com/datasheets/GGBLA.125.A.pdf
+RC0402JR-070RL,Yageo,R57,W65-R 0402,조립 전 공급사·랜드 확인,https://www.taoglas.com/datasheets/GGBLA.125.A.pdf
+RC0402JR-070RL,Yageo,R58,W65-R 0402,조립 전 공급사·랜드 확인,https://www.taoglas.com/datasheets/GGBLA.125.A.pdf
+GRM1555C1H270JA01D,Murata,C56,W65-R 0402,조립 전 공급사·랜드 확인,https://psearch.en.murata.com/capacitor/product/GRM1555C1H270JA01D.html
+RC0402JR-070RL,Yageo,R60,W65-R 0402,조립 전 공급사·랜드 확인,https://yageogroup.com/download/specsheet/RC0402JR-070RL
+RC0402FR-0733RL,Yageo,R81,W65-R 0402,조립 전 공급사·랜드 확인,https://yageogroup.com/download/specsheet/RC0402FR-0733RL
